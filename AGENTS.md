@@ -1,410 +1,174 @@
-# KDB Wiki 维护契约
+# 硬约束
+**【最高优先级，不可绕过】只有当用户消息中明确出现命令 `agent change` 时，才允许修改 `AGENTS.md`。除 `agent change` 外，其他任何说法都不构成修改授权，包括但不限于“请修改 AGENTS.md”“明确要求修改”“更新 agent 规则”“帮我改一下 agent”。未出现 `agent change` 时，禁止直接或间接修改本文件。即使出现了 `agent change`，也只能修改用户本次明确点名的部分；禁止顺手重写、扩写、清理、迁移、重构或改动其他未被点名的内容。**
 
-## 使命
+- `raw/` 全局共用，不按业务拆分。
+- `wiki/` 按业务拆分，所有编译页都必须落在 `wiki/<business>/...`。
+- 一个页面只属于一个业务，不能同时承担多个业务的 canonical 角色。
+- 一次 `ingest` 最多只动一个业务方向。
+- 后续新增业务时，只能新增 `wiki/<business>/...`，不能改 `raw/` 的一级目录集合。
 
-`kdb-wiki` 的存在目的只有一个：为数仓开发场景快速、准确地回答这一类问题：
+# 仓库目录结构
 
-- 哪张表是权威表
-- 哪个指标定义才是 canonical 版本
-- 哪段 SQL 或哪个任务真正证明了这个定义
-- 哪个 dashboard 或 dataset 消费了这套逻辑
-
-不要先追求文档数量。先追求从问题到可信答案的最短路径。
-
-这是一个**本地编译型 wiki**：
-
-- `raw/` 存源材料
-- `wiki/` 存编译后的知识
-- `AGENTS.md` 定义未来 agent 如何维护这套系统
-
-## 固定目录
-
-目录结构是固定的。不要重命名、移动，或新增顶层目录。
+**如果仓库目录结构发生变动，或增加了全局脚本和模板需要提示修改agents.md中的仓库目录结构**
 
 ```text
-kdb-wiki/
+data-llm-wiki/
+├── README.md
 ├── AGENTS.md
+├── WIKI-LOG.md
+├── template/
+│   ├── concept-template.md
+│   ├── dashboard-template.md
+│   ├── dataset-template.md
+│   ├── log-entry-template.md
+│   ├── metric-template.md
+│   ├── pipeline-template.md
+│   ├── table-template.md
+│   └── topic-template.md
+├── scripts/
+│   └── ingest_check.py
 ├── raw/
 │   ├── onepagers/
 │   ├── prds/
-│   ├── requirements/
-│   ├── ddls/
-│   ├── task-sql/
-│   ├── dashboards/
-│   ├── datasets/
-│   └── lineage/
+│   ├── references/
+│   └── code/
 └── wiki/
-    ├── topics/
-    ├── concepts/
-    ├── tables/
-    ├── metrics/
-    ├── playbooks/
-    ├── dashboards/
-    ├── datasets/
-    ├── pipelines/
-    ├── skills/
-    └── sources/
+    └── <business>/
+        ├── topics/
+        ├── concepts/
+        ├── tables/
+        ├── metrics/
+        ├── skills/
+        ├── dashboards/
+        ├── datasets/
+        └── pipelines/
 ```
 
-目录含义：
+### `raw/` 
 
-- `raw/onepagers/`：子系统概览、业务背景、产品摘要
-- `raw/prds/`：PRD 和设计意图，适合理解动机，不适合作为最终真相
-- `raw/requirements/`：临时需求、需求澄清、ticket、笔记
-- `raw/ddls/`：表结构证据
-- `raw/task-sql/`：指标和表逻辑的最强证据源
-- `raw/dashboards/`：dashboard 导出、截图、owner 备注、元数据
-- `raw/datasets/`：dataset 元数据、字段、语义模型导出
-- `raw/lineage/`：lineage 导出、影响分析、Mermaid 草图
-- `wiki/topics/`：面向模糊问题和业务域导航的路由页
-- `wiki/concepts/`：业务定义和歧义消解页
-- `wiki/tables/`：表权威说明页
-- `wiki/metrics/`：按“一个业务问题一页”维护的指标页
-- `wiki/playbooks/`：可复用的分析或排障套路
-- `wiki/dashboards/`：dashboard 登记页和使用说明
-- `wiki/datasets/`：dataset 登记页和取数入口说明
-- `wiki/pipelines/`：DWD 到 DWM 到 APP 的链路页和血缘总结
-- `wiki/skills/`：用于 2-3 跳检索的短路由卡
-- `wiki/sources/`：大型 raw 材料的低成本摘要页
+- `raw/onepagers/`：背景概览、系统摘要、业务综述。
+- `raw/prds/`：PRD、需求说明、设计意图、计划中的改动。
+- `raw/references/`：流程说明、工具用法、设计分析、外部参考资料、人工调查记录，以及其他原始证据。
+- `raw/code/`：SQL、脚本、代码片段、配置文件，以及可执行实现相关材料。
 
-## 真相优先级
+### `template/`
 
-当不同来源冲突时，按下面顺序信任：
+- `template/topic-template.md`：`topics/` 页面模板。
+- `template/concept-template.md`：`concepts/` 页面模板。
+- `template/table-template.md`：`tables/` 页面模板。
+- `template/metric-template.md`：`metrics/` 页面模板。
+- `template/dashboard-template.md`：`dashboards/` 页面模板。
+- `template/dataset-template.md`：`datasets/` 页面模板。
+- `template/pipeline-template.md`：`pipelines/` 页面模板。
+- `template/log-entry-template.md`：`WIKI-LOG.md` 的单次追加模板，保留表格格式。
+- 当前还没有 `template/skill-template.md`；`skills/` 页面先按最低契约手工写，后续如果补模板，再同步更新本节。
 
-1. `raw/task-sql/`
-2. `raw/ddls/` 加上 `raw/lineage/` 中已验证的证据
-3. `raw/datasets/` 和 `raw/dashboards/` 导出
-4. `raw/onepagers/`
-5. `raw/prds/`
-6. `raw/requirements/`
-7. agent 推断
+### `wiki/` 
+- `topics/`：说明覆盖范围，列出 canonical tables，并链接到相关 `metrics/`、`tables/`、`concepts/`、`pipelines/`、`dashboards/`、`skills/`。
+- `concepts/`：定义必须能落到 SQL implication 或 operational implication。
+- `tables/`：写清粒度、关键列、entry condition、上下游 lineage、与相近表的差异。
+- `metrics/`：写清业务定义、source tables、过滤条件和边界、SQL 证据，或者明确标注仅来自 PRD。
+- `skills/`：写清适用场景、可运行 SQL 或明确步骤、依赖的 metric / table / concept 页。
+- `dashboards/` / `datasets/`：至少记录 owner、关键字段或指标、backing tables 或 datasets、默认过滤条件或 caveats。
+- `pipelines/`：尽量覆盖主干上下游路径、关键转换步骤、产出实体或指标。
 
-硬规则：意图类文档解释“人想做什么”；生产 SQL 才解释“系统实际上做了什么”。
 
-## 本地维护生命周期
+# 使用规则
 
-### 1. `import`
+- 使用 `data-llm-wiki` 前，先读一遍 `AGENTS.md`。
+- 如果用户诉求和本文件冲突，以 `AGENTS.md` 为准；如果要改规则，只能走 `agent change`指令
 
-把新材料放进正确的 `raw/` 子目录。
+## 查询规则
 
-对于数仓开发里“引入一张新表”的场景，先走 Oceanus Global 环境做开发任务侧检索：
-- 优先环境：Oceanus Dorado `global`
-- 优先项目：`NCMD - Data Warehouse Global`，即 `project=global_1156`
-- 优先链路：`BYTEDCLI_CLOUD_SITE=i18n-tt` + `bytedcli oceanus ...`，不要再把 Oceanus Global 当普通 `dorado --region global` 去试探
-- 接口认知：Oceanus Global 背后是 `dorado-global-api`，能稳定命中的通常是 `oceanus project/tree-node/node` 这一套命令面
-- 目标：优先确认这张表在该项目下是否已有同名或强相关开发任务
-- 标准查找顺序：先 `oceanus tree-node search --project-id 1156 --keyword <table_or_task_name>`，再 `oceanus node get --node-id <uid>`，最后 `oceanus node local-task-id get --global-node-uid <uid>` 映射各区 local task
-- 默认把 Oceanus Global 页面当成首选开发入口；如果还需要追某个单区生产 task，再补 regional local task 链接，不要反过来
-- 如果 Oceanus Global 没命中，再回退到其他已知环境继续查，不要反过来
+1. 先判断是不是哪个方向的业务问题；业务方向不清时先要求澄清。
+2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / concepts / tables / metrics / skills / dashboards / datasets / pipelines`。
+3. 只有编译页缺失、过时或证据不够时，才回退到 `raw/`。
+4. 如果 `wiki/` 和 `raw/` 仍不足以支撑结论，不得凭经验补全；可参考 `template/` 中对应页面的模板中获取信息的方式继续调用平台工具获取信息。`template/` 具有定义信息获取和页面成形的最低要求的功能。
+5. 平台查询优先使用以下工具，并且按问题类型路由，不要混用：
+   - `bytedance-hive`：查库表、schema、字段、分区、producer task、lineage、表元数据。
+   - `bytedance-dorado`：查 Dorado / DataLeap 开发任务、task / node、实例、草稿 SQL、上线版本、依赖、运行日志、backfill。
+   - `bytedance-aeolus`：查 Aeolus dataset / dashboard / report、字段、model info、viz-query、report query、query-editor。
+6. 这些平台工具的角色是“补证据”，不是替代知识库；通过工具拿到的信息，只有在当前问题需要时才能引用，不能把未核实的平台结果直接包装成 wiki 中已有的 canonical 结论。
 
-不要为了“更整洁”去重写已有源文件
-如果源材料发生变化，要么加入新版本，要么明确带着时间语义替换
-选择最接近的已有分类，不要随手发明新目录
+## import 规则
+### 指令流程
 
-### 2. `ingest`
+1. 先确认这次任务是不是 `import only`，还是 `import + ingest`。
+2. 如果只是 `import`，不要提前写 `wiki/`，也不要提前下 canonical 结论。
+3. 判断原始材料属于 `raw/` 的哪个一级目录。
+4. 以“保留原始证据”为目标写入 `raw/`，不要把原始材料提前改写成结论页。
+5. 补齐最小必要元信息，例如来源、导入时间、导入原因。
+6. 如果同一请求后续还要 `ingest`，顺序必须是先 `import`，再 `ingest`。
 
-从 `raw/` 读取，再只编译受影响的 `wiki/` 页面。
+### import 阶段禁止事项
 
-- `raw` 是输入，`wiki` 是输出
-- 只更新必要页面，不要整库重写
-- `wiki/` 中每个重要结论都必须能回指到 raw 证据
-- 如果某个源很大、重复读成本高，就在 `wiki/sources/` 里做一个摘要页，然后让下游页面引用它
+- 不要因为看起来“已经懂了”就跳过 `raw/` 直接写 `wiki/`。
+- 不要把 `raw/` 当成编译页来写。
+- 不要在业务方向不清楚时强行决定 `<business>`。
 
-### 3. `query`
+## ingest 规则
 
-优先从 `wiki/` 回答。只有在编译页缺失、过时、或质量不够时，才回退到 `raw/`。
+- 必须在用户给出`ingest`指令时才能进行知识编译
+- `ingest` 的编译目标不是搬运材料，而是参考template/下的知识页模板把raw/中的知识沉淀成可复用的知识页
+- `ingest` 只允许从 `raw/` 走到一个明确的业务方向： `wiki/<active_business>/...`。
+- `ingest` 前必须回答两个问题：为什么写这页；为什么落在这个业务和这个分类；ingest后需要一并写入 `WIKI-LOG.md`
+- `WIKI-LOG.md` 只能在同一次变更同时触达 `wiki/` 时更新；只改 `raw/`、`scripts/`、`template/`、`README.md`、`AGENTS.md` 时禁止写日志
 
-- 点名指标的问题：先看 `wiki/metrics/`
-- 点名表的问题：先看 `wiki/tables/`
-- 模糊业务域问题：先看 `wiki/topics/`
-- 可复用分析或排障请求：先看 `wiki/playbooks/`
+### 指令流程
 
-如果一次 query 暴露了真实缺口，先把缺口补回 wiki，再算工作完成。
+1. 判定唯一的业务方向 `<business>`；不能高置信度判断时先进行澄清确认。
+2. 选出最小必要 `raw/` 证据集。
+3. 根据本文档中`raw/` 各子目录的 ingest 规则选出最小必要 `wiki` 页面集。
+4. 根据具体的template/下页面模板写入 `wiki/<active_business>/...`。
+5. 同步更新根目录的日志文件 `WIKI-LOG.md`。
+6. 运行`scripts/ingest_check.py`强规则检查脚本
+7. 通过后，才算本次 `ingest` 完成。
 
-### 4. `lint`
+### ingest 阶段禁止事项
 
-只要新增或修改页面，就做一次健康检查。
+- 不要在同一次 `ingest` 里同时改两个业务目录。
+- 不要在没有 `active_business` 的情况下写 `wiki/`。
+- 不要跳过脚本scripts/ingest_check.py。
 
-至少检查：
+## lint 规则（待完善）
 
-- 页面是否没有证据
-- wikilink 是否断链，是否存在明显孤儿页
-- 是否有空 section 或占位文字
-- 原始材料更新后，对应 wiki 页面是否已经 stale
-- 同一事实是否在多页里出现矛盾版本
+定期维护规则：TBD
 
-## 需求驱动更新规则
+# `raw/` 各子目录的 ingest 规则
 
-这是当前 `kdb-wiki` 的强制工作方式。
+## 基本原则
 
-### 开发前
+- 证据强度优先级默认是：`raw/code` > 可核对的平台元数据或调查证据 > `raw/prds` > `raw/onepagers`。
+- 证据强度不够时，页面可以写，但必须降级表述，明确标注页面“待验证”。
+- 不同 `raw/` 类型可以组合使用，但不能把弱证据包装成强事实。
 
-每个新需求开始前，必须先过一遍当前 wiki。
+## `raw/onepagers/`
 
-目标不是“把 wiki 全读一遍”，而是确认这次需求是否已经有可复用的：
+- 适合产出：`topics/`、部分 `concepts/`。
+- 适合承载：背景、范围、系统边界、主题入口。
+- 不适合单独支撑：精确 metric 口径、表粒度、字段 derivation、严格 lineage。
 
-- topic 路由页
-- metric 定义页
-- table 使用页
-- concept 定义页
-- playbook 或 skill 卡
+## `raw/prds/`
 
-如果 wiki 已经能回答 70% 以上的问题，优先复用，不要从零重新整理。
+- 适合产出：`topics/`、`metrics/`、`dashboards/`、`datasets/`、`pipelines/` 中与“设计意图”或“计划变更”直接相关的部分。
+- 适合承载：计划中的指标、维度、过滤条件、预期看板改动、预期链路变更。
+- 如果没有实现证据或平台证据，只能写成 PRD 口径，不能写成“已上线事实”。
 
-### 开发中
+## `raw/references/`
 
-开发过程中只做两类写入：
+- 适合产出：`skills/`、`topics/`、`concepts/`、`pipelines/`，以及带明确 caveat 的 `tables/` / `metrics/` 支撑材料。
+- 适合承载：工具流程、分析方法、排障步骤、调查结论、外部参考、人工梳理的链路线索。
+- 如果来源是二手总结或人工分析，必须避免把它写成未经核实的 canonical 真相。
 
-- 新证据进入 `raw/`
-- 已确认结论进入 `wiki/`
+## `raw/code/`
 
-不要把未验证的猜测写入 wiki。
+- 适合产出：`tables/`、`metrics/`、`pipelines/`、`skills/`。
+- 适合承载：SQL 逻辑、表粒度、字段来源、过滤条件、转换步骤、脚本行为、实现细节。
+- 只要问题涉及“实际怎么算”“字段从哪来”“真正执行了什么”，优先相信 `raw/code/` 证据。
 
-### 开发后
+# 使用案例
 
-每个需求结束后，必须再过一遍 wiki，判断是否需要反哺。
-
-满足任一条件就更新：
-
-- 这次新增了可复用的 raw 材料
-- 这次确认了某个指标真实口径
-- 这次确认了某张表的 grain、entry condition、join key、上下游
-- 这次澄清了一个以前模糊的业务概念
-- 这次形成了可复用的 SQL 模板或排障套路
-- 这次发现原有 topic 或 skill 卡路由不准
-
-### 用户显式指定时
-
-如果用户明确说“这个注意点要写进 wiki”“把这次结论沉淀到 wiki”“把这份材料保留到 raw”，则必须执行对应更新，不再做是否值得沉淀的二次判断。
-
-## 审查与回报规则
-
-每次对 `kdb-wiki` 发生实际写入后，最终回复必须明确列出：
-
-- 更新了哪些文件
-- 每个文件为什么改
-- 是否只更新了 `raw/`、只更新了 `wiki/`，还是两者都更新
-
-如果这次没有更新 wiki，也要明确说明“本次未更新 wiki”，不要让状态留在暗处。
-
-## Git 工作方式
-
-`kdb-wiki` 应作为 git 项目维护。
-
-推荐工作流：
-
-1. `main` 只保留确认过的知识
-2. 每个需求单开分支
-3. 需求过程中所有 raw/wiki 改动先落在需求分支
-4. 自查无误后再合并回 `main`
-
-原则：
-
-- 未确认的知识不要直接写进 `main`
-- 需求分支允许试错，但合并前必须收敛
-- 合并前必须能清楚回答“这次新增了哪些 raw 证据、哪些 wiki 结论”
-
-## 页面契约
-
-每个页面都必须只解决一个明确的检索问题。没有独特检索价值的页面，不要创建。
-
-### `wiki/topics/`
-
-用途：业务子域路由页，不是百科全书。
-
-必须包含：
-
-- 这个 topic 覆盖什么，不覆盖什么
-- 该子域的 canonical tables
-- 常见分析入口或常见问题入口
-- 指向主指标页、表页、概念页、pipeline 页、dashboard 页或 playbook 页的链接
-
-禁止包含：
-
-- 大段复制 schema
-- 从 metric 页面抄过来的长指标清单
-- 把所有“沾点边”的内容都塞进来形成大杂烩
-
-### `wiki/metrics/`
-
-用途：一个业务问题一页。
-
-只有在业务问题完全不变时，多个时间窗口才能合并到同一页。
-只要过滤边界变了、计量单位变了、或粒度变了，就应该拆页。
-
-每个指标页都必须写清楚：
-
-- 业务定义
-- canonical source table 或 tables
-- 对应的 producing task 或 task SQL 证据
-- 精确过滤条件、边界和 edge cases
-- 可运行 SQL 示例
-- confidence 等级
-- 相关 dashboards、datasets、concepts 或 playbooks
-
-如果没有 `raw/task-sql/`，不要只靠 PRD 语言去宣布某个指标是 canonical。
-
-### `wiki/tables/`
-
-用途：解释如何安全使用一张表。
-
-每个表页都必须写清楚：
-
-- 行粒度
-- 关键列或 join keys
-- data layer
-- 如果该表天然带过滤条件，必须写 entry condition
-- 上下游 lineage
-- 和相近表之间最容易误用的差异
-
-不要把整份 DDL 全量倒进页面，除非结构本身就是讨论重点。
-页面要聚焦在未来分析师或 agent 最容易 silent wrong 的地方。
-
-### `wiki/concepts/`
-
-用途：把业务术语定义到足以驱动正确 SQL。
-
-每个概念页结尾都必须落到下面二选一：
-
-- SQL implication
-- operational implication
-
-如果一个定义不会改变查询逻辑，那它大概率不值得单独建概念页。
-
-### `wiki/playbooks/`
-
-用途：可复用的分析或排障流程。
-
-每个 playbook 都必须包含：
-
-- 适用场景
-- 可运行 SQL 或明确的操作步骤
-- 对所依赖 metric、table、concept 页的引用
-- caveats 只在确有 silent-wrong 风险时才写
-
-Playbook 负责引用指标定义，不负责重写指标定义。
-
-### `wiki/pipelines/`
-
-用途：解释跨层转换流程。
-
-每个 pipeline 页应尽量覆盖：
-
-- 主干上下游路径
-- 关键转换步骤
-- 该链路产出的实体或指标
-- 如果有意义，写清关键分支或地域变体
-
-### `wiki/dashboards/` 和 `wiki/datasets/`
-
-用途：把分析侧页面重新桥接回数仓真相。
-
-每页至少应记录：
-
-- owner 或 owning team（如果已知）
-- 关键指标或关键字段
-- backing tables 或 backing datasets
-- 已知默认过滤条件或语义 caveats
-
-这两类页面不能替代 metric 页或 table 页。
-
-### `wiki/sources/`
-
-用途：给大型 raw 材料做低成本摘要节点。
-
-只有当某份 raw 足够大、足够贵，不值得每次都重读时，才使用 `wiki/sources/`。
-
-### `wiki/skills/`
-
-用途：最短路径路由卡。
-
-每张 skill 卡都应该短到 agent 可以先加载它，再跳到更深层页面。
-
-每张卡只回答五件事：
-
-1. 什么时候该用这张卡
-2. canonical tables 是什么
-3. starter SQL pattern 是什么
-4. 通用过滤条件或业务边界是什么
-5. 最大坑点是什么，下一步该打开哪些页面
-
-## 过时规则
-
-`raw` 更新并不会自动触发 `wiki` 更新。
-
-这是本地文件系统模式的本质限制，所以必须显式处理 stale。
-
-出现以下任一情况，就应视为某个 wiki 页面已经 stale：
-
-- 它引用的 raw 文件更新时间晚于该 wiki 页最后更新时间
-- 指标页引用的 SQL 已经过时，而 producing task 已经变更
-- 表页已经不匹配最新 DDL 或 lineage 证据
-- topic 页仍然路由到已经拆分、合并或废弃的页面
-
-必须遵守：
-
-- raw 变更后，要显式 re-ingest 受影响的 wiki 页面
-- 不要把时间戳当作真相，时间戳只是 stale 信号
-- 更新 wiki 页面时，要在 `sources`、`evidence` 或正文里记录本次使用的 raw 证据
-
-实操上可以这样理解：`raw/` 是事实时间线，`wiki/` 是编译快照。
-
-## 反模式
-
-绝对不要做下面这些事：
-
-- 创建带有 `TODO`、`待补`、`TBD` 或空 required section 的占位页
-- 在没有 `raw/task-sql/` 或同等级强证据时宣布某个指标是 canonical
-- 把 topic 页写成百科页
-- 把同一事实复制到多个页面，却没有一个 canonical home
-- 在只需要使用指导的地方复制整份 DDL 或 dashboard 字段清单
-- 在没搞清 grain 和 entry condition 之前写表页
-- 写出允许多种 SQL 解释的模糊 concept 页
-- 写 generic filler 型的 playbook caveats
-- 为了“更好看”重写 raw 材料
-- 在能拿到直接 SQL 或 DDL 证据时还靠命名猜测
-
-## 本地常用命令
-
-可以直接用这些本地命令做盘点和 lint。
-
-```bash
-find raw -type f | sort
-find wiki -type f | sort
-rg -n "TODO|TBD|待补|占位" wiki
-rg -n "raw/task-sql|raw/ddls|raw/lineage|raw/datasets|raw/dashboards" wiki
-rg -n "^#|^##" wiki
-```
-
-解释：
-
-- 前两个命令盘点源材料和编译页清单
-- 第三个命令抓占位内容
-- 第四个命令检查页面是否有 raw 证据锚点
-- 第五个命令用于快速检查页面结构是否一致
-
-## Agent 工作规则
-
-在写或改 wiki 内容之前：
-
-1. 先确认请求是否足够清晰，能否定位目标问题
-2. 找出回答这个问题所需的最小 raw 证据集
-3. 只决定最小必要页面集，不做额外扩写
-4. 如果路由行为变了，要同步更新 `wiki/skills/`
-5. 结束前跑一轮 lint
-
-如果请求本身很模糊，就先停下来澄清目标，不要先生成一堆泛化页面。
-
-如果存在比“加更多内容”更短的路径，就优先走短路径。例子：如果用户要的是更快路由，那就优先改 1 个 topic 页和 1 个 skill 卡，而不是新建 5 个页面。
-
-## 完成定义
-
-只有同时满足下面五条，才算真正完成：
-
-1. 目标问题能在 2-3 跳内抵达正确页面
-2. 页面上的答案能回溯到 raw 证据
-3. 改动页面没有占位 section
-4. 同一轮 source 变更所影响的 stale 页面被一并刷新
-5. 改动确实减少了歧义，而不是把歧义换了个地方继续放着
-
-只要缺一条，就还不算维护完成，只是页面看起来变多了。
+- 可以基于 `data-llm-wiki` 给出开发建议，例如选表建议、指标实现建议、链路排查入口、字段口径风险提醒。
+- 可以进行取数问表，例如先定位 canonical table、确认关键字段和过滤条件、给出 starter SQL 的方向。
+- 可以做方案判断，例如该沉淀成 `metric`、`dataset` 还是 `table` 页面，或该优先补哪类 wiki 页面。
+- 所有建议都必须回到知识库已有证据，不允许脱离 `wiki/` 和 `raw/` 给结论。

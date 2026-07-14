@@ -1,0 +1,123 @@
+
+# 快速了解
+
+## 为什么要有这个仓库
+
+这个仓库的目标不是让所有人一起改知识页，而是把“原始证据”和“可复用结论”分开维护，让不同角色都走最短路径。
+
+- PM：直接用 `wiki/` 查指标定义、口径边界、相关表、相关数据集，不需要自己重读原始材料。
+- DS：直接用 `wiki/` 找 canonical table、可复用 metric、上下游 lineage 和分析路径，避免拿错表或误读口径。
+- DE：把新增事实先放进 `raw/`，再基于证据编译到 `wiki/`；`wiki/` 的维护和修改只由 DE 负责。
+- Agent：默认先路由到 `wiki/` 回答问题，只有编译页缺失或质量不够时才回退到 `raw/`。
+
+一句话说，这个仓库是给大多数角色“使用”的，给 DE “维护”的。`wiki/` 是编译结果区，不是多人随手编辑区。
+
+## 这个仓库是什么
+
+`data-llm-wiki` 采用两层模型：
+
+- `raw/` 是共享证据层。
+- `wiki/<business>/` 是编译后的知识层
+
+```text
+data-llm-wiki/
+├── README.md
+├── AGENTS.md
+├── WIKI-LOG.md
+├── template/
+│   ├── concept-template.md
+│   ├── dashboard-template.md
+│   ├── dataset-template.md
+│   ├── log-entry-template.md
+│   ├── metric-template.md
+│   ├── pipeline-template.md
+│   ├── table-template.md
+│   └── topic-template.md
+├── raw/
+│   ├── onepagers/
+│   ├── prds/
+│   ├── references/
+│   └── code/
+├── scripts/
+│   └── ingest_check.py
+└── wiki/
+    └── <business>/
+        ├── topics/
+        ├── concepts/
+        ├── tables/
+        ├── metrics/
+        ├── skills/
+        ├── dashboards/
+        ├── datasets/
+        └── pipelines/
+```
+
+### `template/` 代表编译模板和日志模板
+
+- `topic-template.md` / `concept-template.md` / `table-template.md` / `metric-template.md` / `dashboard-template.md` / `dataset-template.md` / `pipeline-template.md`：对应 `wiki/<business>/...` 各类页面的起稿模板。
+- `log-entry-template.md`：`WIKI-LOG.md` 的表格版单次追加模板，格式必须和 `scripts/ingest_check.py` 的校验规则一致。
+- 当前还没有 `skill-template.md`；`skills/` 页面先按页面最低契约手工写。
+
+### `raw/` 代表证据，不代表发布内容
+
+- `raw/onepagers/`: 背景摘要和系统概览
+- `raw/prds/`: 需求文档和设计意图
+- `raw/references/`: 工具使用、流程笔记、设计分析、外部参考材料、人工调查记录
+- `raw/code/`: SQL、脚本、代码片段、配置文件，以及其他可执行实现相关材料
+
+### `wiki/<business>/` 代表编译后的知识
+
+- `topics/`: 领域入口页
+- `concepts/`: 业务概念和术语定义页
+- `tables/`: 表参考卡片
+- `metrics/`: 指标定义页
+- `skills/`: 可复用分析或排障步骤 / SQL / 操作指引
+- `dashboards/`: 看板说明页
+- `datasets/`: 数据集说明页
+- `pipelines/`: 血缘和数据流页面
+
+# 开始使用
+
+## 首次使用
+
+需完善
+必要的工具（通过data adk安装）
+bytedance-aeolus
+bytedance-dorado
+bytedance-hive
+
+## 请用命令和 Agent 对话
+
+### `import`
+
+`import` 的作用是把新信息先放进 `raw/`，而不是直接改 `wiki/`。
+
+- 背景概览、系统摘要：放 `raw/onepagers/`
+- PRD、设计意图：放 `raw/prds/`
+- 流程、工具用法、设计分析、外部参考：放 `raw/references/`
+- 开发脚本、代码：放 `raw/code/`
+
+硬约束：只要没有明确的 `ingest` 命令，所有操作都不允许修改 `wiki/`，只能修改 `raw/`。也就是说，`import` 阶段最好先定义“这份新信息应该落到哪个 `raw/` 子目录”。
+
+示例：
+
+- `import 这份广告过滤 PRD，放到 raw/prds/`
+- `import 这份 Data ADK 使用说明，放到 raw/references/`
+
+### `ingest`
+
+`ingest` 的作用是把已经进入 `raw/` 的材料编译成 `wiki/<business>/...` 页面。也是唯一允许修改 `wiki/` 的入口。
+
+-  执行前必澄清业务方向 `<business>`
+-  一次 `ingest` 只允许动一个业务方向
+- `ingest` 过程会触发 `WIKI-LOG.md` 追加
+- `ingest` 过程会触发 `scripts/ingest_check.py` 的硬规则检查
+
+只有本次确实修改了 `wiki/` 且硬规则检查通过，才允许追加 `WIKI-LOG.md` 并真实写入 `wiki/`。如果本次没有改 `wiki/`，就不要写 log；如果检查不通过，本次 `ingest` 直接视为失败，不追加 log，也不落盘真实 `wiki/` 修改。
+
+### `lint`（TBD）
+
+周期性仓库检查指令（维护使用）
+
+- 如果仓库目录结构发生变动，或新增了全局脚本 / 模板，需要通过 `agent change` 同步更新 `AGENTS.md` 中的仓库目录结构说明。
+- 如果新增 `raw/` 一级子目录，必须先补齐对应的 ingest 规则；规则没定死之前，不允许 ingest。
