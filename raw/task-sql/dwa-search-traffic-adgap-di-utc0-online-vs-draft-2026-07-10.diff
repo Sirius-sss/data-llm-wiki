@@ -1,0 +1,24 @@
+--- snapshot-before-save-zkWTwT3r-2026-07-10.sql
++++ draft-global-zkWTwT3r-2026-07-10.sql@local-dim-only
+@@ -45,19 +45,12 @@
+             (
+                 SELECT   search_id
+                         ,ecom_intent_cate
++                        ,if(ecom_intent_cate is not null, 1, 0) as is_ecom_intent
++                        ,is_local_service_intent
+                 FROM    ad_dim.dim_search_session_info_di_utc0
+                 WHERE   p_date = '${date}'
+             ) dim_session
+     ON      stats.search_id = dim_session.search_id
+-    LEFT JOIN
+-            (
+-                SELECT   search_id
+-                        ,is_ecom_intent
+-                        ,is_local_service_intent
+-                FROM    dw_ies_search.dwm_log_cons_query_intents_di
+-                WHERE   date = '${date}'
+-            ) query_intents
+-    ON      stats.search_id = query_intents.search_id
+     LEFT JOIN
+             (
+                 SELECT   ad_id

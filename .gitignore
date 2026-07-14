@@ -1,0 +1,16 @@
+.DS_Store
+.codex/
+.data-adk/
+.obsidian/
+Users/
+research_table_v2.xml
+tables_datasets_v2.xml
+# >>> data-adk gitignore (managed) >>>
+# 此区块由 data-adk 自动维护，请勿手动修改区块内行；
+# 如需放开某条 ignore，加在区块外用 ! 前缀（如 !.data-adk/log/keep.log）
+.data-adk/cache/
+.data-adk/log/
+.data-adk/.tmp-*
+.data-adk/telemetry/
+# <<< data-adk gitignore (managed) <<<
+log/

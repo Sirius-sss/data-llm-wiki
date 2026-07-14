@@ -1,0 +1,26 @@
+--- snapshot-before-save-xe0CbL2C-2026-07-13.sql
++++ draft-global-xe0CbL2C-2026-07-13.sql@local-dim-only
+@@ -17,6 +17,7 @@
+         ,lvl2_cate_name
+         ,lvl3_cate_name
+         ,ecom_intent_cate
++        ,if(ecom_intent_cate is not null, 1, 0)                     as is_ecom_intent
+         ,session_tb.query
+         ,search_tab
+         ,country_code
+@@ -29,6 +30,7 @@
+         ,ip_city_name
+         ,is_experience_intent 
+         ,authority_doc_cnt
++        ,is_local_service_intent
+         ,is_local_service_poi_strong_intent
+         ,is_time_sensitive_intent
+         ,search_new_source
+@@ -100,6 +102,7 @@
+         (
+             select
+                 search_id
++            , max(is_local_service_intent) as is_local_service_intent
+             , max(is_local_service_poi_strong_intent) as is_local_service_poi_strong_intent -- 生服意图 
+             , max(is_time_sensitive_intent)  as  is_time_sensitive_intent                   -- 热点意图
+             , max(case when is_spam_user = 0 and is_realizable_search = 1 and local_service_intent = 'strong' and local_service_todo_model in ('Accommodation', 'Travel') then 1 else 0 end) as is_textnet_travel
