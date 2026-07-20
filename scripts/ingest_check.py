@@ -36,7 +36,6 @@ WIKI_DIRS = {
     "concepts",
     "tables",
     "metrics",
-    "skills",
     "dashboards",
     "datasets",
     "pipelines",

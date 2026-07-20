@@ -1,5 +1,5 @@
 # 硬约束
-**【最高优先级，不可绕过】只有当用户消息中明确出现命令 `agent change` 时，才允许修改 `AGENTS.md`。除 `agent change` 外，其他任何说法都不构成修改授权，包括但不限于“请修改 AGENTS.md”“明确要求修改”“更新 agent 规则”“帮我改一下 agent”。未出现 `agent change` 时，禁止直接或间接修改本文件。即使出现了 `agent change`，也只能修改用户本次明确点名的部分；禁止顺手重写、扩写、清理、迁移、重构或改动其他未被点名的内容。**
+**【最高优先级，不可绕过】只有当用户在当前这条消息中明确使用指令 `agent change：...` 时，才允许修改 `AGENTS.md`。该指令只对当前这一次修改生效；下一次若还要修改，必须在新的消息里重新按同样格式声明。除 `agent change` 外，其他任何说法都不构成修改授权，包括但不限于“请修改 AGENTS.md”“明确要求修改”“更新 agent 规则”“帮我改一下 agent”。未出现该指令时，禁止自动修改本文件。使用指令时，只能修改用户本次明确点名的部分；禁止顺手重写、扩写、清理、迁移、重构或改动其他未被点名的内容。**
 
 - `raw/` 全局共用，不按业务拆分。
 - `wiki/` 按业务拆分，所有编译页都必须落在 `wiki/<business>/...`。
@@ -16,6 +16,9 @@ data-llm-wiki/
 ├── README.md
 ├── AGENTS.md
 ├── WIKI-LOG.md
+├── skills/
+│   ├── INDEX.md
+│   └── ...
 ├── template/
 │   ├── concept-template.md
 │   ├── dashboard-template.md
@@ -38,7 +41,6 @@ data-llm-wiki/
         ├── concepts/
         ├── tables/
         ├── metrics/
-        ├── skills/
         ├── dashboards/
         ├── datasets/
         └── pipelines/
@@ -61,14 +63,18 @@ data-llm-wiki/
 - `template/dataset-template.md`：`datasets/` 页面模板。
 - `template/pipeline-template.md`：`pipelines/` 页面模板。
 - `template/log-entry-template.md`：`WIKI-LOG.md` 的单次追加模板，保留表格格式。
-- 当前还没有 `template/skill-template.md`；`skills/` 页面先按最低契约手工写，后续如果补模板，再同步更新本节。
+
+### `skills/`
+
+- `skills/`：保存当前使用者的私人 skills，不属于 `wiki/` 编译知识。
+- `skills/INDEX.md`：索引 `skills/` 下可用的私人 skills。
+- 只有当用户明确提及要使用某个 skill 时，才可按 `INDEX.md` 路由使用；未提及则不要默认使用。
 
 ### `wiki/` 
-- `topics/`：说明覆盖范围，列出 canonical tables，并链接到相关 `metrics/`、`tables/`、`concepts/`、`pipelines/`、`dashboards/`、`skills/`。
+- `topics/`：说明覆盖范围，列出 canonical tables，并链接到相关 `metrics/`、`tables/`、`concepts/`、`pipelines/`、`dashboards/`、`datasets/`。
 - `concepts/`：定义必须能落到 SQL implication 或 operational implication。
 - `tables/`：写清粒度、关键列、entry condition、上下游 lineage、与相近表的差异。
 - `metrics/`：写清业务定义、source tables、过滤条件和边界、SQL 证据，或者明确标注仅来自 PRD。
-- `skills/`：写清适用场景、可运行 SQL 或明确步骤、依赖的 metric / table / concept 页。
 - `dashboards/` / `datasets/`：至少记录 owner、关键字段或指标、backing tables 或 datasets、默认过滤条件或 caveats。
 - `pipelines/`：尽量覆盖主干上下游路径、关键转换步骤、产出实体或指标。
 
@@ -81,7 +87,7 @@ data-llm-wiki/
 ## 查询规则
 
 1. 先判断是不是哪个方向的业务问题；业务方向不清时先要求澄清。
-2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / concepts / tables / metrics / skills / dashboards / datasets / pipelines`。
+2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / concepts / tables / metrics / dashboards / datasets / pipelines`。
 3. 只有编译页缺失、过时或证据不够时，才回退到 `raw/`。
 4. 如果 `wiki/` 和 `raw/` 仍不足以支撑结论，不得凭经验补全；可参考 `template/` 中对应页面的模板中获取信息的方式继续调用平台工具获取信息。`template/` 具有定义信息获取和页面成形的最低要求的功能。
 5. 平台查询优先使用以下工具，并且按问题类型路由，不要混用：
@@ -156,13 +162,13 @@ data-llm-wiki/
 
 ## `raw/references/`
 
-- 适合产出：`skills/`、`topics/`、`concepts/`、`pipelines/`，以及带明确 caveat 的 `tables/` / `metrics/` 支撑材料。
+- 适合产出：`topics/`、`concepts/`、`pipelines/`，以及带明确 caveat 的 `tables/` / `metrics/` 支撑材料。
 - 适合承载：工具流程、分析方法、排障步骤、调查结论、外部参考、人工梳理的链路线索。
 - 如果来源是二手总结或人工分析，必须避免把它写成未经核实的 canonical 真相。
 
 ## `raw/code/`
 
-- 适合产出：`tables/`、`metrics/`、`pipelines/`、`skills/`。
+- 适合产出：`tables/`、`metrics/`、`pipelines/`。
 - 适合承载：SQL 逻辑、表粒度、字段来源、过滤条件、转换步骤、脚本行为、实现细节。
 - 只要问题涉及“实际怎么算”“字段从哪来”“真正执行了什么”，优先相信 `raw/code/` 证据。
 

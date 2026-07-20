@@ -49,10 +49,6 @@ tags:
 
 - [{{dashboard_1}}](/absolute/path/to/wiki/{{business}}/dashboards/{{dashboard_1_file}}.md)：{{这个 dashboard 解决什么消费问题}}
 
-## 相关 Skills
-
-- [{{skill_1}}](/absolute/path/to/wiki/{{business}}/skills/{{skill_1_file}}.md)：{{这套流程适用于什么场景}}
-
 ## 使用边界 / 进入下一跳
 
 - 如果问题是“{{偏指标定义的问题}}”：先去 `metrics/`

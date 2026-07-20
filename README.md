@@ -24,6 +24,12 @@ data-llm-wiki/
 ├── README.md
 ├── AGENTS.md
 ├── WIKI-LOG.md
+├── skills/
+│   ├── INDEX.md
+│   └── <skill-name>/
+│       ├── SKILL.md
+│       ├── references/
+│       └── scripts/
 ├── template/
 │   ├── concept-template.md
 │   ├── dashboard-template.md
@@ -46,7 +52,6 @@ data-llm-wiki/
         ├── concepts/
         ├── tables/
         ├── metrics/
-        ├── skills/
         ├── dashboards/
         ├── datasets/
         └── pipelines/
@@ -56,7 +61,14 @@ data-llm-wiki/
 
 - `topic-template.md` / `concept-template.md` / `table-template.md` / `metric-template.md` / `dashboard-template.md` / `dataset-template.md` / `pipeline-template.md`：对应 `wiki/<business>/...` 各类页面的起稿模板。
 - `log-entry-template.md`：`WIKI-LOG.md` 的表格版单次追加模板，格式必须和 `scripts/ingest_check.py` 的校验规则一致。
-- 当前还没有 `skill-template.md`；`skills/` 页面先按页面最低契约手工写。
+
+### `skills/` 代表用户私有技能目录
+
+- `skills/INDEX.md`：索引当前可用的私人 skills。
+- `skills/<skill-name>/SKILL.md`：skill 的主定义文件。
+- `skills/<skill-name>/references/`：记录这个 skill 的真实执行拆解、注意事项和可复用参考。
+- `skills/<skill-name>/scripts/`：仅放这个 skill 自己的辅助脚本；没有稳定自动化前，可以先只保留目录和说明文件。
+- `skills/` 下的内容只在用户明确提到要使用某个 skill 时才启用；未提及时默认不用。
 
 ### `raw/` 代表证据，不代表发布内容
 
@@ -71,7 +83,6 @@ data-llm-wiki/
 - `concepts/`: 业务概念和术语定义页
 - `tables/`: 表参考卡片
 - `metrics/`: 指标定义页
-- `skills/`: 可复用分析或排障步骤 / SQL / 操作指引
 - `dashboards/`: 看板说明页
 - `datasets/`: 数据集说明页
 - `pipelines/`: 血缘和数据流页面
@@ -85,6 +96,7 @@ data-llm-wiki/
 bytedance-aeolus
 bytedance-dorado
 bytedance-hive
+`lark docs fetch`lark相关的工具
 
 ## 请用命令和 Agent 对话
 
@@ -121,3 +133,15 @@ bytedance-hive
 
 - 如果仓库目录结构发生变动，或新增了全局脚本 / 模板，需要通过 `agent change` 同步更新 `AGENTS.md` 中的仓库目录结构说明。
 - 如果新增 `raw/` 一级子目录，必须先补齐对应的 ingest 规则；规则没定死之前，不允许 ingest。
+# 一个案例
+- 从空模板（row/和wiki/为空文件）开始的一次需求开发对话，尝试了一下有没有问题，还有许多需要补充改进的地方：
+
+![](https://bytedance.larkoffice.com/space/api/box/stream/download/asynccode/?code=Yzk3YzJkODI2YWVlMDI5MjdjNDBlOWMwZmQ5MDk1MzNfZ0F5NkFpZzYyYmZCUjQ3b2dPOTFFVXFXRVFmdVU0N3hfVG9rZW46Skk4d2IxeXZzb2dUSkZ4N1F5cGxNRnprZ2tlXzE3ODQwODMxMjc6MTc4NDA4NjcyN19WNA&add_watermark=true&scene_type=CCM&add_watermark=true&scene_type=CCM)
+
+![](https://bytedance.larkoffice.com/space/api/box/stream/download/asynccode/?code=MDI4OGUwMzEwMjg4ZDZmYzdlZTk3NjM3YmU1YWUxOGVfd3hVRUFuNmI4SjNYT1EzaG9jTGltcmNBOE1pa1gyQVlfVG9rZW46V0N5MGJWOExNb1N5UEN4SU1OUmw4Q01JZ1NoXzE3ODQwODMxMjc6MTc4NDA4NjcyN19WNA&add_watermark=true&scene_type=CCM&add_watermark=true&scene_type=CCM)
+
+- agent会先停下来确认业务方向，并确认只修改一个业务的wiki，本次知识编译内容如下（这边可能会需要一些时间，因为ingest规则需要严格，不能脏了知识库）：
+
+![](https://bytedance.larkoffice.com/space/api/box/stream/download/asynccode/?code=MTIxOWQ2NTQ5NjIxYTc0YjAzMGQ5ZmNmMmY2NjBlYmFfTWlLODFISEJGYjYyMllVWFNsbmMzanIwY2UyUWNWTVZfVG9rZW46THRCcGJUSFY1b0RIYmR4bXNkaGwySnBXZ2xnXzE3ODQwODMxMjc6MTc4NDA4NjcyN19WNA&add_watermark=true&scene_type=CCM&add_watermark=true&scene_type=CCM)
+
+检查生成的知识和链接以及log文档

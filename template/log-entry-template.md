@@ -1,4 +1,4 @@
-## YYYY-MM-DD
+## YYYY-MM-DD-timestamp
 
 ### 本次 ingest 的来源文件
 
