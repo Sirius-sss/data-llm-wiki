@@ -24,6 +24,12 @@ Dimension page 沉淀核心维度和其他维度的业务定义、拆分规则�
 - `description` 用中文一句话说明维度定义、拆分方式、取值口径和用途。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
+## 页面命名规则
+
+- 文件名优先使用维度原始名称 / canonical 字段名的 kebab-case，例如 `is_ecom_intent` -> `is-ecom-intent.md`。
+- 不要篡改、缩写、扩写或新增维度名称中没有的内容；不要追加表名、dataset id、日期、业务词或一次性需求名。
+- 只有同业务下存在同名但口径不同的维度冲突时，才允许追加最小冲突消解信息。
+
 ## 取证顺序
 
 1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
@@ -34,14 +40,37 @@ Dimension page 沉淀核心维度和其他维度的业务定义、拆分规则�
 6. 用 Aeolus / DataHub 验证维度在 dataset 或看板里是否已暴露、展示名是否改写、默认过滤是否影响取值。
 7. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
-## 编译知识补充工具
+## 工具与命令
+
+工具结果是补证据，不直接替代知识库结论。关键结果必须先落入 `raw/`，再从 `raw/` 编译进 `wiki/`。本节先保留工具入口和命令占位；真实 ingest 验证后再补齐稳定命令、参数和 caveat。
+
+推荐补证据入口：
 
 - DataPi：维度定义、枚举、适用指标、owner。
 - Coral / Hive：字段、DDL、枚举来源表、分区、字段注释、lineage。
 - Dorado / Oceanus：CASE WHEN、join 映射、生成任务、草稿/上线差异。
 - Aeolus / DataHub：dataset 暴露、展示名、默认过滤、白皮书说明。
 
-## PAGE TEMPLATE（只复制本段到 wiki page）
+```bash
+# TODO: 真实 ingest 后补齐 dimension 取证的稳定命令
+bytedcli --json {{domain}} --help
+bytedcli --json {{domain}} {{subdomain}} --help
+```
+
+## CLI 调用规则
+
+- 默认使用全局 `bytedcli`；不要把 `npx -y @bytedance-dev/bytedcli@latest` 写进日常模板，除非环境完全无法全局安装。
+- 结构化输出写 `bytedcli --json <domain> ...`，不要写成 `<domain> ... --json`。
+- 不确定命令或参数时先跑 `bytedcli <domain> --help` / `bytedcli <domain> <subdomain> --help`，不要猜。
+- `bytedcli --site` 不是表机房 `region`；跨站点时先确认 `--site` / `BYTEDCLI_CLOUD_SITE`，再传 domain 自己的 `--region`。
+- 平台工具只用于补证据；不得把未核实的平台结果直接包装成 wiki 中已有的 canonical 结论。
+- 默认只读线上信息；没有用户在当前消息里的明确授权，不执行测试运行、回填、重跑、上线、提交审批、发布或修改草稿等写操作。
+- 维度枚举、CASE WHEN、映射表和 dataset 展示名不一致时，保留冲突来源和适用范围，不要强行合并成单一口径。
+- 如果维度是由底层枚举字段派生的布尔标识，例如 `is_ecom_intent = IF(ecom_intent_cate IS NOT NULL, 1, 0)`，页面必须同时保留源枚举字段和布尔派生逻辑，避免把枚举值直接等同于布尔字段。
+- Dataset 中的维度展示名可能经过二次表达式包装；写 canonical 维度口径时优先锚定生产表字段 / SQL，再补充消费层展示名。
+- 目标站点 401 / 403 时，先检查登录状态并补登录；权限失败需要记录 caveat，不要用无关工具硬兜底。
+
+# PAGE TEMPLATE（只复制本段到 wiki page）
 
 ---
 business: "{{business}}"

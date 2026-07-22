@@ -33,7 +33,11 @@ Playbook page 沉淀可复用的排障、开发、审查、FAQ 和复盘知识�
 5. 按问题类型补查 Dorado、Coral、Aeolus 等平台证据；关键结果先落入 `raw/`。
 6. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
-## 编译知识补充工具
+## 工具与命令
+
+工具结果是补证据，不直接替代知识库结论。关键结果必须先落入 `raw/`，再从 `raw/` 编译进 `wiki/`。本节先保留工具入口和命令占位；真实 ingest 验证后再补齐稳定命令、参数和 caveat。
+
+推荐补证据入口：
 
 - 飞书 CLI / Lark：PRD、值班 FAQ、群公告、排障文档、历史复盘。
 - insearch / DataHub：内部知识、白皮书、FAQ、工具文档。
@@ -41,7 +45,24 @@ Playbook page 沉淀可复用的排障、开发、审查、FAQ 和复盘知识�
 - Coral：Hive 表/列权限、metadata、DDL、lineage。
 - Aeolus：dataset/report 查询失败、Query Editor / viz-query / physical table fallback。
 
-## PAGE TEMPLATE（只复制本段到 wiki page）
+```bash
+# TODO: 真实 ingest 后补齐 playbook 取证的稳定命令
+bytedcli --json {{domain}} --help
+bytedcli --json {{domain}} {{subdomain}} --help
+```
+
+## CLI 调用规则
+
+- 默认使用全局 `bytedcli`；不要把 `npx -y @bytedance-dev/bytedcli@latest` 写进日常模板，除非环境完全无法全局安装。
+- 结构化输出写 `bytedcli --json <domain> ...`，不要写成 `<domain> ... --json`。
+- 不确定命令或参数时先跑 `bytedcli <domain> --help` / `bytedcli <domain> <subdomain> --help`，不要猜。
+- `bytedcli --site` 不是表机房 `region`；跨站点时先确认 `--site` / `BYTEDCLI_CLOUD_SITE`，再传 domain 自己的 `--region`。
+- 平台工具只用于补证据；不得把未核实的平台结果直接包装成 wiki 中已有的 canonical 结论。
+- 默认只读线上信息；没有用户在当前消息里的明确授权，不执行测试运行、回填、重跑、上线、提交审批、发布或修改草稿等写操作。
+- Playbook 必须来自真实案例、平台证据、值班 FAQ 或可执行步骤；只有想当然经验时写成待验证，不写 canonical。
+- 目标站点 401 / 403 时，先检查登录状态并补登录；权限失败需要记录 caveat，不要用无关工具硬兜底。
+
+# PAGE TEMPLATE（只复制本段到 wiki page）
 
 ---
 business: "{{business}}"

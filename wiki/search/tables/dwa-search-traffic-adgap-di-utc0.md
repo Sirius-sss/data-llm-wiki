@@ -2,87 +2,82 @@
 business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_adgap_di_utc0"
-created: "2026-07-14"
+created: "2026-07-22"
 updated: "2026-07-22"
-description: "搜索广告 adgap / start position 的 DWA 日级消费聚合表，适合看广告间隔分布和看板底表血缘，但不能直接当作 PV 最小 gap 明细表。"
+description: "搜索广告 adgap 与 start_position 的 UTC0 日粒度 DWA 汇总表，按搜索入口、国家、广告位、gap、数据范围和意图维度聚合 PV、展现、成本和 UV。"
 owner: "liuhaotian.leeyx"
-region: "sg, va, us-ttp, eu-ttp2"
+region: "sg, us-ttp, eu-ttp2"
 data_layer: "DWA"
-dorado_task_id: "zkWTwT3r"
-dorado_project_id: "1156"
-dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/zkWTwT3r?project=global_1156"
-status: "partial"
+dorado_task_id: "304619927"
+dorado_project_id: "150000021"
+status: "verified"
 tags:
   - table
   - dwa
   - adgap
-  - traffic
+  - search
 ---
 
-# Table: `ad_dwa.dwa_search_traffic_adgap_di_utc0`
+## Table: `ad_dwa.dwa_search_traffic_adgap_di_utc0`
 
 ## 表描述
 
-这张表是 search adgap / start position 看板的 DWA consumer base table，按搜索入口、国家、广告位、adgap / start position、tag、intent cate 等维度聚合 `show_count`、`search_pv`、`dollar_cost` 和 `detection_uv`。当前最安全的用法是解释现有 adgap bucket 和 start_position bucket，不要把它直接当成“每个 PV 的最小 gap”明细层。
+这是 search 业务里承载 adgap / start position 看板消费的 DWA 汇总表。表按 `p_date`、`zone` 分区，在 `search_tab`、`search_new_source`、`country_code`、`rit`、`g_pos`、`adgap`、`tag`、`ecom_intent_cate` 等维度上聚合 `show_count`、`search_pv`、`dollar_cost` 和 `detection_uv`。
 
 ## 表粒度
 
-- 粒度：聚合 bucket 行，不是一行一个 `search_id`；同一分区内有 `adgap` 行和 `start_position` 行两类 bucket。
+- 粒度：一行是一个日期分区和 zone 下，一组搜索入口、国家、广告位 / adgap、数据范围 tag、意图维度的聚合结果。
 - 时间粒度：daily / UTC0。
-- 粒度证据：SG local task `304619927` 的 SQL 以 `ad_dwd.dwd_overseas_search_stats_hourly` 为主表，按 `search_tab`、`search_new_source`、`country_code`、`rit`、`g_pos/adgap` 或 `start_position`、`tag`、`ecom_intent_cate` 等维度聚合并写入 DWA 表。
+- 粒度证据：Coral primary key 为 `search_tab,search_new_source,country_code,rit,g_pos,adgap,tag,ecom_intent_cate`；Dorado producer SQL 以这些字段 group by 后写入目标表。
 
 ## 主键
 
-- 主键 / 去重键：`search_tab`, `search_new_source`, `country_code`, `rit`, `g_pos`, `adgap`, `tag`, `ecom_intent_cate`；Hive search metadata 在 SG / VA 都返回这组 key。
-- 常用 join key：`p_date`, `zone`, `search_tab`, `search_new_source`, `country_code`, `rit`, `tag`, `ecom_intent_cate`。
-- 唯一性 caveat：`adgap` 行和 `start_position` 行不能混作同一种指标行；`g_pos/adgap` 有值时通常是 adgap bucket，`start_position` 有值时通常是 start_position bucket。
+- 主键 / 去重键：`search_tab, search_new_source, country_code, rit, g_pos, adgap, tag, ecom_intent_cate`。
+- 常用 join key：`p_date`, `zone`, `search_tab`, `country_code`, `rit`, `tag`。
+- 唯一性 caveat：producer SQL 在不同 `UNION ALL` 分支分别产出 adgap part 与 start_position part，`g_pos/adgap` 和 `start_position` 有互斥空值场景；查询时需要带 `tag` 和 adgap / start_position 选择条件避免混用。
 
 ## 分区
 
 - 分区字段：`p_date`, `zone`。
-- 必带过滤：查询消费时至少带 `p_date` 和 `zone`；看板口径通常还要带 `tag`。
-- 分区 caveat：SG 主生产任务 `304619927` 的 `data-outputs` 只登记了 `zone=row`，但 DES-HDFS 传输任务会把 US / EU 数据以 `zone=us` / `zone=eu` 写回 SG 表；VA 副本由 replica sync 从 SG primary 分区复制。
+- 必带过滤：建议至少带 `p_date`；Aeolus dataset model 对 `p_date` 设置 required row filter `${date}`。
+- 分区 caveat：`zone` 包含 `row/us/eu` 等区域；US / EU 分区存在 DES-HDFS outbound 传输任务，跨区排查时不要只看 ROW 分区。
 
 ## 开发任务链接
 
-- 优先入口：Oceanus Global，主链接见 frontmatter。
-- Regional local task ids：`Singapore=304619927`, `US-TTP=102340121`, `EU-TTP2=100016846`。
-- 任务 caveat：`dorado_task_id` 使用 Oceanus Global node uid `zkWTwT3r`；查 Dorado `upstream/downstream` 时要用 SG local task `304619927` 的 local project id `150000021`，不要把 Oceanus Global project `1156` 当成 Dorado local project。最终页的表相关开发入口只展示 Oceanus Global；local task mapping 留在 raw 证据页。
+- 优先入口：Dorado local producer task `304619927`；本次未核到 Oceanus Global node，最终页面不写未验证 Global URL。
+- Regional local task ids：SG producer `304619927`；US outbound `304571270`；EU outbound `304570265`。
+- 任务 caveat：`coral hive table dorado-tasks` 返回的主 producer SQL 可以直接支撑字段口径；Oceanus `tree-node search` 本次未得到可用 global node uid，后续若补到 Global node，应按 table 模板把 Global URL 作为主入口。
 
 ## 表机房信息
 
-- 平台展示机房：SG primary、VA secondary、US-TTP local task、EU-TTP2 local task。
-- DC / Zone：SG 主表最新核到 `p_date=20260720/zone=row`；VA 副本最新核到 `p_date=20260718/zone=us`；US/EU 通过 DES-HDFS outbound 汇入 SG 的 `zone=us` / `zone=eu`。
-- 副本 / 同步：`305122983` 是 `replica_sync`，代码为 `copy overwrite ad_dwa.dwa_search_traffic_adgap_di_utc0 from primary partition (p_date='${date}') to (VA);`，即 SG primary -> VA secondary。
-- 同步表 / 传输表：`US.ad_dwa.dwa_search_traffic_adgap_di_utc0 zone=us -> sg.ad_dwa.dwa_search_traffic_adgap_di_utc0`；`EU2.ad_dwa.dwa_search_traffic_adgap_di_utc0 zone=eu -> sg.ad_dwa.dwa_search_traffic_adgap_di_utc0`；`sg.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> va.ad_dwa.dwa_search_traffic_adgap_di_utc0`。
-- 同步 / 传输任务链接：[des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4Bv1f9mj?project=global_1156)；[des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nx4LmB2aP?project=global_1156)。
-- DECC 工单与链接：US DECC [data 7308671517221536005](https://decc.tiktok-row.net/des_hdfs/data/7308671517221536005), Transfer Job ID `7523124233824829752`, Channel Data ID `7308671517221536005`, Channel ID `7008798765637370159`；EU DECC [data 7308673720997069061](https://decc.tiktok-row.net/des_hdfs/data/7308673720997069061), Transfer Job ID `7522789413428986117`, Channel Data ID `7308673720997069061`, Channel ID `7224003337207841030`。
-- 同步 caveat：本次 `sourceRegionInfos.deccTransferJobId` 为空，但 task code 注释明确给出了 Transfer Job ID；`305122983` 本次 `data-outputs` 返回空，而 `2026-07-15` 旧检查曾返回 VA 输出分区，因此当前以 task code + VA producer metadata 确认 SG -> VA replica，不单独依赖最新 `data-outputs`。
+- 平台展示机房：SG primary，并有 US / EU / ROW region tags。
+- DC / Zone：`zone=row/us/eu`；Coral latest partition 为 `p_date=20260721/zone=row`，oldest partition 为 `p_date=20250722/zone=eu`。
+- 副本 / 同步：US / EU 分区通过 DES-HDFS outbound global_hsql 写回目标表；SG / ROW 主生产由 `304619927` 写入。
+- 同步表 / 传输表：`US.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=us)`；`EU2.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=eu)`。
+- 同步 / 传输任务链接：本次只核到 local task id，未核到 Oceanus Global URL，最终页不写 URL；US task `des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0`，EU task `des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0`。
+- DECC 工单与链接：US `DECC Transfer Job ID=7523124233824829752`、`Channel Data ID=7308671517221536005`、`Channel ID=7008798765637370159`；EU `DECC Transfer Job ID=7522789413428986117`、`Channel Data ID=7308673720997069061`、`Channel ID=7224003337207841030`。
+- 同步 caveat：DECC 信息来自 Dorado task code 注释；本次未继续查询 DECC detail/list，因此只沉淀为 task code 证据，不扩展成 DECC 平台已二次核验结论。
 
 ## 上下游（1级）
 
-- SQL 直接读表：[ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md), [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md), `ad_dim.dim_overseas_ad`。
-- 调度直接上游：`303015816 -> ad_dwd.dwd_overseas_search_stats_hourly`, `304571239 -> ad_dim.dim_search_session_info_di_utc0`；replica sync 的直接上游还包括 US outbound `304571270` 和 EU outbound `304570265`。
-- 直接下游：`304950615 -> TTMPSearchAds_TTSAAdgapStartPosition_1784186915116_PROD`；`305122983 -> va.ad_dwa.dwa_search_traffic_adgap_di_utc0` replica sync。
-- Lineage caveat：`dw_ies_search.dwm_log_cons_query_intents_di` 是 transitive intent source / draft-unified dependency signal；不要写成当前 SG local online direct scheduler upstream。最新 downstream 命令只返回 `304950615`，replica sync 由 VA producer metadata、`305122983 task get` 和旧 downstream 证据共同确认。
+- SQL 直接读表：`ad_dwd.dwd_overseas_search_stats_hourly`、`ad_dim.dim_search_session_info_di_utc0`、`ad_dim.dim_overseas_ad`。
+- 调度直接上游：本次未完整核调度 upstream；SQL 直读层以 producer task code 为准。
+- 直接下游：[TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md) 消费本表。
+- Lineage caveat：Coral lineage 输出非常大，本次只沉淀 producer SQL 直读关系和 Aeolus backing table，不把 transitive lineage 全部写成一级上下游。
 
 ## 相近表差异
 
-- 相比 [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)：本表是 adgap / start_position bucket 聚合消费层，不是一行一个 search session 的画像维表。
-- 相比 [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)：本表已经聚合到 DWA bucket 层，不保留 raw hourly stats 的事件级语义。
-- 相比 [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)：后者是 intent source / session-search 粒度事实表，本表只是消费层透传或派生部分 intent 字段。
+- 相比 `ad_dwd.dwd_overseas_search_stats_hourly`：本表是 DWA 预聚合表，已经按 adgap / start_position / tag / intent 维度聚合；DWD 表是小时级广告明细，适合重算和字段追溯。
+- 相比 `ad_dim.dim_search_session_info_di_utc0`：本表消费其中的意图字段；DIM 表是 search session 粒度画像表，不承载 show / PV / cost 聚合。
 
 ## 相关页面
 
-- [Adgap PV MinGap Intent Filters](/wiki/search/topics/adgap-pv-mingap-intent-filters.md)：本表所属需求主题入口。
-- [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)：当前消费本表的 Aeolus dataset。
-- [PV MinGap Distribution](/wiki/search/metrics/pv-mingap-distribution.md)：PRD 计划中的 PV 粒度 min-gap 指标，不能直接等同于本表现有 `adgap` bucket。
-- [Search Adgap Intent Lineage](/wiki/search/pipelines/search-adgap-intent-lineage.md)：本表的 source intent -> DIM -> DWA -> dataset 链路页。
+- [search-pv](/wiki/search/metrics/search-pv.md)：本表的核心 PV 指标。
+- [is-ecom-intent](/wiki/search/dimensions/is-ecom-intent.md)：本表暴露的电商意图布尔维度。
+- [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)：Aeolus 消费层 dataset。
+- [search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)：本次展示链路页。
 
 ## 证据
 
-- [dwa-search-traffic-adgap-di-utc0-sync-platform-check-2026-07-21.md](/raw/references/dwa-search-traffic-adgap-di-utc0-sync-platform-check-2026-07-21.md)：支撑 SG / VA region、local task id、SG producer task、replica sync、DES-HDFS / DECC transfer task、US/EU outbound Oceanus Global node、DECC Link / Transfer Job ID / Channel ID。
-- [dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md](/raw/references/dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md)：支撑旧版 lineage 分层、SG local online upstream、旧 downstream graph 和 `dw_ies_search.dwm_log_cons_query_intents_di` 的 transitive / draft-unified caveat。
-- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)：支撑 Oceanus node mapping、published schema 与 draft SQL / dataset 暴露字段差异。
-- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)：支撑 PRD / design 期望新增 intent 维度、PV MinGap Distribution 和对应 US / EU DECC 传输表改造；不能单独支撑已上线事实。
-- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑业务目标和看板需求，不能单独支撑当前表 schema 已发布结论。
+- [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑表 metadata、producer task、字段、dataset backing 和同步任务摘要。
+- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑本表服务的看板需求背景、PV 指标和意图维度诉求。
