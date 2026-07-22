@@ -33,13 +33,21 @@ RAW_DIRS = {
 }
 WIKI_DIRS = {
     "topics",
-    "concepts",
     "tables",
     "metrics",
-    "skills",
-    "dashboards",
+    "dimensions",
     "datasets",
     "pipelines",
+    "playbooks",
+}
+CATEGORY_TYPES = {
+    "topics": "topic",
+    "tables": "table",
+    "metrics": "metric",
+    "dimensions": "dimension",
+    "datasets": "dataset",
+    "pipelines": "pipeline",
+    "playbooks": "playbook",
 }
 LOG_FILE = Path("WIKI-LOG.md")
 LOG_LEGACY_REQUIRED_KEYS = {
@@ -60,6 +68,13 @@ LOG_TABLE_REQUIRED_MARKERS = (
     "| 文件名 | 链接 | 具体修改内容 |",
 )
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+FORBIDDEN_LINK_PREFIXES = (
+    f"{ROOT}/",
+    "/Users/",
+    "Users/",
+    "/absolute/path/to/",
+)
+FORBIDDEN_REPO_ROOT_DIRS = {"Users"}
 
 
 def git_run(args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -192,12 +207,31 @@ def link_targets(text: str) -> list[str]:
     return [match.group(1).strip() for match in LINK_RE.finditer(text)]
 
 
+def clean_link_target(target: str) -> str:
+    """Normalize a markdown link target enough for repository-local checks."""
+    cleaned = target.strip()
+    if cleaned.startswith("<") and cleaned.endswith(">"):
+        cleaned = cleaned[1:-1].strip()
+    return cleaned
+
+
 def business_from_target(target: str) -> str | None:
     """Infer the business name from a wiki link target if the target points into wiki/."""
+    target = clean_link_target(target)
     match = re.search(r"(?:^|/|\.)wiki/([^/]+)/", target)
     if match:
         return match.group(1)
     return None
+
+
+def validate_link_targets(path: Path, text: str, errors: list[str]) -> None:
+    """Reject repo-internal links that Obsidian would create under the wrong root."""
+    for target in link_targets(text):
+        cleaned = clean_link_target(target)
+        if any(cleaned.startswith(prefix) for prefix in FORBIDDEN_LINK_PREFIXES):
+            errors.append(
+                f"{path.relative_to(ROOT)}: use vault-root links like /wiki/... or /raw/... instead of '{cleaned}'."
+            )
 
 
 def path_has_repo_changes(path: Path) -> bool:
@@ -309,11 +343,13 @@ def validate_markdown(path: Path, errors: list[str]) -> None:
     if not path.exists() or path.suffix.lower() != ".md":
         return
 
+    text = path.read_text(encoding="utf-8")
+    validate_link_targets(path, text, errors)
+
     if path.resolve() == (ROOT / LOG_FILE).resolve():
         validate_log_file(path, errors)
         return
 
-    text = path.read_text(encoding="utf-8")
     metadata = parse_frontmatter(text)
     kind, business, category = classify(path)
 
@@ -322,6 +358,9 @@ def validate_markdown(path: Path, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)}: wiki/<business>/ only allows fixed second-level categories.")
         if metadata.get("business") != business:
             errors.append(f"{path.relative_to(ROOT)}: wiki page must declare business: {business}.")
+        expected_type = CATEGORY_TYPES.get(category or "")
+        if expected_type and metadata.get("type") != expected_type:
+            errors.append(f"{path.relative_to(ROOT)}: wiki page must declare type: {expected_type}.")
         for target in link_targets(text):
             target_business = business_from_target(target)
             if target_business and target_business not in {business, "common"}:
@@ -355,6 +394,10 @@ def validate_directory_layout(errors: list[str]) -> None:
     """Validate the repository's fixed raw/wiki directory layout contract."""
     raw_root = ROOT / "raw"
     wiki_root = ROOT / "wiki"
+
+    for dirname in sorted(FORBIDDEN_REPO_ROOT_DIRS):
+        if (ROOT / dirname).exists():
+            errors.append(f"{dirname}/: forbidden vault-root artifact; internal links must not create OS path fragments.")
 
     if not raw_root.is_dir():
         errors.append("raw/: directory is missing.")

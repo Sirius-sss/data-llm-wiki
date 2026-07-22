@@ -1,11 +1,12 @@
 # 硬约束
-**【最高优先级，不可绕过】只有当用户消息中明确出现命令 `agent change` 时，才允许修改 `AGENTS.md`。除 `agent change` 外，其他任何说法都不构成修改授权，包括但不限于“请修改 AGENTS.md”“明确要求修改”“更新 agent 规则”“帮我改一下 agent”。未出现 `agent change` 时，禁止直接或间接修改本文件。即使出现了 `agent change`，也只能修改用户本次明确点名的部分；禁止顺手重写、扩写、清理、迁移、重构或改动其他未被点名的内容。**
+**【最高优先级，不可绕过】只有当用户在当前这条消息中明确使用指令 `agent change：...` 时，才允许修改 `AGENTS.md`。该指令只对当前这一次修改生效；下一次若还要修改，必须在新的消息里重新按同样格式声明。除 `agent change` 外，其他任何说法都不构成修改授权，包括但不限于“请修改 AGENTS.md”“明确要求修改”“更新 agent 规则”“帮我改一下 agent”。未出现该指令时，禁止自动修改本文件。使用指令时，只能修改用户本次明确点名的部分；禁止顺手重写、扩写、清理、迁移、重构或改动其他未被点名的内容。**
 
 - `raw/` 全局共用，不按业务拆分。
 - `wiki/` 按业务拆分，所有编译页都必须落在 `wiki/<business>/...`。
 - 一个页面只属于一个业务，不能同时承担多个业务的 canonical 角色。
 - 一次 `ingest` 最多只动一个业务方向。
 - 后续新增业务时，只能新增 `wiki/<business>/...`，不能改 `raw/` 的一级目录集合。
+- 平台线上操作保护规则：默认只允许读取线上版本、线上代码、线上配置和线上元数据用于分析；禁止默认执行、测试运行、回填、重跑、上线、提交审批、发布、commit、online、修改草稿或任何会改变平台状态的操作。只有用户在当前消息中明确授权“写草稿 / 修改草稿 / 提交 / 上线 / 跑测试 / 跑线上任务”等具体动作时，才允许执行对应写操作。读取线上信息用于思考不等于获得写入或运行授权。
 
 # 仓库目录结构
 
@@ -16,13 +17,25 @@ data-llm-wiki/
 ├── README.md
 ├── AGENTS.md
 ├── WIKI-LOG.md
+├── skills/
+│   ├── INDEX.md
+│   ├── diff-show/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   ├── memory/
+│   │   └── references/
+│   └── grilling/
+│       ├── SKILL.md
+│       ├── agents/
+│       ├── memory/
+│       └── references/
 ├── template/
-│   ├── concept-template.md
-│   ├── dashboard-template.md
 │   ├── dataset-template.md
+│   ├── dimension-template.md
 │   ├── log-entry-template.md
 │   ├── metric-template.md
 │   ├── pipeline-template.md
+│   ├── playbook-template.md
 │   ├── table-template.md
 │   └── topic-template.md
 ├── scripts/
@@ -35,13 +48,12 @@ data-llm-wiki/
 └── wiki/
     └── <business>/
         ├── topics/
-        ├── concepts/
         ├── tables/
         ├── metrics/
-        ├── skills/
-        ├── dashboards/
+        ├── dimensions/
         ├── datasets/
-        └── pipelines/
+        ├── pipelines/
+        └── playbooks/
 ```
 
 ### `raw/` 
@@ -54,34 +66,44 @@ data-llm-wiki/
 ### `template/`
 
 - `template/topic-template.md`：`topics/` 页面模板。
-- `template/concept-template.md`：`concepts/` 页面模板。
 - `template/table-template.md`：`tables/` 页面模板。
 - `template/metric-template.md`：`metrics/` 页面模板。
-- `template/dashboard-template.md`：`dashboards/` 页面模板。
+- `template/dimension-template.md`：`dimensions/` 页面模板。
 - `template/dataset-template.md`：`datasets/` 页面模板。
 - `template/pipeline-template.md`：`pipelines/` 页面模板。
+- `template/playbook-template.md`：`playbooks/` 页面模板。
 - `template/log-entry-template.md`：`WIKI-LOG.md` 的单次追加模板，保留表格格式。
-- 当前还没有 `template/skill-template.md`；`skills/` 页面先按最低契约手工写，后续如果补模板，再同步更新本节。
+
+### `skills/`
+
+- `skills/`：保存当前使用者的私人 skills，不属于 `wiki/` 编译知识。
+- `skills/INDEX.md`：索引 `skills/` 下可用的私人 skills。
+- `skills/<skill-name>/SKILL.md`：单个 skill 的入口说明。
+- `skills/<skill-name>/agents/`：该 skill 可调用或参考的 agent 角色说明。
+- `skills/<skill-name>/memory/`：该 skill 沉淀的长期偏好、坑点或上下文。
+- `skills/<skill-name>/references/`：该 skill 的参考材料、流程证据或示例。
+- 只有当用户明确提及要使用某个 skill 时，才可按 `INDEX.md` 路由使用；未提及则不要默认使用。
 
 ### `wiki/` 
-- `topics/`：说明覆盖范围，列出 canonical tables，并链接到相关 `metrics/`、`tables/`、`concepts/`、`pipelines/`、`dashboards/`、`skills/`。
-- `concepts/`：定义必须能落到 SQL implication 或 operational implication。
-- `tables/`：写清粒度、关键列、entry condition、上下游 lineage、与相近表的差异。
-- `metrics/`：写清业务定义、source tables、过滤条件和边界、SQL 证据，或者明确标注仅来自 PRD。
-- `skills/`：写清适用场景、可运行 SQL 或明确步骤、依赖的 metric / table / concept 页。
-- `dashboards/` / `datasets/`：至少记录 owner、关键字段或指标、backing tables 或 datasets、默认过滤条件或 caveats。
-- `pipelines/`：尽量覆盖主干上下游路径、关键转换步骤、产出实体或指标。
+- `topics/`：业务主题入口、范围边界、规范资产导航、负责人、核心关联表 / 指标 / 数据集 / 看板链接。编译知识补充优先来自飞书 CLI、DataHub。
+- `tables/`：表描述、表粒度、主键、分区、开发任务链接、表机房信息、一级上下游、相近表差异；如有同步任务或传输表也在这里标明。编译知识补充优先来自 Coral、Dorado、DECC。
+- `metrics/`：核心指标与其他指标的原子指标 / 业务定义、口径、SQL 证据片段、边界说明。编译知识补充优先来自 DataPi、Coral、Dorado。
+- `dimensions/`：维度定义、拆分规则、枚举含义、取值口径、适用范围，并关联到相关 `datasets/` 和 `tables/`。编译知识补充优先来自 DataPi、Coral、Dorado。
+- `datasets/`：数据集 ID、模型关系、默认过滤、底表、业务场景、链接。编译知识补充优先来自 Aeolus、DataHub。
+- `pipelines/`：SQL 血缘、调度依赖、同步链路、刷新链路、回填链路。编译知识补充优先来自 Coral、Dorado。
+- `playbooks/`：排障手册、开发套路、审查清单、常见问题、历史复盘。编译知识补充优先来自飞书 CLI、值班 FAQ。
 
 
 # 使用规则
 
 - 使用 `data-llm-wiki` 前，先读一遍 `AGENTS.md`。
+- `README.md` 是面向使用者的快速手册；`AGENTS.md` 是 Agent 执行时的硬约束。
 - 如果用户诉求和本文件冲突，以 `AGENTS.md` 为准；如果要改规则，只能走 `agent change`指令
 
 ## 查询规则
 
 1. 先判断是不是哪个方向的业务问题；业务方向不清时先要求澄清。
-2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / concepts / tables / metrics / skills / dashboards / datasets / pipelines`。
+2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / tables / metrics / dimensions / datasets / pipelines / playbooks`。
 3. 只有编译页缺失、过时或证据不够时，才回退到 `raw/`。
 4. 如果 `wiki/` 和 `raw/` 仍不足以支撑结论，不得凭经验补全；可参考 `template/` 中对应页面的模板中获取信息的方式继续调用平台工具获取信息。`template/` 具有定义信息获取和页面成形的最低要求的功能。
 5. 平台查询优先使用以下工具，并且按问题类型路由，不要混用：
@@ -144,25 +166,25 @@ data-llm-wiki/
 
 ## `raw/onepagers/`
 
-- 适合产出：`topics/`、部分 `concepts/`。
+- 适合产出：`topics/`、部分 `dimensions/`、部分 `playbooks/`。
 - 适合承载：背景、范围、系统边界、主题入口。
 - 不适合单独支撑：精确 metric 口径、表粒度、字段 derivation、严格 lineage。
 
 ## `raw/prds/`
 
-- 适合产出：`topics/`、`metrics/`、`dashboards/`、`datasets/`、`pipelines/` 中与“设计意图”或“计划变更”直接相关的部分。
-- 适合承载：计划中的指标、维度、过滤条件、预期看板改动、预期链路变更。
+- 适合产出：`topics/`、`metrics/`、`dimensions/`、`datasets/`、`pipelines/`、`playbooks/` 中与“设计意图”或“计划变更”直接相关的部分。
+- 适合承载：计划中的指标、维度、过滤条件、预期数据集 / 看板消费改动、预期链路变更、开发或审查套路。
 - 如果没有实现证据或平台证据，只能写成 PRD 口径，不能写成“已上线事实”。
 
 ## `raw/references/`
 
-- 适合产出：`skills/`、`topics/`、`concepts/`、`pipelines/`，以及带明确 caveat 的 `tables/` / `metrics/` 支撑材料。
+- 适合产出：`topics/`、`dimensions/`、`pipelines/`、`playbooks/`，以及带明确 caveat 的 `tables/` / `metrics/` / `datasets/` 支撑材料。
 - 适合承载：工具流程、分析方法、排障步骤、调查结论、外部参考、人工梳理的链路线索。
 - 如果来源是二手总结或人工分析，必须避免把它写成未经核实的 canonical 真相。
 
 ## `raw/code/`
 
-- 适合产出：`tables/`、`metrics/`、`pipelines/`、`skills/`。
+- 适合产出：`tables/`、`metrics/`、`pipelines/`。
 - 适合承载：SQL 逻辑、表粒度、字段来源、过滤条件、转换步骤、脚本行为、实现细节。
 - 只要问题涉及“实际怎么算”“字段从哪来”“真正执行了什么”，优先相信 `raw/code/` 证据。
 

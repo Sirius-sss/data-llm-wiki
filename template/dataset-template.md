@@ -1,160 +1,105 @@
+# Dataset Template 使用规则（AGENT-ONLY，不写入 wiki page）
+
+本文件分两部分：
+
+- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/datasets/*.md`。
+- 下方 `PAGE TEMPLATE` 才是最终 dataset wiki page 的结构。最终页面只保留数据集 ID、模型关系、默认过滤、底表、业务场景、链接，不写取证命令、编译前检查、Query Editor 坑位或过程说明。
+
+## 页面成品边界
+
+最终 dataset page 只保留这些正文栏目：
+
+1. `数据集 ID`
+2. `模型关系`
+3. `默认过滤`
+4. `底表`
+5. `业务场景`
+6. `链接`
+
+Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不替代表、指标、维度或链路的 canonical 结论。
+
+## Frontmatter 规则
+
+- `business` 必须和路径 `wiki/<business>/datasets/...` 一致。
+- `type` 固定为 `dataset`。
+- `description` 用中文一句话说明 dataset 的消费目标、模型来源、默认过滤和使用边界。
+- `aeolus_dataset_id`、`aeolus_app_id`、`aeolus_region` 已核到就写；未核到时删除对应行或写 `unknown`。
+- `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+
+## 取证顺序
+
+1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
+2. 优先查已有 `wiki/<business>/datasets/`，确认是否已有同 dataset 页。
+3. 用 Aeolus resolve / dataset-fields / dataset-model-info / report query / viz-query 核 dataset id、model、字段、默认过滤和看板使用。
+4. 用 DataHub / 数据集白皮书补 owner、业务场景、资产解释。
+5. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
+6. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+
+## 编译知识补充工具
+
+- Aeolus：dataset / report / dashboard / query / viz-query 的主工具。
+- DataHub / 数据集白皮书：owner、业务场景、模型解释、资产白皮书。
+- Coral / Hive / Dorado：backing table、producer SQL、lineage、同步任务。
+
+## PAGE TEMPLATE（只复制本段到 wiki page）
+
 ---
 business: "{{business}}"
 type: dataset
 title: "{{dataset_title}}"
 created: "YYYY-MM-DD"
-description: "{{一句话说明这个 dataset 的消费目标和使用边界}}"
-owner: "{{owner}}"
+updated: "YYYY-MM-DD"
+description: "{{中文一句话说明这个 dataset 的消费目标、模型来源、默认过滤和使用边界}}"
+owner: "{{owner_or_delete}}"
 aeolus_region: "{{aeolus_region_or_delete}}"
 aeolus_app_id: "{{aeolus_app_id_or_delete}}"
 aeolus_dataset_id: "{{aeolus_dataset_id_or_delete}}"
 aeolus_report_url: "{{aeolus_report_url_or_delete}}"
+status: "{{verified / partial / draft / deprecated}}"
 tags:
   - dataset
 ---
 
-> 使用说明：复制到 `wiki/{{business}}/datasets/` 后，替换所有 `{{...}}` 占位符。owner、关键字段或指标、backing tables/datasets、默认过滤条件 / caveats 至少要写全。Aeolus 数据集页面默认先按下方“信息获取规则（Aeolus）”补证据，再写结论。额外 tags 请在复制后手工追加合法值，不要把 `{{...}}` 形式占位符留在 `tags` 里。
+# Dataset: `{{dataset_title}}`
 
-# Dataset: `{{dataset_title}}` (`{{aeolus_dataset_id_or_delete}}`)
+## 数据集 ID
 
-## 这页回答什么问题
+- Dataset ID：`{{aeolus_dataset_id_or_unknown}}`
+- App ID：`{{aeolus_app_id_or_unknown}}`
+- Region：`{{aeolus_region_or_unknown}}`
+- Owner：{{owner_or_team}}
 
-当你问“{{这个 dataset 给谁用 / 基于哪张表 / 能不能直接拿来分析}}”时，先看这页。
+## 模型关系
 
-## 信息获取规则（Aeolus）
+- 模型类型：{{single table / SQL node / hybrid model / joined sources / unknown}}
+- Source nodes：{{source nodes / model nodes}}
+- Join keys：{{join keys；未核到写未核到}}
+- Computed fields：{{关键派生字段；未核到写未核到}}
 
-先用 `bytedcli aeolus` 补平台元数据，再写这页。不要凭页面印象或二手转述直接下结论。
+## 默认过滤
 
-### 1. 先确定数据集入口
+- Required row filters：{{dataset model 中的 required filters}}
+- Report filters：{{保存报表中的 filters}}
+- Dashboard filters：{{看板层默认筛选}}
+- 分区 / region / zone：{{p_date / date / region / zone}}
 
-- 如果手里只有 dataset 名称 / owner / app 线索，先查：
+## 底表
 
-```bash
-bytedcli aeolus list-authorized -r {{aeolus_region_or_delete}} -t data_set --keyword "{{dataset_title_or_keyword}}"
-```
+- Backing tables：{{table links}}
+- Backing datasets：{{dataset links}}
+- Physical table fallback：{{如有，写物理表；无则写未使用}}
+- Caveat：{{model info、fields、report query 是否存在不一致}}
 
-- 如果手里是 dataset id：直接进入第 2 步。
-- 如果手里是 Aeolus report / dataQuery URL：
-
-```bash
-bytedcli aeolus resolve-report --url "{{aeolus_report_url_or_delete}}"
-bytedcli aeolus report resolve --url "{{aeolus_report_url_or_delete}}"
-```
-
-填写要求：
-
-- `resolve-report` 用来确认 `dataset id` / `app id`。
-- `report resolve` 用来确认报表保存时实际使用的 `dim / metric / reqJson`，不要把页面展示层误当成数据集事实。
-
-### 2. 固定拉两份核心元数据
-
-```bash
-bytedcli aeolus dataset-fields -r {{aeolus_region_or_delete}} {{aeolus_dataset_id_or_delete}}
-bytedcli aeolus dataset-model-info -r {{aeolus_region_or_delete}} --app-id {{aeolus_app_id_or_delete}} --dataset-id {{aeolus_dataset_id_or_delete}}
-```
-
-填写要求：
-
-- `dataset-fields` 用来写“关键字段 / 关键指标 / 分区字段 / 默认过滤条件”。
-- `dataset-model-info` 用来写“backing tables or datasets / source logic / lineage / caveats”。
-- 如果 `dataset-fields` 和 `dataset-model-info` 对不上，优先保守表述，不要脑补统一。
-
-### 3. 需要复现已保存报表时
-
-```bash
-bytedcli aeolus report query --url "{{aeolus_report_url_or_delete}}"
-bytedcli aeolus report query --format sql --url "{{aeolus_report_url_or_delete}}"
-```
-
-填写要求：
-
-- `report query --format data` 用来确认当前保存报表实际跑出来的列和行。
-- `report query --format sql` 用来确认保存报表落到的底层 SQL，不要只看前端字段名。
-
-### 4. 需要复现前端可视化查询时
-
-```bash
-bytedcli aeolus viz-query -r {{aeolus_region_or_delete}} --app-id {{aeolus_app_id_or_delete}} --dataset-id {{aeolus_dataset_id_or_delete}} --dim-met '{{dim_or_metric_json}}'
-```
-
-填写要求：
-
-- 当用户问题本质上是“前端报表怎么查出来的”，优先走 `viz-query`，而不是跳到手写 SQL。
-- `hrbi_mycis` 这类 Query Editor 不通的 region，优先用 `viz-query`。
-
-### 5. SQL 直查失败时的 fallback
-
-如果出现以下信号，不要停在“这个 dataset 不能用”：
-
-- `unknownTable`
-- `unknownIdentifier`
-- `SELECT * LIMIT 1` 只返回 `dummy`
-
-先用：
-
-```bash
-bytedcli aeolus query -r {{aeolus_region_or_delete}} {{aeolus_dataset_id_or_delete}} "SELECT event_time, query FROM system.query_log WHERE query LIKE '%aeolus_data_table_%' ORDER BY event_time DESC LIMIT 20"
-```
-
-再改查定位到的物理表，并在页面里明确写“当前 canonical 证据来自 Aeolus physical table fallback”。
-
-## Owner / Team
-
-- Owner: `{{owner}}`
-- Aeolus region: `{{aeolus_region_or_delete}}`
-- Aeolus app id: `{{aeolus_app_id_or_delete}}`
-- Aeolus dataset id: `{{aeolus_dataset_id_or_delete}}`
-- 关联 report / dataQuery URL：{{aeolus_report_url_or_delete}}
-
-## Backing Table / Dataset
-
-- [{{backing_table_1}}](/absolute/path/to/wiki/{{business}}/tables/{{backing_table_1_file}}.md)
-- [{{backing_dataset_1}}](/absolute/path/to/wiki/{{business}}/datasets/{{backing_dataset_1_file}}.md)
-
-## 关键字段
-
-- `{{field_1}}`：{{作用}}
-- `{{field_2}}`：{{作用}}
-- `{{field_3}}`：{{作用}}
-
-## 关键指标
-
-- `{{metric_1}}`：{{定义}}
-- `{{metric_2}}`：{{定义}}
-
-## 已知默认过滤条件 / Caveats
-
-- 默认过滤：{{例如 p_date、zone、region、tag、intent、experiment}}
-- 使用 caveat：{{哪些条件不说清就会误用}}
-- 当前还看不到 / 不能确认：{{哪些字段或口径不能假定已经存在}}
-
-## 使用边界
+## 业务场景
 
 - 适合回答：{{什么消费问题}}
-- 不适合回答：{{什么精细重算问题}}
-- 需要回退时：{{应回到哪张 backing table / pipeline / metric 页}}
+- 不适合回答：{{什么精细重算或底层口径问题}}
+- 典型用户：{{PM / DS / DE / dashboard consumer}}
+- 需要回退时：{{应回到哪张 table / metric / pipeline 页}}
 
-## 相关页面
+## 链接
 
-- [{{table_1}}](/absolute/path/to/wiki/{{business}}/tables/{{table_1_file}}.md)
-- [{{metric_3}}](/absolute/path/to/wiki/{{business}}/metrics/{{metric_3_file}}.md)
-- [{{pipeline_1}}](/absolute/path/to/wiki/{{business}}/pipelines/{{pipeline_1_file}}.md)
-
-## Evidence
-
-- [{{evidence_1}}](/absolute/path/to/raw/{{raw_category_1}}/{{evidence_1_file}}.md)
-- [{{evidence_2}}](/absolute/path/to/raw/{{raw_category_2}}/{{evidence_2_file}}.md)
-
-## 取证命令记录
-
-```bash
-bytedcli aeolus dataset-fields -r {{aeolus_region_or_delete}} {{aeolus_dataset_id_or_delete}}
-bytedcli aeolus dataset-model-info -r {{aeolus_region_or_delete}} --app-id {{aeolus_app_id_or_delete}} --dataset-id {{aeolus_dataset_id_or_delete}}
-```
-
-如果本页还依赖 report / dataQuery 证据，再补：
-
-```bash
-bytedcli aeolus report resolve --url "{{aeolus_report_url_or_delete}}"
-bytedcli aeolus report query --format sql --url "{{aeolus_report_url_or_delete}}"
-```
+- Dataset URL：{{dataset_url_or_delete}}
+- Report / dataQuery URL：{{report_url_or_delete}}
+- Dashboard URL：{{dashboard_url_or_delete}}
+- DataHub / 白皮书 URL：{{datahub_url_or_delete}}

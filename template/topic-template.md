@@ -1,66 +1,90 @@
+# Topic Template 使用规则（AGENT-ONLY，不写入 wiki page）
+
+本文件分两部分：
+
+- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/topics/*.md`。
+- 下方 `PAGE TEMPLATE` 才是最终 topic wiki page 的结构。最终页面只保留业务主题入口、范围边界、规范资产导航、负责人、核心关联资产，不写取证命令、编译前检查、证据缺口或过程说明。
+
+## 页面成品边界
+
+最终 topic page 只保留这些正文栏目：
+
+1. `业务主题入口`
+2. `范围边界`
+3. `规范资产导航`
+4. `负责人`
+5. `核心关联资产`
+
+Topic 只承担入口和导航角色，不承担表字段、指标 SQL、dataset model、链路或排障细节的 canonical 角色；这些细节分别下沉到 `tables/metrics/dimensions/datasets/pipelines/playbooks/`。
+
+## Frontmatter 规则
+
+- `business` 必须和路径 `wiki/<business>/topics/...` 一致。
+- `type` 固定为 `topic`。
+- `description` 用中文一句话说明主题覆盖范围和导航对象。
+- `priority` 默认 `P1`；只有明确是辅助主题才降级。
+- `tags` 保留少量稳定短词，不写日期、owner、一次性需求名或长句。
+
+## 取证顺序
+
+1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
+2. 优先查已有 `wiki/<business>/topics/` 和相关 `tables/metrics/dimensions/datasets/pipelines/playbooks/`。
+3. 缺证据时补查飞书 CLI / Lark、DataHub / 数据集白皮书、DataPi、Aeolus、Coral、Dorado 等，并先写入 `raw/`。
+4. 页面只写已有证据能支持的入口结论；不确定的资产写成“待编译 / 待验证”，不要包装成 canonical。
+5. 写内部 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+
+## 编译知识补充工具
+
+- 飞书 CLI / Lark：业务背景、PRD、需求说明、owner、看板说明、FAQ。
+- DataHub / 数据集白皮书：主题白皮书、数据集说明、资产关系。
+- Aeolus：dataset / dashboard / report 入口和消费关系。
+- Coral / Dorado：只在需要核实核心表、任务或链路入口时补证据。
+
+## PAGE TEMPLATE（只复制本段到 wiki page）
+
 ---
 business: "{{business}}"
 type: topic
 title: "{{topic_title}}"
 created: "YYYY-MM-DD"
-description: "{{一句话说明这个 topic 覆盖的业务主题和入口价值}}"
+updated: "YYYY-MM-DD"
+priority: "P1"
+description: "{{中文一句话说明这个主题覆盖什么业务范围、给谁导航}}"
+owner: "{{owner_or_delete}}"
+status: "{{verified / partial / draft / deprecated}}"
 tags:
   - topic
 ---
 
-> 使用说明：复制到 `wiki/{{business}}/topics/` 后，替换所有 `{{...}}` 占位符；没有证据不要硬写 canonical 结论。额外 tags 请在复制后手工追加合法值，不要把 `{{...}}` 形式占位符留在 `tags` 里。
-
 # Topic: {{topic_title}}
 
-## 这页回答什么问题
+## 业务主题入口
 
-当你问“{{这个 topic 主要回答的问题}}”时，先看这页。
+{{这个主题的业务背景、核心问题、常见使用者，以及本页作为入口应该先回答什么。}}
 
-## 覆盖范围
+## 范围边界
 
-- 覆盖：{{覆盖哪些主题 / 表 / 数据集 / 看板 / 分析问题}}
-- 不覆盖：{{哪些问题应该跳到别的 topic 或其他类型页面}}
+- 覆盖：{{业务主题、资产、看板、常见分析问题}}
+- 不覆盖：{{应跳到其他 topic、其他业务或其他页面类型的问题}}
+- 边界 caveat：{{最容易跨主题误用的地方}}
 
-## Canonical Tables
+## 规范资产导航
 
-- [{{table_1}}](/absolute/path/to/wiki/{{business}}/tables/{{table_1_file}}.md)：{{为什么它是 canonical / 适合回答什么问题}}
-- [{{table_2}}](/absolute/path/to/wiki/{{business}}/tables/{{table_2_file}}.md)：{{为什么它是 canonical / 适合回答什么问题}}
+- Tables：{{核心表链接；只做导航，不展开字段细节}}
+- Metrics：{{核心指标链接；只做导航，不展开 SQL 口径}}
+- Dimensions：{{核心维度链接；只做导航，不展开枚举}}
+- Datasets / 看板：{{核心 dataset、report、dashboard 链接}}
+- Pipelines / Playbooks：{{核心链路页和手册页链接}}
 
-## 相关 Metrics
+## 负责人
 
-- [{{metric_1}}](/absolute/path/to/wiki/{{business}}/metrics/{{metric_1_file}}.md)：{{适用场景}}
-- [{{metric_2}}](/absolute/path/to/wiki/{{business}}/metrics/{{metric_2_file}}.md)：{{适用场景}}
+- Owner：{{owner_or_team}}
+- 业务咨询：{{person_or_group_or_delete}}
+- 数据咨询：{{person_or_group_or_delete}}
 
-## 相关 Tables
+## 核心关联资产
 
-- [{{table_3}}](/absolute/path/to/wiki/{{business}}/tables/{{table_3_file}}.md)：{{和 canonical table 的关系}}
-- [{{table_4}}](/absolute/path/to/wiki/{{business}}/tables/{{table_4_file}}.md)：{{和 canonical table 的关系}}
-
-## 相关 Concepts
-
-- [{{concept_1}}](/absolute/path/to/wiki/{{business}}/concepts/{{concept_1_file}}.md)：{{为什么理解这个 topic 需要先理解它}}
-- [{{concept_2}}](/absolute/path/to/wiki/{{business}}/concepts/{{concept_2_file}}.md)：{{为什么理解这个 topic 需要先理解它}}
-
-## 相关 Pipelines
-
-- [{{pipeline_1}}](/absolute/path/to/wiki/{{business}}/pipelines/{{pipeline_1_file}}.md)：{{这条链路解释了什么}}
-
-## 相关 Dashboards
-
-- [{{dashboard_1}}](/absolute/path/to/wiki/{{business}}/dashboards/{{dashboard_1_file}}.md)：{{这个 dashboard 解决什么消费问题}}
-
-## 相关 Skills
-
-- [{{skill_1}}](/absolute/path/to/wiki/{{business}}/skills/{{skill_1_file}}.md)：{{这套流程适用于什么场景}}
-
-## 使用边界 / 进入下一跳
-
-- 如果问题是“{{偏指标定义的问题}}”：先去 `metrics/`
-- 如果问题是“{{偏表结构和粒度的问题}}”：先去 `tables/`
-- 如果问题是“{{偏血缘和主干路径的问题}}”：先去 `pipelines/`
-- 如果问题是“{{偏消费层配置和口径的问题}}”：先去 `dashboards/` 或 `datasets/`
-
-## Evidence
-
-- [{{source_1}}](/absolute/path/to/raw/{{raw_category_1}}/{{source_1_file}}.md)
-- [{{source_2}}](/absolute/path/to/raw/{{raw_category_2}}/{{source_2_file}}.md)
+- 核心表：{{table links}}
+- 核心指标：{{metric links}}
+- 核心数据集：{{dataset links}}
+- 核心看板：{{dashboard/report links}}
