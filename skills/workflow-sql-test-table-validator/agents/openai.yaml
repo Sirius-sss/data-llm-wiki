@@ -1,4 +1,0 @@
-interface:
-  display_name: "workflow-sql-test-table-validator"
-  short_description: "Validate patched SQL/test output against reviewed expectations."
-  default_prompt: "Use workflow-sql-test-table-validator to validate this patched SQL or test table output against reviewed expectations. Use grilling for unclear pass/fail criteria, keep checks scoped, and produce a validation report without changing SQL or wiki."

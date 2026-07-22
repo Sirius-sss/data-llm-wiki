@@ -19,7 +19,12 @@ data-llm-wiki/
 ├── WIKI-LOG.md
 ├── skills/
 │   ├── INDEX.md
-│   └── <skill-name>/
+│   ├── diff-show/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   ├── memory/
+│   │   └── references/
+│   └── grilling/
 │       ├── SKILL.md
 │       ├── agents/
 │       ├── memory/

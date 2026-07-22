@@ -1,4 +1,0 @@
-interface:
-  display_name: "workflow-tech-design"
-  short_description: "Clarify requirements, answer with development advice, save tech design, and prepare diff-show code artifacts when targets are clear."
-  default_prompt: "Use workflow-tech-design to clarify this data-llm-wiki problem with grilling, produce a development answer, save a tech design under raw/references, and if a target modification table or code artifact needs comparison, call diff-show with the current and proposed text files. Do not modify wiki or run ingest."

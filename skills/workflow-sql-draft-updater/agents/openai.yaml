@@ -1,4 +1,0 @@
-interface:
-  display_name: "workflow-sql-draft-updater"
-  short_description: "Apply reviewed PatchSpecs to local or platform SQL drafts with explicit authorization."
-  default_prompt: "Use workflow-sql-draft-updater to apply this reviewed PatchSpec to a SQL draft. Verify source version, apply only reviewed steps, save only if explicitly authorized, and produce a Draft Update Report."
