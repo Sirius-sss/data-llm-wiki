@@ -19,7 +19,11 @@ data-llm-wiki/
 ├── WIKI-LOG.md
 ├── skills/
 │   ├── INDEX.md
-│   └── ...
+│   └── <skill-name>/
+│       ├── SKILL.md
+│       ├── agents/
+│       ├── memory/
+│       └── references/
 ├── template/
 │   ├── dataset-template.md
 │   ├── dimension-template.md
@@ -69,6 +73,10 @@ data-llm-wiki/
 
 - `skills/`：保存当前使用者的私人 skills，不属于 `wiki/` 编译知识。
 - `skills/INDEX.md`：索引 `skills/` 下可用的私人 skills。
+- `skills/<skill-name>/SKILL.md`：单个 skill 的入口说明。
+- `skills/<skill-name>/agents/`：该 skill 可调用或参考的 agent 角色说明。
+- `skills/<skill-name>/memory/`：该 skill 沉淀的长期偏好、坑点或上下文。
+- `skills/<skill-name>/references/`：该 skill 的参考材料、流程证据或示例。
 - 只有当用户明确提及要使用某个 skill 时，才可按 `INDEX.md` 路由使用；未提及则不要默认使用。
 
 ### `wiki/` 
@@ -84,6 +92,7 @@ data-llm-wiki/
 # 使用规则
 
 - 使用 `data-llm-wiki` 前，先读一遍 `AGENTS.md`。
+- `README.md` 是面向使用者的快速手册；`AGENTS.md` 是 Agent 执行时的硬约束。
 - 如果用户诉求和本文件冲突，以 `AGENTS.md` 为准；如果要改规则，只能走 `agent change`指令
 
 ## 查询规则

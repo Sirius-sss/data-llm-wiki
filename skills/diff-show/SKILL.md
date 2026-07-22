@@ -105,10 +105,10 @@ Another example:
    - If verification catches a trailing-newline-only mismatch caused by the edit method, do not repair it with a shell-only write after the visible review edit; that can make Codex's right review pane hang on stale patch metadata.
    - `git status --short diff_<file1-name>_<file2-name>` should show the review anchor modified relative to the baseline commit.
 
-6. On success, return exactly:
+1. On success, return exactly:
 
 ```text
-请进行审查
+请进行审查:<diff file name>
 ```
 
 ## Baseline Commit Rules
@@ -125,7 +125,7 @@ Staging safety:
 Default user experience should be simple:
 
 - If the user says `diff-show`, `给我文件1和文件2的diff`, `直接审查`, or equivalent, run the full workflow and return `请进行审查` when successful.
-- If the user says `diff-show` and pastes two code/text blocks instead of paths, first save them as typed files under `raw/code/`, then run the full workflow and return `请进行审查` when successful.
+- If the user says `diff-show` and pastes two code/text blocks instead of paths, first save them as typed files under `raw/code/`, then run the full workflow and return `请进行审查：<diff file name>` when successful.
 - Do not ask “要不要 review” in the default path.
 - Do not explain baseline commits, HEAD, index, or staging unless a blocker occurs or the user asks.
 
