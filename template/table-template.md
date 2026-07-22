@@ -38,6 +38,12 @@ Frontmatter 已经表达的信息，不要在正文机械重复。例如：
 - 所有表相关开发链接都遵循“Global first”：主生产表、同步表、传输表、DES-HDFS / DECC outbound task、replica 任务，只要能定位 Oceanus Global node，就把 Global URL 写成主链接；最终 wiki 页的任务链接文字直接用表内任务名，例如 `[des_hdfs_us_outbound_xxx](global_url)`。local Dorado task id、regional task URL、Dorado Transfer Task Link 只放 raw 证据或 caveat 摘要，不要作为最终页链接。
 - `tags` 保留用于低成本召回辅助，不是 canonical 事实来源。默认保留 `table`；可追加少量稳定短词，例如数据层 `dim/dwd/dwm/dwa/ads`、主题 `intent/adgap/traffic/lineage`、角色 `source/canonical/consumer`。不要写 owner、日期、task id、region、字段全集、一次性需求名或长句。
 
+## 页面命名规则
+
+- 文件名优先使用物理表名的 kebab-case；有库名前缀时默认使用 `table_name`，例如 `ad_dwa.dwa_search_traffic_adgap_di_utc0` -> `dwa-search-traffic-adgap-di-utc0.md`。
+- 不要篡改、缩写、扩写或新增表名中没有的内容；不要追加 owner、task id、日期、业务词或一次性需求名。
+- 只有同业务下存在不同库的同名表冲突时，才允许追加最小冲突消解信息，例如 `db_name`。
+
 ## 取证顺序
 
 写 table page 前先完成取证；取证结果需要先进入 `raw/code/` 或 `raw/references/`，然后再编译进 `wiki/`。
@@ -75,7 +81,7 @@ tags:
 > Stub page. 尚未完成取证；后续写表时在本页直接补齐，不要新建重复页面。
 ```
 
-Stub 命名规则：优先使用表名的 kebab-case 文件名，例如 `ad_dwa.dwa_search_traffic_adgap_di_utc0` -> `dwa-search-traffic-adgap-di-utc0.md`；如果同名可能冲突，再补库名或业务限定词。Stub 不替代 ingest，不能写 canonical 结论，也不能跳过后续 raw 证据沉淀。
+Stub 命名规则：遵循上方页面命名规则；如果同名可能冲突，再补库名。Stub 不替代 ingest，不能写 canonical 结论，也不能跳过后续 raw 证据沉淀。
 
 ## 多机房 / 同步 / DECC 取证规则
 
@@ -107,7 +113,7 @@ Stub 命名规则：优先使用表名的 kebab-case 文件名，例如 `ad_dwa.
 - 同一张表同时有 `replica_sync` 和 `des_hdfs_*` 时，分别写清：`replica_sync` 负责主表到副本，`des_hdfs_*` 负责远端机房数据传输/汇聚，不能合并成一个任务。
 - 如果 Dorado task 注释和 `sourceRegionInfos` 冲突，优先保留两者并写 caveat；例如注释里有 `DECC Transfer Job ID`，但 `sourceRegionInfos.deccTransferJobId` 为空，要写明“Job ID 来自 task code 注释”。
 
-## 推荐工具与命令
+## 工具与命令
 
 工具结果是补证据，不直接替代知识库结论。关键结果落入 `raw/` 后再编译。
 
@@ -161,7 +167,7 @@ bytedcli --json decc ticket --help
 - 目标站点 401 / 403 时，先 `bytedcli --json auth status`，再对目标站点单独 `auth login`；Dorado 某些 region 需要 session / titan 鉴权。
 - Dorado 权限失败不要用 Hive / IAM 兜底；实例日志里如果是 `NoPrivilegeException`，后续走 Coral 权限申请流程。
 
-## PAGE TEMPLATE（只复制本段到 wiki page）
+# PAGE TEMPLATE（只复制本段到 wiki page）
 
 ---
 business: "{{business}}"
@@ -183,7 +189,7 @@ tags:
   - "{{stable_topic_or_role_tag_or_delete}}"
 ---
 
-# Table: `{{db_name}}.{{table_name}}`
+## Table: `{{db_name}}.{{table_name}}`
 
 ## 表描述
 
