@@ -29,8 +29,8 @@ tags:
 
 ## Canonical Source Tables
 
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：预期最可能承接这个指标的 consumer 层，但当前尚未验证到 `pv_min_gap` 字段。
-- [dw_ies_search.dwm_log_cons_query_intents_di](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwm-log-cons-query-intents-di.md)：两个 bool intent 维度的当前 source of truth。
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：预期最可能承接这个指标的 consumer 层，但当前尚未验证到 `pv_min_gap` 字段。
+- [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)：两个 bool intent 维度的当前 source of truth。
 
 ## Producing Task / SQL 证据
 
@@ -39,10 +39,10 @@ tags:
 
 Evidence:
 
-- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/Users/bytedance/Desktop/data-llm-wiki/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
-- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
-- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
-- [dwa-search-traffic-adgap-di-utc0-intent-draft-zkWTwT3r.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/dwa-search-traffic-adgap-di-utc0-intent-draft-zkWTwT3r.sql)
+- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
+- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
+- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
+- [dwa-search-traffic-adgap-di-utc0-intent-draft-zkWTwT3r.sql](/raw/code/dwa-search-traffic-adgap-di-utc0-intent-draft-zkWTwT3r.sql)
 
 ## 精确过滤条件 / 边界
 
@@ -71,6 +71,6 @@ Evidence:
 
 ## 相关页面
 
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- [TTSA Adgap&Start Position](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)
-- [Search Adgap Intent Lineage](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/pipelines/search-adgap-intent-lineage.md)
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)
+- [Search Adgap Intent Lineage](/wiki/search/pipelines/search-adgap-intent-lineage.md)

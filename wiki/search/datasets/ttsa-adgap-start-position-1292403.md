@@ -32,7 +32,7 @@ tags:
 
 ## Backing Table / Dataset
 
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
 
 ## 关键字段
 
@@ -62,19 +62,19 @@ tags:
 
 - 适合回答：当前线上 adgap / start_position 看板的消费层字段是否已上线
 - 不适合回答：这次需求里两个 bool intent 字段是否已经发布到 dataset，以及 `pv min-gap` 是否已实现
-- 需要回退时：先回 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)，再回 [dw_ies_search.dwm_log_cons_query_intents_di](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwm-log-cons-query-intents-di.md)
+- 需要回退时：先回 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)，再回 [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)
 
 ## 相关页面
 
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- [PV MinGap Distribution](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/metrics/pv-mingap-distribution.md)
-- [Search Adgap Intent Lineage](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/pipelines/search-adgap-intent-lineage.md)
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- [PV MinGap Distribution](/wiki/search/metrics/pv-mingap-distribution.md)
+- [Search Adgap Intent Lineage](/wiki/search/pipelines/search-adgap-intent-lineage.md)
 
 ## Evidence
 
-- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
-- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
-- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/Users/bytedance/Desktop/data-llm-wiki/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
+- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
+- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
+- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
 
 ## 取证命令记录
 

@@ -28,8 +28,8 @@ import_reason: "User requested import-only into raw/references and stated this t
 - 生服维度当前按 `is_local_service_poi_strong_intent` 开发，不再使用更宽的 `is_local_service_intent` 作为本次最终交付字段。
 - `pv_min_gap` 本次优先走 `Shuttle to Dataset` 路线，避免直接改造现有 adgap 主数据集，降低对原有看板的影响。
 - Shuttle SQL 当前本地保留两份：
-  - 原始导入版：[pv-mingap-shuttle-dataset-prd-attachment-2026-07-17.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/pv-mingap-shuttle-dataset-prd-attachment-2026-07-17.sql)
-  - 全机房修订版：[pv-mingap-shuttle-dataset-prd-all-zone-2026-07-17.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/pv-mingap-shuttle-dataset-prd-all-zone-2026-07-17.sql)
+  - 原始导入版：[pv-mingap-shuttle-dataset-prd-attachment-2026-07-17.sql](/raw/code/pv-mingap-shuttle-dataset-prd-attachment-2026-07-17.sql)
+  - 全机房修订版：[pv-mingap-shuttle-dataset-prd-all-zone-2026-07-17.sql](/raw/code/pv-mingap-shuttle-dataset-prd-all-zone-2026-07-17.sql)
 
 ## Shuttle To Dataset Steps
 

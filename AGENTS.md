@@ -6,6 +6,7 @@
 - 一个页面只属于一个业务，不能同时承担多个业务的 canonical 角色。
 - 一次 `ingest` 最多只动一个业务方向。
 - 后续新增业务时，只能新增 `wiki/<business>/...`，不能改 `raw/` 的一级目录集合。
+- 平台线上操作保护规则：默认只允许读取线上版本、线上代码、线上配置和线上元数据用于分析；禁止默认执行、测试运行、回填、重跑、上线、提交审批、发布、commit、online、修改草稿或任何会改变平台状态的操作。只有用户在当前消息中明确授权“写草稿 / 修改草稿 / 提交 / 上线 / 跑测试 / 跑线上任务”等具体动作时，才允许执行对应写操作。读取线上信息用于思考不等于获得写入或运行授权。
 
 # 仓库目录结构
 
@@ -20,12 +21,12 @@ data-llm-wiki/
 │   ├── INDEX.md
 │   └── ...
 ├── template/
-│   ├── concept-template.md
-│   ├── dashboard-template.md
 │   ├── dataset-template.md
+│   ├── dimension-template.md
 │   ├── log-entry-template.md
 │   ├── metric-template.md
 │   ├── pipeline-template.md
+│   ├── playbook-template.md
 │   ├── table-template.md
 │   └── topic-template.md
 ├── scripts/
@@ -38,12 +39,12 @@ data-llm-wiki/
 └── wiki/
     └── <business>/
         ├── topics/
-        ├── concepts/
         ├── tables/
         ├── metrics/
-        ├── dashboards/
+        ├── dimensions/
         ├── datasets/
-        └── pipelines/
+        ├── pipelines/
+        └── playbooks/
 ```
 
 ### `raw/` 
@@ -56,12 +57,12 @@ data-llm-wiki/
 ### `template/`
 
 - `template/topic-template.md`：`topics/` 页面模板。
-- `template/concept-template.md`：`concepts/` 页面模板。
 - `template/table-template.md`：`tables/` 页面模板。
 - `template/metric-template.md`：`metrics/` 页面模板。
-- `template/dashboard-template.md`：`dashboards/` 页面模板。
+- `template/dimension-template.md`：`dimensions/` 页面模板。
 - `template/dataset-template.md`：`datasets/` 页面模板。
 - `template/pipeline-template.md`：`pipelines/` 页面模板。
+- `template/playbook-template.md`：`playbooks/` 页面模板。
 - `template/log-entry-template.md`：`WIKI-LOG.md` 的单次追加模板，保留表格格式。
 
 ### `skills/`
@@ -71,12 +72,13 @@ data-llm-wiki/
 - 只有当用户明确提及要使用某个 skill 时，才可按 `INDEX.md` 路由使用；未提及则不要默认使用。
 
 ### `wiki/` 
-- `topics/`：说明覆盖范围，列出 canonical tables，并链接到相关 `metrics/`、`tables/`、`concepts/`、`pipelines/`、`dashboards/`、`datasets/`。
-- `concepts/`：定义必须能落到 SQL implication 或 operational implication。
-- `tables/`：写清粒度、关键列、entry condition、上下游 lineage、与相近表的差异。
-- `metrics/`：写清业务定义、source tables、过滤条件和边界、SQL 证据，或者明确标注仅来自 PRD。
-- `dashboards/` / `datasets/`：至少记录 owner、关键字段或指标、backing tables 或 datasets、默认过滤条件或 caveats。
-- `pipelines/`：尽量覆盖主干上下游路径、关键转换步骤、产出实体或指标。
+- `topics/`：业务主题入口、范围边界、规范资产导航、负责人、核心关联表 / 指标 / 数据集 / 看板链接。编译知识补充优先来自飞书 CLI、DataHub。
+- `tables/`：表描述、表粒度、主键、分区、开发任务链接、表机房信息、一级上下游、相近表差异；如有同步任务或传输表也在这里标明。编译知识补充优先来自 Coral、Dorado、DECC。
+- `metrics/`：核心指标与其他指标的原子指标 / 业务定义、口径、SQL 证据片段、边界说明。编译知识补充优先来自 DataPi、Coral、Dorado。
+- `dimensions/`：维度定义、拆分规则、枚举含义、取值口径、适用范围，并关联到相关 `datasets/` 和 `tables/`。编译知识补充优先来自 DataPi、Coral、Dorado。
+- `datasets/`：数据集 ID、模型关系、默认过滤、底表、业务场景、链接。编译知识补充优先来自 Aeolus、DataHub。
+- `pipelines/`：SQL 血缘、调度依赖、同步链路、刷新链路、回填链路。编译知识补充优先来自 Coral、Dorado。
+- `playbooks/`：排障手册、开发套路、审查清单、常见问题、历史复盘。编译知识补充优先来自飞书 CLI、值班 FAQ。
 
 
 # 使用规则
@@ -87,7 +89,7 @@ data-llm-wiki/
 ## 查询规则
 
 1. 先判断是不是哪个方向的业务问题；业务方向不清时先要求澄清。
-2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / concepts / tables / metrics / dashboards / datasets / pipelines`。
+2. 优先查 `wiki/<business>/...`，再按问题类型路由到 `topics / tables / metrics / dimensions / datasets / pipelines / playbooks`。
 3. 只有编译页缺失、过时或证据不够时，才回退到 `raw/`。
 4. 如果 `wiki/` 和 `raw/` 仍不足以支撑结论，不得凭经验补全；可参考 `template/` 中对应页面的模板中获取信息的方式继续调用平台工具获取信息。`template/` 具有定义信息获取和页面成形的最低要求的功能。
 5. 平台查询优先使用以下工具，并且按问题类型路由，不要混用：
@@ -150,19 +152,19 @@ data-llm-wiki/
 
 ## `raw/onepagers/`
 
-- 适合产出：`topics/`、部分 `concepts/`。
+- 适合产出：`topics/`、部分 `dimensions/`、部分 `playbooks/`。
 - 适合承载：背景、范围、系统边界、主题入口。
 - 不适合单独支撑：精确 metric 口径、表粒度、字段 derivation、严格 lineage。
 
 ## `raw/prds/`
 
-- 适合产出：`topics/`、`metrics/`、`dashboards/`、`datasets/`、`pipelines/` 中与“设计意图”或“计划变更”直接相关的部分。
-- 适合承载：计划中的指标、维度、过滤条件、预期看板改动、预期链路变更。
+- 适合产出：`topics/`、`metrics/`、`dimensions/`、`datasets/`、`pipelines/`、`playbooks/` 中与“设计意图”或“计划变更”直接相关的部分。
+- 适合承载：计划中的指标、维度、过滤条件、预期数据集 / 看板消费改动、预期链路变更、开发或审查套路。
 - 如果没有实现证据或平台证据，只能写成 PRD 口径，不能写成“已上线事实”。
 
 ## `raw/references/`
 
-- 适合产出：`topics/`、`concepts/`、`pipelines/`，以及带明确 caveat 的 `tables/` / `metrics/` 支撑材料。
+- 适合产出：`topics/`、`dimensions/`、`pipelines/`、`playbooks/`，以及带明确 caveat 的 `tables/` / `metrics/` / `datasets/` 支撑材料。
 - 适合承载：工具流程、分析方法、排障步骤、调查结论、外部参考、人工梳理的链路线索。
 - 如果来源是二手总结或人工分析，必须避免把它写成未经核实的 canonical 真相。
 

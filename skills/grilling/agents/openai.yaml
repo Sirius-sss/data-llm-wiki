@@ -1,0 +1,4 @@
+interface:
+  display_name: "grilling"
+  short_description: "Reusable grill primitive for users and higher-level skills, without touching raw/wiki by default."
+  default_prompt: "Use grilling to stress-test this data-llm-wiki task one question at a time. Read project evidence first, keep durable conclusions local to the skill only when useful, and do not modify raw/wiki unless I explicitly request the proper project operation. If another skill invoked grilling, return control to that skill after clarification."

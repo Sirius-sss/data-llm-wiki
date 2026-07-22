@@ -79,12 +79,12 @@ BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --glo
 ## 上下游 Lineage
 
 - 直接上游：`ad_dwd.dwd_adengine_ad_log_hi_utc0_view`
-- 直接下游（语义承接层）：[ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- 直接下游（语义承接层）：[ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
 - 当前角色：给 downstream aggregate 提供 raw field semantics，尤其是 `roi2_ad_type` 和 `is_soft_ad` 的原子定义。
 
 证据：
 
-- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
+- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
 
 ## 最容易 silent wrong 的地方
 
@@ -97,11 +97,11 @@ BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --glo
 
 ## 和相近表的区别
 
-- 相比 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：这张表保存的是 raw field definition；detail table 保存的是 pseudo / soft / roi2 聚合计数字段。
-- 相比 [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：这张表不适合直接拿来做最终 dashboard KPI；DWA 才是消费层聚合表。
+- 相比 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：这张表保存的是 raw field definition；detail table 保存的是 pseudo / soft / roi2 聚合计数字段。
+- 相比 [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：这张表不适合直接拿来做最终 dashboard KPI；DWA 才是消费层聚合表。
 
 ## 相关页面
 
-- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
-- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
-- [Search Ads Traffic Metrics](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
+- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
+- [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)

@@ -72,17 +72,17 @@ tags:
 
 ## 和相近表的区别
 
-- 相比 [ad_dim.dim_search_session_info_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dim-search-session-info-di-utc0.md)：这张表是 bool intent 源头口径；`dim_search_session_info_di_utc0` 是下游 convenience dimension。
-- 相比 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：这张表仍是 session/search 粒度，不包含 adgap 聚合结果。
+- 相比 [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)：这张表是 bool intent 源头口径；`dim_search_session_info_di_utc0` 是下游 convenience dimension。
+- 相比 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：这张表仍是 session/search 粒度，不包含 adgap 聚合结果。
 
 ## 相关页面
 
-- [ad_dim.dim_search_session_info_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dim-search-session-info-di-utc0.md)
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- [Search Adgap Intent Lineage](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/pipelines/search-adgap-intent-lineage.md)
+- [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- [Search Adgap Intent Lineage](/wiki/search/pipelines/search-adgap-intent-lineage.md)
 
 ## Evidence
 
-- [dwm-log-cons-query-intents-di-intent-fields-NeGn6Qw89.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/dwm-log-cons-query-intents-di-intent-fields-NeGn6Qw89.sql)
-- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
-- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
+- [dwm-log-cons-query-intents-di-intent-fields-NeGn6Qw89.sql](/raw/code/dwm-log-cons-query-intents-di-intent-fields-NeGn6Qw89.sql)
+- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
+- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)

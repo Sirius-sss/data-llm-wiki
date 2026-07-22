@@ -36,24 +36,24 @@ tags:
 
 ## Canonical Tables
 
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：最终消费层最接近的数据表，当前 adgap / start_position 分析都围绕它展开。
-- [dw_ies_search.dwm_log_cons_query_intents_di](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwm-log-cons-query-intents-di.md)：两个 bool intent 维度当前最可靠的源头表。
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：最终消费层最接近的数据表，当前 adgap / start_position 分析都围绕它展开。
+- [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)：两个 bool intent 维度当前最可靠的源头表。
 
 ## 相关 Metrics
 
-- [PV MinGap Distribution](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/metrics/pv-mingap-distribution.md)：这次需求新增指标的当前证据状态。
+- [PV MinGap Distribution](/wiki/search/metrics/pv-mingap-distribution.md)：这次需求新增指标的当前证据状态。
 
 ## 相关 Tables
 
-- [ad_dim.dim_search_session_info_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dim-search-session-info-di-utc0.md)：中间 session 维表；适合拿 session 画像，但不是 `is_ecom_intent` 的已发布 source of truth。
+- [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)：中间 session 维表；适合拿 session 画像，但不是 `is_ecom_intent` 的已发布 source of truth。
 
 ## 相关 Datasets
 
-- [TTSA Adgap&Start Position](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)：当前实际消费这条链路的 Aeolus 数据集。
+- [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)：当前实际消费这条链路的 Aeolus 数据集。
 
 ## 相关 Pipelines
 
-- [Search Adgap Intent Lineage](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/pipelines/search-adgap-intent-lineage.md)：说明 source intent -> dim -> dwa -> dataset 的主干路径，以及草稿 / 已发布的断点位置。
+- [Search Adgap Intent Lineage](/wiki/search/pipelines/search-adgap-intent-lineage.md)：说明 source intent -> dim -> dwa -> dataset 的主干路径，以及草稿 / 已发布的断点位置。
 
 ## 当前最短开发路径
 
@@ -64,9 +64,9 @@ tags:
 
 ## Evidence
 
-- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/Users/bytedance/Desktop/data-llm-wiki/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
-- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
-- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
+- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)
+- [adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md](/raw/references/adgap-pv-mingap-intent-filters-tech-design-draft-SV8Hd8hPWokjwlxgKUrld1dOgeE.md)
+- [adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md](/raw/references/adgap-pv-mingap-intent-filters-platform-check-2026-07-14.md)
 
 ## 使用边界 / 下一跳
 

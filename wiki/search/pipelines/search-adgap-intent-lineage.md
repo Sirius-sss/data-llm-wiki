@@ -58,19 +58,19 @@ flowchart LR
 ## 当前使用结论
 
 - 如果目标是解释“这张 DWA 表当前怎么被生产、怎么被消费”：这页已经足够。
-- 如果目标是解释 raw 字段语义（例如 `roi2_ad_type`、`is_soft_ad`）：需要回到 [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
-- 如果目标是解释 intent 真值来源：需要回到 [ad_dim.dim_search_session_info_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dim-search-session-info-di-utc0.md) 以及其 transitive source [dw_ies_search.dwm_log_cons_query_intents_di](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwm-log-cons-query-intents-di.md)。
+- 如果目标是解释 raw 字段语义（例如 `roi2_ad_type`、`is_soft_ad`）：需要回到 [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
+- 如果目标是解释 intent 真值来源：需要回到 [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md) 以及其 transitive source [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)。
 - 当前最安全的结论：`ad_dwa.dwa_search_traffic_adgap_di_utc0` 现在处在“hourly raw stats + session dim + ad dim”与“consumer task + replica sync”之间；读血缘时必须把 SQL 直读层和调度依赖层拆开看。
 
 ## 相关页面
 
-- [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
-- [ad_dim.dim_search_session_info_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dim-search-session-info-di-utc0.md)
-- [dw_ies_search.dwm_log_cons_query_intents_di](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwm-log-cons-query-intents-di.md)
-- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- [TTSA Adgap&Start Position](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)
+- [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
+- [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)
+- [dw_ies_search.dwm_log_cons_query_intents_di](/wiki/search/tables/dwm-log-cons-query-intents-di.md)
+- [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position-1292403.md)
 
 ## Evidence
 
-- [dwa-search-traffic-adgap-di-utc0-oceanus-upstream-excerpt-zkWTwT3r-sg-2026-07-15.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/dwa-search-traffic-adgap-di-utc0-oceanus-upstream-excerpt-zkWTwT3r-sg-2026-07-15.sql)
-- [dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md)
+- [dwa-search-traffic-adgap-di-utc0-oceanus-upstream-excerpt-zkWTwT3r-sg-2026-07-15.sql](/raw/code/dwa-search-traffic-adgap-di-utc0-oceanus-upstream-excerpt-zkWTwT3r-sg-2026-07-15.sql)
+- [dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md](/raw/references/dwa-search-traffic-adgap-di-utc0-lineage-platform-check-2026-07-15.md)

@@ -32,7 +32,7 @@ tags:
 
 ## Backing Table / Dataset
 
-- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：主 traffic 指标节点；`Inner Top4 Adload(User side)` 与 `Inner 4+ Adload(User side)` 都来自这张表。
+- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：主 traffic 指标节点；`Inner Top4 Adload(User side)` 与 `Inner 4+ Adload(User side)` 都来自这张表。
 - `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0`：hybrid model 的第二个 backing node，主要承接电商内容展示 / GMV / order 指标；这次问题不依赖它的字段重算，因此暂不单独编译 table 页。
 
 Join keys（dataset model info 直接给出）：
@@ -71,27 +71,27 @@ Join keys（dataset model info 直接给出）：
 - Required row filter：两个 backing node 都要求 `p_date = ${date}`。
 - `Inner Top4 Adload(User side)` 的分子分母字段只出现在 `dwa_search_traffic_metrics_di_utc0`，不在 ecom node。
 - `Region`、`Country Region`、`operation_region` 都是 dataset 派生分组，不是底表原始分区字段。
-- 这个 dataset 适合消费层 KPI 对比，不适合反查 `roi2_ad_type` / `is_soft_ad` 这类原子字段定义；这类问题要回退到 [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
+- 这个 dataset 适合消费层 KPI 对比，不适合反查 `roi2_ad_type` / `is_soft_ad` 这类原子字段定义；这类问题要回退到 [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
 - 本次调查里 `sg` Hive catalog 对部分 backing table 返回 `404`，所以 table schema 证据使用了 `va` catalog mirror；dataset 元数据和 producer SQL 仍来自 `sg`。
 
 ## 使用边界
 
 - 适合回答：search traffic 消费层 KPI、`Inner Top4 Adload(User side)` 的公式和归属、dataset 级维度 / 指标是否已暴露。
 - 不适合回答：`roi2_ad_type`、`is_soft_ad` 的原子字段定义，以及 pseudo vs soft 的底层枚举口径。
-- 需要回退时：先回 [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)，再回 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md) 和 [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
+- 需要回退时：先回 [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)，再回 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md) 和 [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)。
 
 ## 相关页面
 
-- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
-- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
-- [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
-- [Inner Top4 Adload(User side)](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/metrics/inner-top4-adload-user-side.md)
+- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
+- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
+- [Inner Top4 Adload(User side)](/wiki/search/metrics/inner-top4-adload-user-side.md)
 
 ## Evidence
 
-- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
-- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
-- [pseudo-soft-overlap-check-2026-07-15.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/pseudo-soft-overlap-check-2026-07-15.sql)
+- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
+- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
+- [pseudo-soft-overlap-check-2026-07-15.sql](/raw/code/pseudo-soft-overlap-check-2026-07-15.sql)
 
 ## 取证命令记录
 

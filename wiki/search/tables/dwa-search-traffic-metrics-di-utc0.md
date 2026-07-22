@@ -62,7 +62,7 @@ BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --glo
 ## Entry Condition
 
 - 至少带：`p_date = '${date}'` 与 `zone`
-- 不要忽略：如果你是从 [Search Ads Traffic Metrics](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/search-ads-traffic-metrics-1276137.md) 回溯下来，还要对齐 `app_id` 和 `is_standalone_toko` 这组 hybrid join keys。
+- 不要忽略：如果你是从 [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics-1276137.md) 回溯下来，还要对齐 `app_id` 和 `is_standalone_toko` 这组 hybrid join keys。
 - 使用前先确认：你要解释的是 `Inner Top4 Adload(User side)`，还是 overall inner adload。前者只看 user-side `0-3` 位置的 ads show / result show；整体内流 adload 更高，并不要求这个 top4 user-side 比例同步放大。
 
 ## 开发入口
@@ -77,15 +77,15 @@ BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --glo
 
 ## 上下游 Lineage
 
-- 直接上游：[ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- 直接上游：[ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
 - 旁路输入：`ad_dwi.dwi_overseas_search_adengine_request_log_hourly`, `ad_dwa.dwa_search_session_ad_profile_di_utc0`, `ad_dim.dim_search_session_info_di_utc0`
-- 直接下游：[Search Ads Traffic Metrics](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
+- 直接下游：[Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
 - 当前角色：search traffic KPI 的主 aggregate node；user-side Top4/4+ adload、pseudo / soft / roi2 指标都在这里对外消费。
 
 证据：
 
-- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
-- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
+- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
+- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
 
 ## 最容易 silent wrong 的地方
 
@@ -95,12 +95,12 @@ BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --glo
 
 ## 和相近表的区别
 
-- 相比 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：这张表已经是最终 KPI 聚合层，更适合消费指标，不适合做 pseudo / soft overlap 排查。
-- 相比 [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)：这张表不再暴露 raw field `roi2_ad_type` / `is_soft_ad`，只保留它们聚合后的消费字段。
+- 相比 [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：这张表已经是最终 KPI 聚合层，更适合消费指标，不适合做 pseudo / soft overlap 排查。
+- 相比 [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)：这张表不再暴露 raw field `roi2_ad_type` / `is_soft_ad`，只保留它们聚合后的消费字段。
 
 ## 相关页面
 
-- [Search Ads Traffic Metrics](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
-- [Inner Top4 Adload(User side)](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/metrics/inner-top4-adload-user-side.md)
-- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
-- [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
+- [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
+- [Inner Top4 Adload(User side)](/wiki/search/metrics/inner-top4-adload-user-side.md)
+- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)

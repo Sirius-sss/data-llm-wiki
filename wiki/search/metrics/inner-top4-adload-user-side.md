@@ -29,8 +29,8 @@ tags:
 
 ## Canonical Source Tables
 
-- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：最终消费层 source，直接存放分子 / 分母字段。
-- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：上游 detail / intermediate 层，user-side Top4 字段已经在这里存在。
+- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)：最终消费层 source，直接存放分子 / 分母字段。
+- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)：上游 detail / intermediate 层，user-side Top4 字段已经在这里存在。
 
 ## Producing Task / SQL 证据
 
@@ -42,8 +42,8 @@ tags:
 
 Evidence:
 
-- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/Users/bytedance/Desktop/data-llm-wiki/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
-- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/Users/bytedance/Desktop/data-llm-wiki/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
+- [search-ads-traffic-metrics-platform-check-2026-07-15.md](/raw/references/search-ads-traffic-metrics-platform-check-2026-07-15.md)
+- [search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql](/raw/code/search-ads-traffic-metrics-producer-304620016-excerpt-2026-07-15.sql)
 
 ## 精确过滤条件 / 边界
 
@@ -75,7 +75,7 @@ GROUP BY search_tab;
 
 ## 相关页面
 
-- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
-- [Search Ads Traffic Metrics](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
-- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
-- [ad_dwd.dwd_overseas_search_stats_hourly](/Users/bytedance/Desktop/data-llm-wiki/wiki/search/tables/dwd-overseas-search-stats-hourly.md)
+- [ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)
+- [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics-1276137.md)
+- [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md)
+- [ad_dwd.dwd_overseas_search_stats_hourly](/wiki/search/tables/dwd-overseas-search-stats-hourly.md)

@@ -1,78 +1,95 @@
+# Metric Template 使用规则（AGENT-ONLY，不写入 wiki page）
+
+本文件分两部分：
+
+- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/metrics/*.md`。
+- 下方 `PAGE TEMPLATE` 才是最终 metric wiki page 的结构。最终页面只保留原子指标、业务定义、口径、SQL 证据片段、边界说明，不写取证命令、编译前检查、置信度表或过程说明。
+
+## 页面成品边界
+
+最终 metric page 只保留这些正文栏目：
+
+1. `原子指标`
+2. `业务定义`
+3. `口径`
+4. `SQL 证据片段`
+5. `边界说明`
+
+Metric page 沉淀核心指标和其他指标的复用口径。若只有 PRD、没有生产 SQL / DataPi / Coral / Dorado / dataset 证据，必须明确写成 PRD 口径，不要写成已上线事实。
+
+## Frontmatter 规则
+
+- `business` 必须和路径 `wiki/<business>/metrics/...` 一致。
+- `type` 固定为 `metric`。
+- `description` 用中文一句话说明指标回答什么业务问题、适用什么口径。
+- `metric_level` 可写 `core / normal / derived / experimental`。
+- `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+
+## 取证顺序
+
+1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
+2. 优先查已有 `wiki/<business>/metrics/`，确认是否已有同口径指标页。
+3. 用 DataPi 查官方指标定义、owner、适用维度和口径。
+4. 用 Coral / Hive 查来源表、字段、DDL、分区、producer task 和 lineage。
+5. 用 Dorado / Oceanus 查生产任务、草稿 SQL、上线版本、diff 和调度依赖。
+6. 用 Aeolus / DataHub 只验证消费层是否已暴露指标、默认过滤和看板使用方式；不能替代表/任务层 SQL 口径。
+7. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+
+## 编译知识补充工具
+
+- DataPi：指标定义、口径、owner、适用维度。
+- Coral / Hive：来源表、字段、DDL、分区、producer task、lineage。
+- Dorado / Oceanus：生产 SQL、草稿 SQL、上线版本、依赖。
+- Aeolus / DataHub：消费层暴露、看板过滤、dataset 字段名。
+
+## PAGE TEMPLATE（只复制本段到 wiki page）
+
 ---
 business: "{{business}}"
 type: metric
 title: "{{metric_title}}"
 created: "YYYY-MM-DD"
-description: "{{一句话说明这个指标回答什么业务问题}}"
+updated: "YYYY-MM-DD"
+metric_level: "{{core / normal / derived / experimental}}"
+description: "{{中文一句话说明这个指标回答什么业务问题、适用什么口径}}"
+owner: "{{owner_or_delete}}"
+status: "{{verified / partial / prd-only / deprecated}}"
 tags:
   - metric
 ---
 
-> 使用说明：复制到 `wiki/{{business}}/metrics/` 后，替换所有 `{{...}}` 占位符。若当前只有 PRD、没有生产证据，必须明确写成“仅来自 PRD”，不要伪装成已落地事实。额外 tags 请在复制后手工追加合法值，不要把 `{{...}}` 形式占位符留在 `tags` 里。
-
 # Metric: `{{metric_title}}`
 
-## 这页回答什么问题
+## 原子指标
 
-当你问“{{这个指标到底怎么算 / 适合在哪用 / 和相近指标差在哪}}”时，先看这页。
-
-## 当前落地状态
-
-- 状态：`{{已验证落地 / 部分验证 / 仅来自 PRD}}`
-- 说明：{{为什么现在只能给到这个结论}}
+- 原子指标：{{最底层可复用度量，如 pv、uv、show_count、cost}}
+- 来源表 / 字段：{{source table / field links}}
+- 聚合方式：{{sum / count distinct / avg / ratio / percentile / bucket distribution}}
 
 ## 业务定义
 
-- 定义：{{这个指标统计的对象、动作、聚合方式}}
+- 定义：{{这个指标统计的对象、动作、聚合方式和业务目标}}
+- 指标类型：{{core / normal / derived / experimental}}
 - 统计粒度：{{PV / UV / request / query / session / day / hour / bucket}}
-- 业务目标：{{这个指标被拿来判断什么}}
 
-## Canonical Source Tables
+## 口径
 
-- [{{source_table_1}}](/absolute/path/to/wiki/{{business}}/tables/{{source_table_1_file}}.md)：{{角色说明}}
-- [{{source_table_2}}](/absolute/path/to/wiki/{{business}}/tables/{{source_table_2_file}}.md)：{{角色说明}}
+- 分子：{{如适用，写清字段 / 表达式 / 过滤}}
+- 分母：{{如适用，写清字段 / 表达式 / 过滤}}
+- 时间 / 分区：{{p_date / hour / zone / timezone}}
+- 过滤条件：{{默认过滤、必须排除、去重方式}}
+- 消费层默认口径：{{DataPi / Aeolus / 看板是否有默认 filter}}
 
-## Producing Task / SQL 证据
-
-- 生产任务：{{task_name_or_id}}
-- 证据结论：{{哪些结论是被 SQL / task / dataset / PRD 直接证明的}}
-
-Evidence:
-
-- [{{evidence_1}}](/absolute/path/to/raw/{{raw_category_1}}/{{evidence_1_file}}.md)
-- [{{evidence_2}}](/absolute/path/to/raw/{{raw_category_2}}/{{evidence_2_file}}.md)
-
-## 精确过滤条件 / 边界
-
-- 时间 / 分区：{{例如 p_date、hour、zone}}
-- 对象过滤：{{例如 tag、country、placement、intent、experiment 等}}
-- 必须排除：{{哪些记录必须排除}}
-- 不能越界解释成：{{最常见的误读}}
-
-## 可运行 SQL 示例
-
-如果当前没有生产 SQL，明确标注原因；不要用猜出来的 SQL 伪装成现网 SQL。
+## SQL 证据片段
 
 ```sql
--- {{说明：这是生产 SQL / 重算骨架 / PRD 对应的示意 SQL}}
-SELECT
-    {{dimension_or_bucket}},
-    {{metric_expression}} AS {{metric_alias}}
-FROM {{source_table}}
-WHERE p_date = '${date}'
-GROUP BY {{dimension_or_bucket}};
+-- {{说明：生产 SQL 片段 / 草稿 SQL / PRD 示意 SQL；必须标明证据类型}}
+{{sql_evidence_snippet}}
 ```
 
-## Confidence
+## 边界说明
 
-- 业务定义：`{{High / Medium / Low}}`
-- 来源表判断：`{{High / Medium / Low}}`
-- 过滤条件：`{{High / Medium / Low}}`
-- SQL 落地状态：`{{High / Medium / Low}}`
-
-## 相关页面
-
-- [{{table_1}}](/absolute/path/to/wiki/{{business}}/tables/{{table_1_file}}.md)
-- [{{dataset_1}}](/absolute/path/to/wiki/{{business}}/datasets/{{dataset_1_file}}.md)
-- [{{dashboard_1}}](/absolute/path/to/wiki/{{business}}/dashboards/{{dashboard_1_file}}.md)
-- [{{pipeline_1}}](/absolute/path/to/wiki/{{business}}/pipelines/{{pipeline_1_file}}.md)
+- 适用范围：{{哪些场景、dataset、表或看板可以复用}}
+- 不适用范围：{{哪些问题不能用这个指标回答}}
+- 相近指标差异：{{和容易混淆的指标有什么不同}}
+- 证据状态：{{verified / partial / prd-only；缺哪些证据}}

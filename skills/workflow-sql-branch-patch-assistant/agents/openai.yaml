@@ -1,0 +1,4 @@
+interface:
+  display_name: "workflow-sql-branch-patch-assistant"
+  short_description: "Turn reviewed data specs into SQL Patch Plans."
+  default_prompt: "Use workflow-sql-branch-patch-assistant to map this reviewed tech design or requirement into an implementation-ready SQL Patch Plan. Use grilling for blockers and diff-show for original/proposed SQL review. Do not save drafts or modify wiki."

@@ -411,7 +411,6 @@ SELECT
   ,first_vta_convert_count AS first_vta_convert_count
   ,CAST(dimension_data['user_side_g_pos'] AS BIGINT) AS user_side_g_pos
   ,show_sorted_ecpm AS show_sorted_ecpm
-  ,predict_text_relevances_0_send AS predict_text_relevances_0_send
   ,predict_text_relevances_1_send AS predict_text_relevances_1_send
   ,predict_text_relevances_2_send AS predict_text_relevances_2_send
   ,predict_text_relevances_3_send AS predict_text_relevances_3_send
