@@ -1,6 +1,7 @@
 .DS_Store
 .codex/
 .data-adk/
+.ingest-versions/
 .obsidian/
 Users/
 research_table_v2.xml

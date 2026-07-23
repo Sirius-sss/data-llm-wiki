@@ -3,13 +3,13 @@ business: search
 type: dataset
 title: "TTSA Adgap&Start Position"
 created: "2026-07-22"
-updated: "2026-07-22"
-description: "Aeolus dataset 1292403，用于消费 search adgap 和 start position DWA 表，默认按 p_date 过滤并暴露 adgap、意图维度、search_pv 等看板字段。"
+updated: "2026-07-23"
+description: "Aeolus dataset 1292403，用于消费 search adgap 和 start position DWA 日粒度汇总表，默认按 p_date 过滤并暴露 adgap、意图维度、search_pv 等消费层字段。"
 owner: "liuhaotian.leeyx"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1292403"
-aeolus_report_url: "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2419"
+aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1"
 status: "verified"
 tags:
   - dataset
@@ -19,44 +19,58 @@ tags:
 
 # Dataset: `TTSA Adgap&Start Position`
 
-## 数据集 ID
+## 数据集信息
 
 - Dataset ID：`1292403`
 - App ID：`801258`
 - Region：`sg`
 - Owner：`liuhaotian.leeyx`
+- 风神数据集链接：[TTSA Adgap&Start Position](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1)
+- 数据集状态 / 权限：当前只读核验中 `list-authorized` 返回 `view_only_role`、`write_role`、`read_role`；本页只记录读取到的消费层元数据，不代表授权执行写入。
 
 ## 模型关系
 
 - 模型类型：single table / Aeolus table node。
 - Source nodes：`maliva//ad_dwa//dwa_search_traffic_adgap_di_utc0`。
 - Join keys：未使用 join；model info 中 `joinType=0`，`linkConf=[]`。
-- Computed fields：`Region = if(country_code = 'US', 'US', 'ROW')`、`Search Tab = if([If Monetize] = 1, [search_tab], 'Other')`、`adgap = coalesce(adgap-1 , -2)`、`avgstartpos = sum((1+[start_position])*[search_pv])/sum([search_pv])`。
+- Computed fields：`Region = if(country_code = 'US', 'US', 'ROW')`、`Search Tab = if([If Monetize] = 1, [search_tab], 'Other')`、`adgap = coalesce(adgap-1 , -2)`、`Adgap Or Start Position(必选)` 根据 `g_pos` 是否为空区分 `Adgap` / `Start Position`、`avgstartpos = sum((1+[start_position])*[search_pv])/sum([search_pv])`。
 
-## 默认过滤
-
-- Required row filters：`p_date = ${date}`。
-- Report filters：PRD 只给出 DataHub portal URL，本次未解析出具体 saved report filter。
-- Dashboard filters：未核到；需在后续真实看板排查中补充。
-- 分区 / region / zone：dataset model 以 `p_date` 作为 required filter，字段中暴露 `zone` 和派生 `Region`。
-
-## 底表
+## 底表以及相关依赖项
 
 - Backing tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)。
-- Backing datasets：未使用。
+- Backing datasets：未使用；`usedPublicTableDataSetInfoList=[]`。
 - Physical table fallback：`maliva//ad_dwa//dwa_search_traffic_adgap_di_utc0`。
-- Caveat：PRD 中的 URL 是 DataHub portal host，`aeolus resolve-report --url` 无法直接解析；本次通过 `aeolus list-authorized --keyword gap` 找到 dataset，再用 dataset fields / model info 核字段和 backing table。
+- Required row filters：`p_date = ${date}`。
+- 分区 / region / zone：底表分区为 `p_date`、`zone`；dataset 暴露 `zone`，并派生 `Region = if(country_code = 'US', 'US', 'ROW')`。
+- Sync / refresh dependency：dataset sync frequency 为 `daily`，schedule time `00:00`，upstream partition pattern 为 `p_date=${date}`；底表刷新和跨区同步细节见 pipeline 页。
+- Caveat：`dataset-fields` 暴露的是消费层字段和表达式，例如 `adgap = coalesce(adgap-1 , -2)`；底表字段和生产 SQL 口径以 table / pipeline 页面为准。
 
-## 业务场景
+## 业务场景以及举例
 
 - 适合回答：adgap / start position 看板消费问题，例如按搜索入口、国家、`adgap`、`tag`、电商意图、生服意图拆分 `search_pv`、`show_count`、`detection_uv`。
 - 不适合回答：底层 show 事件过滤、pseudo / soft 排除逻辑重算、Dorado producer SQL 改造和跨区同步排障。
 - 典型用户：PM / DS / DE / dashboard consumer。
-- 需要回退时：指标口径回到 [search_pv](/wiki/search/metrics/search-pv.md)，底表和字段回到 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)，链路回到 [search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)。
+- 查询 / 看板举例：adgap 离线看板按 PV 粒度观察 mingap 分布；按 `is_ecom_intent` 和 `is_local_service_poi_strong_intent` 过滤不同意图下的 gap 分布差异；按 `Adgap Or Start Position(必选)` 区分 adgap 与首广告位置分析。
 
-## 链接
+## 白皮书
 
-- Dataset URL：未核到直接 URL。
-- Report / dataQuery URL：`https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2419`
-- Dashboard URL：`https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2419`
-- DataHub / 白皮书 URL：PRD 中同上；dataset model demo URL 为 Lark wiki `CvBvwEdxgiLsjKkmxilcAbrznKh`。
+- 白皮书 / 飞书文档：[TTSA Adgap&Start Position demo 入口](https://bytedance.larkoffice.com/wiki/CvBvwEdxgiLsjKkmxilcAbrznKh)。
+- 白皮书说明：该链接来自 Aeolus dataset model info 的 `baseConf.demoUrl`，可作为数据集说明 / demo 入口；具体字段口径仍需结合 dataset fields、底表页面和 pipeline 页面核对。
+
+## 相关看板链接
+
+- [adgap 离线看板](https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2419)：DataHub portal URL，来自 PRD `看板链接`。
+
+## 相关页面
+
+- Tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- Metrics：[search_pv](/wiki/search/metrics/search-pv.md)
+- Dimensions：[is_ecom_intent](/wiki/search/dimensions/is-ecom-intent.md)
+- Pipelines：[search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)
+
+## 证据
+
+- [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑 dataset id、app id、owner、fields、model info、backing table、required filter、sync 配置和白皮书 demo URL。
+- [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑业务场景、目标看板、PV 粒度 mingap 分析、是否电商意图和是否生服意图筛选诉求。
+- [pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql)：支撑 intent join、adgap 聚合和意图字段来源。
+- [pasted_file2_search_gap.sql](/raw/code/pasted_file2_search_gap.sql)：支撑 PV min gap 展示型查询和 `search_pv` / `detection_uv` 聚合使用方式。

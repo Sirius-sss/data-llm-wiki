@@ -102,7 +102,8 @@ data-llm-wiki/
 │   ├── table-template.md
 │   └── topic-template.md
 ├── scripts/
-│   └── ingest_check.py
+│   ├── ingest_check.py
+│   └── inite_business.py
 ├── raw/
 │   ├── onepagers/
 │   ├── prds/
@@ -170,6 +171,16 @@ bytedcli：
 
 ## 请用命令和 Agent 对话
 
+### `inite`
+
+`inite` 用来初始化新的 `wiki/<business>/` 子 wiki，例如后续新增 `app` 方向时，由 Agent 运行：
+
+```bash
+python3 scripts/inite_business.py app
+```
+
+脚本会创建固定的 `topics / tables / metrics / dimensions / datasets / pipelines / playbooks` 子目录，并执行 `git add wiki/<business>`。如果业务目录已存在，默认失败；确认只是补齐缺失目录时才使用 `--allow-existing`。
+
 ### `import`
 
 `import` 的作用是把新信息先放进 `raw/`，而不是直接改 `wiki/`。
@@ -193,10 +204,11 @@ bytedcli：
 - 执行前必澄清业务方向 `<business>`
 - 一次 `ingest` 只允许动一个业务方向
 - `ingest` 过程会触发 `WIKI-LOG.md` 追加
-- `ingest` 过程会触发 `scripts/ingest_check.py` 的硬规则检查
+- `ingest` 过程会触发 `scripts/ingest_check.py` 的硬规则检查；该检查只要求用于 ingest，普通查询、import 或模板 / 脚本 / 文档维护不需要跑
+- `scripts/ingest_check.py` 检查通过后会在项目内保存本次 ingest 的可回滚版本；如果审查后需要完整回退，可对 Agent 发出 `ingest roll back`，其他情况下不要随意回滚，避免覆盖后续人工微调
 
 
-只有本次确实修改了 `wiki/` 且硬规则检查通过，才允许追加 `WIKI-LOG.md` 并真实写入 `wiki/`。如果本次没有改 `wiki/`，就不要写 log；如果检查不通过，本次 `ingest` 直接视为失败，不追加 log，也不落盘真实 `wiki/` 修改。
+只有本次确实修改了 `wiki/` 且硬规则检查通过，才允许追加 `WIKI-LOG.md` 并真实写入 `wiki/`。如果本次没有改 `wiki/`，就不要写 log；如果检查不通过，本次 `ingest` 直接视为失败，不追加 log，也不落盘真实 `wiki/` 修改。检查通过后需要告知用户已保存可回滚版本；如果用户明确要求 `ingest roll back`，Agent 才能调用最近一次保存版本做完整回退。
 
 ### `lint`（TBD）
 

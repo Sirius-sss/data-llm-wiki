@@ -135,6 +135,8 @@ data-llm-wiki/
 - `ingest` 只允许从 `raw/` 走到一个明确的业务方向： `wiki/<active_business>/...`。
 - `ingest` 前必须回答两个问题：为什么写这页；为什么落在这个业务和这个分类；ingest后需要一并写入 `WIKI-LOG.md`
 - `WIKI-LOG.md` 只能在同一次变更同时触达 `wiki/` 时更新；只改 `raw/`、`scripts/`、`template/`、`README.md`、`AGENTS.md` 时禁止写日志
+- `scripts/ingest_check.py` 只在执行 `ingest` 规则时是必跑检查；非 `ingest` 的普通查询、import、脚本/模板/README/AGENTS 维护不要求运行该检查，除非用户明确要求。
+- `ingest_check.py` 检查通过后会保存本次 ingest 的可回滚版本；如果用户明确发出 `ingest roll back`，才允许按最近一次保存版本完整回滚本次 ingest，其他时候不要主动回滚，避免覆盖用户后续微调。
 
 ### 指令流程
 
@@ -143,14 +145,16 @@ data-llm-wiki/
 3. 根据本文档中`raw/` 各子目录的 ingest 规则选出最小必要 `wiki` 页面集。
 4. 根据具体的template/下页面模板写入 `wiki/<active_business>/...`。
 5. 同步更新根目录的日志文件 `WIKI-LOG.md`。
-6. 运行`scripts/ingest_check.py`强规则检查脚本
-7. 通过后，才算本次 `ingest` 完成。
+6. 运行`scripts/ingest_check.py`强规则检查脚本；检查通过后脚本会在项目内保存本次 ingest 的回滚版本。
+7. 通过后，向用户说明已保存版本；如果审查不满意且需要完整回退，可使用 `ingest roll back` 命令触发版本回退。
+8. 通过后，才算本次 `ingest` 完成。
 
 ### ingest 阶段禁止事项
 
 - 不要在同一次 `ingest` 里同时改两个业务目录。
 - 不要在没有 `active_business` 的情况下写 `wiki/`。
 - 不要跳过脚本scripts/ingest_check.py。
+- 不要在用户未明确发出 `ingest roll back` 时主动回滚；用户可能会在 ingest 后手工微调页面。
 
 ## lint 规则（待完善）
 

@@ -17,10 +17,13 @@ arguments.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
@@ -50,6 +53,7 @@ CATEGORY_TYPES = {
     "playbooks": "playbook",
 }
 LOG_FILE = Path("WIKI-LOG.md")
+INGEST_VERSION_DIR = Path(".ingest-versions")
 LOG_LEGACY_REQUIRED_KEYS = {
     "scope",
     "summary",
@@ -85,6 +89,17 @@ def git_run(args: list[str], check: bool = True) -> subprocess.CompletedProcess[
         check=check,
         capture_output=True,
         text=True,
+    )
+
+
+def git_run_bytes(args: list[str], check: bool = True, input_bytes: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
+    """Run a git command from the repository root and capture bytes output."""
+    return subprocess.run(
+        ["git", *args],
+        cwd=ROOT,
+        check=check,
+        input=input_bytes,
+        capture_output=True,
     )
 
 
@@ -138,13 +153,24 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Validate ingest hard rules for the current change set. "
-            "Optionally roll back only the wiki paths from this ingest or stage only the passing wiki set."
+            "On a passing wiki ingest, save a rollback version under .ingest-versions/. "
+            "Use --rollback-version latest to undo the last saved ingest when the user asks for ingest roll back."
         )
     )
     parser.add_argument(
         "paths",
-        nargs="+",
+        nargs="*",
         help="Repository-relative or absolute paths changed by this ingest. Pass WIKI-LOG.md when wiki/ changes.",
+    )
+    parser.add_argument(
+        "--rollback-version",
+        metavar="VERSION_ID_OR_LATEST",
+        help="Roll back a saved ingest version. Use 'latest' for the newest non-rolled-back version.",
+    )
+    parser.add_argument(
+        "--no-save-version",
+        action="store_true",
+        help="Do not save a rollback version after a passing wiki ingest check.",
     )
     parser.add_argument(
         "--rollback-wiki-on-fail",
@@ -246,6 +272,190 @@ def path_is_tracked(path: Path) -> bool:
     rel_path = repo_relative(path)
     result = git_run(["ls-files", "--error-unmatch", "--", str(rel_path)], check=False)
     return result.returncode == 0
+
+
+def sha256_file(path: Path) -> str:
+    """Return a stable sha256 digest for a file."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def version_safe_name(raw: str) -> str:
+    """Convert a business/check summary into a filesystem-safe suffix."""
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "-", raw.strip()).strip("-._")
+    return cleaned or "ingest"
+
+
+def rel_paths_for_version(paths: list[Path]) -> list[Path]:
+    """Normalize and de-duplicate paths for version save / rollback."""
+    seen: set[Path] = set()
+    result: list[Path] = []
+    for path in paths:
+        rel_path = repo_relative(path)
+        if rel_path in seen:
+            continue
+        seen.add(rel_path)
+        result.append(rel_path)
+    return result
+
+
+def ingest_version_dirs() -> list[Path]:
+    """Return saved ingest version directories, newest first."""
+    root = ROOT / INGEST_VERSION_DIR
+    if not root.is_dir():
+        return []
+    candidates = [path for path in root.iterdir() if path.is_dir() and (path / "manifest.json").exists()]
+    return sorted(candidates, key=lambda path: path.name, reverse=True)
+
+
+def read_manifest(version_dir: Path) -> dict:
+    """Read a saved ingest version manifest."""
+    return json.loads((version_dir / "manifest.json").read_text(encoding="utf-8"))
+
+
+def latest_ingest_version_dir() -> Path | None:
+    """Return the newest saved ingest version that has not been rolled back."""
+    for version_dir in ingest_version_dirs():
+        manifest = read_manifest(version_dir)
+        if not manifest.get("rolled_back_at"):
+            return version_dir
+    return None
+
+
+def save_ingest_version(paths: list[Path], businesses_touched: set[str]) -> tuple[str | None, bool]:
+    """Save the current checked ingest diff so it can be rolled back later.
+
+    The saved version is intentionally path-scoped to the declared ingest set.
+    Rollback refuses to run if those paths no longer match the saved state,
+    which keeps later manual edits from being silently discarded.
+    """
+    rel_paths = rel_paths_for_version(paths)
+    if not rel_paths:
+        return (None, False)
+
+    patch_bytes = git_run_bytes(["diff", "--binary", "HEAD", "--", *[str(path) for path in rel_paths]]).stdout
+    untracked_paths = [path for path in rel_paths if (ROOT / path).is_file() and not path_is_tracked(path)]
+    if not patch_bytes and not untracked_paths:
+        return (None, False)
+
+    digest = hashlib.sha256()
+    digest.update(patch_bytes)
+    for rel_path in sorted(untracked_paths):
+        file_bytes = (ROOT / rel_path).read_bytes()
+        digest.update(str(rel_path).encode("utf-8"))
+        digest.update(file_bytes)
+    checksum = digest.hexdigest()
+
+    latest_dir = latest_ingest_version_dir()
+    if latest_dir:
+        latest_manifest = read_manifest(latest_dir)
+        if latest_manifest.get("checksum") == checksum and latest_manifest.get("paths") == [str(path) for path in rel_paths]:
+            return (latest_manifest.get("version_id"), False)
+
+    created_at = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    version_id = f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{version_safe_name(','.join(sorted(businesses_touched)) or 'raw-infra')}"
+    version_dir = ROOT / INGEST_VERSION_DIR / version_id
+    version_dir.mkdir(parents=True, exist_ok=False)
+
+    (version_dir / "after.patch").write_bytes(patch_bytes)
+    untracked_manifest = []
+    for rel_path in untracked_paths:
+        source = ROOT / rel_path
+        target = version_dir / "untracked" / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        untracked_manifest.append(
+            {
+                "path": str(rel_path),
+                "sha256": sha256_file(source),
+            }
+        )
+
+    head = git_run(["rev-parse", "HEAD"], check=False).stdout.strip() or "unknown"
+    manifest = {
+        "version_id": version_id,
+        "created_at": created_at,
+        "base_head": head,
+        "businesses": sorted(businesses_touched),
+        "paths": [str(path) for path in rel_paths],
+        "patch_file": "after.patch",
+        "untracked": untracked_manifest,
+        "checksum": checksum,
+        "rollback_command": "python3 scripts/ingest_check.py --rollback-version latest",
+    }
+    (version_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return (version_id, True)
+
+
+def resolve_version_dir(version: str) -> Path | None:
+    """Resolve a version id or the 'latest' alias to a version directory."""
+    if version == "latest":
+        return latest_ingest_version_dir()
+    candidate = ROOT / INGEST_VERSION_DIR / version
+    if candidate.is_dir() and (candidate / "manifest.json").exists():
+        return candidate
+    return None
+
+
+def remove_empty_parents(path: Path) -> None:
+    """Remove empty directories below the repository root after deleting an untracked file."""
+    parent = path.parent
+    while parent != ROOT and parent.exists():
+        try:
+            parent.rmdir()
+        except OSError:
+            break
+        parent = parent.parent
+
+
+def rollback_ingest_version(version: str) -> int:
+    """Roll back a saved ingest version if the current paths still match it exactly."""
+    version_dir = resolve_version_dir(version)
+    if version_dir is None:
+        print(f"ingest rollback: no saved version found for '{version}'.", file=sys.stderr)
+        return 1
+
+    manifest = read_manifest(version_dir)
+    rel_paths = [Path(path) for path in manifest.get("paths", [])]
+    patch_bytes = (version_dir / manifest.get("patch_file", "after.patch")).read_bytes()
+    current_patch = git_run_bytes(["diff", "--binary", "HEAD", "--", *[str(path) for path in rel_paths]]).stdout
+    if current_patch != patch_bytes:
+        print(
+            "ingest rollback: refused because current changes no longer match the saved ingest version.",
+            file=sys.stderr,
+        )
+        print("This protects later manual edits. Review manually or save a new version first.", file=sys.stderr)
+        return 1
+
+    for item in manifest.get("untracked", []):
+        rel_path = Path(item["path"])
+        abs_path = ROOT / rel_path
+        if not abs_path.is_file() or sha256_file(abs_path) != item.get("sha256"):
+            print(
+                f"ingest rollback: refused because untracked path changed after save: {rel_path}",
+                file=sys.stderr,
+            )
+            return 1
+
+    tracked_paths = [path for path in rel_paths if path_is_tracked(path)]
+    if tracked_paths:
+        git_run(["restore", "--staged", "--", *[str(path) for path in tracked_paths]], check=False)
+    if patch_bytes:
+        git_run_bytes(["apply", "-R", "--binary", "--whitespace=nowarn"], input_bytes=patch_bytes)
+
+    for item in manifest.get("untracked", []):
+        abs_path = ROOT / Path(item["path"])
+        if abs_path.exists():
+            abs_path.unlink()
+            remove_empty_parents(abs_path)
+
+    manifest["rolled_back_at"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    (version_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"ingest rollback: restored version {manifest.get('version_id', version_dir.name)}")
+    return 0
 
 
 def split_log_sections(text: str) -> list[tuple[str, str]]:
@@ -489,6 +699,17 @@ def stage_passing_paths(paths: list[Path], wiki_touched: bool) -> None:
 def main() -> int:
     """Entry point: validate paths, optionally roll back failing wiki changes, or stage passing ones."""
     args = parse_args()
+    if args.rollback_version:
+        if args.paths:
+            print("ingest rollback: do not pass path arguments when rolling back a saved version.", file=sys.stderr)
+            return 1
+        return rollback_ingest_version(args.rollback_version)
+
+    if not args.paths:
+        print("ingest check: FAILED", file=sys.stderr)
+        print("- no paths were provided for validation.", file=sys.stderr)
+        return 1
+
     files = expand_inputs(args.paths)
 
     errors: list[str] = []
@@ -548,8 +769,21 @@ def main() -> int:
     if args.stage_on_pass:
         stage_passing_paths(files, wiki_touched)
 
+    saved_version_id: str | None = None
+    saved_new_version = False
+    if wiki_touched and not args.no_save_version:
+        saved_version_id, saved_new_version = save_ingest_version(files, businesses_touched)
+
     summary = ", ".join(sorted(businesses_touched)) if businesses_touched else "raw/infra only"
     print(f"ingest check: OK ({summary})")
+    if saved_version_id and saved_new_version:
+        print(f"saved ingest version: {saved_version_id}")
+        print("rollback command: python3 scripts/ingest_check.py --rollback-version latest")
+    elif saved_version_id:
+        print(f"saved ingest version: {saved_version_id} (already current)")
+        print("rollback command: python3 scripts/ingest_check.py --rollback-version latest")
+    elif wiki_touched and not args.no_save_version:
+        print("saved ingest version: skipped (no git-visible changes for provided paths)")
     if args.stage_on_pass and wiki_touched:
         print("staged: wiki paths from this ingest plus WIKI-LOG.md")
     return 0
