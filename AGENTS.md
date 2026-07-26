@@ -8,91 +8,19 @@
 - 后续新增业务时，只能新增 `wiki/<business>/...`，不能改 `raw/` 的一级目录集合。
 - 平台线上操作保护规则：默认只允许读取线上版本、线上代码、线上配置和线上元数据用于分析；禁止默认执行、测试运行、回填、重跑、上线、提交审批、发布、commit、online、修改草稿或任何会改变平台状态的操作。只有用户在当前消息中明确授权“写草稿 / 修改草稿 / 提交 / 上线 / 跑测试 / 跑线上任务”等具体动作时，才允许执行对应写操作。读取线上信息用于思考不等于获得写入或运行授权。
 
-# 仓库目录结构
+# 仓库内容
 
-**如果仓库目录结构发生变动，或增加了全局脚本和模板需要提示修改agents.md中的仓库目录结构**
-
-```text
-data-llm-wiki/
-├── README.md
-├── AGENTS.md
-├── WIKI-LOG.md
-├── skills/
-│   ├── INDEX.md
-│   ├── diff-show/
-│   │   ├── SKILL.md
-│   │   ├── agents/
-│   │   ├── memory/
-│   │   └── references/
-│   └── grilling/
-│       ├── SKILL.md
-│       ├── agents/
-│       ├── memory/
-│       └── references/
-├── template/
-│   ├── dataset-template.md
-│   ├── dimension-template.md
-│   ├── log-entry-template.md
-│   ├── metric-template.md
-│   ├── pipeline-template.md
-│   ├── playbook-template.md
-│   ├── table-template.md
-│   └── topic-template.md
-├── scripts/
-│   └── ingest_check.py
-├── raw/
-│   ├── onepagers/
-│   ├── prds/
-│   ├── references/
-│   └── code/
-└── wiki/
-    └── <business>/
-        ├── topics/
-        ├── tables/
-        ├── metrics/
-        ├── dimensions/
-        ├── datasets/
-        ├── pipelines/
-        └── playbooks/
-```
-
-### `raw/` 
-
-- `raw/onepagers/`：背景概览、系统摘要、业务综述。
-- `raw/prds/`：PRD、需求说明、设计意图、计划中的改动。
-- `raw/references/`：流程说明、工具用法、设计分析、外部参考资料、人工调查记录，以及其他原始证据。
-- `raw/code/`：SQL、脚本、代码片段、配置文件，以及可执行实现相关材料。
-
-### `template/`
-
-- `template/topic-template.md`：`topics/` 页面模板。
-- `template/table-template.md`：`tables/` 页面模板。
-- `template/metric-template.md`：`metrics/` 页面模板。
-- `template/dimension-template.md`：`dimensions/` 页面模板。
-- `template/dataset-template.md`：`datasets/` 页面模板。
-- `template/pipeline-template.md`：`pipelines/` 页面模板。
-- `template/playbook-template.md`：`playbooks/` 页面模板。
-- `template/log-entry-template.md`：`WIKI-LOG.md` 的单次追加模板，保留表格格式。
-
-### `skills/`
-
-- `skills/`：保存当前使用者的私人 skills，不属于 `wiki/` 编译知识。
-- `skills/INDEX.md`：索引 `skills/` 下可用的私人 skills。
-- `skills/<skill-name>/SKILL.md`：单个 skill 的入口说明。
-- `skills/<skill-name>/agents/`：该 skill 可调用或参考的 agent 角色说明。
-- `skills/<skill-name>/memory/`：该 skill 沉淀的长期偏好、坑点或上下文。
-- `skills/<skill-name>/references/`：该 skill 的参考材料、流程证据或示例。
-- 只有当用户明确提及要使用某个 skill 时，才可按 `INDEX.md` 路由使用；未提及则不要默认使用。
-
-### `wiki/` 
-- `topics/`：业务主题入口、范围边界、规范资产导航、负责人、核心关联表 / 指标 / 数据集 / 看板链接。编译知识补充优先来自飞书 CLI、DataHub。
-- `tables/`：表描述、表粒度、主键、分区、开发任务链接、表机房信息、一级上下游、相近表差异；如有同步任务或传输表也在这里标明。编译知识补充优先来自 Coral、Dorado、DECC。
-- `metrics/`：核心指标与其他指标的原子指标 / 业务定义、口径、SQL 证据片段、边界说明。编译知识补充优先来自 DataPi、Coral、Dorado。
-- `dimensions/`：维度定义、拆分规则、枚举含义、取值口径、适用范围，并关联到相关 `datasets/` 和 `tables/`。编译知识补充优先来自 DataPi、Coral、Dorado。
-- `datasets/`：数据集 ID、模型关系、默认过滤、底表、业务场景、链接。编译知识补充优先来自 Aeolus、DataHub。
-- `pipelines/`：SQL 血缘、调度依赖、同步链路、刷新链路、回填链路。编译知识补充优先来自 Coral、Dorado。
-- `playbooks/`：排障手册、开发套路、审查清单、常见问题、历史复盘。编译知识补充优先来自飞书 CLI、值班 FAQ。
-
+- `raw/`：全局原始证据目录，不按业务拆分。
+- `wiki/<business>/`：按业务拆分的编译知识目录；`metrics/` 和 `dimensions/` 下固定分为 `core/`、`other/`。
+	- `wiki/<business>/metrics/core/` 与 `wiki/<business>/dimensions/core/`：定期维护的核心指标 / 核心维度。
+	- `wiki/<business>/metrics/other/` 与 `wiki/<business>/dimensions/other/`：按需求 ingest 的其他指标 / 维度，不纳入定期维护。
+- `template/`：各类 wiki 页面和日志的模板规则。
+- `scripts/`：仓库维护脚本。
+- `skills/`：用户私有 skill 目录；索引见 `skills/INDEX.md`。已注册 skill：
+	- `grilling`：原子盘问 skill，用于确认 P0 问题和执行边界。
+	- `diff-show`：文本 / 代码 / 文档差异展示 skill。
+	- `workflow-dataset-to-fields`：数据集字段清单与热度导出 workflow；`dataset-field-check` 仅作为旧名识别。
+	- `workflow-table-to-fields`：Coral / Hive 表字段清单与字段使用热度导出 workflow。
 
 # 使用规则
 
@@ -159,38 +87,6 @@ data-llm-wiki/
 ## lint 规则（待完善）
 
 定期维护规则：TBD
-
-# `raw/` 各子目录的 ingest 规则
-
-## 基本原则
-
-- 证据强度优先级默认是：`raw/code` > 可核对的平台元数据或调查证据 > `raw/prds` > `raw/onepagers`。
-- 证据强度不够时，页面可以写，但必须降级表述，明确标注页面“待验证”。
-- 不同 `raw/` 类型可以组合使用，但不能把弱证据包装成强事实。
-
-## `raw/onepagers/`
-
-- 适合产出：`topics/`、部分 `dimensions/`、部分 `playbooks/`。
-- 适合承载：背景、范围、系统边界、主题入口。
-- 不适合单独支撑：精确 metric 口径、表粒度、字段 derivation、严格 lineage。
-
-## `raw/prds/`
-
-- 适合产出：`topics/`、`metrics/`、`dimensions/`、`datasets/`、`pipelines/`、`playbooks/` 中与“设计意图”或“计划变更”直接相关的部分。
-- 适合承载：计划中的指标、维度、过滤条件、预期数据集 / 看板消费改动、预期链路变更、开发或审查套路。
-- 如果没有实现证据或平台证据，只能写成 PRD 口径，不能写成“已上线事实”。
-
-## `raw/references/`
-
-- 适合产出：`topics/`、`dimensions/`、`pipelines/`、`playbooks/`，以及带明确 caveat 的 `tables/` / `metrics/` / `datasets/` 支撑材料。
-- 适合承载：工具流程、分析方法、排障步骤、调查结论、外部参考、人工梳理的链路线索。
-- 如果来源是二手总结或人工分析，必须避免把它写成未经核实的 canonical 真相。
-
-## `raw/code/`
-
-- 适合产出：`tables/`、`metrics/`、`pipelines/`。
-- 适合承载：SQL 逻辑、表粒度、字段来源、过滤条件、转换步骤、脚本行为、实现细节。
-- 只要问题涉及“实际怎么算”“字段从哪来”“真正执行了什么”，优先相信 `raw/code/` 证据。
 
 # 使用案例
 

@@ -54,6 +54,28 @@ bytedcli --json aeolus dataset-model-info -r sg --app-id 801258 --dataset-id 129
 - `304571270` / `des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0` / `global_hsql` / project `150000021`。
 - `304570265` / `des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0` / `global_hsql` / project `150000021`。
 
+### Oceanus Global node evidence
+
+Command:
+
+```bash
+BYTEDCLI_NETWORK_PROFILE=prod BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus tree-node search --project-id 1156 --keyword "dwa_search_traffic_adgap_di_utc0"
+BYTEDCLI_NETWORK_PROFILE=prod BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --global-node-uid zkWTwT3r
+BYTEDCLI_NETWORK_PROFILE=prod BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --global-node-uid N4Bv1f9mj
+BYTEDCLI_NETWORK_PROFILE=prod BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node local-task-id get --global-node-uid Nx4LmB2aP
+```
+
+Key evidence:
+
+- Main producer Global node: `zkWTwT3r` / `dwa_search_traffic_adgap_di_utc0` / `hsql` / project `1156`; URL: `https://dataleap-oceanus.tiktok-row.net/dorado/development/node/zkWTwT3r?project=global_1156`。
+- US outbound Global node: `N4Bv1f9mj` / `des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0` / `global_hsql` / project `1156`; URL: `https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4Bv1f9mj?project=global_1156`。
+- EU outbound Global node: `Nx4LmB2aP` / `des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0` / `global_hsql` / project `1156`; URL: `https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nx4LmB2aP?project=global_1156`。
+- `zkWTwT3r` local mapping: SG `304619927`, US-TTP `102340121`, EU-TTP2 `100016846`。
+- `N4Bv1f9mj` local mapping: SG `304571270`。
+- `Nx4LmB2aP` local mapping: SG `304570265`。
+
+Safe conclusion: the final wiki table page should use the main producer Global node as `dorado_task_url`, and write US/EU outbound Global nodes in the sync task row.
+
 主 producer SQL 摘要：
 
 - `main` CTE 从 `ad_dwd.dwd_overseas_search_stats_hourly stats` 读搜索广告 hourly 明细。

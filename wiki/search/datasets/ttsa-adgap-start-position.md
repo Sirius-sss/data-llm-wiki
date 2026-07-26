@@ -3,7 +3,7 @@ business: search
 type: dataset
 title: "TTSA Adgap&Start Position"
 created: "2026-07-22"
-updated: "2026-07-23"
+updated: "2026-07-24"
 description: "Aeolus dataset 1292403，用于消费 search adgap 和 start position DWA 日粒度汇总表，默认按 p_date 过滤并暴露 adgap、意图维度、search_pv 等消费层字段。"
 owner: "liuhaotian.leeyx"
 aeolus_region: "sg"
@@ -64,12 +64,13 @@ tags:
 ## 相关页面
 
 - Tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- Metrics：[search_pv](/wiki/search/metrics/search-pv.md)
-- Dimensions：[is_ecom_intent](/wiki/search/dimensions/is-ecom-intent.md)
+- Metrics：[search_pv](/wiki/search/metrics/core/search-pv.md), [show_count](/wiki/search/metrics/core/show-count.md), [dollar_cost](/wiki/search/metrics/core/dollar-cost.md), [detection_uv](/wiki/search/metrics/other/detection-uv.md), [avgstartpos](/wiki/search/metrics/other/avgstartpos.md)
+- Dimensions：[p_date](/wiki/search/dimensions/core/p-date.md), [Search Tab](/wiki/search/dimensions/core/search-tab-display.md), [g_pos](/wiki/search/dimensions/core/g-pos.md), [adgap](/wiki/search/dimensions/core/adgap.md), [is_contain_pseudo 可必选tag](/wiki/search/dimensions/core/is-contain-pseudo.md), [start_position](/wiki/search/dimensions/core/start-position.md), [country_code](/wiki/search/dimensions/core/country-code.md), [tag(必选)](/wiki/search/dimensions/core/tag.md), [is_local_service_poi_strong_intent](/wiki/search/dimensions/core/is-local-service-poi-strong-intent.md), [rit](/wiki/search/dimensions/core/rit.md), [search_tab](/wiki/search/dimensions/core/search-tab.md), [zone](/wiki/search/dimensions/core/zone.md), [search_new_source](/wiki/search/dimensions/core/search-new-source.md), [ecom_intent_cate](/wiki/search/dimensions/core/ecom-intent-cate.md), [Adgap Or Start Position(必选)](/wiki/search/dimensions/core/adgap-or-start-position.md), [Region](/wiki/search/dimensions/core/region.md), [is_ecom_intent](/wiki/search/dimensions/core/is-ecom-intent.md), [If Monetize](/wiki/search/dimensions/core/if-monetize.md), [product_card_start_position](/wiki/search/dimensions/other/product-card-start-position.md), [live_start_position](/wiki/search/dimensions/other/live-start-position.md), [video_start_position](/wiki/search/dimensions/other/video-start-position.md), [shop_card_start_position](/wiki/search/dimensions/other/shop-card-start-position.md)
 - Pipelines：[search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)
 
 ## 证据
 
+- [aeolus-dataset-1292403-field-check-2026-07-24.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-24.md)：支撑全量 27 个字段的角色、表达式、说明和热度，并作为本次 metric / dimension core-other 分类依据。
 - [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑 dataset id、app id、owner、fields、model info、backing table、required filter、sync 配置和白皮书 demo URL。
 - [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑业务场景、目标看板、PV 粒度 mingap 分析、是否电商意图和是否生服意图筛选诉求。
 - [pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql)：支撑 intent join、adgap 聚合和意图字段来源。

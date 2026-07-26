@@ -27,6 +27,8 @@ Do not capture ordinary conversation flow. This memory is for future behavior ch
 ## Current Durable Rules
 
 - Grilling is a clarification gate, not a knowledge-base write path.
+- Every grilling invocation must define a P0 boundary before substantive questions. If the P0 boundary is unclear, the first P0 question is to confirm what must be clear before the caller can proceed.
+- If another skill invokes grilling, infer the P0 boundary from that skill plus the user conversation; if the user invokes grilling directly, infer it from the user's goal and repository rules.
 - Default behavior is no file write after a grilling conversation.
 - Skill-local session notes may live under `skills/grilling/memory/sessions/`, but only for durable reusable conclusions.
 - Ordinary grilling must not write `raw/`, `wiki/`, or `WIKI-LOG.md`.
@@ -41,3 +43,4 @@ Do not capture ordinary conversation flow. This memory is for future behavior ch
 
 - 2026-07-21: Initialized project-local `grilling` skill memory. User clarified that grilling context should stay in the skill directory and must not affect `raw/` or `wiki/` unless a proper knowledge-base operation is explicitly requested.
 - 2026-07-21: Tightened growth control. Grilling should not record ordinary conversation flow; default is no write, and session notes are only for durable reusable conclusions.
+- 2026-07-24: User clarified that grilling must define and enforce P0 boundary conditions; if P0 questions are unclear, ask the user to confirm the boundary before proceeding.

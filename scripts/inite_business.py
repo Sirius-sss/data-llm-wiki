@@ -6,7 +6,8 @@ Usage:
     python3 scripts/inite_business.py <business>
 
 The intentionally named "inite" command creates the fixed category layout
-under wiki/<business>/ and stages the new subtree with git add.
+under wiki/<business>/, including metrics/core, metrics/other,
+dimensions/core, and dimensions/other, then stages the new subtree with git add.
 """
 
 from __future__ import annotations
@@ -28,6 +29,10 @@ WIKI_CATEGORIES = (
     "pipelines",
     "playbooks",
 )
+CORE_OTHER_CATEGORIES = {
+    "metrics": ("core", "other"),
+    "dimensions": ("core", "other"),
+}
 BUSINESS_RE = re.compile(r"^[a-z][a-z0-9_-]*$")
 
 
@@ -75,11 +80,17 @@ def main() -> int:
         return 1
 
     planned_files = [business_root / category / ".gitkeep" for category in WIKI_CATEGORIES]
+    for category, subdirs in CORE_OTHER_CATEGORIES.items():
+        for subdir in subdirs:
+            planned_files.append(business_root / category / subdir / ".gitkeep")
 
     if args.dry_run:
         print(f"inite business: would create wiki/{business}/ with categories:")
         for category in WIKI_CATEGORIES:
             print(f"- wiki/{business}/{category}/.gitkeep")
+        for category, subdirs in CORE_OTHER_CATEGORIES.items():
+            for subdir in subdirs:
+                print(f"- wiki/{business}/{category}/{subdir}/.gitkeep")
         print(f"would run: git add -- wiki/{business}")
         return 0
 
@@ -93,6 +104,9 @@ def main() -> int:
     print(f"inite business: OK - created wiki/{business}/ and staged it with git add")
     for category in WIKI_CATEGORIES:
         print(f"- wiki/{business}/{category}/")
+    for category, subdirs in CORE_OTHER_CATEGORIES.items():
+        for subdir in subdirs:
+            print(f"- wiki/{business}/{category}/{subdir}/")
     return 0
 
 

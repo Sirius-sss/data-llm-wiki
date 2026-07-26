@@ -43,6 +43,14 @@ WIKI_DIRS = {
     "pipelines",
     "playbooks",
 }
+CORE_OTHER_CATEGORIES = {
+    "metrics",
+    "dimensions",
+}
+CORE_OTHER_DIRS = {
+    "core",
+    "other",
+}
 CATEGORY_TYPES = {
     "topics": "topic",
     "tables": "table",
@@ -655,6 +663,28 @@ def validate_directory_layout(errors: list[str]) -> None:
         business_files = [path.name for path in business_dir.iterdir() if path.is_file() and not path.name.startswith(".")]
         if business_files:
             errors.append(f"{business_dir.relative_to(ROOT)}: files cannot be written directly under wiki/<business>/ root.")
+
+        for category in sorted(CORE_OTHER_CATEGORIES):
+            category_dir = business_dir / category
+            if not category_dir.is_dir():
+                continue
+
+            split_dirs = {path.name for path in category_dir.iterdir() if path.is_dir() and not path.name.startswith(".")}
+            if split_dirs != CORE_OTHER_DIRS:
+                added = sorted(split_dirs - CORE_OTHER_DIRS)
+                missing = sorted(CORE_OTHER_DIRS - split_dirs)
+                details = []
+                if added:
+                    details.append(f"unexpected {category} dirs: {', '.join(added)}")
+                if missing:
+                    details.append(f"missing {category} dirs: {', '.join(missing)}")
+                errors.append(f"{category_dir.relative_to(ROOT)}: core/other structure changed: {'; '.join(details)}")
+
+            direct_markdown = [path.name for path in category_dir.iterdir() if path.is_file() and path.suffix.lower() == ".md"]
+            if direct_markdown:
+                errors.append(
+                    f"{category_dir.relative_to(ROOT)}: metric/dimension pages must live under core/ or other/, not directly under {category}/."
+                )
 
 
 def rollback_wiki_paths(paths: list[Path]) -> None:

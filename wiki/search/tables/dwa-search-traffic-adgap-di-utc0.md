@@ -10,6 +10,7 @@ region: "sg, us-ttp, eu-ttp2"
 data_layer: "DWA"
 dorado_task_id: "304619927"
 dorado_project_id: "150000021"
+dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/zkWTwT3r?project=global_1156"
 status: "verified"
 tags:
   - table
@@ -44,9 +45,9 @@ tags:
 
 ## 开发任务链接
 
-- 优先入口：Dorado local producer task `304619927`；本次未核到 Oceanus Global node，最终页面不写未验证 Global URL。
-- Regional local task ids：SG producer `304619927`；US outbound `304571270`；EU outbound `304570265`。
-- 任务 caveat：`coral hive table dorado-tasks` 返回的主 producer SQL 可以直接支撑字段口径；Oceanus `tree-node search` 本次未得到可用 global node uid，后续若补到 Global node，应按 table 模板把 Global URL 作为主入口。
+- 优先入口：[dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/zkWTwT3r?project=global_1156)；这是主 producer 的 Oceanus Global node。
+- Regional local task ids：Global node `zkWTwT3r` 映射 SG `304619927`、US-TTP `102340121`、EU-TTP2 `100016846`；US outbound Global node `N4Bv1f9mj` 映射 SG `304571270`；EU outbound Global node `Nx4LmB2aP` 映射 SG `304570265`。
+- 任务 caveat：`coral hive table dorado-tasks` 返回的主 producer SQL 可以直接支撑字段口径；本页 Global 链接已由 Oceanus `tree-node search` 与 `node local-task-id get` 补核。
 
 ## 表机房信息
 
@@ -54,7 +55,7 @@ tags:
 - DC / Zone：`zone=row/us/eu`；Coral latest partition 为 `p_date=20260721/zone=row`，oldest partition 为 `p_date=20250722/zone=eu`。
 - 副本 / 同步：US / EU 分区通过 DES-HDFS outbound global_hsql 写回目标表；SG / ROW 主生产由 `304619927` 写入。
 - 同步表 / 传输表：`US.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=us)`；`EU2.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=eu)`。
-- 同步 / 传输任务链接：本次只核到 local task id，未核到 Oceanus Global URL，最终页不写 URL；US task `des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0`，EU task `des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0`。
+- 同步 / 传输任务链接：[des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4Bv1f9mj?project=global_1156)；[des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nx4LmB2aP?project=global_1156)。
 - DECC 工单与链接：US `DECC Transfer Job ID=7523124233824829752`、`Channel Data ID=7308671517221536005`、`Channel ID=7008798765637370159`；EU `DECC Transfer Job ID=7522789413428986117`、`Channel Data ID=7308673720997069061`、`Channel ID=7224003337207841030`。
 - 同步 caveat：DECC 信息来自 Dorado task code 注释；本次未继续查询 DECC detail/list，因此只沉淀为 task code 证据，不扩展成 DECC 平台已二次核验结论。
 
@@ -72,8 +73,8 @@ tags:
 
 ## 相关页面
 
-- [search-pv](/wiki/search/metrics/search-pv.md)：本表的核心 PV 指标。
-- [is-ecom-intent](/wiki/search/dimensions/is-ecom-intent.md)：本表暴露的电商意图布尔维度。
+- [search-pv](/wiki/search/metrics/core/search-pv.md)：本表的核心 PV 指标。
+- [is-ecom-intent](/wiki/search/dimensions/core/is-ecom-intent.md)：本表暴露的电商意图布尔维度。
 - [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)：Aeolus 消费层 dataset。
 - [search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)：本次展示链路页。
 

@@ -21,7 +21,7 @@
 
 - `WIKI-LOG.md` 不使用 frontmatter。
 - 单次追加标题必须使用 `## YYYY-MM-DD-timestamp` 形式。
-- 日志中的 wiki 文件必须落在 `wiki/<business>/<category>/`，其中 `<category>` 只能是 `topics / tables / metrics / dimensions / datasets / pipelines / playbooks`。
+- 日志中的 wiki 文件必须落在 `wiki/<business>/<category>/`，其中 `<category>` 只能是 `topics / tables / metrics / dimensions / datasets / pipelines / playbooks`；指标 / 维度页面必须进一步落在 `metrics/core`、`metrics/other`、`dimensions/core` 或 `dimensions/other`。
 - 来源文件优先来自全局 `raw/onepagers/`、`raw/prds/`、`raw/references/`、`raw/code/`。
 
 ## 取证顺序
@@ -72,8 +72,8 @@ python3 scripts/ingest_check.py <changed-wiki-paths> WIKI-LOG.md
 
 | 文件名 | 链接 | 具体修改内容 |
 |---|---|---|
-| `<wiki-file-name>` | [<wiki-file-name>](</wiki/<business>/<category>/<wiki-file-name>>) | `<本次新增了什么 / 删除了什么 / 改了哪些结论或结构>` |
-| `<wiki-file-name>` | [<wiki-file-name>](</wiki/<business>/<category>/<wiki-file-name>>) | `<本次新增了什么 / 删除了什么 / 改了哪些结论或结构>` |
+| `<wiki-file-name>` | [<wiki-file-name>](</wiki/<business>/<category-path>/<wiki-file-name>>) | `<本次新增了什么 / 删除了什么 / 改了哪些结论或结构>` |
+| `<wiki-file-name>` | [<wiki-file-name>](</wiki/<business>/<category-path>/<wiki-file-name>>) | `<本次新增了什么 / 删除了什么 / 改了哪些结论或结构>` |
 
 ### 本次修改的原因
 

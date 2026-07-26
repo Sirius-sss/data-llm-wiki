@@ -13,6 +13,20 @@ Use this skill in either mode:
 
 When used by a higher-level skill, `grilling` owns only the clarification discipline. The calling skill owns its domain workflow, artifact format, delivery contract, and downstream gates.
 
+## Hard Rule: Boundary First
+
+Every `grilling` invocation must define a stop boundary before asking substantive questions. The boundary is the smallest set of P0 facts / decisions that must be clear before the caller can answer, import, ingest, generate an artifact, run a script, or make edits.
+
+- If another skill invoked `grilling`, infer the boundary from that skill's instructions plus the user conversation.
+- If the user directly invoked `grilling`, infer the boundary from the user's stated goal, the repository rules, and any relevant template / script requirements.
+- If the P0 questions and their answers can be confidently inferred from the calling skill, user conversation, repository rules, or discoverable evidence, treat the boundary as satisfied without forcing the user to restate it.
+- If the P0 questions are obvious from the calling skill or conversation, state them as the boundary and grill until all are answered.
+- If the P0 questions themselves are unclear, the first P0 question is: "这次必须先确认哪些问题，确认到什么程度才可以继续？" Ask that before anything else.
+- Do not proceed past the boundary just because a likely default exists. Defaults can be recommended, but user-owned P0 decisions must be confirmed.
+- Reaching the boundary means: every P0 item is answered, conflicts are surfaced, assumptions are labeled, and the caller knows whether it can proceed or must stop.
+
+P0 means "blocking": if it is unknown, the next action may target the wrong asset, write to the wrong place, violate `AGENTS.md`, create the wrong artifact, or answer with a misleading conclusion. P1 / P2 questions may improve quality, but they must not block execution once the boundary is satisfied.
+
 This skill is intentionally local-first. It may read the knowledge base for evidence, but ordinary grilling does not write the knowledge base. When a durable process lesson or reusable conclusion is worth preserving, it lives under `skills/grilling/`. It must not write `raw/`, `wiki/`, or `WIKI-LOG.md` merely because a conversation became clearer.
 
 ## Core Principle
@@ -25,7 +39,7 @@ Grilling is a clarification gate, not a knowledge-base write path.
 - `raw/`, `wiki/`, and `WIKI-LOG.md` are touched only when the user explicitly requests the corresponding project operation and `AGENTS.md` allows it.
 - Default behavior is no file write. A useful grilling conversation can end with no local note.
 
-When composed by another skill, return control to the calling skill after the blocking uncertainty is resolved or after the next required user decision is identified.
+When composed by another skill, return control to the calling skill only after the P0 boundary is satisfied or after a missing P0 item is clearly identified and cannot be resolved in the current turn.
 
 ## Before Starting
 
@@ -47,24 +61,34 @@ When composed by another skill, return control to the calling skill after the bl
 
 1. Classify the task: `query`, `import only`, `import + ingest`, `ingest`, `development advice`, `structure/rule change`, or `unclear`.
 2. Gather discoverable facts from files and tools.
-3. Separate facts, assumptions, and user-owned decisions.
-4. Identify the next blocking uncertainty.
-5. Ask exactly one question.
-6. Include a recommended answer and why it is likely right.
-7. Wait for the user's answer when the point is a decision.
-8. Update skill-local notes only when the conversation produces durable, reusable conclusions that pass the write threshold.
-9. Continue until both agent and user agree the plan is understood.
-10. Do not implement, ingest, import, or make irreversible edits until the user confirms shared understanding.
+3. Infer and state the P0 boundary. If the boundary is unclear, ask the boundary-definition question first.
+4. Separate facts, assumptions, and user-owned decisions.
+5. Identify the next unanswered P0 item.
+6. Ask exactly one P0 question.
+7. Include a recommended answer and why it is likely right.
+8. Wait for the user's answer when the point is a decision.
+9. Repeat until the boundary is satisfied; only then return control to the user or calling skill.
+10. Update skill-local notes only when the conversation produces durable, reusable conclusions that pass the write threshold.
+11. Do not implement, ingest, import, or make irreversible edits until the boundary is satisfied and the project workflow allows the action.
 
 ## Question Discipline
 
 - Ask exactly one question at a time.
 - Walk the decision tree in dependency order.
 - Do not dump a questionnaire.
-- Ask only questions that can change the plan, artifact, implementation, wiki placement, evidence set, or risk profile.
+- Ask P0 questions first. Do not ask P1 / P2 questions while any P0 question is unanswered.
+- Ask only questions that can change the plan, artifact, implementation, wiki placement, evidence set, risk profile, or permission boundary.
 - Provide a recommended answer for every question.
 - If a fact can be discovered from files, code, docs, tools, PRDs, SQL, `wiki/`, or `raw/`, discover it instead of asking.
 - Decisions belong to the user. Put decision points to the user and wait.
+
+## Boundary Handoff
+
+When the boundary is satisfied, say what is now known and return control:
+
+- Direct use: summarize the P0 answers and the next allowed action.
+- Composed use: return the P0 answers to the calling skill and explicitly say the boundary is satisfied.
+- If the boundary cannot be satisfied, state the missing P0 item and stop.
 
 ## Facts, Assumptions, And Decisions
 

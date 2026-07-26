@@ -2,8 +2,8 @@
 
 本文件分两部分：
 
-- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/dimensions/*.md`。
-- 下方 `PAGE TEMPLATE` 才是最终 dimension wiki page 的结构。最终页面只保留维度定义、拆分规则、枚举含义、取值口径、适用范围，不写取证命令、编译前检查或过程说明。
+- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/dimensions/{core,other}/*.md`。
+- 下方 `PAGE TEMPLATE` 才是最终 dimension wiki page 的结构。最终页面只保留维度定义、拆分规则、枚举含义、取值口径、适用范围、同名 / 近似字段差异、相关页面、证据，不写取证命令、编译前检查或过程说明。
 
 ## 页面成品边界
 
@@ -14,31 +14,42 @@
 3. `枚举含义`
 4. `取值口径`
 5. `适用范围`
+6. `同名 / 近似字段差异`
+7. `相关页面`
+8. `证据`
 
 Dimension page 沉淀核心维度和其他维度的业务定义、拆分规则、枚举含义、取值路径和使用边界。一个页面只属于一个业务，不要把跨业务同名维度写成通用 canonical。
+Dimension page 必须链接相关 dataset wiki page 和 table wiki page；如果暂时缺少对应页面，先补齐最小 stub 或明确阻塞，不能产出没有数据集 / 表链接的孤立维度页。
 
 ## Frontmatter 规则
 
-- `business` 必须和路径 `wiki/<business>/dimensions/...` 一致。
+- `business` 必须和路径 `wiki/<business>/dimensions/{core,other}/...` 一致。
 - `type` 固定为 `dimension`。
 - `description` 用中文一句话说明维度定义、拆分方式、取值口径和用途。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+
+## core / other 目录规则
+
+- 核心维度落在 `wiki/<business>/dimensions/core/`，并纳入定期维护。
+- 其他维度落在 `wiki/<business>/dimensions/other/`，只在具体需求触发时 ingest，不纳入定期维护。
+- 不允许把 dimension 页面直接写在 `wiki/<business>/dimensions/` 根目录。
 
 ## 页面命名规则
 
 - 文件名优先使用维度原始名称 / canonical 字段名的 kebab-case，例如 `is_ecom_intent` -> `is-ecom-intent.md`。
 - 不要篡改、缩写、扩写或新增维度名称中没有的内容；不要追加表名、dataset id、日期、业务词或一次性需求名。
-- 只有同业务下存在同名但口径不同的维度冲突时，才允许追加最小冲突消解信息。
+- 同业务下同名维度使用同一页 page 维护，不因出现在多个 dataset / table 中而拆页；必须在 `相关页面` 链接所有相关 dataset / table，并在 `同名 / 近似字段差异` 写清各来源差异。
+- 近似但非同名字段优先分别建页，并在 `同名 / 近似字段差异` 互相链接；只有用户或证据明确它们是同一 canonical 维度时，才合并到同一页。
 
 ## 取证顺序
 
 1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
-2. 优先查已有 `wiki/<business>/dimensions/`，确认是否已有同口径维度页。
+2. 优先查已有 `wiki/<business>/dimensions/core/` 和 `wiki/<business>/dimensions/other/`，确认是否已有同口径维度页。
 3. 用 DataPi 查维度定义、枚举、适用指标和 owner。
 4. 用 Coral / Hive 查字段、DDL、枚举来源表、分区、字段注释和 lineage。
 5. 用 Dorado / Oceanus 查维度生成 SQL、CASE WHEN、join 映射、草稿与上线版本差异。
 6. 用 Aeolus / DataHub 验证维度在 dataset 或看板里是否已暴露、展示名是否改写、默认过滤是否影响取值。
-7. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+7. 写 dataset / table 链接前先扫描 `wiki/<business>/datasets/` 和 `wiki/<business>/tables/`；目标页不存在时，按对应模板的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -68,6 +79,9 @@ bytedcli --json {{domain}} {{subdomain}} --help
 - 维度枚举、CASE WHEN、映射表和 dataset 展示名不一致时，保留冲突来源和适用范围，不要强行合并成单一口径。
 - 如果维度是由底层枚举字段派生的布尔标识，例如 `is_ecom_intent = IF(ecom_intent_cate IS NOT NULL, 1, 0)`，页面必须同时保留源枚举字段和布尔派生逻辑，避免把枚举值直接等同于布尔字段。
 - Dataset 中的维度展示名可能经过二次表达式包装；写 canonical 维度口径时优先锚定生产表字段 / SQL，再补充消费层展示名。
+- `适用范围` 只写适用业务问题、统计粒度、过滤条件、使用边界和常见误解；不要在这里写 dataset / table 链接。
+- dataset / table wiki 链接必须统一写在 `相关页面`；raw 证据链接必须统一写在 `证据`。
+- 同名维度不拆多页；多 dataset / table 的字段表达式、展示名、枚举或过滤条件不一致时，在 `同名 / 近似字段差异` 按来源列清，不要强行合并成无差异口径。
 - 目标站点 401 / 403 时，先检查登录状态并补登录；权限失败需要记录 caveat，不要用无关工具硬兜底。
 
 # PAGE TEMPLATE（只复制本段到 wiki page）
@@ -116,8 +130,26 @@ tags:
 
 ## 适用范围
 
-- 适用指标：{{metric links}}
-- 适用 datasets：{{dataset links}}
-- 适用 tables：{{table links}}
+- 适用业务问题：{{哪些业务问题可以使用这个维度拆分}}
+- 适用统计粒度：{{query / request / session / ad / user / day / hour / dataset row / other}}
+- 适用过滤条件：{{哪些默认 filter 或前置条件下可以复用}}
 - 不适用范围：{{不能直接沿用的场景或其他业务口径}}
 - 常见误解：{{不等于什么、最容易混淆什么}}
+
+## 同名 / 近似字段差异
+
+| 字段 / 展示名 | 所在 dataset / table | 取值或表达式 | 差异说明 |
+| --- | --- | --- | --- |
+| `{{field_or_display_name}}` | {{dataset_or_table_link}} | {{field_or_expression}} | {{与当前 canonical 维度的差异；无差异则写“同口径”}} |
+
+## 相关页面
+
+- 相关 datasets：{{必须链接相关 dataset wiki page；没有则先补 stub 或说明阻塞}}
+- 相关 tables：{{必须链接相关 table wiki page；没有则先补 stub 或说明阻塞}}
+- 相关指标：{{metric wiki links or delete}}
+- 相关 pipeline / 血缘：{{pipeline wiki links or delete}}
+
+## 证据
+
+- raw 证据：{{raw/ 中的平台检查、字段导出、PRD、SQL 证据页面链接}}
+- 线上入口：{{DataPi / Aeolus / DataHub / Coral / Dorado link or delete}}

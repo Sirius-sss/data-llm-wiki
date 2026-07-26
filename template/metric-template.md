@@ -2,8 +2,8 @@
 
 本文件分两部分：
 
-- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/metrics/*.md`。
-- 下方 `PAGE TEMPLATE` 才是最终 metric wiki page 的结构。最终页面只保留原子指标、业务定义、口径、SQL 证据片段、边界说明，不写取证命令、编译前检查、置信度表或过程说明。
+- 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/metrics/{core,other}/*.md`。
+- 下方 `PAGE TEMPLATE` 才是最终 metric wiki page 的结构。最终页面只保留原子指标、业务定义、口径、SQL 证据片段、边界说明、同名 / 近似字段差异、相关页面、证据，不写取证命令、编译前检查、置信度表或过程说明。
 
 ## 页面成品边界
 
@@ -14,32 +14,43 @@
 3. `口径`
 4. `SQL 证据片段`
 5. `边界说明`
+6. `同名 / 近似字段差异`
+7. `相关页面`
+8. `证据`
 
 Metric page 沉淀核心指标和其他指标的复用口径。若只有 PRD、没有生产 SQL / DataPi / Coral / Dorado / dataset 证据，必须明确写成 PRD 口径，不要写成已上线事实。
+Metric page 必须链接相关 dataset wiki page 和 table wiki page；如果暂时缺少对应页面，先补齐最小 stub 或明确阻塞，不能产出没有数据集 / 表链接的孤立指标页。
 
 ## Frontmatter 规则
 
-- `business` 必须和路径 `wiki/<business>/metrics/...` 一致。
+- `business` 必须和路径 `wiki/<business>/metrics/{core,other}/...` 一致。
 - `type` 固定为 `metric`。
 - `description` 用中文一句话说明指标回答什么业务问题、适用什么口径。
 - `metric_level` 可写 `core / normal / derived / experimental`。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
+## core / other 目录规则
+
+- 核心指标落在 `wiki/<business>/metrics/core/`，并纳入定期维护。
+- 其他指标落在 `wiki/<business>/metrics/other/`，只在具体需求触发时 ingest，不纳入定期维护。
+- 不允许把 metric 页面直接写在 `wiki/<business>/metrics/` 根目录。
+
 ## 页面命名规则
 
 - 文件名优先使用指标原始名称 / canonical 字段名的 kebab-case，例如 `search_pv` -> `search-pv.md`。
 - 不要篡改、缩写、扩写或新增指标名称中没有的内容；不要追加表名、dataset id、日期、业务词或一次性需求名。
-- 只有同业务下存在同名但口径不同的指标冲突时，才允许追加最小冲突消解信息。
+- 同业务下同名指标使用同一页 page 维护，不因出现在多个 dataset / table 中而拆页；必须在 `相关页面` 链接所有相关 dataset / table，并在 `同名 / 近似字段差异` 写清各来源差异。
+- 近似但非同名指标优先分别建页，并在 `同名 / 近似字段差异` 互相链接；只有用户或证据明确它们是同一 canonical 指标时，才合并到同一页。
 
 ## 取证顺序
 
 1. 先确认唯一业务 `<business>`；一次 ingest 只允许触达一个业务。
-2. 优先查已有 `wiki/<business>/metrics/`，确认是否已有同口径指标页。
+2. 优先查已有 `wiki/<business>/metrics/core/` 和 `wiki/<business>/metrics/other/`，确认是否已有同口径指标页。
 3. 用 DataPi 查官方指标定义、owner、适用维度和口径。
 4. 用 Coral / Hive 查来源表、字段、DDL、分区、producer task 和 lineage。
 5. 用 Dorado / Oceanus 查生产任务、草稿 SQL、上线版本、diff 和调度依赖。
 6. 用 Aeolus / DataHub 只验证消费层是否已暴露指标、默认过滤和看板使用方式；不能替代表/任务层 SQL 口径。
-7. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+7. 写 dataset / table 链接前先扫描 `wiki/<business>/datasets/` 和 `wiki/<business>/tables/`；目标页不存在时，按对应模板的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -69,6 +80,9 @@ bytedcli --json {{domain}} {{subdomain}} --help
 - 指标口径涉及生产 SQL、DataPi、dataset 或 PRD 冲突时，保留冲突来源和证据强度，不要把弱证据改写成已上线事实。
 - 如果指标在 Aeolus dataset 中只是同名字段透出，必须区分“消费层字段表达式”和“生产表/SQL 计算口径”；dataset 表达式不能单独替代生产 SQL 证据。
 - `count(DISTINCT search_id)`、`sum(field)` 这类 SQL 聚合要写清统计粒度、过滤条件、分区和 group by 维度；如果最终表已经预聚合，页面要说明 metric 是读取预聚合字段还是现场重算。
+- `边界说明` 中的适用范围只写适用业务问题、统计粒度、过滤条件和使用边界；不要在这里写 dataset / table 链接。
+- dataset / table wiki 链接必须统一写在 `相关页面`；raw 证据链接必须统一写在 `证据`。
+- 同名指标不拆多页；多 dataset / table 的字段表达式、聚合方式、默认过滤或预聚合状态不一致时，在 `同名 / 近似字段差异` 按来源列清，不要强行合并成无差异口径。
 - 目标站点 401 / 403 时，先检查登录状态并补登录；权限失败需要记录 caveat，不要用无关工具硬兜底。
 
 # PAGE TEMPLATE（只复制本段到 wiki page）
@@ -118,7 +132,25 @@ tags:
 
 ## 边界说明
 
-- 适用范围：{{哪些场景、dataset、表或看板可以复用}}
+- 适用范围：{{哪些业务问题、统计粒度、过滤条件或消费场景可以复用}}
 - 不适用范围：{{哪些问题不能用这个指标回答}}
 - 相近指标差异：{{和容易混淆的指标有什么不同}}
 - 证据状态：{{verified / partial / prd-only；缺哪些证据}}
+
+## 同名 / 近似字段差异
+
+| 字段 / 展示名 | 所在 dataset / table | 计算或聚合口径 | 差异说明 |
+| --- | --- | --- | --- |
+| `{{field_or_display_name}}` | {{dataset_or_table_link}} | {{expression_or_aggregation}} | {{与当前 canonical 指标的差异；无差异则写“同口径”}} |
+
+## 相关页面
+
+- 相关 datasets：{{必须链接相关 dataset wiki page；没有则先补 stub 或说明阻塞}}
+- 相关 tables：{{必须链接相关 table wiki page；没有则先补 stub 或说明阻塞}}
+- 相关维度：{{dimension wiki links or delete}}
+- 相关 pipeline / 血缘：{{pipeline wiki links or delete}}
+
+## 证据
+
+- raw 证据：{{raw/ 中的平台检查、字段导出、PRD、SQL 证据页面链接}}
+- 线上入口：{{DataPi / Aeolus / DataHub / Coral / Dorado link or delete}}
