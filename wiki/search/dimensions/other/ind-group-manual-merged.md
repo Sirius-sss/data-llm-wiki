@@ -2,66 +2,66 @@
 business: search
 type: dimension
 title: "Ind_Group_Manual(Merged)"
-created: "2026-07-24"
-updated: "2026-07-24"
-description: "TTSA Vertical Traffic Dataset( Global ,UTC0) 中的 Ind_Group_Manual(Merged) 维度，heat=0，按字段热度维护在 dimensions/other。"
-owner: "gezhipeng"
+created: "2026-07-27"
+updated: "2026-07-27"
+description: "Search 业务字段 `Ind_Group_Manual(Merged)` 的维度页，记录消费层取值、来源 dataset 和使用边界。"
 status: "partial"
 tags:
   - dimension
-  - vertical-intent
+  - "local"
 ---
 
 # Dimension: `Ind_Group_Manual(Merged)`
 
 ## 维度定义
 
-- 定义：Aeolus 字段未填写业务说明；按字段名、表达式和底表字段理解。
-- 业务对象：TTSA vertical traffic dataset row / search ad traffic aggregate。
-- 默认口径：Aeolus dataset `1274164` 字段表达式为 `case when [Ind_Cate_Manual(Merged)] in ('Commerce') then 'Commerce' when [Ind_Cate_Manual(Merged)] in ('Other') then 'Other' else 'Vertical' end`。
+- 定义：字段表未提供更完整业务定义；本页按 Aeolus dataset 暴露字段沉淀消费层维度口径。
+- 业务对象：dataset row
+- 默认口径：读取已导入字段表中的 Aeolus 消费层字段；最大 heat=`0`，维度页 Top 20% 阈值=`36`。
+- 维护类型：`local`。未命中公共大维度或共享核心维度，按局部维度维护。
+- core / other 判定：`other`。未满足 core 条件，作为 other 维度按需维护。
 
 ## 拆分规则
 
-- 拆分方式：按 `Ind_Group_Manual(Merged)` 的取值分组、筛选或折叠。
-- 生成逻辑：case when (if((if((case when country_code in ('CU','-us','SY','KP','IR','SD') or country_code in ('NULL',',','(NULL)',' ','','OTHER','(Empty)') or substring(country_code,1,1) in ('1','2','3','4','5','6','7','8','9','0',',') or isNull(country_code) or length...。
-- 新增值处理：新枚举或新分桶应先回到 Aeolus 字段配置、底表 SQL 或 owner 说明核验，再更新本页。
+- 拆分方式：按该字段取值分组 / 过滤。
+- 生成逻辑：`case when [Ind_Cate_Manual(Merged)] in ('Commerce') then 'Commerce' when [Ind_Cate_Manual(Merged)] in ('Other') then 'Other' else 'Vertical' end`
+- 新增值处理：字段表未提供枚举治理规则；新增枚举应优先回到来源 dataset / table 验证。
 
 ## 枚举含义
 
-- 已核枚举：本次未调用枚举分布查询；字段表达式和平台注释未覆盖的枚举不在本页硬编码。
-- 默认值 / 兜底值：如果表达式包含 `else` / `Other` / `Others`，以字段表达式为准；否则未核到。
-- 枚举 caveat：维度字段可能来自 SQL node，也可能来自 view node join；不要脱离 dataset / table 关系复用。
+- 枚举来源：本次字段表未导出稳定枚举全集。
+- 默认值 / 兜底值：如表达式中出现 `Other`、`Unknown`、`-1`、`-2`，需按所在 dataset 的表达式解释。
+- 枚举 caveat：本页不把消费层展示名推断为生产枚举定义。
 
 ## 取值口径
 
-- 来源字段 / 表达式：`auto_intent`、`country_code`、`gaming_intent`、`travel_intent`、`ent_intent`、`label_level2`、`ecom_intent_cate`、`label_level1`。
-- 来源表：[ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md), [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)。
-- 过滤条件：Aeolus model required filter / row filter 为 `p_date=${date}`。
-- 时间 / 分区要求：UTC0 `p_date`；`ad_dm` 物理表还包含 `zone` 分区。
-- 生成任务：Aeolus dataset `1274164` 暴露；view node 生产 SQL 见 table 页面。
+- 来源字段 / 表达式：`case when [Ind_Cate_Manual(Merged)] in ('Commerce') then 'Commerce' when [Ind_Cate_Manual(Merged)] in ('Other') then 'Other' else 'Vertical' end`
+- 来源表：未核到已建 table wiki 页；字段来源可能是 Aeolus 表达式、占位 source 或尚未维护的底表。
+- 过滤条件：以所在 dataset 的默认过滤和查询条件为准；字段表本身不提供额外过滤语义。
+- 时间 / 分区要求：如字段为 `p_date` / `date` / `hour` / `zone`，按 dataset / table 分区说明使用。
+- 生成任务：未在本次字段导入中展开 Dorado / Oceanus 生产任务。
 
 ## 适用范围
 
-- 适用业务问题：TTSA vertical traffic / Search Ads 垂直意图分析中的筛选、分组和下钻。
-- 适用统计粒度：dataset 查询结果行和底表日级预聚合行。
-- 适用过滤条件：必须结合 `p_date`，按需结合 `zone`、`search_tab`、垂直意图/tag 等上下文字段。
-- 不适用范围：其他业务或其他 search dataset 的同名字段不能默认复用。
-- 常见误解：字段名相似不代表枚举或表达式相同；同名 / 近似字段差异见下表。
+- 适用业务问题：用于 Search 相关 dataset 中按 `Ind_Group_Manual(Merged)` 做拆分、过滤或下钻。
+- 适用统计粒度：以所在 dataset 暴露的行粒度和指标预聚合状态为准。
+- 适用过滤条件：复用前先确认 dataset 默认过滤、时区和分区。
+- 不适用范围：不能仅凭本页将同名字段推广到其他业务目录或未导入的 dataset。
+- 常见误解：dataset 展示名、表达式字段和底表字段可能不同；同名不必然代表完全同口径。
 
 ## 同名 / 近似字段差异
 
 | 字段 / 展示名 | 所在 dataset / table | 取值或表达式 | 差异说明 |
 | --- | --- | --- | --- |
-| `Ind_Group_Manual(Merged)` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | case when [Ind_Cate_Manual(Merged)] in ('Commerce') then 'Commerce' when [Ind_Cate_Manual(Merged)] in ('Other') then 'Other' else 'Vertical' end | Aeolus 消费层字段，role=`dimension`，type=`string`，heat=0。 |
+| `Ind_Group_Manual(Merged)` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | `case when [Ind_Cate_Manual(Merged)] in ('Commerce') then 'Commerce' when [Ind_Cate_Manual(Merged)] in ('Other') then 'Other' else 'Vertical' end` | 来源字段：`auto_intent, country_code, ecom_intent_cate, ent_intent, gaming_intent, label_level1, label_level2, travel_intent`；heat=0。 |
 
 ## 相关页面
 
 - 相关 datasets：[TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)
-- 相关 tables：[ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md), [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
-- 相关指标：见 [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) 的字段分类。
-- 相关 pipeline / 血缘：未单独沉淀；当前以 dataset / table 页面和 raw SQL 为准。
-
+- 相关 tables：暂无已建 table wiki 链接。
+- 缺失 table 链接：无；或字段表只返回 Hive placeholder / 消费层表达式。
 ## 证据
 
-- raw 证据：[aeolus-dataset-1274164-field-check-2026-07-24.md](/raw/references/aeolus-dataset-1274164-field-check-2026-07-24.md)；[aeolus-dataset-1274164-field-heat-2026-07-24.csv](/raw/references/aeolus-dataset-1274164-field-heat-2026-07-24.csv)；[ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md](/raw/references/ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md)
-- 线上入口：[Aeolus dataset 1274164](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1274164?appId=801258&belong=1)
+- raw 证据：[aeolus-dataset-1274164-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1274164-field-check-2026-07-27.md)
+- 字段检查表：[UU57weEVLiuBQpksLmocoUspnJc](https://bytedance.larkoffice.com/wiki/UU57weEVLiuBQpksLmocoUspnJc)，本页只使用该表中已导入的字段行，不直接调用接口补写字段。
+- 字段覆盖：合并 `1` 条字段行，覆盖 `1` 个 dataset。

@@ -1,0 +1,1446 @@
+{
+  "generatedAt": "2026-07-26T23:18:00+08:00",
+  "business": "search",
+  "source": {
+    "priorTableEvidence": "raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json",
+    "oceanusSearchCache": "/tmp/oceanus_global_search/*.json"
+  },
+  "commands": [
+    "BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node global-node-uid get --local-task-id 304620016 --region sg",
+    "BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus tree-node search --project-id 1156 --keyword \"dwa_search_traffic_metrics_di_utc0\" --limit 20",
+    "BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus tree-node search --project-id 1156 --keyword \"<table_name_or_task_name>\" --limit 20",
+    "BYTEDCLI_CLOUD_SITE=i18n-tt bytedcli --json oceanus node global-node-uid get --local-task-id <local_task_id> --region Singapore"
+  ],
+  "lookupRules": [
+    "主开发链接只采用 Oceanus project 1156 中与 tableName 精确匹配的 node；如果 tableName 无精确匹配，再接受非同步类 producer task name 精确匹配。",
+    "同步/传输链接只采用名称包含 des_hdfs、outbound、cross_region、replica、distcp、dts、sync、transfer 的 Global node。",
+    "仅包含表名但不是本表或同步/传输任务的节点不写入最终页面，例如测试表或其他派生表。",
+    "当 Coral / CLI 表 region 为 sg 时，Oceanus global-node-uid get 的 --region 需要传平台展示值 Singapore；传 sg 可能返回空，不能据此判定没有 Global node。"
+  ],
+  "summary": {
+    "tableCount": 31,
+    "mainGlobalFound": 30,
+    "mainGlobalNotFound": 1,
+    "tablesWithSyncGlobalNodes": 4,
+    "syncGlobalNodeCount": 6
+  },
+  "tables": [
+    {
+      "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+      "dbName": "ad_aio",
+      "tableName": "dws_search_addebug_id_funnel_stats_hourly",
+      "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md",
+      "localProducerTask": {
+        "taskId": 304494823,
+        "taskName": "dws_search_addebug_id_funnel_stats_hourly",
+        "taskType": "hsql",
+        "taskOwner": "pengwen.1",
+        "projectId": 16,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304494823,
+          "taskName": "dws_search_addebug_id_funnel_stats_hourly",
+          "taskType": "hsql",
+          "projectId": 16,
+          "taskOwner": "pengwen.1",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "gBZVHxWZ",
+        "name": "dws_search_addebug_id_funnel_stats_hourly",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/gBZVHxWZ?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md",
+      "localProducerTask": {
+        "taskId": 305165690,
+        "taskName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "huangruiqiang.ray",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 305165690,
+          "taskName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "huangruiqiang.ray",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NiaodfkQc",
+        "name": "dim_brand_bsh_query_brand_mapping_df_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NiaodfkQc?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_crm_cdl_advertiser_df_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md",
+      "localProducerTask": {
+        "taskId": 303992076,
+        "taskName": "dim_crm_cdl_advertiser_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xuewenyan.v",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 303992076,
+          "taskName": "dim_crm_cdl_advertiser_df_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "xuewenyan.v",
+          "canAccess": true
+        },
+        {
+          "taskId": 306830073,
+          "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#5",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 306679045,
+          "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#4",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 306570908,
+          "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#3",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "wx3MQ7eZ",
+        "name": "dim_crm_cdl_advertiser_df_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/wx3MQ7eZ?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_ad",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_ad",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md",
+      "localProducerTask": {
+        "taskId": 150868330,
+        "taskName": "dim_overseas_ad",
+        "taskType": "hsql",
+        "taskOwner": "wanpengcheng.wan",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 150868330,
+          "taskName": "dim_overseas_ad",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "wanpengcheng.wan",
+          "canAccess": true
+        },
+        {
+          "taskId": 307222761,
+          "taskName": "HPSensor_ad_dim.dim_overseas_ad_#41",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 304899439,
+          "taskName": "HPSensor_ad_dim.dim_overseas_ad_#33",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 302938909,
+          "taskName": "HPSensor_ad_dim.dim_overseas_ad_#2",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 303302664,
+          "taskName": "HPSensor_ad_dim.dim_overseas_ad_#12",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "3jl5wdFN",
+        "name": "dim_overseas_ad",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/3jl5wdFN?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [
+        {
+          "uid": "uQ6b9F0E",
+          "name": "addrd_test_dim_overseas_advertiser_item_relation_utc0_VA",
+          "type": "hsql",
+          "projectId": 1156
+        }
+      ],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_campaign",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_campaign",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md",
+      "localProducerTask": {
+        "taskId": 150867988,
+        "taskName": "dim_overseas_campaign",
+        "taskType": "hsql",
+        "taskOwner": "wanpengcheng.wan",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 150867988,
+          "taskName": "dim_overseas_campaign",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "wanpengcheng.wan",
+          "canAccess": true
+        },
+        {
+          "taskId": 306419830,
+          "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#8",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 306107787,
+          "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#7",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 303302665,
+          "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#5",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 303033813,
+          "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#2",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "70qmD22v",
+        "name": "dim_overseas_campaign",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/70qmD22v?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_creative",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_creative",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md",
+      "localProducerTask": {
+        "taskId": 150870878,
+        "taskName": "[1_VA]dim_overseas_creative",
+        "taskType": "hsql",
+        "taskOwner": "waileong",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 303061883,
+          "taskName": "dim_overseas_creative",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "libin.27",
+          "canAccess": true
+        },
+        {
+          "taskId": 150870878,
+          "taskName": "[1_VA]dim_overseas_creative",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "waileong",
+          "canAccess": true
+        },
+        {
+          "taskId": 150870876,
+          "taskName": "[0_VA]dim_overseas_creative",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "libin.27",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "iEuuiOeR",
+        "name": "[1_VA]dim_overseas_creative",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/iEuuiOeR?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_creative_product_relation_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md",
+      "localProducerTask": {
+        "taskId": 304585484,
+        "taskName": "dim_overseas_creative_product_relation_utc0",
+        "taskType": "hsql",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 303062697,
+          "taskName": "distcp_va_to_sg_ad_dim_dim_overseas_creative_product_relation_utc0",
+          "taskType": "shell",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 304585484,
+          "taskName": "dim_overseas_creative_product_relation_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 303053130,
+          "taskName": "HPSensor_ad_dim.dim_overseas_creative_product_relation_utc0_#1",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "qtr52CVJ",
+        "name": "dim_overseas_creative_product_relation_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/qtr52CVJ?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md",
+      "localProducerTask": {
+        "taskId": 300011635,
+        "taskName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+        "taskType": "hsql",
+        "taskOwner": "wangyangjing.ivy",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 300011635,
+          "taskName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "wangyangjing.ivy",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "ygxZWXGK",
+        "name": "dim_overseas_ecom_dpa_product_catalog_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/ygxZWXGK?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dim.dim_overseas_inventory_type",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_inventory_type",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md",
+      "localProducerTask": {
+        "taskId": 250014123,
+        "taskName": "dim_overseas_inventory_type",
+        "taskType": "hsql",
+        "taskOwner": "tiancheng.liu",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 250014123,
+          "taskName": "dim_overseas_inventory_type",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "tiancheng.liu",
+          "canAccess": true
+        },
+        {
+          "taskId": 150871293,
+          "taskName": "[VA]dim_overseas_inventory_type",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "tiancheng.liu",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "7CU9fnGZ",
+        "name": "dim_overseas_inventory_type",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/7CU9fnGZ?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_pub_app",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_pub_app",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md",
+      "localProducerTask": {
+        "taskId": 250013894,
+        "taskName": "dim_overseas_pub_app",
+        "taskType": "hsql",
+        "taskOwner": "tiancheng.liu",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 250013894,
+          "taskName": "dim_overseas_pub_app",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "tiancheng.liu",
+          "canAccess": true
+        },
+        {
+          "taskId": 250014118,
+          "taskName": "[latest]dim_overseas_pub_app",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "wangyuhan.linfin",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "8BWfsLJH",
+        "name": "dim_overseas_pub_app",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/8BWfsLJH?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_pub_country_code_relation_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md",
+      "localProducerTask": {
+        "taskId": 303009327,
+        "taskName": "dim_overseas_pub_country_code_relation_utc0",
+        "taskType": "hsql",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 303060443,
+          "taskName": "distcp_va_sg_dim_overseas_pub_country_code_relation_utc0",
+          "taskType": "shell",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 303009327,
+          "taskName": "dim_overseas_pub_country_code_relation_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 305570826,
+          "taskName": "[latest]dim_overseas_pub_country_code_relation_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 303004889,
+          "taskName": "HPSensor_ad_dim.dim_overseas_pub_country_code_relation_utc0_#1",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "PWpET6h9",
+        "name": "dim_overseas_pub_country_code_relation_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/PWpET6h9?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_overseas_vertical_advertiser_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md",
+      "localProducerTask": {
+        "taskId": 302974402,
+        "taskName": "dim_overseas_vertical_advertiser_utc0",
+        "taskType": "hsql",
+        "taskOwner": "tangxiao.960716",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 302974402,
+          "taskName": "dim_overseas_vertical_advertiser_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "tangxiao.960716",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "CbKUo355",
+        "name": "dim_overseas_vertical_advertiser_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/CbKUo355?project=global_1156",
+        "updateStatus": "modified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dim.dim_search_ad_info_df_utc0",
+      "dbName": "ad_dim",
+      "tableName": "dim_search_ad_info_df_utc0",
+      "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md",
+      "localProducerTask": {
+        "taskId": 304979930,
+        "taskName": "dim_search_ad_info_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304979930,
+          "taskName": "dim_search_ad_info_df_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "xiangfeng.2025",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NtiH9n43B",
+        "name": "dim_search_ad_info_df_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NtiH9n43B?project=global_1156",
+        "updateStatus": "untracked",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [
+        {
+          "uid": "N65w8G78Q",
+          "name": "dim_search_ad_info_df_utc0_cross_region",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156",
+          "updateStatus": "unmodified",
+          "runnableStatus": "init"
+        }
+      ],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_metric_overseas_search_pv_daily_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_metric_overseas_search_pv_daily_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-metric-overseas-search-pv-daily-utc0.md",
+      "localProducerTask": {
+        "taskId": 303014941,
+        "taskName": "dm_metric_overseas_search_pv_daily_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 303014941,
+          "taskName": "dm_metric_overseas_search_pv_daily_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "wBnb9gxq",
+        "name": "dm_metric_overseas_search_pv_daily_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/wBnb9gxq?project=global_1156",
+        "updateStatus": "modified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_overseas_advertiser_department_salesman_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md",
+      "localProducerTask": {
+        "taskId": 304585058,
+        "taskName": "dm_overseas_advertiser_department_salesman_utc0",
+        "taskType": "hsql",
+        "taskOwner": "mafangyuan.rd",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304585058,
+          "taskName": "dm_overseas_advertiser_department_salesman_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "mafangyuan.rd",
+          "canAccess": true
+        },
+        {
+          "taskId": 303100319,
+          "taskName": "distcp_va_to_sg_ad_dm_dm_overseas_advertiser_department_salesman_utc0",
+          "taskType": "shell",
+          "projectId": 150000021,
+          "taskOwner": "changjiahao.159",
+          "canAccess": true
+        },
+        {
+          "taskId": 306892352,
+          "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#4",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 306107786,
+          "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#3",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        },
+        {
+          "taskId": 304127708,
+          "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#1",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "m9zKpdyE",
+        "name": "dm_overseas_advertiser_department_salesman_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/m9zKpdyE?project=global_1156",
+        "updateStatus": "未获取到",
+        "runnableStatus": "未获取到"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found_by_local_task_region_singapore",
+      "lookupNote": "使用 oceanus node global-node-uid get --local-task-id <id> --region Singapore 反查得到；此前使用短 region key sg 会返回空。"
+    },
+    {
+      "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+      "dbName": "ad_dm",
+      "tableName": "dm_overseas_search_adengine_stats_utc0_daily",
+      "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md",
+      "localProducerTask": {
+        "taskId": 304585453,
+        "taskName": "dm_overseas_search_adengine_stats_utc0_daily",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304585453,
+          "taskName": "dm_overseas_search_adengine_stats_utc0_daily",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "6y7zwMr4",
+        "name": "dm_overseas_search_adengine_stats_utc0_daily",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/6y7zwMr4?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_search_delivery_model_diff_dataset_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304619509,
+        "taskName": "dm_search_delivery_model_diff_dataset_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304619509,
+          "taskName": "dm_search_delivery_model_diff_dataset_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Ncjieu7o5",
+        "name": "dm_search_delivery_model_diff_dataset_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Ncjieu7o5?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304618666,
+        "taskName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304618666,
+          "taskName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NxynvRc6k",
+        "name": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NxynvRc6k?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_search_traffic_intent_metrics_di_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_search_traffic_intent_metrics_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304619354,
+        "taskName": "dm_search_traffic_intent_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304619354,
+          "taskName": "dm_search_traffic_intent_metrics_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "5k9xqRXk",
+        "name": "dm_search_traffic_intent_metrics_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/5k9xqRXk?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0",
+      "dbName": "ad_dm",
+      "tableName": "dm_search_traffic_vertical_intent_metrics_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 307012356,
+        "taskName": "HPSensor_ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 307012356,
+          "taskName": "HPSensor_ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0_#1",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NP0jeydkB",
+        "name": "dm_search_traffic_vertical_intent_metrics_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NP0jeydkB?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_delivery_query_ad_stats_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304538442,
+        "taskName": "dwa_search_delivery_query_ad_stats_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304538442,
+          "taskName": "dwa_search_delivery_query_ad_stats_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Nvx8i56mG",
+        "name": "dwa_search_delivery_query_ad_stats_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nvx8i56mG?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 305314126,
+        "taskName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 305314126,
+          "taskName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "xiangfeng.2025",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NotQewHx9",
+        "name": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NotQewHx9?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md",
+      "localProducerTask": {
+        "taskId": 307055095,
+        "taskName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "lizhuorui.7716",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 307055095,
+          "taskName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "lizhuorui.7716",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Nmd73d5wz",
+        "name": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nmd73d5wz?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md",
+      "localProducerTask": {
+        "taskId": 307058252,
+        "taskName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "lizhuorui.7716",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 307058252,
+          "taskName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "lizhuorui.7716",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "NcQe29Rjt",
+        "name": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NcQe29Rjt?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_ad_stats_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304618522,
+        "taskName": "dwa_search_traffic_ad_stats_di_utc0_cross_region",
+        "taskType": "global_hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304618522,
+          "taskName": "dwa_search_traffic_ad_stats_di_utc0_cross_region",
+          "taskType": "global_hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        },
+        {
+          "taskId": 304618293,
+          "taskName": "dwa_search_traffic_ad_stats_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "AiBuQODQ",
+        "name": "dwa_search_traffic_ad_stats_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/AiBuQODQ?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [
+        {
+          "uid": "Nuni63xjj",
+          "name": "dwa_search_traffic_ad_stats_di_utc0_cross_region_Norway",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nuni63xjj?project=global_1156",
+          "updateStatus": "untracked",
+          "runnableStatus": "init"
+        },
+        {
+          "uid": "N4dGfBi8d",
+          "name": "dwa_search_traffic_ad_stats_di_utc0_cross_region",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4dGfBi8d?project=global_1156",
+          "updateStatus": "unmodified",
+          "runnableStatus": "init"
+        }
+      ],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md",
+      "localProducerTask": {
+        "taskId": 307052059,
+        "taskName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 307052059,
+          "taskName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "xiangfeng.2025",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Njfekj09B",
+        "name": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Njfekj09B?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_ecom_metrics_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304585900,
+        "taskName": "dwa_search_traffic_ecom_metrics_di_utc0_cross_region",
+        "taskType": "global_hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304585900,
+          "taskName": "dwa_search_traffic_ecom_metrics_di_utc0_cross_region",
+          "taskType": "global_hsql",
+          "projectId": 150000021,
+          "taskOwner": "xiangfeng.2025",
+          "canAccess": true
+        },
+        {
+          "taskId": 304585842,
+          "taskName": "dwa_search_traffic_ecom_metrics_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "xiangfeng.2025",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Nfni1jGPf",
+        "name": "dwa_search_traffic_ecom_metrics_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nfni1jGPf?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [
+        {
+          "uid": "Naeu8LtLo",
+          "name": "dwa_search_traffic_ecom_metrics_di_utc0_cross_region",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Naeu8LtLo?project=global_1156",
+          "updateStatus": "unmodified",
+          "runnableStatus": "init"
+        }
+      ],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_metrics_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_metrics_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304620016,
+        "taskName": "dwa_search_traffic_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304620016,
+          "taskName": "dwa_search_traffic_metrics_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        },
+        {
+          "taskId": 305813339,
+          "taskName": "distcp_va_to_sg_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+          "taskType": "shell",
+          "projectId": 150000021,
+          "taskOwner": "zhuyihua.0033",
+          "canAccess": true
+        },
+        {
+          "taskId": 304571016,
+          "taskName": "des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+          "taskType": "global_hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        },
+        {
+          "taskId": 304571044,
+          "taskName": "des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+          "taskType": "global_hsql",
+          "projectId": 150000021,
+          "taskOwner": "liuhaotian.leeyx",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "ch9djKZ1",
+        "name": "dwa_search_traffic_metrics_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/ch9djKZ1?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [
+        {
+          "uid": "NvjmwtsRf",
+          "name": "des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NvjmwtsRf?project=global_1156",
+          "updateStatus": "modified",
+          "runnableStatus": "init"
+        },
+        {
+          "uid": "N7y6k0oGk",
+          "name": "des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+          "type": "global_hsql",
+          "projectId": 1156,
+          "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N7y6k0oGk?project=global_1156",
+          "updateStatus": "modified",
+          "runnableStatus": "init"
+        }
+      ],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_query_accumulate_df_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md",
+      "localProducerTask": {
+        "taskId": 304610132,
+        "taskName": "dwa_search_traffic_query_accumulate_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304610132,
+          "taskName": "dwa_search_traffic_query_accumulate_df_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "Ntwvia073",
+        "name": "dwa_search_traffic_query_accumulate_df_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Ntwvia073?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+      "dbName": "ad_dwa",
+      "tableName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+      "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md",
+      "localProducerTask": {
+        "taskId": 304651960,
+        "taskName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 304651960,
+          "taskName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+          "taskType": "hsql",
+          "projectId": 150000021,
+          "taskOwner": "gezhipeng",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": {
+        "uid": "N08nd4zd9",
+        "name": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+        "type": "hsql",
+        "projectId": 1156,
+        "url": "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N08nd4zd9?project=global_1156",
+        "updateStatus": "unmodified",
+        "runnableStatus": "init"
+      },
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_found"
+    },
+    {
+      "table": "brand_ads.ttsa_query_category_industry_cls_result",
+      "dbName": "brand_ads",
+      "tableName": "ttsa_query_category_industry_cls_result",
+      "tableWikiPath": "/wiki/search/tables/ttsa-query-category-industry-cls-result.md",
+      "localProducerTask": {
+        "taskId": 306667560,
+        "taskName": "HPSensor_brand_ads.ttsa_query_category_industry_cls_result_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true
+      },
+      "localDoradoTasks": [
+        {
+          "taskId": 306667560,
+          "taskName": "HPSensor_brand_ads.ttsa_query_category_industry_cls_result_#1",
+          "taskType": "hive_partition-sensor",
+          "projectId": 5,
+          "taskOwner": "SYSTEM",
+          "canAccess": true
+        }
+      ],
+      "mainGlobalNode": null,
+      "syncGlobalNodes": [],
+      "rejectedContainingNodes": [],
+      "lookupStatus": "main_global_not_found_sensor_only",
+      "lookupNote": "Coral producer 为 hive_partition-sensor，使用 local task id 与表名搜索未核到主生产 Global node；页面抬头 dorado_task_url 显式标为未获取到。"
+    }
+  ],
+  "updatedAt": "2026-07-26T23:25:00+08:00"
+}

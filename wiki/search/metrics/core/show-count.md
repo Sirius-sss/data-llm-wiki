@@ -2,76 +2,81 @@
 business: search
 type: metric
 title: "show_count"
-created: "2026-07-24"
-updated: "2026-07-24"
+created: "2026-07-27"
+updated: "2026-07-27"
 metric_level: "core"
-description: "TTSA Adgap&Start Position 数据集中的 show_count 指标，heat=143，用于 search adgap / start position 看板消费。"
-owner: "liuhaotian.leeyx"
-status: "verified"
+description: "Ad show count"
+status: "partial"
 tags:
   - metric
-  - adgap
-  - show
+  - "foundation"
 ---
 
 # Metric: `show_count`
 
 ## 原子指标
 
-- 原子指标：`show_count`。
-- 来源表 / 字段：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) / `show_count`。
-- 聚合方式：生产 SQL 先在底层明细聚合 `show_count`，DWA / Aeolus 消费层读取或汇总预聚合字段 `show_count`。
+- 原子指标：`show_count`
+- 来源表 / 字段：[ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)、[ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md)、[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
+- 聚合方式：读取 dataset 消费层字段；是否已预聚合需结合来源表 SQL 补证
 
 ## 业务定义
 
-- 定义：统计当前 adgap / start position 分组下广告在屏展现次数，用于和 PV、成本、UV 一起观察 gap 分布下的广告供给和展示规模。
-- 指标类型：core；Aeolus 字段热度 `heat=143`，按本次 ingest 规则 `heat > 0` 为 core，`heat = 0` 为 other。
-- 统计粒度：DWA 表日分区预聚合行；在 Aeolus 中按查询维度继续聚合。
+- 定义：Ad show count
+- 指标类型：core
+- 统计粒度：以所在 dataset 的行粒度、分区和预聚合状态为准。
+- 维护类型：`foundation`。命中基础公共指标：基础 PV/展现/点击/转化/成本/收入/比率类指标，或基础指标在多个 dataset 中复用。
+- core / other 判定：`core`。满足指标 core 条件：Top 20% 热度、基础公共指标，或多 dataset 复用。
 
 ## 口径
 
-- 分子：`sum(show_count)` 或读取 DWA 已聚合字段，取决于查询层级。
-- 分母：不适用。
-- 时间 / 分区：`p_date` 日分区，`zone` 区域分区；Aeolus required row filter 为 `p_date=${date}`。
-- 过滤条件：继承 `tag` 数据范围、`Adgap Or Start Position(必选)` 模式选择，以及看板查询条件。
-- 消费层默认口径：Aeolus dataset `1292403` 字段表达式为 `show_count`。
+- 分子：`show_count`；``show_count[dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view]``；``show_count[dwa_search_traffic_ad_intent_stats_di_utc0_view]``；``show_count[dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view]``
+- 分母：如为比率类指标，分母需回到对应 dataset / table SQL 补证；字段表未单独导出分母字段。
+- 时间 / 分区：默认跟随所在 dataset 的 `p_date` / `zone` / UTC0 口径。
+- 过滤条件：以 dataset 默认过滤、dashboard 过滤和查询条件为准。
+- 消费层默认口径：最大 heat=`3365`，指标页 Top 20% 阈值=`7`。
 
 ## SQL 证据片段
 
 ```sql
--- 生产 SQL 片段：Dorado task 304619927 / adgap part
-SELECT
-    search_tab,
-    search_new_source,
-    country_code,
-    rit,
-    sum(show_count) AS show_count
-FROM (...)
-GROUP BY search_tab, search_new_source, country_code, rit, g_pos, ad_gap, tag, ecom_intent_cate, is_local_service_poi_strong_intent;
+-- Aeolus 消费层字段表达式
+show_count
+-- variant 2
+`show_count[dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view]`
+-- variant 3
+`show_count[dwa_search_traffic_ad_intent_stats_di_utc0_view]`
+-- variant 4
+`show_count[dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view]`
 ```
 
 ## 边界说明
 
-- 适用范围：TTSA adgap / start position 看板，以及基于 DWA 预聚合表的 search adgap 分析。
-- 不适用范围：需要重算底层 show 事件、pseudo / soft 排除逻辑、或重新定义用户去重时，应回到 producer SQL 和底层 DWD 表。
-- 相近指标差异：`search_pv` 是搜索 PV，`show_count` 是广告展现次数，`detection_uv` 是去重用户覆盖，`avgstartpos` 是首广告位置加权均值。
-- 证据状态：verified；字段角色、表达式和热度来自 Aeolus 字段检查，底表关系来自 dataset / table / pipeline 证据。
+- 适用范围：用于 Search 相关 dataset 中查询 `show_count` 的消费层指标。
+- 不适用范围：不能仅凭 Aeolus 字段表达式替代生产 SQL、DataPi 官方指标或 Dorado 任务口径。
+- 相近指标差异：同名 / 近似字段在不同 dataset 中可能有展示名、表达式或预聚合差异，见下表。
+- 证据状态：`partial`；本页已核字段表和 dataset 链接，生产 SQL / DataPi 官方定义需要后续补证。
 
 ## 同名 / 近似字段差异
 
 | 字段 / 展示名 | 所在 dataset / table | 计算或聚合口径 | 差异说明 |
 | --- | --- | --- | --- |
-| `show_count` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | show_count | Aeolus dataset 1274164 消费层字段，type=`int`，heat=159；底表来源见新增 table 页面。 |
-| `show_count` | [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md) | `show_count` | Aeolus 消费层字段，heat=143。 |
+| `show_count` | [TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md) | `show_count` | heat=3365；data_type=`int`。 |
+| `show_count` | [TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md) | `show_count` | heat=1238；data_type=`int`。 |
+| `show_count` | [search_adengine_stats_sg](/wiki/search/datasets/search-adengine-stats-sg.md) | `show_count` | heat=328；data_type=`int`。 |
+| `show_count` | [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md) | `show_count` | heat=155；data_type=`int`。 |
+| `show_count` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | `show_count` | heat=150；data_type=`int`。 |
+| `show_count` | [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md) | `show_count` | heat=84；data_type=`int`。 |
+| `show_count[stats]` | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | ``show_count[dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view]`` | heat=0；data_type=`int`。 |
+| `show_count[stats]` | [Search Intent Dataset New SG](/wiki/search/datasets/search-intent-dataset-new-sg.md) | ``show_count[dwa_search_traffic_ad_intent_stats_di_utc0_view]`` | heat=0；data_type=`int`。 |
+| `show_count[stats]` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | ``show_count[dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view]`` | heat=0；data_type=`int`。 |
 
 ## 相关页面
 
-- 相关 datasets：[TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md), [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)
-- 相关 tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md), [ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md), [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
-- 相关维度：[adgap](/wiki/search/dimensions/core/adgap.md)、[start_position](/wiki/search/dimensions/core/start-position.md)、[Search Tab](/wiki/search/dimensions/core/search-tab-display.md)、[tag](/wiki/search/dimensions/core/tag.md)、[is_ecom_intent](/wiki/search/dimensions/core/is-ecom-intent.md)、[is_local_service_poi_strong_intent](/wiki/search/dimensions/core/is-local-service-poi-strong-intent.md)
-- 相关 pipeline / 血缘：[search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)
-
+- 相关 datasets：[TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md)、[TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md)、[search_adengine_stats_sg](/wiki/search/datasets/search-adengine-stats-sg.md)、[Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md)、[TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)、[TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)；`foundation` 指标只保留少量核心消费资产链接，全量来源见上方差异表和 raw 字段表。
+- 相关 tables：[ad_dwa.dwa_search_traffic_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)、[ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md)、[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
+- 缺失 table 链接：无；或字段表只返回 Hive placeholder / 消费层表达式。
 ## 证据
 
-- raw 证据：[aeolus-dataset-1292403-field-check-2026-07-24.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-24.md)；[search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)；[pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql), [aeolus-dataset-1274164-field-heat-2026-07-24.csv](/raw/references/aeolus-dataset-1274164-field-heat-2026-07-24.csv)；[ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md](/raw/references/ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md)
-- 线上入口：[Aeolus dataset 1292403](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1), [Aeolus dataset 1274164](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1274164?appId=801258&belong=1)
+- raw 证据：[aeolus-dataset-1227772-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1227772-field-check-2026-07-27.md)、[aeolus-dataset-1252739-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1252739-field-check-2026-07-27.md)、[aeolus-dataset-1281437-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1281437-field-check-2026-07-27.md)、[aeolus-dataset-1276137-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1276137-field-check-2026-07-27.md)、[aeolus-dataset-1274164-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1274164-field-check-2026-07-27.md)、[aeolus-dataset-1292403-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-27.md)、[aeolus-dataset-1292417-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1292417-field-check-2026-07-27.md)、[aeolus-dataset-1284482-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1284482-field-check-2026-07-27.md)
+- 字段检查表：[UU57weEVLiuBQpksLmocoUspnJc](https://bytedance.larkoffice.com/wiki/UU57weEVLiuBQpksLmocoUspnJc)，本页只使用该表中已导入的字段行，不直接调用接口补写字段。
+- 字段覆盖：合并 `9` 条字段行，覆盖 `8` 个 dataset。

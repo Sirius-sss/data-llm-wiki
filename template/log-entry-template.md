@@ -5,6 +5,13 @@
 - 本段 `AGENT-ONLY` 是追加日志的规则，只给 agent / 人工编写日志时使用，禁止复制到最终 `WIKI-LOG.md`。
 - 下方 `PAGE TEMPLATE` 才是最终追加到 `WIKI-LOG.md` 的单次 ingest 记录结构。保留其中固定三级标题和两个表头，`scripts/ingest_check.py` 会检查这些固定文本。
 
+## WIKI-LOG 写入位置硬规则
+
+- 新增日志块必须插入 `WIKI-LOG.md` 的 `# Change Log` 标题后、已有日志块前。
+- 禁止把新增日志块追加到文件末尾。
+- 如果 `# Change Log` 下方已有内容，仍必须保持最新日志在最上方。
+- 本规则只约束日志写入位置，不改变单条日志的内容结构。
+
 ## 日志成品边界
 
 最终 log entry 只保留这些正文栏目：

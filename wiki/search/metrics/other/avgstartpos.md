@@ -2,68 +2,67 @@
 business: search
 type: metric
 title: "avgstartpos"
-created: "2026-07-24"
-updated: "2026-07-24"
+created: "2026-07-27"
+updated: "2026-07-27"
 metric_level: "normal"
-description: "TTSA Adgap&Start Position 数据集中的 avgstartpos 指标，heat=0，用于 search adgap / start position 看板消费。"
-owner: "liuhaotian.leeyx"
-status: "verified"
+description: "Search 业务字段 `avgstartpos` 的指标页，记录消费层计算表达式、来源 dataset 和使用边界。"
+status: "partial"
 tags:
   - metric
-  - adgap
-  - start-position
+  - "local"
 ---
 
 # Metric: `avgstartpos`
 
 ## 原子指标
 
-- 原子指标：`avgstartpos`。
-- 来源表 / 字段：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) / `sum((1+[start_position])*[search_pv])/sum([search_pv])`。
-- 聚合方式：Aeolus dataset 计算字段：`sum((1+[start_position])*[search_pv])/sum([search_pv])`。
+- 原子指标：`avgstartpos`
+- 来源表 / 字段：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
+- 聚合方式：sum
 
 ## 业务定义
 
-- 定义：按搜索 PV 加权计算首广告位置均值，用于 start position 视角观察广告首展位置。
-- 指标类型：normal；Aeolus 字段热度 `heat=0`，按本次 ingest 规则 `heat > 0` 为 core，`heat = 0` 为 other。
-- 统计粒度：DWA 表日分区预聚合行；在 Aeolus 中按查询维度继续聚合。
+- 定义：字段表未提供更完整业务定义；本页按 Aeolus dataset 暴露字段沉淀消费层指标口径。
+- 指标类型：normal
+- 统计粒度：以所在 dataset 的行粒度、分区和预聚合状态为准。
+- 维护类型：`local`。未命中基础公共指标，按局部指标维护。
+- core / other 判定：`other`。未满足 core 条件，或属于低热局部 / 模型中间字段，落 other。
 
 ## 口径
 
-- 分子：`sum((1 + start_position) * search_pv)`。
-- 分母：`sum(search_pv)`。
-- 时间 / 分区：`p_date` 日分区，`zone` 区域分区；Aeolus required row filter 为 `p_date=${date}`。
-- 过滤条件：继承 `tag` 数据范围、`Adgap Or Start Position(必选)` 模式选择，以及看板查询条件。
-- 消费层默认口径：Aeolus dataset `1292403` 字段表达式为 `sum((1+[start_position])*[search_pv])/sum([search_pv])`。
+- 分子：`sum((1+[start_position])*[search_pv])/sum([search_pv])`
+- 分母：如为比率类指标，分母需回到对应 dataset / table SQL 补证；字段表未单独导出分母字段。
+- 时间 / 分区：默认跟随所在 dataset 的 `p_date` / `zone` / UTC0 口径。
+- 过滤条件：以 dataset 默认过滤、dashboard 过滤和查询条件为准。
+- 消费层默认口径：最大 heat=`0`，指标页 Top 20% 阈值=`7`。
 
 ## SQL 证据片段
 
 ```sql
--- 消费层计算字段：Aeolus dataset 1292403
+-- Aeolus 消费层字段表达式
 sum((1+[start_position])*[search_pv])/sum([search_pv])
 ```
 
 ## 边界说明
 
-- 适用范围：TTSA adgap / start position 看板，以及基于 DWA 预聚合表的 search adgap 分析。
-- 不适用范围：需要重算底层 show 事件、pseudo / soft 排除逻辑、或重新定义用户去重时，应回到 producer SQL 和底层 DWD 表。
-- 相近指标差异：`search_pv` 是搜索 PV，`show_count` 是广告展现次数，`detection_uv` 是去重用户覆盖，`avgstartpos` 是首广告位置加权均值。
-- 证据状态：verified；字段角色、表达式和热度来自 Aeolus 字段检查，底表关系来自 dataset / table / pipeline 证据。
+- 适用范围：用于 Search 相关 dataset 中查询 `avgstartpos` 的消费层指标。
+- 不适用范围：不能仅凭 Aeolus 字段表达式替代生产 SQL、DataPi 官方指标或 Dorado 任务口径。
+- 相近指标差异：同名 / 近似字段在不同 dataset 中可能有展示名、表达式或预聚合差异，见下表。
+- 证据状态：`partial`；本页已核字段表和 dataset 链接，生产 SQL / DataPi 官方定义需要后续补证。
 
 ## 同名 / 近似字段差异
 
 | 字段 / 展示名 | 所在 dataset / table | 计算或聚合口径 | 差异说明 |
 | --- | --- | --- | --- |
-| `avgstartpos` | [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md) | `sum((1+[start_position])*[search_pv])/sum([search_pv])` | Aeolus 消费层字段，heat=0。 |
+| `avgstartpos` | [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md) | `sum((1+[start_position])*[search_pv])/sum([search_pv])` | 来源字段：`search_pv, start_position`；heat=0。 |
 
 ## 相关页面
 
 - 相关 datasets：[TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)
 - 相关 tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)
-- 相关维度：[adgap](/wiki/search/dimensions/core/adgap.md)、[start_position](/wiki/search/dimensions/core/start-position.md)、[Search Tab](/wiki/search/dimensions/core/search-tab-display.md)、[tag](/wiki/search/dimensions/core/tag.md)、[is_ecom_intent](/wiki/search/dimensions/core/is-ecom-intent.md)、[is_local_service_poi_strong_intent](/wiki/search/dimensions/core/is-local-service-poi-strong-intent.md)
-- 相关 pipeline / 血缘：[search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)
-
+- 缺失 table 链接：无；或字段表只返回 Hive placeholder / 消费层表达式。
 ## 证据
 
-- raw 证据：[aeolus-dataset-1292403-field-check-2026-07-24.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-24.md)；[search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)；[pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql)
-- 线上入口：[Aeolus dataset 1292403](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1)
+- raw 证据：[aeolus-dataset-1292403-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-27.md)
+- 字段检查表：[UU57weEVLiuBQpksLmocoUspnJc](https://bytedance.larkoffice.com/wiki/UU57weEVLiuBQpksLmocoUspnJc)，本页只使用该表中已导入的字段行，不直接调用接口补写字段。
+- 字段覆盖：合并 `1` 条字段行，覆盖 `1` 个 dataset。

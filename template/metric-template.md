@@ -5,6 +5,17 @@
 - 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/metrics/{core,other}/*.md`。
 - 下方 `PAGE TEMPLATE` 才是最终 metric wiki page 的结构。最终页面只保留原子指标、业务定义、口径、SQL 证据片段、边界说明、同名 / 近似字段差异、相关页面、证据，不写取证命令、编译前检查、置信度表或过程说明。
 
+## 指标维护类型判定硬规则
+
+Ingest metric page 前，必须先判断 `metric_maintenance_type`，并作为最终页面 frontmatter 的 `tags` 写入。未完成该判断时，不允许继续编写 metric page。
+
+`metric_maintenance_type` 只能二选一：
+
+1. `foundation`：基础公共指标。适用于 PV/UV、send/show/click/convert、cost/revenue/GMV，以及 CTR/CVR/CPA/CPM/PVR/CPPV 等通用指标。维护重点是统一业务定义、分子分母、聚合方式、过滤边界、时间口径；链接策略是只链接权威来源表 / 任务和少量核心 dataset / dashboard，不做全量反链。
+2. `local`：局部指标。适用于单表、单数据集、单看板、单需求使用的低频指标、实验指标、debug 指标、临时组合指标。维护重点是上下文、来源资产、计算方式、使用限制；链接策略是链接所有已知相关 dataset / table / dashboard wiki 页面。
+
+判定顺序：先判断是否命中 `foundation`；否则判为 `local`。`core / other` 只决定维护优先级，`metric_maintenance_type` 决定链接范围和差异说明深度。
+
 ## 页面成品边界
 
 最终 metric page 只保留这些正文栏目：
@@ -27,7 +38,7 @@ Metric page 必须链接相关 dataset wiki page 和 table wiki page；如果暂
 - `type` 固定为 `metric`。
 - `description` 用中文一句话说明指标回答什么业务问题、适用什么口径。
 - `metric_level` 可写 `core / normal / derived / experimental`。
-- `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+- `tags` 必须包含 `metric`，以及 `foundation / local` 之一；其他 tag 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
 ## core / other 目录规则
 
@@ -99,6 +110,7 @@ owner: "{{owner_or_delete}}"
 status: "{{verified / partial / prd-only / deprecated}}"
 tags:
   - metric
+  - "{{foundation / local}}"
 ---
 
 # Metric: `{{metric_title}}`

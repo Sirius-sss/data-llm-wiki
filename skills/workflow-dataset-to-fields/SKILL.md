@@ -9,7 +9,7 @@ For one user-specified Aeolus dataset, collect the current field inventory, dime
 1. One field table artifact.
 2. One local Markdown explanation document under `raw/references/` that links to the table artifact.
 
-This skill is read-only against Aeolus/DataHub. It does not ingest wiki pages unless the user separately gives an explicit `ingest` instruction.
+This skill is read-only against Aeolus/DataHub during field export. It may also orchestrate a gated field ingest only when the user explicitly asks to `ingest` dataset fields. Even then, import/raw generation must happen first, and wiki ingest must wait for the user to check the generated field table and explicitly confirm that ingest may continue.
 
 ## Grill Before Running
 
@@ -39,6 +39,18 @@ Feishu target rules:
 - If the user provides a document-library / wiki / drive / folder link rather than a spreadsheet, create a new Feishu spreadsheet there. The spreadsheet title must equal the dataset display name exactly.
 - If the user gives a generic or ambiguous Feishu page, use `grilling` to confirm whether it is an append target or a container target before running.
 - For append mode, inspect workbook metadata first, read the used range / last row, verify whether the first row already matches the Field Table Format header, then append only field rows after the last used row. If the target sheet is empty, write the header plus rows from `A1`.
+
+## Import + Gated Ingest Boundary
+
+Use this workflow for dataset field ingest requests instead of having the main agent invent an ad hoc field-export process. The workflow boundary is intentionally two-stage:
+
+1. Import stage: export the complete field table and write the raw Markdown explanation. Do not write `wiki/` yet.
+2. Grill/check stage: show the user the dataset identity, table link/path, field count, role counts, top hot fields, and the proposed core/other classification rule. Ask the user to check whether this is the right dataset and whether ingest should continue.
+3. Ingest stage: continue only after the user clearly says the field table is correct and can be ingested. If the user says it is wrong, incomplete, or needs discussion, stop at raw/import and do not update `wiki/` or `WIKI-LOG.md`.
+
+The grilling boundary for ingest is: dataset identity confirmed, raw field table produced, user has had a chance to inspect it, and the user explicitly confirms that ingest may proceed. This is separate from the pre-export grilling boundary above.
+
+When continuing into ingest, obey repository `AGENTS.md`: choose one business, use the core-field判定规则 there, run `scripts/ingest_check.py --begin` before wiki writes, update `WIKI-LOG.md` with the wiki changes, and finish with `scripts/ingest_check.py --finish-version` on the same path set.
 
 ## Evidence And Commands
 
@@ -137,8 +149,10 @@ Use this field table format, matching the Feishu template at `https://bytedance.
 - Table artifact columns must preserve the Field Table Format columns in the same order.
 - The table artifact name must equal the dataset display name. For local fallback, use the dataset display name as the Excel workbook filename, and keep the Markdown explanation document separate.
 - The Markdown explanation document must include dataset identity, table link, total field count, dimension / metric count, top hot fields, commands or data source used, and caveats.
-- Do not update `wiki/` or `WIKI-LOG.md` during this skill unless the user separately issues an explicit `ingest` request.
-- Do not run `scripts/ingest_check.py`; this is a raw evidence generation skill, not an ingest operation.
+- Do not update `wiki/` or `WIKI-LOG.md` during import-only use.
+- Do not update `wiki/` or `WIKI-LOG.md` merely because the user asked for field export / field check / heat check.
+- If the user explicitly requested field `ingest`, still stop after raw/import until the user confirms that the generated field table is correct and ingest may continue.
+- Do not run `scripts/ingest_check.py` for import-only use. For the gated ingest stage, run the repository ingest check exactly as required by `AGENTS.md`.
 
 ## Failure Handling
 

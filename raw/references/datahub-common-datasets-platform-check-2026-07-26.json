@@ -1,0 +1,835 @@
+[
+  {
+    "datahubNodeId": 2439,
+    "datahubDisplayName": "Search Core Metrics(by country)",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2439",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1291871,
+    "aeolusDatasetName": "Search Core Metrics(by country)",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1291871?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "Search ads Core Metrics (pv ,pvr ,asn,revenue etc) split by country /search tab/search new source",
+    "confidentiality": "L3",
+    "modelType": "single SQL / table node",
+    "dimensionsCount": 25,
+    "metricsCount": 42,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "app_code( String)",
+      "Search Channel",
+      "Region",
+      "Search Tag",
+      "week",
+      "Monday",
+      "StartOfMonth",
+      "StartOfNext2Month",
+      "StartOfNextMonth",
+      "days_of_bimonth",
+      "search_available_country"
+    ],
+    "topMetrics": [
+      "Search PV",
+      "Ad Show PV",
+      "Realizable PV",
+      "PVR",
+      "Active Search Pen%",
+      "ssr",
+      "[废弃]is_realizable_search_pv",
+      "dollar_revenue",
+      "dollar_revenue_daily",
+      "[废弃]adv_value",
+      "pvr",
+      "ctr2"
+    ],
+    "realBackingTables": [
+      "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+      "ad_dm.dm_metric_overseas_search_pv_daily_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "自定义SQL",
+        "realTables": [
+          "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+          "ad_dm.dm_metric_overseas_search_pv_daily_utc0"
+        ],
+        "partitions": "ad_dim.dim_overseas_pub_country_code_relation_utc0:p_date=${date}; ad_dm.dm_metric_overseas_search_pv_daily_utc0:p_date=${date}",
+        "hasQuery": true
+      }
+    ],
+    "joinKeyPreview": "未核到",
+    "requiredFilterPreview": "`ad_dim.dim_overseas_pub_country_code_relation_utc0:p_date=${date}; ad_dm.dm_metric_overseas_search_pv_daily_utc0:p_date=${date}`",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2440,
+    "datahubDisplayName": "Search Adengine Stats",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2440",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1281437,
+    "aeolusDatasetName": "search_adengine_stats_sg",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1281437?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "搜索投放分析数据集",
+    "confidentiality": "L3",
+    "modelType": "single SQL / table node",
+    "dimensionsCount": 209,
+    "metricsCount": 193,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "is_toggle",
+      "vertical_group",
+      "vertical_name",
+      "sub_vertical_name",
+      "advertiser_timezone_stat_time",
+      "creative_id",
+      "ad_id",
+      "ad_name",
+      "ad_create_time",
+      "advertiser_id",
+      "advertiser_name"
+    ],
+    "topMetrics": [
+      "【废弃】advertiser_value",
+      "convert_bid",
+      "convert_rank_bid",
+      "roas_bid",
+      "1h_delay_convert_count",
+      "4h_delay_convert_count",
+      "24h_delay_convert_count",
+      "72h_delay_convert_count",
+      "send_count",
+      "show_count",
+      "click_count",
+      "convert_count"
+    ],
+    "realBackingTables": [
+      "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+      "ad_dim.dim_overseas_ad",
+      "ad_dim.dim_overseas_campaign",
+      "ad_dim.dim_overseas_creative",
+      "ad_dim.dim_overseas_creative_product_relation_utc0",
+      "ad_dm.dm_overseas_advertiser_department_salesman_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+          "ad_dim.dim_overseas_ad",
+          "ad_dim.dim_overseas_campaign",
+          "ad_dim.dim_overseas_creative",
+          "ad_dim.dim_overseas_creative_product_relation_utc0",
+          "ad_dm.dm_overseas_advertiser_department_salesman_utc0"
+        ],
+        "partitions": "ad_dim.dim_overseas_ad:p_date=${date}; ad_dim.dim_overseas_campaign:p_date=${date}; ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_creative_product_relation_utc0:p_date=${date}; ad_dm.dm_overseas_advertiser_department_salesman_utc0:p_date=${date}; ad_dm.dm_overseas_search_adengine_stats_utc0_daily:p_date=${date}",
+        "hasQuery": true
+      }
+    ],
+    "joinKeyPreview": "未核到",
+    "requiredFilterPreview": "`ad_dim.dim_overseas_ad:p_date=${date}; ad_dim.dim_overseas_campaign:p_date=${date}; ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_creative_product_relation_utc0:p_date=${date}; ad_dm.dm_overseas_advertiser_department_salesman_utc0:p_date=${date}; ad_dm.dm_overseas_search_adengine_stats_utc0_daily:p_date=${date}`",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2441,
+    "datahubDisplayName": "Search Intent Analysis",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2441",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1284482,
+    "aeolusDatasetName": "Search Intent Dataset New SG",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1284482?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 52,
+    "metricsCount": 876,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "Data Center",
+      "search_tab[stats]",
+      "country_code[stats]",
+      "app_code[stats]",
+      "label_level1[stats]",
+      "has_brand_intent[stats]",
+      "lvl1_cate_name[stats]",
+      "lvl2_cate_name[stats]",
+      "lvl3_cate_name[stats]",
+      "is_local_service_poi_strong_intent[stats]",
+      "ecom_intent_cate[stats]"
+    ],
+    "topMetrics": [
+      "shop_ads_show_valid_pv",
+      "2_2_double_goods_collect_show_pv",
+      "2_2_double_goods_collect_ad_show_num_without_pseudo_ads",
+      "2.2-Row PAC Ad Show PV",
+      "2_2_double_goods_collect_ad_bpm_dollar_cost_without_pseudo_ads",
+      "2_2_double_goods_collect_ad_bpm_dollar_grant_cost_without_pseudo_ads",
+      "2_2_double_goods_collect_show_num",
+      "2_and_2_2_double_goods_collect_show_pv",
+      "2_and_2_2_double_goods_collect_show_num",
+      "2_and_2_2_double_goods_collect_ad_show_cnt_without_pseudo_ads",
+      "2_and_2_2_double_goods_collect_ad_bpm_dollar_grant_cost_without_pseudo_ads",
+      "2_and_2_2_double_goods_collect_ad_bpm_dollar_cost_without_pseudo_ads"
+    ],
+    "realBackingTables": [
+      "ad_dm.dm_search_traffic_intent_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dm.dm_search_traffic_intent_metrics_di_utc0"
+        ],
+        "partitions": "Hive-db-0.Hive-sql-0:p_date=${dynamic}; Hive-db-0.Hive-sql-0:zone=${dynamic}",
+        "hasQuery": true
+      },
+      {
+        "type": "table",
+        "schemaName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view"
+        ],
+        "partitions": "",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`p_date = p_date`、`country_code = country_code`、`search_tab = search_tab`、`label_level1 = label_level1`、`app_code = app_code`、`label_level2 = label_level2`、`label_level3 = label_level3`、`ecom_intent_cate = ecom_intent_cate`、`has_brand_intent = has_brand_intent`、`lvl1_cate_name = lvl1_cate_name`、`is_local_service_poi_strong_intent = is_local_service_poi_strong_intent`、`is_active_search = is_active_search`；另有 4 个见 raw JSON",
+    "requiredFilterPreview": "未核到",
+    "demoUrl": "https://bytedance.larkoffice.com/wiki/Wuf7wuXorivwzwksitNcx2GrnMd"
+  },
+  {
+    "datahubNodeId": 2442,
+    "datahubDisplayName": "Search Ecom Intent Analysis",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2442",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1292417,
+    "aeolusDatasetName": "Search Ecom Intent Traffic Dataset(Global,UTC0)",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292417?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 45,
+    "metricsCount": 883,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "Has Ecom Intent",
+      "Search Channel",
+      "Region",
+      "Search Tag",
+      "Country Code",
+      "search_tab",
+      "Is Active Search",
+      "app_code",
+      "Ecom Intent Category",
+      "Has Brand Intent",
+      "lvl1_cate_name"
+    ],
+    "topMetrics": [
+      "First Position PVR Outer Flow",
+      "First Position PVR Inner Flow",
+      "First Positino Non-Shop Ad Show PV Outer Flow",
+      "First Positino Non-Shop Ad Show PV Inner Flow",
+      "Top4 Positions Shop PVR Outer Flow",
+      "Top4 Positions Shop PVR Inner Flow",
+      "First Position Non-Shop PVR Outer Flow",
+      "First Position Non-Shop PVR Inner Flow",
+      "First Position PVR (Excluding Pseudo Ads) Outer Flow",
+      "First Position PVR (Excluding Pseudo Ads) Inner Flow",
+      "Top4 Positions PVR Outer Flow",
+      "Top4 Positions PVR Inner Flow"
+    ],
+    "realBackingTables": [
+      "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0"
+        ],
+        "partitions": "Hive-db-0.Hive-table-0:p_date=${dynamic}; Hive-db-0.Hive-table-0:zone=${dynamic}",
+        "hasQuery": true
+      },
+      {
+        "type": "table",
+        "schemaName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view"
+        ],
+        "partitions": "",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`country_code = country_code`、`search_new_source = search_new_source`、`search_tab = search_tab`、`zone = zone`、`app_code = app_code`、`is_active_search = is_active_search`、`ecom_intent_cate = ecom_intent_cate`、`has_brand_intent = has_brand_intent`、`p_date = p_date`",
+    "requiredFilterPreview": "未核到",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2443,
+    "datahubDisplayName": "Search Traffic Metrics(Inner &Out Flow)",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2443",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1276137,
+    "aeolusDatasetName": "Search Ads Traffic Metrics",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1276137?appId=801258&belong=1",
+    "owner": "liuhaotian.leeyx",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 27,
+    "metricsCount": 607,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "COUNTRY_CODE",
+      "is_active_search",
+      "Region",
+      "is_inner(必选)",
+      "If Monetize",
+      "Search Tab",
+      "Search Channel",
+      "Country Code",
+      "p_date_traffic",
+      "zone",
+      "search_tab"
+    ],
+    "topMetrics": [
+      "Outer Search PV",
+      "Inner Search PV",
+      "Dollar Cost",
+      "Outer Ad Show PV",
+      "Adload(去重)",
+      "PVR",
+      "inner_cost_penetration",
+      "Search CPM1",
+      "CPM2",
+      "ASN(未去重)",
+      "IPPV(去重)",
+      "Inner PVR"
+    ],
+    "realBackingTables": [
+      "ad_dwa.dwa_search_traffic_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "table",
+        "schemaName": "dwa_search_traffic_metrics_di_utc0",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_metrics_di_utc0"
+        ],
+        "partitions": "ad_dwa.dwa_search_traffic_metrics_di_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_metrics_di_utc0:zonenoneundefined",
+        "hasQuery": false
+      },
+      {
+        "type": "table",
+        "schemaName": "dwa_search_traffic_ecom_metrics_di_utc0",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0"
+        ],
+        "partitions": "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0:zonenoneundefined",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`p_date = p_date`、`search_new_source = case when app_id[dwa_search_traffic_ecom_metrics_di_utc0] in(573733,921108) then coalesce(search_new_source[dwa_search_traffic_ecom_metrics_di_utc0],'') else search_new_source[dwa_search_traffic_ecom_metrics_di_utc0] end`、`zone = zone`、`country_code = country_code`、`case when app_idin (573733,921108) then'toko_mall' else search_tab end = case when app_id[dwa_search_traffic_ecom_metrics_di_utc0]in (573733,921108) then'toko_mall' else search_tab[dwa_search_traffic_ecom_metrics_di_utc0] end`、`app_id = app_id`、`is_standalone_toko = is_standalone_toko`",
+    "requiredFilterPreview": "`sg//ad_dwa//dwa_search_traffic_metrics_di_utc0.p_date = ${date}`、`sg//ad_dwa//dwa_search_traffic_ecom_metrics_di_utc0.p_date = ${date}`",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2444,
+    "datahubDisplayName": "Search Intent  Ads Analysis",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2444",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1275749,
+    "aeolusDatasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1275749?appId=801258&belong=1",
+    "owner": "liuhaotian.leeyx",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "single SQL / table node",
+    "dimensionsCount": 60,
+    "metricsCount": 24,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "Format Type",
+      "Search Channel",
+      "Region",
+      "Has Ecom Intent",
+      "Search Tab",
+      "search_new_source",
+      "creative_id",
+      "ad_id",
+      "campaign_id",
+      "advertiser_id",
+      "Country Code"
+    ],
+    "topMetrics": [
+      "SSR",
+      "Dollar Cost",
+      "General Search Revenue",
+      "General Revenue Penetration",
+      "Dollar Revenue",
+      "CTR",
+      "CVR",
+      "CPM2",
+      "direct_GPM",
+      "dollar_cost",
+      "bpm_dollar_cost",
+      "bpm_dollar_grant_cost"
+    ],
+    "realBackingTables": [
+      "ad_dim.dim_overseas_creative",
+      "ad_dim.dim_overseas_vertical_advertiser_utc0",
+      "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dim.dim_overseas_creative",
+          "ad_dim.dim_overseas_vertical_advertiser_utc0",
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+          "ad_dim.dim_overseas_pub_app",
+          "ad_dim.dim_search_ad_info_df_utc0"
+        ],
+        "partitions": "ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_pub_app:p_date=${date}; ad_dim.dim_overseas_vertical_advertiser_utc0:p_date=${date}; ad_dim.dim_search_ad_info_df_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_ad_stats_di_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_ad_stats_di_utc0:zone=${dynamic}",
+        "hasQuery": true
+      }
+    ],
+    "joinKeyPreview": "未核到",
+    "requiredFilterPreview": "`ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_pub_app:p_date=${date}; ad_dim.dim_overseas_vertical_advertiser_utc0:p_date=${date}; ad_dim.dim_search_ad_info_df_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_ad_stats_di_utc0:p_date=${date}; ad_dwa.dwa_search_traffic_ad_stats_di_utc0:zone=${dynamic}`",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2445,
+    "datahubDisplayName": "Search Model DIff",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2445",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1280608,
+    "aeolusDatasetName": "TTSA Model Diff V3_SG",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1280608?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 324,
+    "metricsCount": 252,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "5s6h_vta_convert_count_1d_adid",
+      "5s6h_vta_convert_count_7d_adid",
+      "5s6h_vta_convert_count_1d_advid",
+      "5s6h_vta_convert_count_7d_advid",
+      "5s6h_vta_convert_count_1d_accid",
+      "5s6h_vta_convert_count_7d_accid",
+      "l1_vertical_tag",
+      "l2_vertical_tag",
+      "l3_vertical_tag",
+      "l4_vertical_tag",
+      "l1_product_tag"
+    ],
+    "topMetrics": [
+      "5s6h_vta_convert_count_1d",
+      "click_count",
+      "5s6h_vta_convert_count_7d",
+      "search_prime_ecpm_1d",
+      "reporting_convert_count_1d",
+      "show_search_prime_ecpm_1d",
+      "app_code",
+      "Shop Ads GMV",
+      "total_onsite_shopping_value_usd",
+      "Shop Direct Ads GMV",
+      "direct_onsite_shopping_value_usd",
+      "total_shopping_value_usd"
+    ],
+    "realBackingTables": [
+      "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0",
+      "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "table",
+        "schemaName": "dm_search_delivery_model_diff_dataset_di_utc0",
+        "realTables": [
+          "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0"
+        ],
+        "partitions": "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0:p_date=${date}",
+        "hasQuery": false
+      },
+      {
+        "type": "table",
+        "schemaName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+        "realTables": [
+          "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0"
+        ],
+        "partitions": "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0:p_date=${date}",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`campaign_id = campaign_id`、`p_date = p_date`",
+    "requiredFilterPreview": "`sg//ad_dm//dm_search_delivery_model_diff_dataset_di_utc0.p_date = ${date}`、`sg//ad_dwa//dwa_search_shop_ads_roi2_health_tag_di_utc0.p_date = ${date}`",
+    "demoUrl": "https://bytedance.larkoffice.com/wiki/ZbiCwCuOqiAGKLk6CN2ce3v6nsf"
+  },
+  {
+    "datahubNodeId": 2446,
+    "datahubDisplayName": "Search Ads&Organic Query",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2446",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1252739,
+    "aeolusDatasetName": "TTSA Daily Query Dataset(Global,UTC0)",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1252739?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "Including orgaic search query and ads query",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 50,
+    "metricsCount": 173,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "query",
+      "search_tab",
+      "is_active_search",
+      "country_code",
+      "zone",
+      "brand_query",
+      "query_country",
+      "is_brand",
+      "is_offensive",
+      "brand_name",
+      "parent_brand_name"
+    ],
+    "topMetrics": [
+      "Shop ads PVR",
+      "Shop ads PVR(ex pseudo)",
+      "First Position Shop ads PVR(ex pseudo)",
+      "Top4 Shop ads PVR",
+      "Top4 Shop ads PVR(ex pseudo)",
+      "search_pv",
+      "ad_request_pv",
+      "show_valid_pv",
+      "bpm_dollar_cost",
+      "bpm_dollar_grant_cost",
+      "send_count",
+      "show_count"
+    ],
+    "realBackingTables": [
+      "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+      "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+      "brand_ads.ttsa_query_category_industry_cls_result"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-1",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0"
+        ],
+        "partitions": "Hive-db-1.Hive-sql-1:p_date=${date}; Hive-db-1.Hive-sql-1:zone=${dynamic}",
+        "hasQuery": true
+      },
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-3",
+        "realTables": [
+          "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0"
+        ],
+        "partitions": "Hive-db-1.Hive-sql-3:p_date=${date}",
+        "hasQuery": true
+      },
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-4",
+        "realTables": [
+          "brand_ads.ttsa_query_category_industry_cls_result"
+        ],
+        "partitions": "Hive-db-1.Hive-sql-4:date=${date}",
+        "hasQuery": true
+      }
+    ],
+    "joinKeyPreview": "`query = brand_query`、`country_code = query_country`、`query = category_term_query`、`p_date = p_date`",
+    "requiredFilterPreview": "未核到",
+    "demoUrl": "https://bytedance.larkoffice.com/wiki/D1EVwSmqSi7v5NkNGfLcYK0Dn6d"
+  },
+  {
+    "datahubNodeId": 2447,
+    "datahubDisplayName": "Search Delivery Funnel",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2447",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1283761,
+    "aeolusDatasetName": "TTSA Delivery Debug by Ad Group",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1283761?appId=801258&belong=1",
+    "owner": "liuhaotian.leeyx",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "single SQL / table node",
+    "dimensionsCount": 45,
+    "metricsCount": 22,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "advertiser_id",
+      "ad_id",
+      "country_code",
+      "rit",
+      "campaign_objective_type",
+      "external_type",
+      "system_origin",
+      "optimize_goal",
+      "first_industry_name_zh",
+      "second_industry_name_zh",
+      "search_delivery_type"
+    ],
+    "topMetrics": [
+      "target_ad_request_count",
+      "after_target_ad_request_count",
+      "after_sati_count",
+      "after_risk_control_count",
+      "after_freq_control_count",
+      "after_creative_count",
+      "after_flow_control_count",
+      "after_targeting_count",
+      "before_cypher_count",
+      "after_cypher_count",
+      "after_relevance_threshold_count",
+      "after_ecpm_threshold_count"
+    ],
+    "realBackingTables": [
+      "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+      "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dim.dim_overseas_creative",
+      "ad_dim.dim_overseas_inventory_type"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+          "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+          "ad_dim.dim_overseas_pub_app",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_creative",
+          "ad_dim.dim_overseas_inventory_type"
+        ],
+        "partitions": "ad_aio.dws_search_addebug_id_funnel_stats_hourly:date=${date}; ad_aio.dws_search_addebug_id_funnel_stats_hourly:hour=${hour}; ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0:p_date=${date}; ad_dim.dim_overseas_inventory_type:p_date=${date}; ad_dim.dim_overseas_pub_app:p_date=${date}; ad_dim.dim_search_ad_info_df_utc0:p_date=${date}",
+        "hasQuery": true
+      }
+    ],
+    "joinKeyPreview": "未核到",
+    "requiredFilterPreview": "`ad_aio.dws_search_addebug_id_funnel_stats_hourly:date=${date}; ad_aio.dws_search_addebug_id_funnel_stats_hourly:hour=${hour}; ad_dim.dim_overseas_creative:p_date=${date}; ad_dim.dim_overseas_creative:ad_version=0,1; ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0:p_date=${date}; ad_dim.dim_overseas_inventory_type:p_date=${date}; ad_dim.dim_overseas_pub_app:p_date=${date}; ad_dim.dim_search_ad_info_df_utc0:p_date=${date}`",
+    "demoUrl": ""
+  },
+  {
+    "datahubNodeId": 2448,
+    "datahubDisplayName": "TTSA Ads Query  Analysis",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2448",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1227772,
+    "aeolusDatasetName": "TTSA Ads Query Analysis Dataset(Global ,UTC0)",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1227772?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 106,
+    "metricsCount": 14,
+    "partitionFields": [],
+    "topDimensions": [
+      "p_date[dim_crm_cdl_advertiser_df_utc0]",
+      "ad_id",
+      "campaign_id",
+      "advertiser_id",
+      "query",
+      "country_code",
+      "app_code",
+      "rit",
+      "search_tab",
+      "search_new_source",
+      "search_keyword",
+      "search_keyword_match_type"
+    ],
+    "topMetrics": [
+      "send_count",
+      "show_count",
+      "click_count",
+      "convert_count",
+      "bpm_dollar_cost",
+      "bpm_dollar_grant_cost",
+      "Bpm Dollar Cost",
+      "Bpm Dollar Grant Cost",
+      "Dollar Revenue",
+      "gcrm_account_id[dim_crm_cdl_advertiser_df_utc0]",
+      "advertiser_id[dim_crm_cdl_advertiser_df_utc0]",
+      "CPM2"
+    ],
+    "realBackingTables": [
+      "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+      "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+      "ad_dim.dim_crm_cdl_advertiser_df_utc0"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0"
+        ],
+        "partitions": "Hive-db-0.Hive-sql-0:p_date=${date}",
+        "hasQuery": true
+      },
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-1",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0"
+        ],
+        "partitions": "Hive-db-0.Hive-sql-1:p_date=${date}",
+        "hasQuery": true
+      },
+      {
+        "type": "table",
+        "schemaName": "dim_crm_cdl_advertiser_df_utc0",
+        "realTables": [
+          "ad_dim.dim_crm_cdl_advertiser_df_utc0"
+        ],
+        "partitions": "ad_dim.dim_crm_cdl_advertiser_df_utc0:p_date=${date}",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`lower_query = dim_query`、`advertiser_id = advertiser_id`",
+    "requiredFilterPreview": "`sg//ad_dim//dim_crm_cdl_advertiser_df_utc0.p_date = ${date}`",
+    "demoUrl": "https://bytedance.larkoffice.com/wiki/KdO4wRliyigCrVkUT2hcVJNtnND"
+  },
+  {
+    "datahubNodeId": 2449,
+    "datahubDisplayName": "TTSA Vertical Traffic Analysis",
+    "datahubUrl": "https://ttads-datahub-lark.tiktok-row.net/native/portal/19?id=2449",
+    "aeolusRegion": "sg",
+    "aeolusAppId": 801258,
+    "aeolusDatasetId": 1274164,
+    "aeolusDatasetName": "TTSA Vertical Traffic Dataset( Global ,UTC0)",
+    "aeolusDatasetUrl": "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1274164?appId=801258&belong=1",
+    "owner": "gezhipeng",
+    "groupName": "Search Ads DE",
+    "description": "",
+    "confidentiality": "L3",
+    "modelType": "joined sources / hybrid model",
+    "dimensionsCount": 88,
+    "metricsCount": 362,
+    "partitionFields": [
+      "p_date"
+    ],
+    "topDimensions": [
+      "p_date",
+      "Region",
+      "country_code",
+      "search_tab",
+      "is_active_search",
+      "app_code",
+      "label_level1",
+      "label_level2",
+      "label_level3",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "lvl1_cate_name"
+    ],
+    "topMetrics": [
+      "dollar_cost",
+      "bpm_dollar_cost",
+      "bpm_dollar_credit_cost",
+      "bpm_dollar_grant_cost",
+      "bpm_dollar_prepay_cost",
+      "bpm_dollar_rebate_cost",
+      "send_count",
+      "show_count",
+      "click_count",
+      "convert_count",
+      "ads_direct_gmv",
+      "ads_gmv"
+    ],
+    "realBackingTables": [
+      "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view"
+    ],
+    "sourceNodes": [
+      {
+        "type": "sql",
+        "schemaName": "Hive-table-0",
+        "realTables": [
+          "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0"
+        ],
+        "partitions": "Hive-db-0.Hive-sql-0:p_date=${date}; Hive-db-0.Hive-sql-0:zone=null",
+        "hasQuery": true
+      },
+      {
+        "type": "table",
+        "schemaName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+        "realTables": [
+          "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view"
+        ],
+        "partitions": "",
+        "hasQuery": false
+      }
+    ],
+    "joinKeyPreview": "`country_code = country_code`、`search_tab = search_tab`、`is_active_search = is_active_search`、`label_level1 = label_level1`、`label_level2 = label_level2`、`label_level3 = label_level3`、`ecom_intent_cate = ecom_intent_cate`、`has_brand_intent = has_brand_intent`、`lvl1_cate_name = lvl1_cate_name`、`zone = zone`、`is_high_monetization_value = is_high_monetization_value`、`travel_intent = travel_intent`；另有 14 个见 raw JSON",
+    "requiredFilterPreview": "未核到",
+    "demoUrl": ""
+  }
+]

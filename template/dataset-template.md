@@ -25,8 +25,9 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 - `business` 必须和路径 `wiki/<business>/datasets/...` 一致。
 - `type` 固定为 `dataset`。
 - `description` 用中文一句话说明 dataset 的消费目标、模型来源、默认过滤和使用边界。
-- `aeolus_dataset_id`、`aeolus_app_id`、`aeolus_region` 已核到就写；未核到时删除对应行或写 `unknown`。
-- `aeolus_dataset_url` 必须是风神 / Aeolus 数据集自身链接，不能写 DataHub portal、dashboard、report、dataQuery 或看板链接；未核到数据集链接时写 `unknown` 或删除该行，并在正文证据说明未核到。
+- Frontmatter 是页面抬头信息，所有模板中列出的抬头字段都必须保留；没有获取到时直接写 `未获取到`，不要删除字段、留空或只在正文解释。只有确认该字段对当前资产不适用时，才写 `不适用`。
+- `aeolus_dataset_id`、`aeolus_app_id`、`aeolus_region` 已核到就写；未核到时写 `未获取到`。
+- `aeolus_dataset_url` 必须是风神 / Aeolus 数据集自身链接，不能写 DataHub portal、dashboard、report、dataQuery 或看板链接；未核到数据集链接时写 `未获取到`，并在正文证据说明未核到。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
 ## 页面命名规则
@@ -83,11 +84,11 @@ title: "{{dataset_title}}"
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"
 description: "{{中文一句话说明这个 dataset 的消费目标、模型来源、默认过滤和使用边界}}"
-owner: "{{owner_or_delete}}"
-aeolus_region: "{{aeolus_region_or_delete}}"
-aeolus_app_id: "{{aeolus_app_id_or_delete}}"
-aeolus_dataset_id: "{{aeolus_dataset_id_or_delete}}"
-aeolus_dataset_url: "{{aeolus_dataset_url_or_unknown}}"
+owner: "{{owner_or_未获取到}}"
+aeolus_region: "{{aeolus_region_or_未获取到}}"
+aeolus_app_id: "{{aeolus_app_id_or_未获取到}}"
+aeolus_dataset_id: "{{aeolus_dataset_id_or_未获取到}}"
+aeolus_dataset_url: "{{aeolus_dataset_url_or_未获取到}}"
 status: "{{verified / partial / draft / deprecated}}"
 tags:
   - dataset
@@ -97,16 +98,16 @@ tags:
 
 ## 数据集信息
 
-- Dataset ID：`{{aeolus_dataset_id_or_unknown}}`
-- App ID：`{{aeolus_app_id_or_unknown}}`
-- Region：`{{aeolus_region_or_unknown}}`
+- Dataset ID：`{{aeolus_dataset_id_or_未获取到}}`
+- App ID：`{{aeolus_app_id_or_未获取到}}`
+- Region：`{{aeolus_region_or_未获取到}}`
 - Owner：{{owner_or_team}}
-- 风神数据集链接：{{用 Markdown 链接格式写，例如 [{{dataset_title}}]({{aeolus_dataset_url}})；未核到写 unknown}}
-- 数据集状态 / 权限：{{authorized / need access / unknown；如需权限写清申请入口}}
+- 风神数据集链接：{{用 Markdown 链接格式写，例如 [{{dataset_title}}]({{aeolus_dataset_url}})；未获取到写 未获取到}}
+- 数据集状态 / 权限：{{authorized / need access / 未获取到；如需权限写清申请入口}}
 
 ## 模型关系
 
-- 模型类型：{{single table / SQL node / hybrid model / joined sources / unknown}}
+- 模型类型：{{single table / SQL node / hybrid model / joined sources / 未获取到}}
 - Source nodes：{{source nodes / model nodes}}
 - Join keys：{{join keys；未核到写未核到}}
 - Computed fields：{{关键派生字段；未核到写未核到}}

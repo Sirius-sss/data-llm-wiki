@@ -1,4 +1,421 @@
 # Change Log
+## 2026-07-27-1243
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-platform-check-2026-07-26.md` | [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-table-platform-check-2026-07-26.md` | [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-table-global-links-2026-07-26.md` | [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 范围 | 数量 | 具体修改内容 |
+|---|---:|---|
+| `wiki/search/pipelines/` | 11 | 重写此前 Common datasets pipeline 页的血缘图和 SQL 血缘，把链路从 dataset model backing tables 继续上推到已核到的 DWD / ODS / DIM / DWI 层；每页补充可点击表 / dataset 节点、简版调度与基线、相关页面和新 raw 证据。 |
+
+### 本次修改的原因
+
+用户要求根据最新 pipeline 模板，补齐此前 ingest 时没有完整链路的 pipeline。最新模板要求 pipeline 不能只停在 Aeolus dataset backing table，必须尽量向上推到 DWD / ODS / DIM 层；因此本次唯一业务方向仍为 `search`，只触达 Common datasets 对应的 11 个 pipeline 页面、补充一份 raw 摘要和本日志。
+
+### 本次修改的冲突点和解决方式
+
+部分链路可以继续核到 DWD / ODS / DIM，例如 Search Intent / Ecom Intent 的 ad metrics 和 user metrics 分支、Delivery Debug 的 minute funnel 分支、Model Diff 的 delivery / ROI2 分支；这些已写入图和 SQL 血缘。仍未核到的分支不伪装为完整链路：`ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0`、`brand_ads.ttsa_query_category_industry_cls_result`、`ad_dwa.dwa_search_traffic_query_l200d_acc_di_utc0` 等在对应页面保留 `partial` 和明确 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md WIKI-LOG.md
+```
+
+## 2026-07-27-1205
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `aeolus-dataset-1281437-field-check-2026-07-27.md` | [aeolus-dataset-1281437-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1281437-field-check-2026-07-27.md) |
+| `aeolus-dataset-1276137-field-check-2026-07-27.md` | [aeolus-dataset-1276137-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1276137-field-check-2026-07-27.md) |
+| `aeolus-dataset-1291871-field-check-2026-07-27.md` | [aeolus-dataset-1291871-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1291871-field-check-2026-07-27.md) |
+| `aeolus-dataset-1292417-field-check-2026-07-27.md` | [aeolus-dataset-1292417-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1292417-field-check-2026-07-27.md) |
+| `aeolus-dataset-1284482-field-check-2026-07-27.md` | [aeolus-dataset-1284482-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1284482-field-check-2026-07-27.md) |
+| `aeolus-dataset-1292403-field-check-2026-07-27.md` | [aeolus-dataset-1292403-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-27.md) |
+| `aeolus-dataset-1227772-field-check-2026-07-27.md` | [aeolus-dataset-1227772-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1227772-field-check-2026-07-27.md) |
+| `aeolus-dataset-1252739-field-check-2026-07-27.md` | [aeolus-dataset-1252739-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1252739-field-check-2026-07-27.md) |
+| `aeolus-dataset-1283761-field-check-2026-07-27.md` | [aeolus-dataset-1283761-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1283761-field-check-2026-07-27.md) |
+| `aeolus-dataset-1275749-field-check-2026-07-27.md` | [aeolus-dataset-1275749-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1275749-field-check-2026-07-27.md) |
+| `aeolus-dataset-1280608-field-check-2026-07-27.md` | [aeolus-dataset-1280608-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1280608-field-check-2026-07-27.md) |
+| `aeolus-dataset-1274164-field-check-2026-07-27.md` | [aeolus-dataset-1274164-field-check-2026-07-27.md](/raw/references/aeolus-dataset-1274164-field-check-2026-07-27.md) |
+| `UU57weEVLiuBQpksLmocoUspnJc` | [https://bytedance.larkoffice.com/wiki/UU57weEVLiuBQpksLmocoUspnJc](https://bytedance.larkoffice.com/wiki/UU57weEVLiuBQpksLmocoUspnJc) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 范围 | 数量 | 具体修改内容 |
+|---|---:|---|
+| `wiki/search/dimensions/core/` | 167 | 按已导入字段表生成 Search 维度 core 页面，并在 tags 中写入 `public_large / shared_core / local` 维护类型。 |
+| `wiki/search/dimensions/other/` | 471 | 按已导入字段表生成 Search 维度 other 页面，分区 / 技术 / 局部低频字段优先落在此处。 |
+| `wiki/search/metrics/core/` | 625 | 按已导入字段表生成 Search 指标 core 页面，并在 tags 中写入 `foundation / local` 维护类型。 |
+| `wiki/search/metrics/other/` | 1487 | 按已导入字段表生成 Search 指标 other 页面，局部低频、模型中间和低热字段优先落在此处。 |
+
+### 本次修改的原因
+
+用户确认可以 ingest 后，要求把字段检查表中已导入 wiki 的所有 dataset 字段分别落到 metric / dimension 对应目录，并按 core / other 与维护类型进行分类。本次唯一业务方向为 `search`，字段页只使用已 import 的字段表和 raw 字段检查说明，不直接调用 Aeolus 接口重新取字段。
+
+### 本次修改的冲突点和解决方式
+
+字段热度按同名字段合并后的页面粒度计算：维度页 Top 20% 阈值为 `36`，指标页 Top 20% 阈值为 `7`。分区 / 时间 / 技术字段即使热度较高，也按规则优先作为 `public_large` 维护类型并落入 other；基础 PV、展现、点击、转化、成本、收入和比率类指标按 `foundation` 维护，模型 diff / predict / rank / bid 等字段按局部口径处理。dataset 字段表达式不替代生产 SQL，因此所有字段页状态均为 `partial`，后续如需提升为 verified 需要补 DataPi / Coral / Dorado / SQL 证据。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin $(cat /tmp/data-llm-wiki-field-ingest-paths.txt)
+python3 scripts/ingest_check.py --finish-version 20260727-120522-search $(cat /tmp/data-llm-wiki-field-ingest-paths.txt)
+```
+
+## 2026-07-27-1155
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-platform-check-2026-07-26.md` | [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-table-platform-check-2026-07-26.md` | [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-table-global-links-2026-07-26.md` | [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md` | [pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md](/wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md) | 新建 `Search Core Metrics(by country)` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](/wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md) | 新建 `search_adengine_stats_sg` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](/wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md) | 新建 `Search Intent Dataset New SG` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](/wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md) | 新建 `Search Ecom Intent Traffic Dataset(Global,UTC0)` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](/wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md) | 新建 `Search Ads Traffic Metrics` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md` | [pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md](/wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md) | 新建 `TTSA Intent Ad Stats (Only Search)_SG` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md` | [pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md](/wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md) | 新建 `TTSA Model Diff V3_SG` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md` | [pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md](/wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md) | 新建 `TTSA Daily Query Dataset(Global,UTC0)` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md` | [pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md](/wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md) | 新建 `TTSA Delivery Debug by Ad Group` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md` | [pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md](/wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md) | 新建 `TTSA Ads Query Analysis Dataset(Global ,UTC0)` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](/wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md) | 新建 `TTSA Vertical Traffic Dataset( Global ,UTC0)` 的 dataset model pipeline，沉淀模型底表 -> Aeolus dataset 的 Mermaid 血缘图、模型 SQL 血缘、主事实任务调度 / baseline 摘要、相关页面和证据。 |
+| 11 个 Common dataset 页面 | [datasets](/wiki/search/datasets) | 将 `Pipelines：本次未创建 pipeline 页面` 替换为对应 pipeline 链接；已有 `TTSA Adgap&Start Position` pipeline 链接保持不变。 |
+
+### 本次修改的原因
+
+用户要求把当前已有的 12 个数据集都 ingest pipeline。当前 12 个 dataset 中，`TTSA Adgap&Start Position` 已有完整 adgap pipeline；其余 11 个 Common Search Ads dataset 只有 dataset / table 页面，没有 pipeline 页面，因此本次补齐 11 个缺失 pipeline，并让 12 个 dataset 均能通过相关页面进入 pipeline。
+
+### 本次修改的冲突点和解决方式
+
+Common dataset 的 source model 多数只核到 Aeolus model 底表和 Coral producer task 摘要，未逐表深挖完整 ODS / DWD 上游和长期实例均值。解决方式是 pipeline 页状态标记为 `partial`，血缘图只画真实表和 Aeolus dataset 资产；SQL 血缘写 dataset model 读取关系；`调度与基线` 只写主事实任务的只读 `task get / task alarms` 摘要，baseline 为空则明确写“未获取到”。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin <11 pipeline paths> <11 dataset paths> raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260727-115329-search <同一批路径>
+```
+
+## 2026-07-27-1145
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-adgap-template-demo-platform-check-2026-07-22.md` | [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](/wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md) | 将 `调度与基线` 改为 baseline 优先、无 baseline 时简版基线表；按 ODS / DWD / DWM / DIM / DWA / dataset 层级列出调度定时、简版理想产出时间、观察耗时和 caveat。 |
+| `pipeline-template.md` | [pipeline-template.md](/template/pipeline-template.md) | 补充 pipeline 模板规则：先取真实 baseline relate 链接；拿不到时用 task / relation / instance 证据写简版基线，且单日实例不能写成长期平均。 |
+
+### 本次修改的原因
+
+用户要求 `调度与基线` 如果能拿到基线相关链接就返回 / 写入；拿不到时，需要自己写一个简版基线，按上游到下游层级展示理想产出时间和平均调度时间，并重新 ingest 当前 adgap pipeline 供审查。
+
+### 本次修改的冲突点和解决方式
+
+本次只读查询显示 main task `304619927` 的 `task alarms` 返回 `baseline=null`、`baselines=[]`；`baseline get/list/instances` 走 sg `baseline_global` + `region_value=107` 均返回 404，因此没有可写入的真实 baseline relate 页面链接。平台实例也没有返回 `avgConsumeTime`，所以页面不写长期平均，改写为 `2026-07-25` 成功实例观察耗时，并显式说明 `2026-07-26` 业务分区查询时仍有任务 pending。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260727-114326-search template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
+```
+
+## 2026-07-27-1128
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-adgap-template-demo-platform-check-2026-07-22.md` | [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](/wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md) | 将原 `dwa-search-traffic-adgap-to-ttsa-adgap-start-position.md` 按新命名规则改名；血缘图向上补到 ODS / DWD / DIM / DWM 层，机房同步表放在同一个绿色框内并加 wiki 链接；删除独立同步链路和刷新回填区块；SQL 血缘改为从上到下逐节点说明关键转换。 |
+| `dwa-search-traffic-adgap-di-utc0.md` 等引用页面 | [dwa-search-traffic-adgap-di-utc0.md](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) | 将相关 pipeline 链接更新为新命名页面。 |
+
+### 本次修改的原因
+
+用户指出 pipeline 页面不应重复 table 页面里的同步链路，应该提供从最上游到最下游的完整生产血缘；机房同步表需要在图中同框表达并上色，SQL 血缘需要按节点从上到下说明关键转换，页面命名改为 `pipeline-血缘最上游-to-血缘最下游`。
+
+### 本次修改的冲突点和解决方式
+
+本链路存在多条上游支线。文件名选择主事实链路的最上游 `ods_overseas_log_ad_core_etl_pb` 到最下游 `TTSA Adgap&Start Position`；session / query category / query intent 支线在血缘图和 SQL 血缘中展开。Dorado 当前未返回 task `304619927` 的 baseline 绑定，`baseline get` 对 sg 不支持或返回 404，因此没有写 baseline 页面链接，只记录监控规则和未获取到 baseline relate 页的 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/dwa-search-traffic-adgap-to-ttsa-adgap-start-position.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md <引用旧 pipeline 的 wiki 页面> WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260727-112807-search <同一批路径>
+```
+
+## 2026-07-27-1037
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-adgap-template-demo-platform-check-2026-07-22.md` | [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](/wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md) | 将原 `search-adgap-intent-demo-lineage.md` 按链路改名；按新 pipeline 模板补可点击 Mermaid DAG、Oceanus Global 主开发任务、US/EU 同步任务、Dorado 监控 / 基线查询结果、相关页面和证据。 |
+| `dwa-search-traffic-adgap-di-utc0.md` | [dwa-search-traffic-adgap-di-utc0.md](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) | 更新相关 pipeline 链接说明，指向正式链路页。 |
+| `ttsa-adgap-start-position.md` 等引用页面 | [ttsa-adgap-start-position.md](/wiki/search/datasets/ttsa-adgap-start-position.md) | 将旧 pipeline 链接统一替换为 `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md`。 |
+
+### 本次修改的原因
+
+用户要求 pipeline ingest 先探索已有页面，能完善就不要新落页；同时要求 DAG 节点可点击跳转、去掉 pipeline owner、补回已核到的开发任务，并新增相关页面和证据区块。本次选择完善已有 adgap pipeline，是因为它已经覆盖 DWA 表到 TTSA Adgap&Start Position dataset 的主链路，不需要新建重复页面。
+
+### 本次修改的冲突点和解决方式
+
+`dorado task alarms` 已核到 main producer 的 3 条 alarm rule，但返回 `baseline=null`、`baselines=[]`；`dorado baseline get --region sg` 当前返回 `DORADO_BASELINE_REGION_UNSUPPORTED`。因此页面只写“未获取到可用 baseline 链接”，不推断平台一定没有基线。上游 `dwd_overseas_search_stats_hourly` 与 `dim_search_session_info_di_utc0` 暂无本地 wiki page，DAG 中只给已有 wiki page 的节点添加 `click` 链接，不假造页面链接。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/search-adgap-intent-demo-lineage.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md <引用旧 pipeline 的 wiki 页面> WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260727-103715-search <同一批路径>
+```
+
+## 2026-07-26-2330
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-table-global-links-2026-07-26.md` | [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md) |
+| `datahub-common-datasets-table-global-links-2026-07-26.json` | [datahub-common-datasets-table-global-links-2026-07-26.json](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.json) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dws-search-addebug-id-funnel-stats-hourly.md` | [dws-search-addebug-id-funnel-stats-hourly.md](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dws_search_addebug_id_funnel_stats_hourly`。 |
+| `dim-crm-cdl-advertiser-df-utc0.md` | [dim-crm-cdl-advertiser-df-utc0.md](/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_crm_cdl_advertiser_df_utc0`。 |
+| `dim-overseas-ad.md` | [dim-overseas-ad.md](/wiki/search/tables/dim-overseas-ad.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_ad`。 |
+| `dim-overseas-campaign.md` | [dim-overseas-campaign.md](/wiki/search/tables/dim-overseas-campaign.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_campaign`。 |
+| `dim-overseas-creative.md` | [dim-overseas-creative.md](/wiki/search/tables/dim-overseas-creative.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `[1_VA]dim_overseas_creative`。 |
+| `dim-overseas-creative-product-relation-utc0.md` | [dim-overseas-creative-product-relation-utc0.md](/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_creative_product_relation_utc0`。 |
+| `dim-overseas-inventory-type.md` | [dim-overseas-inventory-type.md](/wiki/search/tables/dim-overseas-inventory-type.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_inventory_type`。 |
+| `dim-overseas-pub-app.md` | [dim-overseas-pub-app.md](/wiki/search/tables/dim-overseas-pub-app.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_pub_app`。 |
+| `dim-overseas-pub-country-code-relation-utc0.md` | [dim-overseas-pub-country-code-relation-utc0.md](/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dim_overseas_pub_country_code_relation_utc0`。 |
+| `dm-overseas-advertiser-department-salesman-utc0.md` | [dm-overseas-advertiser-department-salesman-utc0.md](/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md) | 根据 local task id + `--region Singapore` 反查补充 Oceanus Global 开发入口 `dm_overseas_advertiser_department_salesman_utc0`。 |
+| `ttsa-query-category-industry-cls-result.md` | [ttsa-query-category-industry-cls-result.md](/wiki/search/tables/ttsa-query-category-industry-cls-result.md) | 仍未获取到主生产 Global 开发入口，按新模板要求在抬头写 `dorado_task_url: "未获取到"`。 |
+
+### 本次修改的原因
+
+用户提供 `dm_overseas_advertiser_department_salesman_utc0` 的 Global 链接后，倒推出上一轮未命中的主要原因是 Oceanus `global-node-uid get` 的 `--region` 参数不能直接用短 region key `sg`，需要用平台展示值 `Singapore`。本次用该规则补齐 10 张原先未命中表的 Global 开发链接，并保留唯一未命中表的抬头缺失标记。
+
+### 本次修改的冲突点和解决方式
+
+`brand_ads.ttsa_query_category_industry_cls_result` 当前只核到 sensor local task，没有核到主生产任务；为避免把 sensor 写成开发入口，本次只在 frontmatter 显式标记 `dorado_task_url: "未获取到"`，等待后续补充主任务名或 Global 链接。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260726-232257-search <本次 raw/wiki/template 精确路径列表> WIKI-LOG.md
+```
+
+## 2026-07-26-2320
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-table-global-links-2026-07-26.md` | [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md) |
+| `datahub-common-datasets-table-global-links-2026-07-26.json` | [datahub-common-datasets-table-global-links-2026-07-26.json](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.json) |
+| `datahub-common-datasets-table-platform-check-2026-07-26.json` | [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dws-search-addebug-id-funnel-stats-hourly.md` | [dws-search-addebug-id-funnel-stats-hourly.md](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-brand-bsh-query-brand-mapping-df-utc0.md` | [dim-brand-bsh-query-brand-mapping-df-utc0.md](/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md) | 补充 Oceanus Global 主开发入口 `dim_brand_bsh_query_brand_mapping_df_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-crm-cdl-advertiser-df-utc0.md` | [dim-crm-cdl-advertiser-df-utc0.md](/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-ad.md` | [dim-overseas-ad.md](/wiki/search/tables/dim-overseas-ad.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-campaign.md` | [dim-overseas-campaign.md](/wiki/search/tables/dim-overseas-campaign.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-creative.md` | [dim-overseas-creative.md](/wiki/search/tables/dim-overseas-creative.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-creative-product-relation-utc0.md` | [dim-overseas-creative-product-relation-utc0.md](/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-ecom-dpa-product-catalog-utc0.md` | [dim-overseas-ecom-dpa-product-catalog-utc0.md](/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md) | 补充 Oceanus Global 主开发入口 `dim_overseas_ecom_dpa_product_catalog_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-inventory-type.md` | [dim-overseas-inventory-type.md](/wiki/search/tables/dim-overseas-inventory-type.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-pub-app.md` | [dim-overseas-pub-app.md](/wiki/search/tables/dim-overseas-pub-app.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-pub-country-code-relation-utc0.md` | [dim-overseas-pub-country-code-relation-utc0.md](/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-overseas-vertical-advertiser-utc0.md` | [dim-overseas-vertical-advertiser-utc0.md](/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md) | 补充 Oceanus Global 主开发入口 `dim_overseas_vertical_advertiser_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dim-search-ad-info-df-utc0.md` | [dim-search-ad-info-df-utc0.md](/wiki/search/tables/dim-search-ad-info-df-utc0.md) | 补充 Oceanus Global 主开发入口 `dim_search_ad_info_df_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接（1 个）。 |
+| `dm-metric-overseas-search-pv-daily-utc0.md` | [dm-metric-overseas-search-pv-daily-utc0.md](/wiki/search/tables/dm-metric-overseas-search-pv-daily-utc0.md) | 补充 Oceanus Global 主开发入口 `dm_metric_overseas_search_pv_daily_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-overseas-advertiser-department-salesman-utc0.md` | [dm-overseas-advertiser-department-salesman-utc0.md](/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-overseas-search-adengine-stats-utc0-daily.md` | [dm-overseas-search-adengine-stats-utc0-daily.md](/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md) | 补充 Oceanus Global 主开发入口 `dm_overseas_search_adengine_stats_utc0_daily`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-search-delivery-model-diff-dataset-di-utc0.md` | [dm-search-delivery-model-diff-dataset-di-utc0.md](/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dm_search_delivery_model_diff_dataset_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-search-traffic-ecom-intent-metrics-di-utc0.md` | [dm-search-traffic-ecom-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dm_search_traffic_ecom_intent_metrics_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-search-traffic-intent-metrics-di-utc0.md` | [dm-search-traffic-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dm_search_traffic_intent_metrics_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dm-search-traffic-vertical-intent-metrics-di-utc0.md` | [dm-search-traffic-vertical-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dm_search_traffic_vertical_intent_metrics_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-delivery-query-ad-stats-di-utc0.md` | [dwa-search-delivery-query-ad-stats-di-utc0.md](/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_delivery_query_ad_stats_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-shop-ads-roi2-health-tag-di-utc0.md` | [dwa-search-shop-ads-roi2-health-tag-di-utc0.md](/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_shop_ads_roi2_health_tag_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-traffic-ad-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_ad_intent_stats_di_utc0_view`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-traffic-ad-stats-di-utc0.md` | [dwa-search-traffic-ad-stats-di-utc0.md](/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_ad_stats_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接（2 个）。 |
+| `dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_ecom_metrics_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接（1 个）。 |
+| `dwa-search-traffic-metrics-di-utc0.md` | [dwa-search-traffic-metrics-di-utc0.md](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_metrics_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接（2 个）。 |
+| `dwa-search-traffic-query-accumulate-df-utc0.md` | [dwa-search-traffic-query-accumulate-df-utc0.md](/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_query_accumulate_df_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `dwa-search-traffic-query-daily-stats-global-di-utc0.md` | [dwa-search-traffic-query-daily-stats-global-di-utc0.md](/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md) | 补充 Oceanus Global 主开发入口 `dwa_search_traffic_query_daily_stats_global_di_utc0`，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+| `ttsa-query-category-industry-cls-result.md` | [ttsa-query-category-industry-cls-result.md](/wiki/search/tables/ttsa-query-category-industry-cls-result.md) | 补充 Oceanus Global 主开发入口未命中说明，并在开发任务链接 / 表机房信息中补充同步 / 传输 Global 链接未命中说明。 |
+
+### 本次修改的原因
+
+用户指出上一轮 ingest 的 table 页面缺少抬头 Global 开发链接，且相关机房同步 / 传输表的链接没有放入开发链接部分。本次选择 `search` 作为唯一业务方向，是因为这些表都来自 DataHub Common Search Ads dataset model；选择 `tables` 分类，是因为补充对象是模型底表页面的开发入口和同步 / 传输入口。
+
+### 本次修改的冲突点和解决方式
+
+上一轮缺失的原因是只使用 Coral table metadata 与 local Dorado task 摘要，没有继续用表名 / 任务名搜索 Oceanus Global node；直接 local task id 反查 Global UID 对代表表返回空数组，导致生成器保守写了“未反查 Oceanus Global node”。本次改为先沉淀 Oceanus 搜索证据，再只把精确命中的 Global node 写入页面；仅包含词命中的其他表或测试表不写成主开发链接。DECC、task outputs 和完整同步方向没有深挖的地方仍保留 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260726-231357-search <本次 raw/wiki 精确路径列表> WIKI-LOG.md
+```
+
+## 2026-07-26-2315
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-table-platform-check-2026-07-26.md` | [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-table-platform-check-2026-07-26.json` | [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json) |
+| `datahub-common-datasets-platform-check-2026-07-26.json` | [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dws-search-addebug-id-funnel-stats-hourly.md` | [dws-search-addebug-id-funnel-stats-hourly.md](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md) | 新建 table 页面，沉淀 `ad_aio.dws_search_addebug_id_funnel_stats_hourly` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-brand-bsh-query-brand-mapping-df-utc0.md` | [dim-brand-bsh-query-brand-mapping-df-utc0.md](/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-crm-cdl-advertiser-df-utc0.md` | [dim-crm-cdl-advertiser-df-utc0.md](/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_crm_cdl_advertiser_df_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-ad.md` | [dim-overseas-ad.md](/wiki/search/tables/dim-overseas-ad.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_ad` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-campaign.md` | [dim-overseas-campaign.md](/wiki/search/tables/dim-overseas-campaign.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_campaign` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-creative.md` | [dim-overseas-creative.md](/wiki/search/tables/dim-overseas-creative.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_creative` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-creative-product-relation-utc0.md` | [dim-overseas-creative-product-relation-utc0.md](/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_creative_product_relation_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-ecom-dpa-product-catalog-utc0.md` | [dim-overseas-ecom-dpa-product-catalog-utc0.md](/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-inventory-type.md` | [dim-overseas-inventory-type.md](/wiki/search/tables/dim-overseas-inventory-type.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_inventory_type` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-pub-app.md` | [dim-overseas-pub-app.md](/wiki/search/tables/dim-overseas-pub-app.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_pub_app` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-pub-country-code-relation-utc0.md` | [dim-overseas-pub-country-code-relation-utc0.md](/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_pub_country_code_relation_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-overseas-vertical-advertiser-utc0.md` | [dim-overseas-vertical-advertiser-utc0.md](/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_overseas_vertical_advertiser_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dim-search-ad-info-df-utc0.md` | [dim-search-ad-info-df-utc0.md](/wiki/search/tables/dim-search-ad-info-df-utc0.md) | 新建 table 页面，沉淀 `ad_dim.dim_search_ad_info_df_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-metric-overseas-search-pv-daily-utc0.md` | [dm-metric-overseas-search-pv-daily-utc0.md](/wiki/search/tables/dm-metric-overseas-search-pv-daily-utc0.md) | 新建 table 页面，沉淀 `ad_dm.dm_metric_overseas_search_pv_daily_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-overseas-advertiser-department-salesman-utc0.md` | [dm-overseas-advertiser-department-salesman-utc0.md](/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md) | 新建 table 页面，沉淀 `ad_dm.dm_overseas_advertiser_department_salesman_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-overseas-search-adengine-stats-utc0-daily.md` | [dm-overseas-search-adengine-stats-utc0-daily.md](/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md) | 新建 table 页面，沉淀 `ad_dm.dm_overseas_search_adengine_stats_utc0_daily` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-search-delivery-model-diff-dataset-di-utc0.md` | [dm-search-delivery-model-diff-dataset-di-utc0.md](/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md) | 新建 table 页面，沉淀 `ad_dm.dm_search_delivery_model_diff_dataset_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-search-traffic-ecom-intent-metrics-di-utc0.md` | [dm-search-traffic-ecom-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md) | 新建 table 页面，沉淀 `ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-search-traffic-intent-metrics-di-utc0.md` | [dm-search-traffic-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md) | 新建 table 页面，沉淀 `ad_dm.dm_search_traffic_intent_metrics_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dm-search-traffic-vertical-intent-metrics-di-utc0.md` | [dm-search-traffic-vertical-intent-metrics-di-utc0.md](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md) | 补充 Common dataset model 反向关系和本次表清单证据。 |
+| `dwa-search-delivery-query-ad-stats-di-utc0.md` | [dwa-search-delivery-query-ad-stats-di-utc0.md](/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-shop-ads-roi2-health-tag-di-utc0.md` | [dwa-search-shop-ads-roi2-health-tag-di-utc0.md](/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-ad-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-ad-stats-di-utc0.md` | [dwa-search-traffic-ad-stats-di-utc0.md](/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_ad_stats_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md) | 补充 Common dataset model 反向关系和本次表清单证据。 |
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-metrics-di-utc0.md` | [dwa-search-traffic-metrics-di-utc0.md](/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_metrics_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-query-accumulate-df-utc0.md` | [dwa-search-traffic-query-accumulate-df-utc0.md](/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_query_accumulate_df_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `dwa-search-traffic-query-daily-stats-global-di-utc0.md` | [dwa-search-traffic-query-daily-stats-global-di-utc0.md](/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md) | 新建 table 页面，沉淀 `ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `ttsa-query-category-industry-cls-result.md` | [ttsa-query-category-industry-cls-result.md](/wiki/search/tables/ttsa-query-category-industry-cls-result.md) | 新建 table 页面，沉淀 `brand_ads.ttsa_query_category_industry_cls_result` 的 Coral metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。 |
+| `search-core-metrics-by-country.md` | [search-core-metrics-by-country.md](/wiki/search/datasets/search-core-metrics-by-country.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `search-adengine-stats-sg.md` | [search-adengine-stats-sg.md](/wiki/search/datasets/search-adengine-stats-sg.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `search-intent-dataset-new-sg.md` | [search-intent-dataset-new-sg.md](/wiki/search/datasets/search-intent-dataset-new-sg.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `search-ecom-intent-traffic-dataset-global-utc0.md` | [search-ecom-intent-traffic-dataset-global-utc0.md](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](/wiki/search/datasets/search-ads-traffic-metrics.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-intent-ad-stats-only-search-sg.md` | [ttsa-intent-ad-stats-only-search-sg.md](/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-model-diff-v3-sg.md` | [ttsa-model-diff-v3-sg.md](/wiki/search/datasets/ttsa-model-diff-v3-sg.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-daily-query-dataset-global-utc0.md` | [ttsa-daily-query-dataset-global-utc0.md](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-delivery-debug-by-ad-group.md` | [ttsa-delivery-debug-by-ad-group.md](/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-ads-query-analysis-dataset-global-utc0.md` | [ttsa-ads-query-analysis-dataset-global-utc0.md](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+| `ttsa-vertical-traffic-dataset-global-utc0.md` | [ttsa-vertical-traffic-dataset-global-utc0.md](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | 更新 Backing tables / Tables 链接，指向本次补齐的模型底表页面。 |
+
+### 本次修改的原因
+
+用户要求继续 ingest DataHub Common 这些数据集的所有模型底表，并且包括维表，同时让 dataset 页面与 table 页面之间互相链接和说明。本次选择 `search` 作为唯一业务方向，是因为底表全部来自 Search Ads / Common 的 11 个 Aeolus dataset model；选择 `tables` 分类，是因为本次沉淀对象是模型来源表、维表和视图。
+
+### 本次修改的冲突点和解决方式
+
+31 张模型表中只有 `ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0` 和 `ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view` 已有深度页面；为避免覆盖已有人工/历史沉淀，本次只为这两页追加 Common dataset 反向关系和新证据。其余表按 table template 新建页面。Dorado / Oceanus Global 链路本次未逐表深挖，因此页面中的开发任务链接只写 Coral 返回的 local Dorado task 摘要，并明确 Global node 待补核。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260726-225418-search <本次 raw/wiki 精确路径列表> WIKI-LOG.md
+```
+
+## 2026-07-26-2235
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-datasets-platform-check-2026-07-26.md` | [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md) |
+| `datahub-common-datasets-platform-check-2026-07-26.json` | [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `search-core-metrics-by-country.md` | [search-core-metrics-by-country.md](/wiki/search/datasets/search-core-metrics-by-country.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Core Metrics(by country)` 对应的 Aeolus dataset `Search Core Metrics(by country)`、字段统计、模型关系、底表和白皮书入口。 |
+| `search-adengine-stats-sg.md` | [search-adengine-stats-sg.md](/wiki/search/datasets/search-adengine-stats-sg.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Adengine Stats` 对应的 Aeolus dataset `search_adengine_stats_sg`、字段统计、模型关系、底表和白皮书入口。 |
+| `search-intent-dataset-new-sg.md` | [search-intent-dataset-new-sg.md](/wiki/search/datasets/search-intent-dataset-new-sg.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Intent Analysis` 对应的 Aeolus dataset `Search Intent Dataset New SG`、字段统计、模型关系、底表和白皮书入口。 |
+| `search-ecom-intent-traffic-dataset-global-utc0.md` | [search-ecom-intent-traffic-dataset-global-utc0.md](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Ecom Intent Analysis` 对应的 Aeolus dataset `Search Ecom Intent Traffic Dataset(Global,UTC0)`、字段统计、模型关系、底表和白皮书入口。 |
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](/wiki/search/datasets/search-ads-traffic-metrics.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Traffic Metrics(Inner &Out Flow)` 对应的 Aeolus dataset `Search Ads Traffic Metrics`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-intent-ad-stats-only-search-sg.md` | [ttsa-intent-ad-stats-only-search-sg.md](/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Intent  Ads Analysis` 对应的 Aeolus dataset `TTSA Intent Ad Stats (Only Search)_SG`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-model-diff-v3-sg.md` | [ttsa-model-diff-v3-sg.md](/wiki/search/datasets/ttsa-model-diff-v3-sg.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Model DIff` 对应的 Aeolus dataset `TTSA Model Diff V3_SG`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-daily-query-dataset-global-utc0.md` | [ttsa-daily-query-dataset-global-utc0.md](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Ads&Organic Query` 对应的 Aeolus dataset `TTSA Daily Query Dataset(Global,UTC0)`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-delivery-debug-by-ad-group.md` | [ttsa-delivery-debug-by-ad-group.md](/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `Search Delivery Funnel` 对应的 Aeolus dataset `TTSA Delivery Debug by Ad Group`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-ads-query-analysis-dataset-global-utc0.md` | [ttsa-ads-query-analysis-dataset-global-utc0.md](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md) | 新建 dataset 页面，沉淀 DataHub Common 节点 `TTSA Ads Query  Analysis` 对应的 Aeolus dataset `TTSA Ads Query Analysis Dataset(Global ,UTC0)`、字段统计、模型关系、底表和白皮书入口。 |
+| `ttsa-vertical-traffic-dataset-global-utc0.md` | [ttsa-vertical-traffic-dataset-global-utc0.md](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | 补充 DataHub Common 节点链接和本次 Common 清单证据。 |
+
+### 本次修改的原因
+
+用户要求将 DataHub portal `Search Ads / Common` 下所有数据集信息 ingest 到当前项目。选择 `search` 作为唯一业务方向，是因为页面 pillar 为 Search Ads，11 个 Common 节点全部映射到 Aeolus SG app `TTMP Search Ads (801258)` 的数据集；选择 `datasets` 分类，是因为本次沉淀对象是 DataHub / Aeolus 消费层 dataset，而不是底表、字段或生产链路。
+
+### 本次修改的冲突点和解决方式
+
+DataHub 节点展示名不总是 Aeolus dataset 原名，例如 `Search Ads&Organic Query` 实际映射到 `TTSA Daily Query Dataset(Global,UTC0)`。解决方式是页面 title、文件名和风神链接使用 Aeolus dataset 原名，DataHub 展示名只写入相关看板链接和 Caveat。另有大量底表和字段尚无 canonical wiki 页；本次只沉淀 dataset 页面和 raw 平台摘要，不批量生成 table stub 或字段页，避免扩大变更范围。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260726-222925-search raw/references/datahub-common-datasets-platform-check-2026-07-26.md raw/references/datahub-common-datasets-platform-check-2026-07-26.json wiki/search/datasets/search-core-metrics-by-country.md wiki/search/datasets/search-adengine-stats-sg.md wiki/search/datasets/search-intent-dataset-new-sg.md wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/datasets/search-ads-traffic-metrics.md wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md wiki/search/datasets/ttsa-model-diff-v3-sg.md wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md WIKI-LOG.md
+```
+
 ## 2026-07-24-1600
 
 ### 本次 ingest 的来源文件
@@ -200,7 +617,7 @@ python3 scripts/ingest_check.py template/dataset-template.md wiki/search/dataset
 
 | 文件名 | 链接 | 具体修改内容 |
 |---|---|---|
-| `search-adgap-intent-demo-lineage.md` | [search-adgap-intent-demo-lineage.md](</wiki/search/pipelines/search-adgap-intent-demo-lineage.md>) | 将血缘图改为自上而下的资产图，只保留表和 Aeolus dataset 节点；删除 CTE、聚合步骤和 DataHub portal 节点，把 join / aggregation / partition write 逻辑写入目标表框内。 |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | 将血缘图改为自上而下的资产图，只保留表和 Aeolus dataset 节点；删除 CTE、聚合步骤和 DataHub portal 节点，把 join / aggregation / partition write 逻辑写入目标表框内。 |
 
 ### 本次修改的原因
 
@@ -213,7 +630,7 @@ python3 scripts/ingest_check.py template/dataset-template.md wiki/search/dataset
 ### 本次检查记录（可选）
 
 ```bash
-python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-lineage.md WIKI-LOG.md
+python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
 
 ## 2026-07-22-1703
@@ -229,7 +646,7 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 
 | 文件名 | 链接 | 具体修改内容 |
 |---|---|---|
-| `search-adgap-intent-demo-lineage.md` | [search-adgap-intent-demo-lineage.md](</wiki/search/pipelines/search-adgap-intent-demo-lineage.md>) | 修复 Mermaid 血缘图渲染错误，去掉边标签里的 SQL 表达式、括号和加号，把图改成只展示主链路节点与方向。 |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | 修复 Mermaid 血缘图渲染错误，去掉边标签里的 SQL 表达式、括号和加号，把图改成只展示主链路节点与方向。 |
 
 ### 本次修改的原因
 
@@ -242,7 +659,7 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 ### 本次检查记录（可选）
 
 ```bash
-python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-lineage.md WIKI-LOG.md
+python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
 
 ## 2026-07-22-1700
@@ -262,7 +679,7 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 |---|---|---|
 | `ttsa-adgap-start-position.md` | [ttsa-adgap-start-position.md](</wiki/search/datasets/ttsa-adgap-start-position.md>) | 将 dataset 页面文件名从带 id 后缀的 `ttsa-adgap-start-position-1292403.md` 调整为按 dataset 原始展示名命名的 `ttsa-adgap-start-position.md`。 |
 | `is-ecom-intent.md` | [is-ecom-intent.md](</wiki/search/dimensions/core/is-ecom-intent.md>) | 更新指向 dataset 页的新路径。 |
-| `search-adgap-intent-demo-lineage.md` | [search-adgap-intent-demo-lineage.md](</wiki/search/pipelines/search-adgap-intent-demo-lineage.md>) | 更新指向 dataset 页的新路径。 |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | 更新指向 dataset 页的新路径。 |
 | `dwa-search-traffic-adgap-di-utc0.md` | [dwa-search-traffic-adgap-di-utc0.md](</wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md>) | 更新指向 dataset 页的新路径。 |
 
 ### 本次修改的原因
@@ -276,7 +693,7 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 ### 本次检查记录（可选）
 
 ```bash
-python3 scripts/ingest_check.py wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/dimensions/core/is-ecom-intent.md wiki/search/pipelines/search-adgap-intent-demo-lineage.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/dimensions/core/is-ecom-intent.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md WIKI-LOG.md
 ```
 
 ## 2026-07-22-1656
@@ -293,7 +710,7 @@ python3 scripts/ingest_check.py wiki/search/datasets/ttsa-adgap-start-position.m
 
 | 文件名 | 链接 | 具体修改内容 |
 |---|---|---|
-| `search-adgap-intent-demo-lineage.md` | [search-adgap-intent-demo-lineage.md](</wiki/search/pipelines/search-adgap-intent-demo-lineage.md>) | 补充 pipeline 血缘图，用 Mermaid 展示 DWD 明细、session intent 维表、ad 维表、producer CTE、DWA 目标表、US/EU outbound 分区和 Aeolus dataset / DataHub 消费层之间的主链路。 |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | 补充 pipeline 血缘图，用 Mermaid 展示 DWD 明细、session intent 维表、ad 维表、producer CTE、DWA 目标表、US/EU outbound 分区和 Aeolus dataset / DataHub 消费层之间的主链路。 |
 
 ### 本次修改的原因
 
@@ -306,7 +723,7 @@ pipeline 页面只写文字血缘不够直观，用户明确指出血缘需要�
 ### 本次检查记录（可选）
 
 ```bash
-python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-lineage.md WIKI-LOG.md
+python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
 
 ## 2026-07-22-1645
@@ -328,7 +745,7 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 | `search-pv.md` | [search-pv.md](</wiki/search/metrics/core/search-pv.md>) | 新建 metric 展示页，固定 `search_pv` 在生产 SQL 中的 `count(DISTINCT search_id)` 口径，以及 Aeolus dataset 中读取预聚合字段的消费层口径。 |
 | `is-ecom-intent.md` | [is-ecom-intent.md](</wiki/search/dimensions/core/is-ecom-intent.md>) | 新建 dimension 展示页，说明 `is_ecom_intent` 由 `ecom_intent_cate IS NOT NULL` 派生，并保留源枚举字段和布尔字段的边界。 |
 | `ttsa-adgap-start-position.md` | [ttsa-adgap-start-position.md](</wiki/search/datasets/ttsa-adgap-start-position.md>) | 新建 dataset 展示页，记录 Aeolus dataset `1292403` 的 app、region、backing table、required row filter、暴露字段和 DataHub URL 解析 caveat。 |
-| `search-adgap-intent-demo-lineage.md` | [search-adgap-intent-demo-lineage.md](</wiki/search/pipelines/search-adgap-intent-demo-lineage.md>) | 新建 pipeline 展示页，沉淀 DWD 明细与 session intent 维表到 DWA adgap 表，再到 Aeolus dataset 的 SQL 血缘、调度、同步、刷新和回填边界。 |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | 新建 pipeline 展示页，沉淀 DWD 明细与 session intent 维表到 DWA adgap 表，再到 Aeolus dataset 的 SQL 血缘、调度、同步、刷新和回填边界。 |
 
 ### 本次修改的原因
 
@@ -343,5 +760,5 @@ python3 scripts/ingest_check.py wiki/search/pipelines/search-adgap-intent-demo-l
 ### 本次检查记录（可选）
 
 ```bash
-python3 scripts/ingest_check.py raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md wiki/search/metrics/core/search-pv.md wiki/search/dimensions/core/is-ecom-intent.md wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/pipelines/search-adgap-intent-demo-lineage.md WIKI-LOG.md
+python3 scripts/ingest_check.py raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md wiki/search/metrics/core/search-pv.md wiki/search/dimensions/core/is-ecom-intent.md wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```

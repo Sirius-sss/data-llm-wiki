@@ -76,6 +76,55 @@ Key evidence:
 
 Safe conclusion: the final wiki table page should use the main producer Global node as `dorado_task_url`, and write US/EU outbound Global nodes in the sync task row.
 
+### Dorado monitoring / baseline / relation evidence补充
+
+补充时间：`2026-07-27 10:35:00 +0800`。本次仅做只读查询，用于修正 pipeline 页面里的调度与基线描述。
+
+Command:
+
+```bash
+bytedcli --json dorado task alarms --task-id 304619927 --project-id 150000021 --region sg
+bytedcli --json dorado baseline get --task-id 304619927 --region sg
+bytedcli --json dorado task relation-nodes --project-id 150000021 --task-id 304619927 --task-time '2026-07-26 00:00:00' --region sg --relation parent --depth 1 --task-type hsql
+```
+
+Key evidence:
+
+- `dorado task alarms` 返回 main producer task `304619927` 的 alarm rules：`Default_Monitor_Every_Failure`、`Default_Monitor_Running_24_Hours`、`Default_Monitor_Every_Third_Failure`；`baseline=null`、`baselines=[]`，因此本次未获取到可用 baseline 绑定或 baseline 页面链接。
+- `dorado baseline get --task-id 304619927 --region sg` 返回 `DORADO_BASELINE_REGION_UNSUPPORTED`，当前 CLI baseline_global BFF 尚未支持 sg region mapping；该结果不能证明平台没有基线，只能说明 CLI 未能通过 baseline_global 入口补证。
+- `dorado task relation-nodes` 显示 main producer `dwa_search_traffic_adgap_di_utc0` / task `304619927` 为 daily，cron `0 0 * * *`，region `sg`，queue `root.virtual_ad_dw`；同次结果中直接相关上游包含 hourly `dwd_overseas_search_stats_hourly` / task `303015816` 和 daily `dim_search_session_info_di_utc0` / task `304571239`。
+- relation-nodes 输出包含大量同一 hourly upstream 的不同业务小时实例；最终 pipeline 页只沉淀一级关键调度关系，不把所有 hourly instance 展开到图里。
+
+### Pipeline upstream SQL evidence 补充
+
+补充时间：`2026-07-27 11:25:00 +0800`。本次仅做只读查询，用于把 pipeline 血缘向上推到可核实的 ODS / DWD / DIM 层。
+
+Command:
+
+```bash
+bytedcli --json dorado task get 304619927 --region sg
+bytedcli --json dorado task get 303015816 --region sg
+bytedcli --json dorado task get 304571239 --region sg
+bytedcli --json dorado task get 303988756 --region sg
+bytedcli --json dorado task get 304252754 --region sg
+bytedcli --json dorado task get 304672122 --region sg
+bytedcli --json dorado task get 304353744 --region sg
+bytedcli --json dorado task get 304372201 --region sg
+bytedcli --json dorado task get 304481004 --region sg
+bytedcli --json dorado task get 304480955 --region sg
+```
+
+Key evidence:
+
+- Main ad log branch：`ad_ods.ods_overseas_log_ad_core_etl_pb_sg_bts_hi_utc0` 经 task `304672122` 写 `ad_ods.ods_overseas_log_ad_core_etl_pb_amazon_hourly`；`ad_dwd.dwd_overseas_log_ad_core_etl_pb_hourly` 经 task `304252754` 产出；task `303988756` 创建 / 替换 view `ad_dwd.dwd_adengine_ad_log_hi_utc0_view`，其 SQL 同时读取 `ad_dwd.dwd_overseas_log_ad_core_etl_pb_hourly` 和 `ad_ods.ods_overseas_log_ad_core_etl_pb_amazon_hourly`。
+- Search stats branch：task `303015816` 写 `ad_dwd.dwd_overseas_search_stats_hourly`，读取 `ad_dwd.dwd_adengine_ad_log_hi_utc0_view`，并用 `ad_dim.dim_overseas_search_placement_rit_df_utc0` 过滤 search placement rit；task frequency 为 hourly。
+- Session intent branch：task `304571239` 写 `ad_dim.dim_search_session_info_di_utc0`，读取 `dw_ies_search.dwm_flow_mt_merge_search_core_session_sum_1d`、`dw_ies_search.dim_mt_tiktok_search_session_info_di`、`ecom.dwm_flw_search_query_category_info_di`、`dw_ies_search.dwm_log_cons_query_intents_di`，按 `search_id` / `query` 拼出 session、ecom intent、local-service intent 和 category 字段。
+- Session merge upstream：task `304481004` 写 `dw_ies_search.dwm_flow_mt_merge_search_core_session_sum_1d`，主要读取 `dw_ies_search.dwm_flow_mt_impression_search_session_sum_1d`、`dw_ies_search.dwm_impr_mt_mario_search_session_bucket_sum_1d`、`dw_ies_search.dwm_flow_mt_impression_search_doc_sum_1d`、`dw_ies_search.dwm_impr_mt_mario_search_doc_sum_1d`、`dw_ies_search.dwd_group_mt_search_after_feed_score_di`。
+- Query category upstream：task `304353744` 写 `ecom.dwm_flw_search_query_category_info_di`，关键来源包括 `ecom.dwd_flw_search_session_di`、`ecom.dim_prd_cate_hf`、`ecom.dwd_flw_search_tcs_query_audit_df`、`data_ecom_kg_va.tts_recommend_query_tcs_daily`、`ecom.dim_flw_search_dirty_query_df`。
+- Query intent upstream：task `304480955` 写 `dw_ies_search.dwm_log_cons_query_intents_di`，读取 `dw_ies_search.dwm_flow_mt_merge_search_core_session_sum_1d`、`dw_ies_search.dim_mt_tiktok_search_session_info_di`、`dw_ies_search.dim_group_query_category_info`、`dw_ies_search.dim_ct_article_advantage_category_df`。
+- Main producer branch：task `304619927` 读取 `ad_dwd.dwd_overseas_search_stats_hourly`、`ad_dim.dim_search_session_info_di_utc0`、`ad_dim.dim_overseas_ad`，写 `ad_dwa.dwa_search_traffic_adgap_di_utc0`；该表有 US/EU outbound 同步表，任务明细保留在 table 页面。
+- Baseline caveat：`dorado task alarms` 能获取 task `304619927` 的 alarm rules，但 task detail / alarms 均未返回 baseline 绑定；`dorado baseline get --task-id 304619927 --region sg --region-value 107` 返回 404，因此本次未获取到可用 baseline relate 页面。
+
 主 producer SQL 摘要：
 
 - `main` CTE 从 `ad_dwd.dwd_overseas_search_stats_hourly stats` 读搜索广告 hourly 明细。
@@ -91,6 +140,38 @@ Safe conclusion: the final wiki table page should use the main producer Global n
 
 - US outbound task 从 `US.ad_dwa.dwa_search_traffic_adgap_di_utc0` 读取 `zone='us'` 分区并写回目标表；task code 注释记录 `DECC Transfer Job ID: 7523124233824829752`、`DECC Channel Data ID: 7308671517221536005`、`DECC Channel ID: 7008798765637370159`。
 - EU outbound task 从 `EU2.ad_dwa.dwa_search_traffic_adgap_di_utc0` 读取 `zone='eu'` 分区并写回目标表；task code 注释记录 `DECC Transfer Job ID: 7522789413428986117`、`DECC Channel Data ID: 7308673720997069061`、`DECC Channel ID: 7224003337207841030`。
+
+### Pipeline baseline / instance evidence 补充
+
+补充时间：`2026-07-27 11:45:00 +0800`。本次仅做只读查询，用于把 pipeline 页面 `调度与基线` 改为“真实 baseline 链接优先；拿不到时写简版基线表”。
+
+Command:
+
+```bash
+bytedcli --json dorado task alarms --task-id 304619927 --project-id 150000021 --region sg
+bytedcli --json dorado baseline get --task-id 304619927 --region sg --region-value 107
+bytedcli --json dorado baseline list --project-id 150000021 --baseline "dwa_search_traffic_adgap" --region-value 107 --region sg
+bytedcli --json dorado baseline instances --project-id 150000021 --baseline "dwa_search_traffic_adgap" --start-baseline-time "2026-07-26 00" --end-baseline-time "2026-07-27 00" --region-value 107 --region sg
+bytedcli --json dorado instance record 304619927 --project-id 150000021 --region sg --schedule 2026-07-25+00:00:00
+bytedcli --json dorado instance record 304571239 --project-id 150000021 --region sg --schedule 2026-07-25+00:00:00
+bytedcli --json dorado instance record 303015816 --project-id 150000021 --region sg --schedule 2026-07-25+23:00:00
+bytedcli --json dorado instance record 303988756 --project-id 150000021 --region sg --schedule 2026-07-25+23:00:00
+bytedcli --json dorado instance record 304672122 --project-id 150000021 --region sg --schedule 2026-07-25+23:00:00
+bytedcli --json dorado instance record 304252754 --project-id 150000021 --region sg --schedule 2026-07-25+23:00:00
+bytedcli --json dorado instance record 304481004 --project-id 300003636 --region sg --schedule 2026-07-25+00:00:00
+bytedcli --json dorado instance record 304353744 --project-id 150000521 --region sg --schedule 2026-07-25+00:00:00
+bytedcli --json dorado instance record 304372201 --project-id 300003636 --region sg --schedule 2026-07-25+00:00:00
+bytedcli --json dorado instance record 304480955 --project-id 300003636 --region sg --schedule 2026-07-25+00:00:00
+```
+
+Key evidence:
+
+- `dorado task alarms` 对 main task `304619927` 返回 `baseline=null`、`baselines=[]`；`baseline get/list/instances` 走 sg `baseline_global` + `region_value=107` 返回 404，因此本次未获取到可用 baseline relate 页面链接。
+- 平台实例返回 `avgConsumeTime=null`，因此 wiki 页面不能把单日结果写成长期平均，只能写 `2026-07-25` 成功实例的观察耗时。
+- `2026-07-25` 业务分区成功实例观察：`304672122` hourly `23:00` 耗时 `1h 12m 44s`，endTime `2026-07-26 01:42:46`；`304252754` hourly `23:00` 耗时 `30m 18s`，endTime `2026-07-26 02:33:48`；`303988756` hourly `23:00` 耗时 `3m 26s`，endTime `2026-07-26 02:37:19`；`303015816` hourly `23:00` 耗时 `31m 50s`，endTime `2026-07-26 03:09:10`。
+- Session branch 成功实例观察：`304372201` 耗时 `1h 26m 56s`，endTime `2026-07-26 02:24:58`；`304481004` 耗时 `12m 9s`，endTime `2026-07-26 05:05:49`；`304480955` 耗时 `13m 4s`，endTime `2026-07-26 05:18:58`；`304353744` 耗时 `22m 55s`，endTime `2026-07-26 06:23:24`；`304571239` 耗时 `47m 23s`，endTime `2026-07-26 07:10:49`。
+- Main producer `304619927` 对 `2026-07-25` 业务分区耗时 `57m 24s`，endTime `2026-07-26 08:08:14`。同一查询口径下，`2026-07-26` 业务分区的 `304571239` 和 `304619927` 在查询时仍为 pending，状态说明为等待上游依赖完成。
+- Aeolus dataset model 只能核到 `TTSA Adgap&Start Position` daily `00:00` sync 配置，本次未获取到 dataset 刷新实例耗时。
 
 ## Session DIM 维度证据摘要
 

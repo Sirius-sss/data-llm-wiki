@@ -5,6 +5,18 @@
 - 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/dimensions/{core,other}/*.md`。
 - 下方 `PAGE TEMPLATE` 才是最终 dimension wiki page 的结构。最终页面只保留维度定义、拆分规则、枚举含义、取值口径、适用范围、同名 / 近似字段差异、相关页面、证据，不写取证命令、编译前检查或过程说明。
 
+## 维度维护类型判定硬规则
+
+Ingest dimension page 前，必须先判断 `dimension_maintenance_type`，并作为最终页面 frontmatter 的 `tags` 写入。未完成该判断时，不允许继续编写 dimension page。
+
+`dimension_maintenance_type` 只能三选一：
+
+1. `public_large`：公共大维度。适用于分区字段、时间字段、技术过滤字段，或出现在大量表 / 数据集中的超通用维度。维护重点是统一口径、时区、格式、过滤方式；链接策略是只链接 1-2 个最核心 dataset / table 作为代表，不做全量反链。
+2. `shared_core`：共享核心维度。适用于常用业务切分维度，或被多个核心 dataset / table / dashboard 复用的维度。维护重点是业务含义、枚举或映射来源、适用范围、近似字段差异；链接策略是链接权威来源和少量核心消费资产，并在字段口径不一致时进行链接和写清差异。
+3. `local`：局部维度。适用于单表、单数据集、单场景使用的低频维度、实验维度、debug 维度、临时标签。维护重点是上下文、来源资产、使用限制；链接策略是链接所有已知相关 dataset / table wiki页面。
+
+判定顺序：先判断是否命中 `public_large`；否则判断是否命中 `shared_core`；都不命中则判为 `local`。`core / other` 只决定维护优先级，`dimension_maintenance_type` 决定链接范围和差异说明深度。
+
 ## 页面成品边界
 
 最终 dimension page 只保留这些正文栏目：
@@ -26,7 +38,7 @@ Dimension page 必须链接相关 dataset wiki page 和 table wiki page；如果
 - `business` 必须和路径 `wiki/<business>/dimensions/{core,other}/...` 一致。
 - `type` 固定为 `dimension`。
 - `description` 用中文一句话说明维度定义、拆分方式、取值口径和用途。
-- `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+- `tags` 必须包含 `dimension`，以及 `public_large / shared_core / local` 之一；其他 tag 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
 ## core / other 目录规则
 
@@ -97,6 +109,7 @@ owner: "{{owner_or_delete}}"
 status: "{{verified / partial / prd-only / deprecated}}"
 tags:
   - dimension
+  - "{{public_large / shared_core / local}}"
 ---
 
 # Dimension: `{{dimension_title}}`

@@ -1,0 +1,4767 @@
+[
+  {
+    "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+    "dbName": "ad_aio",
+    "tableName": "dws_search_addebug_id_funnel_stats_hourly",
+    "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_aio/dws_search_addebug_id_funnel_stats_hourly@6",
+    "guid": "94fc41e7-e131-4162-ab58-819b90ec9e56",
+    "description": "非中AdDebug Search Ads漏斗数据(分钟)",
+    "aiDescription": "",
+    "layer": "DWS",
+    "region": "sg",
+    "latestPartitionName": "date=20260726/hour=12",
+    "oldestPartitionName": "date=20260624/hour=00",
+    "partitions": [
+      "date",
+      "hour"
+    ],
+    "fieldCount": 23,
+    "sampleFields": [
+      {
+        "name": "timestamp_seconds",
+        "dataType": "bigint",
+        "comment": "timestamp_seconds"
+      },
+      {
+        "name": "p_datetime",
+        "dataType": "string",
+        "comment": "p_datetime"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "advertiser_id"
+      },
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": "campaign_id"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "ad_id"
+      },
+      {
+        "name": "reporting_ad_id",
+        "dataType": "bigint",
+        "comment": "reporting_ad_id"
+      },
+      {
+        "name": "rit",
+        "dataType": "bigint",
+        "comment": "rit"
+      },
+      {
+        "name": "phase",
+        "dataType": "tinyint",
+        "comment": "phase"
+      },
+      {
+        "name": "procphase",
+        "dataType": "int",
+        "comment": "procphase"
+      },
+      {
+        "name": "stage",
+        "dataType": "string",
+        "comment": "stage"
+      },
+      {
+        "name": "rule_type",
+        "dataType": "bigint",
+        "comment": "rule_type"
+      },
+      {
+        "name": "rule_name",
+        "dataType": "string",
+        "comment": "rule_name"
+      }
+    ],
+    "queryCount30Days": 2,
+    "viewCount30Days": 1,
+    "producerTask": {
+      "taskId": 304494823,
+      "taskName": "dws_search_addebug_id_funnel_stats_hourly",
+      "taskType": "hsql",
+      "taskOwner": "pengwen.1",
+      "projectId": 16,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304494823,
+        "taskName": "dws_search_addebug_id_funnel_stats_hourly",
+        "taskType": "hsql",
+        "taskOwner": "pengwen.1",
+        "projectId": 16,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_aio.dws_search_addebug_id_funnel_stats_minute",
+          "ad_aio.dws_search_addebug_id_funnel_stats_hourly"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_aio.dws_search_addebug_id_funnel_stats_minute"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_inventory_type",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_brand_bsh_query_brand_mapping_df_utc0@6",
+    "guid": "2168c5a5-abb1-486f-96b6-0714b35a9aae",
+    "description": "Brand Search Hub词与品牌映射关系天级全量表",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260724",
+    "oldestPartitionName": "p_date=20260622",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 8,
+    "sampleFields": [
+      {
+        "name": "query",
+        "dataType": "string",
+        "comment": "query"
+      },
+      {
+        "name": "country",
+        "dataType": "string",
+        "comment": "query country"
+      },
+      {
+        "name": "is_brand",
+        "dataType": "int",
+        "comment": "if it is brand query, 1 true, 0 false"
+      },
+      {
+        "name": "is_offensive",
+        "dataType": "int",
+        "comment": "if query can be used for monetization, 1 true, 0 false"
+      },
+      {
+        "name": "raw_output",
+        "dataType": "string",
+        "comment": "raw output"
+      },
+      {
+        "name": "brand_name",
+        "dataType": "string",
+        "comment": "brand name from algorithm"
+      },
+      {
+        "name": "parent_brand_name",
+        "dataType": "string",
+        "comment": "parent brand name from algorithm"
+      },
+      {
+        "name": "latest_update_date",
+        "dataType": "string",
+        "comment": "last update date, yyyyMMdd"
+      }
+    ],
+    "queryCount30Days": 2,
+    "viewCount30Days": 6,
+    "producerTask": {
+      "taskId": 305165690,
+      "taskName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+      "taskType": "hsql",
+      "taskOwner": "huangruiqiang.ray",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 305165690,
+        "taskName": "dim_brand_bsh_query_brand_mapping_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "huangruiqiang.ray",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+          "ad_search.dwd_search_query_brand_di"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_search.dwd_search_query_brand_di"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1252739,
+        "datasetName": "TTSA Daily Query Dataset(Global,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md",
+        "datahubNodeId": 2446,
+        "datahubDisplayName": "Search Ads&Organic Query",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Ads&Organic Query`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md"
+      },
+      {
+        "table": "brand_ads.ttsa_query_category_industry_cls_result",
+        "tableWikiPath": "/wiki/search/tables/ttsa-query-category-industry-cls-result.md"
+      }
+    ],
+    "joinKeys": [
+      "query",
+      "brand_query",
+      "country_code",
+      "query_country",
+      "category_term_query",
+      "p_date"
+    ]
+  },
+  {
+    "table": "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_crm_cdl_advertiser_df_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_crm_cdl_advertiser_df_utc0@6",
+    "guid": "938a0281-ed38-4d69-ae55-3bb6de769b08",
+    "description": "CRM Advertiser Common Dimension Layer\n",
+    "aiDescription": "CRM广告主公共维度层表，包含广告主基础信息、业务单元关系、销售团队信息、业绩分配、代理层级结构和团队标签等维度数据。基于ad_dim.dim_crm_advertiser_extend_utc0表扩展，整合了权限团队、业绩分配、代理层级、员工扩展等多维数据，形成广告主级的完整维度视图。表粒度为广告主级别，按天分区存储。",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20240309",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 124,
+    "sampleFields": [
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Ad Account ID, primary key"
+      },
+      {
+        "name": "advertiser_name",
+        "dataType": "string",
+        "comment": "Ad Account Name"
+      },
+      {
+        "name": "advertiser_source",
+        "dataType": "bigint",
+        "comment": "To distinguish the platform where the ad account is located"
+      },
+      {
+        "name": "advertiser_create_time",
+        "dataType": "string",
+        "comment": "The create time of advertiser_id"
+      },
+      {
+        "name": "bc_id",
+        "dataType": "bigint",
+        "comment": "Business Center ID"
+      },
+      {
+        "name": "bc_name",
+        "dataType": "string",
+        "comment": "Business Center Name"
+      },
+      {
+        "name": "bc_account_id",
+        "dataType": "bigint",
+        "comment": "The Account id  related to bc_id"
+      },
+      {
+        "name": "bc_account_name",
+        "dataType": "string",
+        "comment": "The Account name  related to bc_id"
+      },
+      {
+        "name": "direct_bu_id",
+        "dataType": "bigint",
+        "comment": "Business Unit ID, and the type of bu is \"Advertiser\""
+      },
+      {
+        "name": "direct_bu_name",
+        "dataType": "string",
+        "comment": "Business Unit Name, and the type of bu is \"Advertiser\""
+      },
+      {
+        "name": "agency_bu_id",
+        "dataType": "bigint",
+        "comment": "Business Unit ID, and the type of bu is \"Agency\""
+      },
+      {
+        "name": "agency_bu_name",
+        "dataType": "string",
+        "comment": "Business Unit Name, and the type of bu is \"Agency\""
+      }
+    ],
+    "queryCount30Days": 237,
+    "viewCount30Days": 162,
+    "producerTask": {
+      "taskId": 303992076,
+      "taskName": "dim_crm_cdl_advertiser_df_utc0",
+      "taskType": "hsql",
+      "taskOwner": "xuewenyan.v",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 303992076,
+        "taskName": "dim_crm_cdl_advertiser_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xuewenyan.v",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+          "ad_dim.dim_crm_advertiser_extend_utc0",
+          "ad_ods.ods_sudi_cdm_advertiser_profile_df_utc0",
+          "ad_dim.dim_sudi_cdm_advertiser_profile_hf_utc0",
+          "ad_dim.dim_crm_advertiser_auth_team_utc0",
+          "dm_crm_va.dim_crm_employee_extend_utc0",
+          "ad_dwi.dwi_crm_advertiser_cst_owner_df_utc0",
+          "ad_dim.dim_crm_advertiser_perf_distribution_df_utc0",
+          "ad_dwi.dwi_crm_inbound_advertiser_customer_agent_sales_ref_df_utc0",
+          "ad_dim.dim_crm_cdl_sales_df_utc0",
+          "ad_dwi.dwi_crm_advertiser_agency_hierarchy_df_utc0",
+          "ad_dim.dim_crm_advertiser_pod_df_utc0",
+          "ad_dim.dim_crm_advertiser_next_quarter_pod_df_utc0"
+        ]
+      },
+      {
+        "taskId": 306830073,
+        "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#5",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 306679045,
+        "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#4",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 306570908,
+        "taskName": "HPSensor_ad_dim.dim_crm_cdl_advertiser_df_utc0_#3",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_crm_advertiser_auth_team_utc0",
+      "ad_dim.dim_crm_advertiser_extend_utc0",
+      "ad_dim.dim_crm_advertiser_next_quarter_pod_df_utc0",
+      "ad_dim.dim_crm_advertiser_perf_distribution_df_utc0",
+      "ad_dim.dim_crm_advertiser_pod_df_utc0",
+      "ad_dim.dim_crm_cdl_sales_df_utc0",
+      "ad_dim.dim_sudi_cdm_advertiser_profile_hf_utc0",
+      "ad_dwi.dwi_crm_advertiser_agency_hierarchy_df_utc0",
+      "ad_dwi.dwi_crm_advertiser_cst_owner_df_utc0",
+      "ad_dwi.dwi_crm_inbound_advertiser_customer_agent_sales_ref_df_utc0",
+      "ad_ods.ods_sudi_cdm_advertiser_profile_df_utc0",
+      "dm_crm_va.dim_crm_employee_extend_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1227772,
+        "datasetName": "TTSA Ads Query Analysis Dataset(Global ,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md",
+        "datahubNodeId": 2448,
+        "datahubDisplayName": "TTSA Ads Query  Analysis",
+        "relation": "table node 来源表；DataHub 展示名 `TTSA Ads Query  Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "lower_query",
+      "dim_query",
+      "advertiser_id"
+    ]
+  },
+  {
+    "table": "ad_dim.dim_overseas_ad",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_ad",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_ad@6",
+    "guid": "62495c44-9c6a-4bb6-975d-687f42710010",
+    "description": "",
+    "aiDescription": "归属ad_dim数据库，属于火山引擎业务线，由全球变现产品技术-变现数据-数据解决方案-数仓与基础-核心数据团队维护，是基础维度层的海外广告组维度表，按日期分区存储，分区键p_date为字符串类型，格式yyyyMMdd，用于按日期划分数据，最新分区为20260712。表数据清洗整合自上游4张表，分别为ad_ods库的ods_db_ad_galaxy_ad_utc0、ods_db_ad_data_adv_convert_utc0，ad_dwi库的dwi_overseas_ad_product_position_mapping_utc0、dwi_overseas_inventory_type_ad_product_position_mapping_utc0。表内存储全量海外广告组的维度属性，核心字段包含广告组ID、广告组名称、投放位置列表、广告主ID、关联的广告活动ID、计费类型、广告组创建时间、修改时间、广告组状态、审核状态、手动操作状态、删除标记、操作时间、操作人类型、广告平台版本、站点ID、内容所有者类型、转化ID、CPA出价相关属性、是否开启智能流量池、应用行为定向类型、广告素材来源、DSPID、创意标签、出价、预算、预算模式、投放计划类型、投放周期设置、受众定向信息、推广内容的组ID、条目ID、组类型、应用下载链接、推广文章审核状态、素材样式、采购类型、开屏广告相关参数、品牌广告库存ID、落地页链接类型、投放范围、DPA广告类型、推广安卓应用包名、头条号ID、落地页URL、广告系统来源、转化类型、CPV计费类型、项目编号、广告行业类目ID、扩展字段、品牌名称、推广应用系统类型、转化类型、创建渠道、时区、广告起止时间、各类第三方监测链接主机地址、应用事件优化类型、流量池状态、清洗后的完整落地页URL、预留广告的产品位置ID、检测UV、对外展示用的广告组ID；其中content_type字段已废弃，需使用ad_dim.dim_overseas_creative表的content_type字段，部分字段的枚举值可参考指定的代码枚举或关联对应维度表获取含义，该表为核心业务表。",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20200827",
+    "partitions": [
+      "p_date",
+      "ad_version"
+    ],
+    "fieldCount": 79,
+    "sampleFields": [
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "Ad Group ID"
+      },
+      {
+        "name": "ad_name",
+        "dataType": "string",
+        "comment": "Ad Group Name"
+      },
+      {
+        "name": "inventory_types",
+        "dataType": "array<bigint>",
+        "comment": " Promotion position disclosed to advertisers which is an array <bigint>,Enumeration can refer to table  ad_dim.dim_inventory_type"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Advertiser ID"
+      },
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": "Ad Campaign ID"
+      },
+      {
+        "name": "pricing_type",
+        "dataType": "bigint",
+        "comment": "Pricing type,Enumeration can refer to  PricingType in ssad / common / ad.py，1: cpm（Cost Per Mille） 2: cpc（Cost Per Click） 3: cpt（Cost Per Time）  4: noc (self-operated non-charging ) 6: gd (Guaranteed delivery) 7: ocpc (Optimization Cost Per Click) 8: cpa (Cost Per Action) 9: ocpm (Optimization Cost Per Mille)  10: cpv（Cost Per View）"
+      },
+      {
+        "name": "create_time",
+        "dataType": "string",
+        "comment": "Create time. The format is ’yyyy-MM-dd HH:mm:ss’"
+      },
+      {
+        "name": "modify_time",
+        "dataType": "string",
+        "comment": "Last modified time of Ad Group,the format is yyyy-MM-dd HH: mm: ss"
+      },
+      {
+        "name": "ad_status",
+        "dataType": "bigint",
+        "comment": "Ad Group status.Enumeration can refer to  AdStatusType in ssad/common/ad.py : 0:enable、1:disable (pause) 、2:audit 、 3:reaudit  (modify audit)、 5:deleted 、6:done 、 21:create  、41:offline_audit (Audit not passed)  42:offline_budget(Ads exceed budget )、43:offline_balance (account balance is insufficient)、 44:pre_offline_budget(Advertising spend is close to budget) 、45:pre_online  "
+      },
+      {
+        "name": "audit_status",
+        "dataType": "bigint",
+        "comment": "Audit status, enumeration can refer to AdStatusType.AdAuditStatusType in ssad/common/ad.py ，1:enable 21:create 22:video_transcoding  23:video_transcoding_failed  2:audit 3:reaudit 41:offline_audit（Audit not passed）  24:ies_promotion_audit （ies video is auditing）51:ies_user_confirm（Waiting for user‘s confirmation to use video）52:ies_user_reject（User refuses to use video） 9:draft 61:tetris_audit （Website auditing）"
+      },
+      {
+        "name": "opt_status",
+        "dataType": "bigint",
+        "comment": "Manual operation status  ，enumeration can refer to AdStatusType.OptStat in ssad/common/ad.py，0:  enable 1: disable 2: frozen"
+      },
+      {
+        "name": "isdel",
+        "dataType": "boolean",
+        "comment": "Whether to delete, true:  deleted false: not deleted"
+      }
+    ],
+    "queryCount30Days": 3164,
+    "viewCount30Days": 556,
+    "producerTask": {
+      "taskId": 150868330,
+      "taskName": "dim_overseas_ad",
+      "taskType": "hsql",
+      "taskOwner": "wanpengcheng.wan",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 150868330,
+        "taskName": "dim_overseas_ad",
+        "taskType": "hsql",
+        "taskOwner": "wanpengcheng.wan",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_ad",
+          "ad_ods.ods_db_ad_galaxy_ad_utc0",
+          "ad_ods.ods_db_ad_data_adv_convert_utc0",
+          "ad_dwi.dwi_overseas_ad_product_position_mapping_utc0",
+          "ad_dwi.dwi_overseas_inventory_type_ad_product_position_mapping_utc0"
+        ]
+      },
+      {
+        "taskId": 307222761,
+        "taskName": "HPSensor_ad_dim.dim_overseas_ad_#41",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 304899439,
+        "taskName": "HPSensor_ad_dim.dim_overseas_ad_#33",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 302938909,
+        "taskName": "HPSensor_ad_dim.dim_overseas_ad_#2",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 303302664,
+        "taskName": "HPSensor_ad_dim.dim_overseas_ad_#12",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwi.dwi_overseas_ad_product_position_mapping_utc0",
+      "ad_dwi.dwi_overseas_inventory_type_ad_product_position_mapping_utc0",
+      "ad_ods.ods_db_ad_data_adv_convert_utc0",
+      "ad_ods.ods_db_ad_galaxy_ad_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_campaign",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_campaign",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_campaign",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_campaign@6",
+    "guid": "b44ee036-9d9b-4149-a6ed-dc40065c7d8c",
+    "description": "",
+    "aiDescription": "海外广告活动维度表，存储广告活动的静态属性信息，包括活动ID、广告主ID、活动名称、创建修改时间、运营状态、预算信息、平台版本、推广类型、操作类型、定价类别、系统来源、创建渠道、推广目标、业务分类等维度字段，数据来源于ad_ods.ods_db_ad_galaxy_campaign_utc0表的清洗和转换加工",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20180706",
+    "partitions": [
+      "p_date",
+      "ad_version"
+    ],
+    "fieldCount": 26,
+    "sampleFields": [
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": " Ad Campaign ID"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Advertiser ID"
+      },
+      {
+        "name": "frequency_id",
+        "dataType": "bigint",
+        "comment": "Frequency id of GD Ads "
+      },
+      {
+        "name": "campaign_name",
+        "dataType": "string",
+        "comment": "Ad Campaign name"
+      },
+      {
+        "name": "create_time",
+        "dataType": "string",
+        "comment": "Create time  ,the format is yyyy-MM-dd HH: mm: ss"
+      },
+      {
+        "name": "modify_time",
+        "dataType": "string",
+        "comment": "Last modified time,the format is  yyyy-MM-dd HH: mm: ss"
+      },
+      {
+        "name": "opt_status",
+        "dataType": "bigint",
+        "comment": " Operation status of campaign，0：enable，1：paused, enumeration can refer to CampaignStatusType in ssad / common / ad.py"
+      },
+      {
+        "name": "status",
+        "dataType": "bigint",
+        "comment": "Status of flow control，0：enable，1：offline_budget，2：pre_offline_budget, enumeration can refer to CampaignStatusType in ssad / common / ad.py"
+      },
+      {
+        "name": "isdel",
+        "dataType": "boolean",
+        "comment": "Whether to delete, true: deleted false: not deleted"
+      },
+      {
+        "name": "data",
+        "dataType": "string",
+        "comment": " Extra data, json format, currently contains budget, budget_mode"
+      },
+      {
+        "name": "budget",
+        "dataType": "string",
+        "comment": "Budget，the unit is 1/100000"
+      },
+      {
+        "name": "budget_mode",
+        "dataType": "string",
+        "comment": "Budget mode, enumeration can refer to BudgetMode in ssad / common / ad.py，-1:unlimited 0: daily budget 1: total budget"
+      }
+    ],
+    "queryCount30Days": 2561,
+    "viewCount30Days": 197,
+    "producerTask": {
+      "taskId": 150867988,
+      "taskName": "dim_overseas_campaign",
+      "taskType": "hsql",
+      "taskOwner": "wanpengcheng.wan",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 150867988,
+        "taskName": "dim_overseas_campaign",
+        "taskType": "hsql",
+        "taskOwner": "wanpengcheng.wan",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_campaign",
+          "ad_ods.ods_db_ad_galaxy_campaign_utc0"
+        ]
+      },
+      {
+        "taskId": 306419830,
+        "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#8",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 306107787,
+        "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#7",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 303302665,
+        "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#5",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 303033813,
+        "taskName": "HPSensor_ad_dim.dim_overseas_campaign_#2",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_ods.ods_db_ad_galaxy_campaign_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_ad",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_creative",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_creative",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_creative@6",
+    "guid": "46dc03a9-291d-49b9-88d3-840920c71c26",
+    "description": "This table describes basic attributes of ads, including title, material type, video length, etc.",
+    "aiDescription": "海外广告创意维度表，基于ods_ad_galaxy_creative_utc0等上游表加工生成，包含创意基础属性（创意ID、标题、素材类型、视频时长）、状态信息（创意状态、操作状态）、关联信息（广告计划ID、广告主ID、模板ID）、素材信息（图片信息、视频ID、视频URL）和扩展数据（购买类型、SPC模式、创作者模式）等维度数据。数据按创意ID、日期分区和广告平台版本划分，通过关联素材表、视频维度表补充素材和视频信息，并处理动态创意和模板创意逻辑。",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725/ad_version=1",
+    "oldestPartitionName": "p_date=20231210/ad_version=0",
+    "partitions": [
+      "p_date",
+      "ad_version"
+    ],
+    "fieldCount": 39,
+    "sampleFields": [
+      {
+        "name": "creative_id",
+        "dataType": "bigint",
+        "comment": "Ad ID"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "ad group id"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "advertiser id"
+      },
+      {
+        "name": "create_time",
+        "dataType": "string",
+        "comment": "create time, format yyyy-MM-dd HH:mm:ss"
+      },
+      {
+        "name": "modify_time",
+        "dataType": "string",
+        "comment": "Last modified time,the format is  yyyy-MM-dd HH: mm: ss"
+      },
+      {
+        "name": "creative_status",
+        "dataType": "bigint",
+        "comment": "Ad status: the enum values are from AdStatusType in ssad/common/ad.py. 0: enable, 1: suspended, 2: creation audition, 3: modification audition, 4: abandoned, 5: deleted, 6: completed, 21: creating plan, 41: audition failed, 42: ad exceeds budget, 43: insufficient balance, 44: ad close to budget, 45: pre-launch"
+      },
+      {
+        "name": "opt_status",
+        "dataType": "bigint",
+        "comment": "manual operation status. The enum values are from AdStatusType.OptStat in ssad/common/ad.py. 0: enable, 1: suspended, 2: terminated"
+      },
+      {
+        "name": "opt_time",
+        "dataType": "string",
+        "comment": "manual operation time (the time opt_status changes) format yyyy-mm-dd hh:mm:ss"
+      },
+      {
+        "name": "isdel",
+        "dataType": "boolean",
+        "comment": "If it’s deleted, TRUE: deleted, FALSE: not deleted"
+      },
+      {
+        "name": "edit_version",
+        "dataType": "bigint",
+        "comment": "edit version, default 0"
+      },
+      {
+        "name": "source_creative_id",
+        "dataType": "bigint",
+        "comment": "The source Ad ID for derivative Ad； default is 0, meaning non-derivative Ad."
+      },
+      {
+        "name": "template_id",
+        "dataType": "bigint",
+        "comment": "template id"
+      }
+    ],
+    "queryCount30Days": 3281,
+    "viewCount30Days": 454,
+    "producerTask": {
+      "taskId": 150870878,
+      "taskName": "[1_VA]dim_overseas_creative",
+      "taskType": "hsql",
+      "taskOwner": "waileong",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 303061883,
+        "taskName": "dim_overseas_creative",
+        "taskType": "hsql",
+        "taskOwner": "libin.27",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 150870878,
+        "taskName": "[1_VA]dim_overseas_creative",
+        "taskType": "hsql",
+        "taskOwner": "waileong",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_ods.ods_ad_galaxy_creative_utc0",
+          "ad_dim.dim_overseas_creative",
+          "ad_ods.ods_ad_galaxy_ad_material_utc0",
+          "ad_dim.dim_oversear_material_ref",
+          "ad_dim.dim_overseas_ttcdm_tiktok_item_utc0",
+          "ad_ods.ods_db_ad_galaxy_ad_utc0"
+        ]
+      },
+      {
+        "taskId": 150870876,
+        "taskName": "[0_VA]dim_overseas_creative",
+        "taskType": "hsql",
+        "taskOwner": "libin.27",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_ods.ods_ad_galaxy_creative_utc0",
+          "ad_dim.dim_overseas_creative",
+          "ad_dim.dim_oversear_material_ref",
+          "ad_dim.dim_overseas_ttcdm_tiktok_item_utc0",
+          "ad_ods.ods_db_ad_galaxy_ad_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_oversear_material_ref",
+      "ad_dim.dim_overseas_ttcdm_tiktok_item_utc0",
+      "ad_ods.ods_ad_galaxy_ad_material_utc0",
+      "ad_ods.ods_ad_galaxy_creative_utc0",
+      "ad_ods.ods_db_ad_galaxy_ad_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      },
+      {
+        "datasetId": 1275749,
+        "datasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md",
+        "datahubNodeId": 2444,
+        "datahubDisplayName": "Search Intent  Ads Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent  Ads Analysis`"
+      },
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+        "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ad",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_campaign",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_inventory_type",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_creative_product_relation_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_creative_product_relation_utc0@6",
+    "guid": "eabc8ab5-bbab-475d-8a5b-dbc1ba2679b1",
+    "description": "\n此版本为Product Level版本，已停止维护，新版本产品定义（Product Tag）参考https://bytedance.sg.larkoffice.com/docx/Kjk4dwrKEoZ8SWxjJk9llrrbgHf",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20250502",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 81,
+    "sampleFields": [
+      {
+        "name": "creative_id",
+        "dataType": "bigint",
+        "comment": "Ad ID"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "ad group id"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "advertiser id"
+      },
+      {
+        "name": "advertiser_name",
+        "dataType": "string",
+        "comment": "advertiser name"
+      },
+      {
+        "name": "objective_type",
+        "dataType": "bigint",
+        "comment": "Objective of promotion ,0:defaults 1：traffic 2:app installs 3:conversions 4:video views 5：reach 6：dpa,the field is available from 20190721 partition"
+      },
+      {
+        "name": "objective_type_name",
+        "dataType": "string",
+        "comment": "The English name of objective type"
+      },
+      {
+        "name": "external_type",
+        "dataType": "bigint",
+        "comment": "external type. 102：EXTERNAL 201: ANDROID_APP 202: IPHONE_APP 204: ANDROID_APK(501：DEEPLINK 12：DISPLAY"
+      },
+      {
+        "name": "external_type_name",
+        "dataType": "string",
+        "comment": "The English name of external type"
+      },
+      {
+        "name": "app_type",
+        "dataType": "bigint",
+        "comment": "Operate system of promote app, 201: Android 202: IOS. It exists when promotion purpose is application download"
+      },
+      {
+        "name": "app_type_name",
+        "dataType": "string",
+        "comment": "The English name of app type"
+      },
+      {
+        "name": "aeo_type",
+        "dataType": "bigint",
+        "comment": "App event optimization type,enumeration can refer to 0:non-aeo，1:multi-bid，2:auto-bid，3:IAEO(In App Event Optimization)"
+      },
+      {
+        "name": "aeo_type_name",
+        "dataType": "string",
+        "comment": "The English name of aeo type"
+      }
+    ],
+    "queryCount30Days": 403,
+    "viewCount30Days": 50,
+    "producerTask": {
+      "taskId": 304585484,
+      "taskName": "dim_overseas_creative_product_relation_utc0",
+      "taskType": "hsql",
+      "taskOwner": "changjiahao.159",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 303062697,
+        "taskName": "distcp_va_to_sg_ad_dim_dim_overseas_creative_product_relation_utc0",
+        "taskType": "shell",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 304585484,
+        "taskName": "dim_overseas_creative_product_relation_utc0",
+        "taskType": "hsql",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_creative_product_relation_utc0",
+          "ad_dim.dim_overseas_overture_creative_product_relation_utc0",
+          "ad_dim.dim_overseas_inventory_type_placement_relation_utc0"
+        ]
+      },
+      {
+        "taskId": 303053130,
+        "taskName": "HPSensor_ad_dim.dim_overseas_creative_product_relation_utc0_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_inventory_type_placement_relation_utc0",
+      "ad_dim.dim_overseas_overture_creative_product_relation_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_ad",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_campaign",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_ecom_dpa_product_catalog_utc0@6",
+    "guid": "612d4f0c-264d-407a-9356-243fff99b66f",
+    "description": "Catalog dimension table ,Store attribute information of Catalog Library",
+    "aiDescription": "海外电商DPA商品库维度表，存储商品库的基础属性信息，包括商品库ID、名称、所属组织或广告主、目标国家、货币、状态、行业类型、创建修改时间、Mars发布状态、冷热库等级、0VV标识、支持国家列表、黑盒类型和可见性状态等维度数据。通过关联组织维度表、广告主维度表、商品库-广告主关系表等多张上游表，整合商品库的完整属性信息，并过滤掉测试账户建立的商品库数据。",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20201203",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 24,
+    "sampleFields": [
+      {
+        "name": "catalog_id",
+        "dataType": "bigint",
+        "comment": "catalog id"
+      },
+      {
+        "name": "catalog_name",
+        "dataType": "string",
+        "comment": "catalog name"
+      },
+      {
+        "name": "organization_id",
+        "dataType": "bigint",
+        "comment": "BC id\n"
+      },
+      {
+        "name": "organization_name",
+        "dataType": "string",
+        "comment": "BC name"
+      },
+      {
+        "name": "available_advertisers",
+        "dataType": "array<struct<advertiser_id:bigint,advertiser_name:string>>",
+        "comment": "Stores the advertiser id and advertiser name that can use this catalog."
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "advertiser id(废弃, catalog<>adv关系获取见文档 https://bytedance.sg.larkoffice.com/docx/JC2zdsiZRo4NugxW35KczhzjnnZ )"
+      },
+      {
+        "name": "advertiser_name",
+        "dataType": "string",
+        "comment": "advertiser name"
+      },
+      {
+        "name": "target_country",
+        "dataType": "string",
+        "comment": "target country"
+      },
+      {
+        "name": "currency",
+        "dataType": "string",
+        "comment": "currency"
+      },
+      {
+        "name": "status",
+        "dataType": "bigint",
+        "comment": "catalog status: 1-using,9-stop use"
+      },
+      {
+        "name": "biz_type",
+        "dataType": "bigint",
+        "comment": "industry type，1：COMMON，2：GAME，3：HOTEL，4：TRIP_LINE，5：TICKET，6：TRAFFIC，7：CAR，8：ESTATE，9：DECORATION，10：ECOM，11：Auto，12:Entertainment，13:TravelHotel，14:TravelFlight"
+      },
+      {
+        "name": "create_time",
+        "dataType": "string",
+        "comment": "create time"
+      }
+    ],
+    "queryCount30Days": 85,
+    "viewCount30Days": 60,
+    "producerTask": {
+      "taskId": 300011635,
+      "taskName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+      "taskType": "hsql",
+      "taskOwner": "wangyangjing.ivy",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 300011635,
+        "taskName": "dim_overseas_ecom_dpa_product_catalog_utc0",
+        "taskType": "hsql",
+        "taskOwner": "wangyangjing.ivy",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+          "ad_ods.ods_overseas_dpa_product_library_dict_utc0",
+          "ad_dim.dim_overseas_advertiser",
+          "ad_ods.ods_overseas_db_bm_data_org_asset_relationship_utc0",
+          "ad_dim.dim_overseas_organization_utc0",
+          "ad_dim.dim_overseas_ecom_catalog_advertiser_realtion_df_utc0",
+          "ad_dim.dim_overseas_ecom_dpa_invalid_advertiser_static",
+          "ad_ods.ods_overseas_catalog_feature_utc0",
+          "ad_dim.dim_overseas_pub_country_code_relation_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_advertiser",
+      "ad_dim.dim_overseas_ecom_catalog_advertiser_realtion_df_utc0",
+      "ad_dim.dim_overseas_ecom_dpa_invalid_advertiser_static",
+      "ad_dim.dim_overseas_organization_utc0",
+      "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+      "ad_ods.ods_overseas_catalog_feature_utc0",
+      "ad_ods.ods_overseas_db_bm_data_org_asset_relationship_utc0",
+      "ad_ods.ods_overseas_dpa_product_library_dict_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+        "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_inventory_type",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_inventory_type",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_inventory_type",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_inventory_type@6",
+    "guid": "3b9ccee5-5214-4163-8456-8718c8c98bd4",
+    "description": "The basic attribute information of the promotion position, including its name, app code, online time, etc.",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20180708",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 12,
+    "sampleFields": [
+      {
+        "name": "bi_inventory_type",
+        "dataType": "bigint",
+        "comment": "Ad position id.For pangle, it is 800000000 or 900000000"
+      },
+      {
+        "name": "bi_inventory_type_name",
+        "dataType": "string",
+        "comment": "Ads promotion position"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "app code"
+      },
+      {
+        "name": "app_name",
+        "dataType": "string",
+        "comment": "app name"
+      },
+      {
+        "name": "online_date",
+        "dataType": "string",
+        "comment": " Online date of ads promotion position, the format is yyyy-MM-dd"
+      },
+      {
+        "name": "remarks",
+        "dataType": "string",
+        "comment": " app name\t  Online date of ads promotion position, the format is yyyy-MM-dd\t"
+      },
+      {
+        "name": "inventory_group",
+        "dataType": "string",
+        "comment": "Inventory group, e.g. In-feed,Detail page,draw flow,the field is available from 20190114 partition"
+      },
+      {
+        "name": "is_overseas",
+        "dataType": "bigint",
+        "comment": "China or Non_china, 0: china, 1: Non-china,the field is available from 20190114 partition"
+      },
+      {
+        "name": "app_category_id",
+        "dataType": "bigint",
+        "comment": "App category id, this field is available when is_overseas = 1 and available from 20190114 partition"
+      },
+      {
+        "name": "app_category_name",
+        "dataType": "string",
+        "comment": "App category name, this field is available when is_overseas = 1  and available from 20190114 partition"
+      },
+      {
+        "name": "ad_product_position_id",
+        "dataType": "bigint",
+        "comment": "deprecated"
+      },
+      {
+        "name": "supplement",
+        "dataType": "string",
+        "comment": "supplement info,json data"
+      }
+    ],
+    "queryCount30Days": 145,
+    "viewCount30Days": 17,
+    "producerTask": {
+      "taskId": 250014123,
+      "taskName": "dim_overseas_inventory_type",
+      "taskType": "hsql",
+      "taskOwner": "tiancheng.liu",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 250014123,
+        "taskName": "dim_overseas_inventory_type",
+        "taskType": "hsql",
+        "taskOwner": "tiancheng.liu",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_inventory_type"
+        ]
+      },
+      {
+        "taskId": 150871293,
+        "taskName": "[VA]dim_overseas_inventory_type",
+        "taskType": "hsql",
+        "taskOwner": "tiancheng.liu",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_inventory_type",
+          "ad_ods.ods_overseas_db_adstyle_api_rit_utc0",
+          "ad_ods.ods_overseas_db_adstyle_api_inventory_type_group_utc0",
+          "ad_ods.ods_overseas_db_adstyle_api_app_info_utc0",
+          "ad_ods.ods_file_overseas_inventory_type_ad_product_position_mapping"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_ods.ods_file_overseas_inventory_type_ad_product_position_mapping",
+      "ad_ods.ods_overseas_db_adstyle_api_app_info_utc0",
+      "ad_ods.ods_overseas_db_adstyle_api_inventory_type_group_utc0",
+      "ad_ods.ods_overseas_db_adstyle_api_rit_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+        "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_pub_app",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_pub_app",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_pub_app@6",
+    "guid": "545f3190-be99-4efd-9905-e1357a29fc5c",
+    "description": "Dimension table with app Code ,app english name and so on.2 o clock daily output in utc0 time zone.",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20190801",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 11,
+    "sampleFields": [
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App Code.The code is coarser than app id"
+      },
+      {
+        "name": "app_name",
+        "dataType": "string",
+        "comment": "App Name"
+      },
+      {
+        "name": "app_code_name",
+        "dataType": "string",
+        "comment": "App English Name"
+      },
+      {
+        "name": "product_name",
+        "dataType": "string",
+        "comment": "Product name used for financial statistics in order to align with the cost side"
+      },
+      {
+        "name": "interior_media_id",
+        "dataType": "bigint",
+        "comment": "【不再更新】Interior meida id "
+      },
+      {
+        "name": "product_level1",
+        "dataType": "string",
+        "comment": "Placement name（20220901后可用）"
+      },
+      {
+        "name": "product_level1_id",
+        "dataType": "bigint",
+        "comment": "Placement id"
+      },
+      {
+        "name": "l1_traffic_placement",
+        "dataType": "string",
+        "comment": "Traffic Placement Level1.\nRef：https://bytedance.sg.larkoffice.com/sheets/RZL1sFVpnhy3W0tmd6KlU5TbgLK"
+      },
+      {
+        "name": "l2_traffic_placement",
+        "dataType": "string",
+        "comment": "Traffic Placement Level2.\nRef：https://bytedance.sg.larkoffice.com/sheets/RZL1sFVpnhy3W0tmd6KlU5TbgLK"
+      },
+      {
+        "name": "l3_traffic_placement",
+        "dataType": "string",
+        "comment": "Traffic Placement Level3.\nRef：https://bytedance.sg.larkoffice.com/sheets/RZL1sFVpnhy3W0tmd6KlU5TbgLK"
+      },
+      {
+        "name": "l4_traffic_placement",
+        "dataType": "string",
+        "comment": "Traffic Placement Level4.\nRef：https://bytedance.sg.larkoffice.com/sheets/RZL1sFVpnhy3W0tmd6KlU5TbgLK"
+      }
+    ],
+    "queryCount30Days": 152,
+    "viewCount30Days": 28,
+    "producerTask": {
+      "taskId": 250013894,
+      "taskName": "dim_overseas_pub_app",
+      "taskType": "hsql",
+      "taskOwner": "tiancheng.liu",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 250013894,
+        "taskName": "dim_overseas_pub_app",
+        "taskType": "hsql",
+        "taskOwner": "tiancheng.liu",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_pub_app",
+          "ad_ods.ods_overseas_db_adstyle_api_app_info_utc0",
+          "ad_ods.ods_file_overseas_pub_app_interior_media_mapping"
+        ]
+      },
+      {
+        "taskId": 250014118,
+        "taskName": "[latest]dim_overseas_pub_app",
+        "taskType": "hsql",
+        "taskOwner": "wangyuhan.linfin",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_ods.ods_file_overseas_pub_app_interior_media_mapping",
+      "ad_ods.ods_overseas_db_adstyle_api_app_info_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1275749,
+        "datasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md",
+        "datahubNodeId": 2444,
+        "datahubDisplayName": "Search Intent  Ads Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent  Ads Analysis`"
+      },
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+        "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_inventory_type",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_pub_country_code_relation_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_pub_country_code_relation_utc0@6",
+    "guid": "4d076240-45e1-409f-80bd-c69ce1a7fb62",
+    "description": "mapping between country and ad region",
+    "aiDescription": "海外投放国家和投放大区映射关系维度表，基于ISO 3166标准的国家代码与广告投放区域、子区域的映射关系，包含国家代码、国家名称（中英文）、广告区域ID和名称（中英文）、广告子区域ID和名称（中英文）等字段",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20210719",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 13,
+    "sampleFields": [
+      {
+        "name": "country_code_alpha_2",
+        "dataType": "string",
+        "comment": " Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "country_name_en",
+        "dataType": "string",
+        "comment": "\t\nEnglish Name"
+      },
+      {
+        "name": "country_name_zh",
+        "dataType": "string",
+        "comment": "Chinese Name"
+      },
+      {
+        "name": "ad_region_id",
+        "dataType": "string",
+        "comment": "\t\nAd region id"
+      },
+      {
+        "name": "ad_region_en",
+        "dataType": "string",
+        "comment": "Ad region english name"
+      },
+      {
+        "name": "ad_region_zh",
+        "dataType": "string",
+        "comment": "Ad region chinese name"
+      },
+      {
+        "name": "ad_sub_region_id",
+        "dataType": "string",
+        "comment": "Ad sub region id"
+      },
+      {
+        "name": "ad_sub_region_en",
+        "dataType": "string",
+        "comment": " Ad sub region english name"
+      },
+      {
+        "name": "ad_sub_region_zh",
+        "dataType": "string",
+        "comment": "  Ad sub region chinese name"
+      },
+      {
+        "name": "country_code_alpha_3",
+        "dataType": "string",
+        "comment": " Country code,three-character code with ISO_3166 standard"
+      },
+      {
+        "name": "timezone",
+        "dataType": "string",
+        "comment": "时区名称，采用IANA时区数据库格式，如\"Asia/Shanghai\""
+      },
+      {
+        "name": "timezone_offset",
+        "dataType": "string",
+        "comment": "时区偏移量，以小时为单位，相对于UTC的差值，如+8.00"
+      }
+    ],
+    "queryCount30Days": 325,
+    "viewCount30Days": 40,
+    "producerTask": {
+      "taskId": 303009327,
+      "taskName": "dim_overseas_pub_country_code_relation_utc0",
+      "taskType": "hsql",
+      "taskOwner": "changjiahao.159",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 303060443,
+        "taskName": "distcp_va_sg_dim_overseas_pub_country_code_relation_utc0",
+        "taskType": "shell",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 303009327,
+        "taskName": "dim_overseas_pub_country_code_relation_utc0",
+        "taskType": "hsql",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+          "ad_ods.ods_larksheet_overseas_pub_country_code_relation_utc0",
+          "ad_ods.ods_larksheet_overseas_country_timezone_relation_df_utc0"
+        ]
+      },
+      {
+        "taskId": 305570826,
+        "taskName": "[latest]dim_overseas_pub_country_code_relation_utc0",
+        "taskType": "hsql",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_overseas_pub_country_code_relation_utc0"
+        ]
+      },
+      {
+        "taskId": 303004889,
+        "taskName": "HPSensor_ad_dim.dim_overseas_pub_country_code_relation_utc0_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_ods.ods_larksheet_overseas_country_timezone_relation_df_utc0",
+      "ad_ods.ods_larksheet_overseas_pub_country_code_relation_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1291871,
+        "datasetName": "Search Core Metrics(by country)",
+        "datasetWikiPath": "/wiki/search/datasets/search-core-metrics-by-country.md",
+        "datahubNodeId": 2439,
+        "datahubDisplayName": "Search Core Metrics(by country)",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Core Metrics(by country)`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dm.dm_metric_overseas_search_pv_daily_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-metric-overseas-search-pv-daily-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_overseas_vertical_advertiser_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_overseas_vertical_advertiser_utc0@6",
+    "guid": "fac70ae6-b325-40f8-b840-2fc4ad024d27",
+    "description": "Records the vertical that each advertisers belong to",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20210609",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 5,
+    "sampleFields": [
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Advertiser ID"
+      },
+      {
+        "name": "advertiser_name",
+        "dataType": "string",
+        "comment": "Advertiser Name"
+      },
+      {
+        "name": "vertical_group",
+        "dataType": "string",
+        "comment": "Vertical Group Name"
+      },
+      {
+        "name": "vertical_name",
+        "dataType": "string",
+        "comment": "Vertical Name"
+      },
+      {
+        "name": "sub_vertical_name",
+        "dataType": "string",
+        "comment": "Sub Vertical Name"
+      }
+    ],
+    "queryCount30Days": 66,
+    "viewCount30Days": 8,
+    "producerTask": {
+      "taskId": 302974402,
+      "taskName": "dim_overseas_vertical_advertiser_utc0",
+      "taskType": "hsql",
+      "taskOwner": "tangxiao.960716",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 302974402,
+        "taskName": "dim_overseas_vertical_advertiser_utc0",
+        "taskType": "hsql",
+        "taskOwner": "tangxiao.960716",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_ods.ods_overseas_vertical_segment_utc0",
+          "ad_dim.dim_overseas_vertical_advertiser_utc0",
+          "ad_dim.dim_overseas_advertiser"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_advertiser",
+      "ad_ods.ods_overseas_vertical_segment_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1275749,
+        "datasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md",
+        "datahubNodeId": 2444,
+        "datahubDisplayName": "Search Intent  Ads Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent  Ads Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dim.dim_search_ad_info_df_utc0",
+    "dbName": "ad_dim",
+    "tableName": "dim_search_ad_info_df_utc0",
+    "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dim/dim_search_ad_info_df_utc0@6",
+    "guid": "ed629861-472a-4cab-917d-01853d39bf10",
+    "description": "搜索广告Ad维度表",
+    "aiDescription": "",
+    "layer": "DIM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20251120",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 131,
+    "sampleFields": [
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "ad group id"
+      },
+      {
+        "name": "create_channel",
+        "dataType": "bigint",
+        "comment": "Ads create channel，1: tiktok platform 2: OpenAPI . The field is available from 20191021 partition"
+      },
+      {
+        "name": "search_delivery_type",
+        "dataType": "bigint",
+        "comment": "search_delivery_type"
+      },
+      {
+        "name": "is_toggle",
+        "dataType": "bigint",
+        "comment": "[0: No, 1: Yes] is toggle"
+      },
+      {
+        "name": "shop_id",
+        "dataType": "bigint",
+        "comment": "Shop ID"
+      },
+      {
+        "name": "inventory_flow_type",
+        "dataType": "string",
+        "comment": "Inventory flow type"
+      },
+      {
+        "name": "ad_create_time",
+        "dataType": "string",
+        "comment": "AD create time"
+      },
+      {
+        "name": "audience_country",
+        "dataType": "array<string>",
+        "comment": "Audience country"
+      },
+      {
+        "name": "deep_bid_type",
+        "dataType": "bigint",
+        "comment": "Deep optimization plan chosen by the advertiser. 0: no plans (non-deep conversion), 1: double bidding (min), 2: automatically optimized bidding for manual bidding, 3: two-stage plan. NULL: deep conversion. For those created after the deep conversion system"
+      },
+      {
+        "name": "catalog_id",
+        "dataType": "bigint",
+        "comment": "catalog id"
+      },
+      {
+        "name": "external_type",
+        "dataType": "bigint",
+        "comment": "external type. 102：EXTERNAL 201: ANDROID_APP 202: IPHONE_APP 204: ANDROID_APK(501：DEEPLINK 12：DISPLAY"
+      },
+      {
+        "name": "native_checkout_type",
+        "dataType": "string",
+        "comment": "Native checkout type"
+      }
+    ],
+    "queryCount30Days": 44,
+    "viewCount30Days": 32,
+    "producerTask": {
+      "taskId": 304979930,
+      "taskName": "dim_search_ad_info_df_utc0",
+      "taskType": "hsql",
+      "taskOwner": "xiangfeng.2025",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304979930,
+        "taskName": "dim_search_ad_info_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dim.dim_pub_enumeration_value_df_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_adengine_ad_analytics_brief_df_utc0",
+          "ad_dim.dim_overseas_overture_creative_product_relation_brief_df_utc0",
+          "ad_dim.dim_overseas_overture_creative_product_tag_brief_df_utc0",
+          "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+          "ad_dim.dim_adengine_campaign_analytics_brief_df_utc0",
+          "ad_dim.dim_adengine_advertiser_analytics_brief_df_utc0",
+          "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+          "ad_dim.dim_overseas_account_vertical_tag_alignment_df_utc0",
+          "dm_crm_va.dim_crm_gcrm_account_utc0",
+          "ad_dim.dim_se_focused_account_df_utc0",
+          "ad_dim.dim_overseas_pub_exchange_rate",
+          "ad_dim.dim_crm_cdl_account_df_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_adengine_ad_analytics_brief_df_utc0",
+      "ad_dim.dim_adengine_advertiser_analytics_brief_df_utc0",
+      "ad_dim.dim_adengine_campaign_analytics_brief_df_utc0",
+      "ad_dim.dim_crm_cdl_account_df_utc0",
+      "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+      "ad_dim.dim_overseas_account_vertical_tag_alignment_df_utc0",
+      "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+      "ad_dim.dim_overseas_overture_creative_product_relation_brief_df_utc0",
+      "ad_dim.dim_overseas_overture_creative_product_tag_brief_df_utc0",
+      "ad_dim.dim_overseas_pub_exchange_rate",
+      "ad_dim.dim_pub_enumeration_value_df_utc0",
+      "ad_dim.dim_se_focused_account_df_utc0",
+      "dm_crm_va.dim_crm_gcrm_account_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1275749,
+        "datasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md",
+        "datahubNodeId": 2444,
+        "datahubDisplayName": "Search Intent  Ads Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent  Ads Analysis`"
+      },
+      {
+        "datasetId": 1283761,
+        "datasetName": "TTSA Delivery Debug by Ad Group",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md",
+        "datahubNodeId": 2447,
+        "datahubDisplayName": "Search Delivery Funnel",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Delivery Funnel`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_aio.dws_search_addebug_id_funnel_stats_hourly",
+        "tableWikiPath": "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_inventory_type",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-inventory-type.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dm.dm_metric_overseas_search_pv_daily_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_metric_overseas_search_pv_daily_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-metric-overseas-search-pv-daily-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_metric_overseas_search_pv_daily_utc0@6",
+    "guid": "97ad9a04-0e70-4cf7-9d9e-7b039430df54",
+    "description": "Tiktok search ads traffic-related data mart table",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20250630",
+    "partitions": [
+      "p_date",
+      "date"
+    ],
+    "fieldCount": 40,
+    "sampleFields": [
+      {
+        "name": "date",
+        "dataType": "string",
+        "comment": "Date for Druid, yyyy-MM-dd"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search tab"
+      },
+      {
+        "name": "app_name_en",
+        "dataType": "string",
+        "comment": "App English Name"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "city_name",
+        "dataType": "string",
+        "comment": "City name"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "country_name_en",
+        "dataType": "string",
+        "comment": "English name of country code."
+      },
+      {
+        "name": "region_id",
+        "dataType": "bigint",
+        "comment": "Region id"
+      },
+      {
+        "name": "region_name_en",
+        "dataType": "string",
+        "comment": "Ad region id name"
+      },
+      {
+        "name": "rit",
+        "dataType": "bigint",
+        "comment": "The actual promotion position of the advertisement, enumerated with inventory_type"
+      },
+      {
+        "name": "inventory_type",
+        "dataType": "bigint",
+        "comment": "Promotion position disclosed to advertisers,Enumeration can refer to table ad_dim.dim_overseas_inventory_type"
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 1,
+    "producerTask": {
+      "taskId": 303014941,
+      "taskName": "dm_metric_overseas_search_pv_daily_utc0",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 303014941,
+        "taskName": "dm_metric_overseas_search_pv_daily_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_metric_overseas_search_pv_daily_utc0",
+          "ad_dwa.dwa_overseas_search_pv_daily_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_overseas_search_pv_daily_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1291871,
+        "datasetName": "Search Core Metrics(by country)",
+        "datasetWikiPath": "/wiki/search/datasets/search-core-metrics-by-country.md",
+        "datahubNodeId": 2439,
+        "datahubDisplayName": "Search Core Metrics(by country)",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Core Metrics(by country)`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_pub_country_code_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_overseas_advertiser_department_salesman_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_overseas_advertiser_department_salesman_utc0@6",
+    "guid": "e24edb40-414d-4095-83da-84d491a12569",
+    "description": "Advertiser dimension table for PSO dataset",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20220828",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 180,
+    "sampleFields": [
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": " advertiser id"
+      },
+      {
+        "name": "adv_create_time",
+        "dataType": "string",
+        "comment": "advertiser name"
+      },
+      {
+        "name": "direct_salesman_id",
+        "dataType": "bigint",
+        "comment": " The employee id of direct salesman"
+      },
+      {
+        "name": "channel_salesman_id",
+        "dataType": "bigint",
+        "comment": "The employee id of channel salesman "
+      },
+      {
+        "name": "direct_salesman_name",
+        "dataType": "string",
+        "comment": " The employee name of direct salesman"
+      },
+      {
+        "name": "channel_salesman_name",
+        "dataType": "string",
+        "comment": " The employee name of channel salesman"
+      },
+      {
+        "name": "direct_department_id",
+        "dataType": "bigint",
+        "comment": "The department id of direct salesman "
+      },
+      {
+        "name": "channel_department_id",
+        "dataType": "bigint",
+        "comment": "The department id of channel salesman "
+      },
+      {
+        "name": "direct_department_name",
+        "dataType": "string",
+        "comment": " The department name of direct salesman"
+      },
+      {
+        "name": "direct_department1_id",
+        "dataType": "bigint",
+        "comment": " The first level department id of direct salesman"
+      },
+      {
+        "name": "direct_department2_id",
+        "dataType": "bigint",
+        "comment": " The second level department id of direct salesman"
+      },
+      {
+        "name": "direct_department3_id",
+        "dataType": "bigint",
+        "comment": " The 3rd level department id of direct salesman"
+      }
+    ],
+    "queryCount30Days": 31,
+    "viewCount30Days": 43,
+    "producerTask": {
+      "taskId": 304585058,
+      "taskName": "dm_overseas_advertiser_department_salesman_utc0",
+      "taskType": "hsql",
+      "taskOwner": "mafangyuan.rd",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304585058,
+        "taskName": "dm_overseas_advertiser_department_salesman_utc0",
+        "taskType": "hsql",
+        "taskOwner": "mafangyuan.rd",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+          "ad_dim.dim_overseas_advertiser",
+          "ad_dim.dim_crm_advertiser_extend_utc0",
+          "dm_crm_va.dim_crm_gcrm_account_utc0",
+          "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+          "ad_dim.dim_crm_gcrm_advertiser_account_sales_ext_utc0",
+          "ad_dim.dim_overseas_advertiser_salesman_relation_utc0",
+          "ad_dim.dim_overseas_crm_customer",
+          "ad_dim.dim_overseas_brand_advertiser_extend_utc0",
+          "ad_dim.dim_overseas_vertical_advertiser_utc0",
+          "ad_dim.dim_overseas_advertiser_salesteam_relation_utc0",
+          "ad_dim.dim_overseas_shopify_advertiser_utc0",
+          "ad_dim.dim_overseas_self_serve_advertiser_utc0",
+          "ad_dim.dim_overseas_pub_exchange_rate",
+          "ad_dwa.dwa_overseas_overture_advertiser_full_utc0",
+          "ad_audit_data.traffic_arbitrage_adv_daily_raw",
+          "ad_dim.dim_se_focused_account_df_utc0",
+          "ttms.dim_account_advertiser_relation_utc0",
+          "ttms.dim_cockpit_account_brand_utc0"
+        ]
+      },
+      {
+        "taskId": 303100319,
+        "taskName": "distcp_va_to_sg_ad_dm_dm_overseas_advertiser_department_salesman_utc0",
+        "taskType": "shell",
+        "taskOwner": "changjiahao.159",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 306892352,
+        "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#4",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 306107786,
+        "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#3",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 304127708,
+        "taskName": "HPSensor_ad_dm.dm_overseas_advertiser_department_salesman_utc0_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_audit_data.traffic_arbitrage_adv_daily_raw",
+      "ad_dim.dim_crm_advertiser_extend_utc0",
+      "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+      "ad_dim.dim_crm_gcrm_advertiser_account_sales_ext_utc0",
+      "ad_dim.dim_overseas_advertiser",
+      "ad_dim.dim_overseas_advertiser_salesman_relation_utc0",
+      "ad_dim.dim_overseas_advertiser_salesteam_relation_utc0",
+      "ad_dim.dim_overseas_brand_advertiser_extend_utc0",
+      "ad_dim.dim_overseas_crm_customer",
+      "ad_dim.dim_overseas_pub_exchange_rate",
+      "ad_dim.dim_overseas_self_serve_advertiser_utc0",
+      "ad_dim.dim_overseas_shopify_advertiser_utc0",
+      "ad_dim.dim_overseas_vertical_advertiser_utc0",
+      "ad_dim.dim_se_focused_account_df_utc0",
+      "ad_dwa.dwa_overseas_overture_advertiser_full_utc0",
+      "dm_crm_va.dim_crm_gcrm_account_utc0",
+      "ttms.dim_account_advertiser_relation_utc0",
+      "ttms.dim_cockpit_account_brand_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_ad",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_campaign",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+    "dbName": "ad_dm",
+    "tableName": "dm_overseas_search_adengine_stats_utc0_daily",
+    "tableWikiPath": "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_overseas_search_adengine_stats_utc0_daily@6",
+    "guid": "bcd1a50b-03ed-4f5b-9b55-326f605e2456",
+    "description": "search ads analysis in utc0 ",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20240802",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 348,
+    "sampleFields": [
+      {
+        "name": "is_toggle",
+        "dataType": "string",
+        "comment": "1 visible，other invisible"
+      },
+      {
+        "name": "vertical_group",
+        "dataType": "string",
+        "comment": "vertical group name"
+      },
+      {
+        "name": "vertical_name",
+        "dataType": "string",
+        "comment": "vertical name"
+      },
+      {
+        "name": "sub_vertical_name",
+        "dataType": "string",
+        "comment": "sub vertical name"
+      },
+      {
+        "name": "advertiser_timezone_stat_time",
+        "dataType": "string",
+        "comment": "Statistic time in the time zone where the advertiser ’ s account is located,format: yyyy-MM-d d HH "
+      },
+      {
+        "name": "creative_id",
+        "dataType": "bigint",
+        "comment": "Ad id"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "Ad group id"
+      },
+      {
+        "name": "ad_name",
+        "dataType": "string",
+        "comment": "Ad Group Name"
+      },
+      {
+        "name": "ad_create_time",
+        "dataType": "string",
+        "comment": "Creation time of Ad Group ,the format is yyyy-MM-dd"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Advertiser ID"
+      },
+      {
+        "name": "advertiser_name",
+        "dataType": "string",
+        "comment": "Advertiser name "
+      },
+      {
+        "name": "ad_agent_id",
+        "dataType": "bigint",
+        "comment": "agent id directly associated with the advertiser,obtained via ad_dim.dim_advertiser_relation_archive (relation_type = 0).This field is also in advertiser table,where the advertisers ’ role is agent "
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 5,
+    "producerTask": {
+      "taskId": 304585453,
+      "taskName": "dm_overseas_search_adengine_stats_utc0_daily",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304585453,
+        "taskName": "dm_overseas_search_adengine_stats_utc0_daily",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_overseas_search_adengine_stats_utc0_daily",
+          "ad_dwa.dwa_overseas_overture_adengine_stats_utc0_daily",
+          "ad_dim.dim_overseas_search_placement_rit_df_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_vertical_advertiser_utc0",
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_overseas_search_placement_rit_df_utc0",
+      "ad_dim.dim_overseas_vertical_advertiser_utc0",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dwa.dwa_overseas_overture_adengine_stats_utc0_daily"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1281437,
+        "datasetName": "search_adengine_stats_sg",
+        "datasetWikiPath": "/wiki/search/datasets/search-adengine-stats-sg.md",
+        "datahubNodeId": 2440,
+        "datahubDisplayName": "Search Adengine Stats",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Adengine Stats`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_ad",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-ad.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_campaign",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-campaign.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_creative_product_relation_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative-product-relation-utc0.md"
+      },
+      {
+        "table": "ad_dm.dm_overseas_advertiser_department_salesman_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-overseas-advertiser-department-salesman-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_search_delivery_model_diff_dataset_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_search_delivery_model_diff_dataset_di_utc0@6",
+    "guid": "1865ca54-b43b-43c8-b8e0-8e4d8e391bc1",
+    "description": "model diff数据",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20250826",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 450,
+    "sampleFields": [
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "Ad Group id"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "Advertiser id"
+      },
+      {
+        "name": "data_center",
+        "dataType": "string",
+        "comment": "The data center"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country Code"
+      },
+      {
+        "name": "product_level1",
+        "dataType": "string",
+        "comment": "Product level 1"
+      },
+      {
+        "name": "product_level2",
+        "dataType": "string",
+        "comment": "Product level2"
+      },
+      {
+        "name": "product_level3",
+        "dataType": "string",
+        "comment": "Product level3 "
+      },
+      {
+        "name": "product_level4",
+        "dataType": "string",
+        "comment": "Product level4"
+      },
+      {
+        "name": "product_level5",
+        "dataType": "string",
+        "comment": "Product level5"
+      },
+      {
+        "name": "external_action",
+        "dataType": "string",
+        "comment": "Conversion target, values can be found"
+      },
+      {
+        "name": "content_type",
+        "dataType": "bigint",
+        "comment": "Content type，1: article 2: app download 3: video 4: open screen 5: landing page 6: new version of app download 7: Taobao sdk 10: segment landing page 12: drop-down refresh 13: atlas 101: Toutiao article group 102: landing page 103: Toutiao article 104: vid"
+      },
+      {
+        "name": "user_tracking_status",
+        "dataType": "bigint",
+        "comment": "user_tracking_status"
+      }
+    ],
+    "queryCount30Days": 45,
+    "viewCount30Days": 23,
+    "producerTask": {
+      "taskId": 304619509,
+      "taskName": "dm_search_delivery_model_diff_dataset_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "liuhaotian.leeyx",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304619509,
+        "taskName": "dm_search_delivery_model_diff_dataset_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_search_delivery_adengine_stats_di_utc0",
+          "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dm.dm_search_delivery_adengine_stats_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1280608,
+        "datasetName": "TTSA Model Diff V3_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-model-diff-v3-sg.md",
+        "datahubNodeId": 2445,
+        "datahubDisplayName": "Search Model DIff",
+        "relation": "table node 来源表；DataHub 展示名 `Search Model DIff`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "campaign_id",
+      "p_date"
+    ]
+  },
+  {
+    "table": "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_search_traffic_ecom_intent_metrics_di_utc0@6",
+    "guid": "596b14a8-468a-464e-aecf-07ca0d392c80",
+    "description": "搜索电商意图流量表",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260724/zone=us",
+    "oldestPartitionName": "p_date=20250824/zone=eu",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 533,
+    "sampleFields": [
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search Tab"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "bigint",
+        "comment": "是否手动搜索 1是 0否"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "E-commerce intent category"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "int",
+        "comment": "If has brand intent"
+      },
+      {
+        "name": "search_pv",
+        "dataType": "bigint",
+        "comment": "Search PV"
+      },
+      {
+        "name": "enter_inner_search_pv",
+        "dataType": "bigint",
+        "comment": "Enter inner search PV"
+      },
+      {
+        "name": "search_result_show_cnt",
+        "dataType": "bigint",
+        "comment": "搜索结果app曝光数量"
+      },
+      {
+        "name": "inner_video_play_cnt",
+        "dataType": "bigint",
+        "comment": "外流全屏播放或内流播放"
+      },
+      {
+        "name": "dollar_cost",
+        "dataType": "double",
+        "comment": "The amount of money you have spent on your ads.The currency is USD and the unit is 1/100000 dollar"
+      },
+      {
+        "name": "bpm_dollar_cost",
+        "dataType": "decimal(38,4)",
+        "comment": "The amount of money you have spent on your ads .The exchange rate used is the rate closest to when the billing record was updated .The currency is USD and the unit is 1/100000 dollar"
+      }
+    ],
+    "queryCount30Days": 7,
+    "viewCount30Days": 3,
+    "producerTask": {
+      "taskId": 304618666,
+      "taskName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304618666,
+        "taskName": "dm_search_traffic_ecom_intent_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0",
+          "ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0",
+          "ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1292417,
+        "datasetName": "Search Ecom Intent Traffic Dataset(Global,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md",
+        "datahubNodeId": 2442,
+        "datahubDisplayName": "Search Ecom Intent Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Ecom Intent Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md"
+      }
+    ],
+    "joinKeys": [
+      "country_code",
+      "search_new_source",
+      "search_tab",
+      "zone",
+      "app_code",
+      "is_active_search",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "p_date"
+    ]
+  },
+  {
+    "table": "ad_dm.dm_search_traffic_intent_metrics_di_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_search_traffic_intent_metrics_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_search_traffic_intent_metrics_di_utc0@6",
+    "guid": "c92545fc-c830-41c9-91a7-94e8999a80c7",
+    "description": "Intent 意图流量数据",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260724/zone=row",
+    "oldestPartitionName": "p_date=20250808/zone=us",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 587,
+    "sampleFields": [
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search Tab"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "bigint",
+        "comment": "是否手动搜索 1是 0否"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "Label level1"
+      },
+      {
+        "name": "label_level2",
+        "dataType": "string",
+        "comment": "Label level2"
+      },
+      {
+        "name": "label_level3",
+        "dataType": "string",
+        "comment": "Label level3"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "E-commerce intent category"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "int",
+        "comment": "If has brand intent"
+      },
+      {
+        "name": "lvl1_cate_name",
+        "dataType": "string",
+        "comment": "query一级类目"
+      },
+      {
+        "name": "lvl2_cate_name",
+        "dataType": "string",
+        "comment": "query二级类目"
+      },
+      {
+        "name": "lvl3_cate_name",
+        "dataType": "string",
+        "comment": "query三级类目"
+      }
+    ],
+    "queryCount30Days": 15,
+    "viewCount30Days": 10,
+    "producerTask": {
+      "taskId": 304619354,
+      "taskName": "dm_search_traffic_intent_metrics_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "liuhaotian.leeyx",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304619354,
+        "taskName": "dm_search_traffic_intent_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_search_traffic_intent_metrics_di_utc0",
+          "ad_dwa.dwa_search_traffic_ad_metrics_di_utc0",
+          "ad_dwa.dwa_search_traffic_intent_user_metrics_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_search_traffic_ad_metrics_di_utc0",
+      "ad_dwa.dwa_search_traffic_intent_user_metrics_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1284482,
+        "datasetName": "Search Intent Dataset New SG",
+        "datasetWikiPath": "/wiki/search/datasets/search-intent-dataset-new-sg.md",
+        "datahubNodeId": 2441,
+        "datahubDisplayName": "Search Intent Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md"
+      }
+    ],
+    "joinKeys": [
+      "p_date",
+      "country_code",
+      "search_tab",
+      "label_level1",
+      "app_code",
+      "label_level2",
+      "label_level3",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "lvl1_cate_name",
+      "is_local_service_poi_strong_intent",
+      "is_active_search"
+    ]
+  },
+  {
+    "table": "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0",
+    "dbName": "ad_dm",
+    "tableName": "dm_search_traffic_vertical_intent_metrics_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dm/dm_search_traffic_vertical_intent_metrics_di_utc0@6",
+    "guid": "d1c9f254-7454-426c-9294-ffac02016616",
+    "description": "流量行业意图指标数据",
+    "aiDescription": "",
+    "layer": "DM",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725/zone=eu",
+    "oldestPartitionName": "p_date=20250819/zone=us",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 280,
+    "sampleFields": [
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search Tab"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "string",
+        "comment": "是否手动搜索 1是 0否"
+      },
+      {
+        "name": "app_code",
+        "dataType": "string",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "Label level1"
+      },
+      {
+        "name": "label_level2",
+        "dataType": "string",
+        "comment": "Label level2"
+      },
+      {
+        "name": "label_level3",
+        "dataType": "string",
+        "comment": "Label level3"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "E-commerce intent category"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "string",
+        "comment": "If has brand intent"
+      },
+      {
+        "name": "lvl1_cate_name",
+        "dataType": "string",
+        "comment": "query一级类目"
+      },
+      {
+        "name": "travel_intent",
+        "dataType": "string",
+        "comment": "Travel intent"
+      },
+      {
+        "name": "travel_tag",
+        "dataType": "string",
+        "comment": "Travel tag"
+      }
+    ],
+    "queryCount30Days": 3,
+    "viewCount30Days": 6,
+    "producerTask": {
+      "taskId": 307012356,
+      "taskName": "HPSensor_ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0_#1",
+      "taskType": "hive_partition-sensor",
+      "taskOwner": "SYSTEM",
+      "projectId": 5,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 307012356,
+        "taskName": "HPSensor_ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [],
+    "consumingDatasets": [
+      {
+        "datasetId": 1274164,
+        "datasetName": "TTSA Vertical Traffic Dataset( Global ,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md",
+        "datahubNodeId": 2449,
+        "datahubDisplayName": "TTSA Vertical Traffic Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `TTSA Vertical Traffic Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md"
+      }
+    ],
+    "joinKeys": [
+      "country_code",
+      "search_tab",
+      "is_active_search",
+      "label_level1",
+      "label_level2",
+      "label_level3",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "lvl1_cate_name",
+      "zone",
+      "is_high_monetization_value",
+      "travel_intent"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_delivery_query_ad_stats_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_delivery_query_ad_stats_di_utc0@6",
+    "guid": "0c1e910c-5aca-4eb2-9ae6-f4105b055b67",
+    "description": "search ads query ads data ",
+    "aiDescription": "搜索广告查询投放数据日级统计表，包含搜索query维度的广告投放效果指标，涵盖创意、广告、广告系列、广告主、查询内容、国家、应用等多维度信息，聚合展示发送、展示、点击、转化等核心指标数据，并关联广告属性、创意信息和应用流量投放等维度数据",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20250706",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 75,
+    "sampleFields": [
+      {
+        "name": "creative_id",
+        "dataType": "bigint",
+        "comment": "创意 ID"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": "广告 ID"
+      },
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": "广告系列 ID"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "广告主 ID"
+      },
+      {
+        "name": "query",
+        "dataType": "string",
+        "comment": "查询内容"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "国家代码"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "应用代码"
+      },
+      {
+        "name": "rit",
+        "dataType": "bigint",
+        "comment": "RIT（可能是某种特定业务指标，具体含义需结合业务场景确定）"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "搜索标签"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "搜索新来源"
+      },
+      {
+        "name": "search_keyword",
+        "dataType": "string",
+        "comment": "搜索关键词"
+      },
+      {
+        "name": "search_keyword_match_type",
+        "dataType": "bigint",
+        "comment": "搜索关键词匹配类型"
+      }
+    ],
+    "queryCount30Days": 6,
+    "viewCount30Days": 97,
+    "producerTask": {
+      "taskId": 304538442,
+      "taskName": "dwa_search_delivery_query_ad_stats_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304538442,
+        "taskName": "dwa_search_delivery_query_ad_stats_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+          "ad_dwd.dwd_search_delivery_query_ad_stats_hi_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_creative",
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_creative",
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dwd.dwd_search_delivery_query_ad_stats_hi_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1227772,
+        "datasetName": "TTSA Ads Query Analysis Dataset(Global ,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md",
+        "datahubNodeId": 2448,
+        "datahubDisplayName": "TTSA Ads Query  Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `TTSA Ads Query  Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "lower_query",
+      "dim_query",
+      "advertiser_id"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_shop_ads_roi2_health_tag_di_utc0@6",
+    "guid": "6f8f5c18-8be3-4b26-89de-2c98f3c82b10",
+    "description": "搜索闭环广告健康度 ROI2",
+    "aiDescription": "该表为广告组级别的搜索闭环广告ROI2健康度标签天级表，基于ad_dm.dm_overseas_shop_m10n_overture_1d表筛选shop_automation_type=2的ROI2广告组数据，聚合计算TikTok和Toko平台的广告消耗、转化、GMV等核心指标，包含1天和3天窗口期的搜索、Feed、Normal等多种流量类型和广告类型的细分数据，同时集成隐藏价格和ROI2总GMV信息，用于广告健康度监控和异常检测。",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725",
+    "oldestPartitionName": "p_date=20260103",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 113,
+    "sampleFields": [
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": "广告组id"
+      },
+      {
+        "name": "tiktok_campaign_id_dollar_cost_1d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID dollar cost - 1 Day"
+      },
+      {
+        "name": "tiktok_campaign_id_convert_count_1d",
+        "dataType": "bigint",
+        "comment": "Tiktok campaign ID convert count - 1 Day"
+      },
+      {
+        "name": "tiktok_campaign_id_direct_convert_count_1d",
+        "dataType": "bigint",
+        "comment": "Tiktok campaign ID direct convert count - 1 Day"
+      },
+      {
+        "name": "tiktok_campaign_id_ads_gmv_1d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID ADs GMV - 1 Day"
+      },
+      {
+        "name": "tiktok_campaign_id_direct_ads_gmv_1d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID direct ADs GMV - 1 Day"
+      },
+      {
+        "name": "tiktok_campaign_id_dollar_cost_3d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID dollar cost 3d"
+      },
+      {
+        "name": "tiktok_campaign_id_ads_gmv_3d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID ADs GMV 3d"
+      },
+      {
+        "name": "tiktok_campaign_id_direct_ads_gmv_3d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID direct ADs GMV 3d"
+      },
+      {
+        "name": "tiktok_campaign_id_convert_count_3d",
+        "dataType": "bigint",
+        "comment": "Tiktok campaign ID convert count 3d"
+      },
+      {
+        "name": "tiktok_campaign_id_direct_convert_count_3d",
+        "dataType": "bigint",
+        "comment": "Tiktok campaign ID direct convert count 3d"
+      },
+      {
+        "name": "tiktok_campaign_id_search_cost_1d",
+        "dataType": "double",
+        "comment": "Tiktok campaign ID search cost - 1 Day"
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 1,
+    "producerTask": {
+      "taskId": 305314126,
+      "taskName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "xiangfeng.2025",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 305314126,
+        "taskName": "dwa_search_shop_ads_roi2_health_tag_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dm.dm_overseas_shop_m10n_overture_1d",
+          "ad_dm.dm_search_shop_roi2_stats_di_utc0",
+          "ad_search.roi2_price_discount_cost_hourly",
+          "ad_dim.dim_overseas_inventory_type",
+          "ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_inventory_type",
+      "ad_dm.dm_overseas_shop_m10n_overture_1d",
+      "ad_dm.dm_search_shop_roi2_stats_di_utc0",
+      "ad_search.roi2_price_discount_cost_hourly"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1280608,
+        "datasetName": "TTSA Model Diff V3_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-model-diff-v3-sg.md",
+        "datahubNodeId": 2445,
+        "datahubDisplayName": "Search Model DIff",
+        "relation": "table node 来源表；DataHub 展示名 `Search Model DIff`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dm.dm_search_delivery_model_diff_dataset_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "campaign_id",
+      "p_date"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view@6",
+    "guid": "528b6991-ae03-4bf3-90cf-e5b672ef4977",
+    "description": "",
+    "aiDescription": "",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "",
+    "oldestPartitionName": "",
+    "partitions": [
+      "zone",
+      "p_date"
+    ],
+    "fieldCount": 34,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": ""
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "g_pos_fold",
+        "dataType": "bigint",
+        "comment": ""
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "First level label of textnet nlp model (e.g.: Cultrue / Gourmet / Fasion etc.)"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "int",
+        "comment": "If has brand intent"
+      },
+      {
+        "name": "lvl1_cate_name",
+        "dataType": "string",
+        "comment": "First level category name of query"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "The nlp intent of search"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "bigint",
+        "comment": ""
+      },
+      {
+        "name": "roi2_ad_type",
+        "dataType": "bigint",
+        "comment": "To distinguish the type of roi2 ads, 2:pseudo ad, 1:roi2 normal ads."
+      },
+      {
+        "name": "zone",
+        "dataType": "string",
+        "comment": "zone, row means Non-US,us means US"
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 2,
+    "producerTask": {
+      "taskId": 307055095,
+      "taskName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+      "taskType": "hsql",
+      "taskOwner": "lizhuorui.7716",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 307055095,
+        "taskName": "dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "lizhuorui.7716",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dwa.dwa_search_traffic_ad_stats_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1292417,
+        "datasetName": "Search Ecom Intent Traffic Dataset(Global,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md",
+        "datahubNodeId": 2442,
+        "datahubDisplayName": "Search Ecom Intent Analysis",
+        "relation": "table node 来源表；DataHub 展示名 `Search Ecom Intent Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "country_code",
+      "search_new_source",
+      "search_tab",
+      "zone",
+      "app_code",
+      "is_active_search",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "p_date"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_ad_intent_stats_di_utc0_view@6",
+    "guid": "3186f881-23b9-4dd3-baec-b182ce0bab03",
+    "description": "",
+    "aiDescription": "",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "",
+    "oldestPartitionName": "",
+    "partitions": [
+      "zone",
+      "p_date"
+    ],
+    "fieldCount": 35,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": ""
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "g_pos_fold",
+        "dataType": "bigint",
+        "comment": ""
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "First level label of textnet nlp model (e.g.: Cultrue / Gourmet / Fasion etc.)"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "int",
+        "comment": "If has brand intent"
+      },
+      {
+        "name": "lvl1_cate_name",
+        "dataType": "string",
+        "comment": "First level category name of query"
+      },
+      {
+        "name": "lvl2_cate_name",
+        "dataType": "string",
+        "comment": ""
+      },
+      {
+        "name": "lvl3_cate_name",
+        "dataType": "string",
+        "comment": ""
+      },
+      {
+        "name": "is_local_service_poi_strong_intent",
+        "dataType": "bigint",
+        "comment": "Whether the search session has strong local service POI intent"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "The nlp intent of search"
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 8,
+    "producerTask": {
+      "taskId": 307058252,
+      "taskName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+      "taskType": "hsql",
+      "taskOwner": "lizhuorui.7716",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 307058252,
+        "taskName": "dwa_search_traffic_ad_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "lizhuorui.7716",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dwa.dwa_search_traffic_ad_stats_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1284482,
+        "datasetName": "Search Intent Dataset New SG",
+        "datasetWikiPath": "/wiki/search/datasets/search-intent-dataset-new-sg.md",
+        "datahubNodeId": 2441,
+        "datahubDisplayName": "Search Intent Analysis",
+        "relation": "table node 来源表；DataHub 展示名 `Search Intent Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dm.dm_search_traffic_intent_metrics_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "p_date",
+      "country_code",
+      "search_tab",
+      "label_level1",
+      "app_code",
+      "label_level2",
+      "label_level3",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "lvl1_cate_name",
+      "is_local_service_poi_strong_intent",
+      "is_active_search"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_ad_stats_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_ad_stats_di_utc0@6",
+    "guid": "6db43b01-313d-401e-bc51-f8f5d0f4a7ac",
+    "description": "搜索广告流量统计天级表，包含广告维度（如广告ID、广告组ID、广告活动ID、广告主ID、国家代码、应用代码等）、广告位置（如实际推广位置、广告组内位置等）、广告类型（如投放类型、定价类型、广告形式等）、搜索意图（如品牌意图、体验意图、搜索类别等）、统计指标（如请求次数、展示次数、点击次数、转化次数、GMV等）以及区域（按非美、美、全球分区）和日期维度的数据，用于广告运营分析和决策支持",
+    "aiDescription": "",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725/zone=us",
+    "oldestPartitionName": "p_date=20240821/zone=row",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 61,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search tab"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "creative_id",
+        "dataType": "bigint",
+        "comment": "Ad ID"
+      },
+      {
+        "name": "ad_id",
+        "dataType": "bigint",
+        "comment": " Ad Group ID"
+      },
+      {
+        "name": "campaign_id",
+        "dataType": "bigint",
+        "comment": "Ad Campaign ID"
+      },
+      {
+        "name": "advertiser_id",
+        "dataType": "bigint",
+        "comment": "advertiser id"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "app_code",
+        "dataType": "bigint",
+        "comment": "App code.Enumeration can refer to table ad_dim.dim_overseas_pub_app"
+      },
+      {
+        "name": "rit",
+        "dataType": "bigint",
+        "comment": "The actual promotion position of the advertisement, enumerated with inventory_type"
+      },
+      {
+        "name": "g_pos",
+        "dataType": "bigint",
+        "comment": "Advertising position in a brush"
+      },
+      {
+        "name": "dedicate_type",
+        "dataType": "bigint",
+        "comment": "Campaign type, 0:unset, 1:intermeiate, 2:dedicated campaign"
+      },
+      {
+        "name": "pricing_type",
+        "dataType": "bigint",
+        "comment": "Pricing type,Enumeration can refer to  PricingType in ssad / common / ad.py，1: cpm（Cost Per Mille） 2: cpc（Cost Per Click） 3: cpt（Cost Per Time）  4: noc (self-operated non-charging ) 6: gd (Guaranteed delivery) 7: ocpc (Optimization Cost Per Click) 8: cpa "
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 17,
+    "producerTask": {
+      "taskId": 304618522,
+      "taskName": "dwa_search_traffic_ad_stats_di_utc0_cross_region",
+      "taskType": "global_hsql",
+      "taskOwner": "liuhaotian.leeyx",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304618522,
+        "taskName": "dwa_search_traffic_ad_stats_di_utc0_cross_region",
+        "taskType": "global_hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0"
+        ]
+      },
+      {
+        "taskId": 304618293,
+        "taskName": "dwa_search_traffic_ad_stats_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+          "ad_dwd.dwd_search_traffic_ad_stats_di_utc0",
+          "ad_dwa.dwa_search_traffic_query_info_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_search_traffic_query_info_di_utc0",
+      "ad_dwd.dwd_search_traffic_ad_stats_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1275749,
+        "datasetName": "TTSA Intent Ad Stats (Only Search)_SG",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md",
+        "datahubNodeId": 2444,
+        "datahubDisplayName": "Search Intent  Ads Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Intent  Ads Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_overseas_creative",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-creative.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_pub_app",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-pub-app.md"
+      },
+      {
+        "table": "ad_dim.dim_overseas_vertical_advertiser_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-overseas-vertical-advertiser-utc0.md"
+      },
+      {
+        "table": "ad_dim.dim_search_ad_info_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-search-ad-info-df-utc0.md"
+      }
+    ],
+    "joinKeys": []
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view@6",
+    "guid": "02cef3a3-83d9-48de-b0ca-5f7bf99ff312",
+    "description": "",
+    "aiDescription": "该表为ad_dwa库下的视图dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view，归属Global Monetization产品技术部-变现数据-数据解决方案数仓与实验团队，表负责人为xiangfeng.2025；为UTC0时区的日级分区视图，分区字段为p_date，格式为yyyyMMdd的字符串类型；该视图上游关联三张表，分别是搜索流量广告基础统计表ad_dwa.dwa_search_traffic_ad_stats_di_utc0、广告维度表ad_dim.dim_search_ad_info_df_utc0、海外应用维度表ad_dim.dim_overseas_pub_app，加工逻辑为关联各维度表补全广告、应用的属性信息，按搜索tab、搜索来源、国家码、应用编码、广告位置分组、一级NLP标签、搜索投放类型、品牌意图标识、查询一级类目、电商意图分类、主动搜索标识、ROI2广告类型、地域分区、三级报告标签、高商业化价值标识、二三级NLP标签、体验意图标识、各垂直领域（旅游、娱乐、游戏、汽车、开环电商、金融科技、金融服务、教育）的意图与标签、本地服务POI强意图标识、广告系统来源、广告一二三级业务范围、外部类型、分区日期等维度，聚合计算广告花费、bpm相关花费、发送量、曝光量、点击量、转化量、广告直接GMV、广告总GMV等核心业务指标，为搜索流量广告的垂直领域意图分析提供统一统计视图",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "",
+    "oldestPartitionName": "",
+    "partitions": [
+      "zone",
+      "p_date"
+    ],
+    "fieldCount": 48,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "搜索场景标签"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code,two-character code with ISO_3166 standard"
+      },
+      {
+        "name": "app_code",
+        "dataType": "string",
+        "comment": "应用编码"
+      },
+      {
+        "name": "g_pos_fold",
+        "dataType": "bigint",
+        "comment": "广告位置分档"
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "First level label of textnet nlp model (e.g.: Cultrue / Gourmet / Fasion etc.)"
+      },
+      {
+        "name": "search_delivery_type",
+        "dataType": "string",
+        "comment": "Search delivery type"
+      },
+      {
+        "name": "has_brand_intent",
+        "dataType": "string",
+        "comment": "是否含品牌意图"
+      },
+      {
+        "name": "lvl1_cate_name",
+        "dataType": "string",
+        "comment": "First level category name of query"
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "The nlp intent of search"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "string",
+        "comment": "是否为主动搜索标识"
+      },
+      {
+        "name": "roi2_ad_type",
+        "dataType": "bigint",
+        "comment": "To distinguish the type of roi2 ads, 2:pseudo ad, 1:roi2 normal ads."
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 3,
+    "producerTask": {
+      "taskId": 307052059,
+      "taskName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+      "taskType": "hsql",
+      "taskOwner": "xiangfeng.2025",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 307052059,
+        "taskName": "dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ad_stats_di_utc0",
+          "ad_dim.dim_search_ad_info_df_utc0",
+          "ad_dim.dim_overseas_pub_app"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_pub_app",
+      "ad_dim.dim_search_ad_info_df_utc0",
+      "ad_dwa.dwa_search_traffic_ad_stats_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1274164,
+        "datasetName": "TTSA Vertical Traffic Dataset( Global ,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md",
+        "datahubNodeId": 2449,
+        "datahubDisplayName": "TTSA Vertical Traffic Analysis",
+        "relation": "table node 来源表；DataHub 展示名 `TTSA Vertical Traffic Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "country_code",
+      "search_tab",
+      "is_active_search",
+      "label_level1",
+      "label_level2",
+      "label_level3",
+      "ecom_intent_cate",
+      "has_brand_intent",
+      "lvl1_cate_name",
+      "zone",
+      "is_high_monetization_value",
+      "travel_intent"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_ecom_metrics_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_ecom_metrics_di_utc0@6",
+    "guid": "c33395c9-8e73-4b06-9432-4e68213d1b35",
+    "description": "电商侧流量聚合数据",
+    "aiDescription": "",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725/zone=us",
+    "oldestPartitionName": "p_date=20250811/zone=row",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 56,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search tab || Identifier of search traffic tab type to distinguish different search scenarios || 标识搜索流量的标签类型，用于区分不同搜索场景 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "Search new source || Identifier of new source channel for search traffic || 搜索流量的新来源渠道标识，记录流量具体来源 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "country code || Country or region code to distinguish traffic data from different regions || 国家或地区代码，区分不同区域的流量数据 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "search_result_show_cnt",
+        "dataType": "bigint",
+        "comment": "The number of app shows in search results. || Total number of app shows in search results || 搜索结果中应用展示的总次数 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "ecom_content_show_cnt",
+        "dataType": "bigint",
+        "comment": "Ecom content show count || Total number of e-commerce content shows in search results || 电商内容在搜索结果中的展示总次数 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "ecom_content_show_pv",
+        "dataType": "bigint",
+        "comment": "Ecom content show PV || PV of search requests with at least one e-commerce content show || 至少有一次电商内容展示的搜索请求总PV || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "normal_loose_gmv",
+        "dataType": "double",
+        "comment": "normal loose_gmv || Normal loose GMV after excluding abnormal data || 剔除异常后的正常宽松口径商品交易总额（GMV） || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "normal_loose_live_gmv",
+        "dataType": "double",
+        "comment": "normal loose live_gmv || Normal loose GMV for live scenarios after excluding abnormal data || 剔除异常后的正常宽松口径直播场景GMV || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "normal_loose_video_gmv",
+        "dataType": "double",
+        "comment": "normal loose video_gmv || Normal loose GMV for video scenarios after excluding abnormal data || 剔除异常后的正常宽松口径视频场景GMV || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "normal_loose_goods_gmv",
+        "dataType": "double",
+        "comment": "normal loose goods_gmv || Normal loose GMV for goods scenarios after excluding abnormal data || 剔除异常后的正常宽松口径商品场景GMV || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "detection_uv",
+        "dataType": "bigint",
+        "comment": "detection uv || Unique device count (UV) detected, deduplicated by device ID || 检测到的独立设备数（UV），通过设备ID去重统计 || 综合任务代码、知识库、Datapi描述"
+      },
+      {
+        "name": "normal_loose_order_line_cnt",
+        "dataType": "bigint",
+        "comment": "Overall sub-orders after removing anomalies || Total normal loose sub-orders after excluding abnormal data || 剔除异常后的正常宽松口径子订单总数 || 综合任务代码、知识库、Datapi描述"
+      }
+    ],
+    "queryCount30Days": 0,
+    "viewCount30Days": 6,
+    "producerTask": {
+      "taskId": 304585900,
+      "taskName": "dwa_search_traffic_ecom_metrics_di_utc0_cross_region",
+      "taskType": "global_hsql",
+      "taskOwner": "xiangfeng.2025",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304585900,
+        "taskName": "dwa_search_traffic_ecom_metrics_di_utc0_cross_region",
+        "taskType": "global_hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0"
+        ]
+      },
+      {
+        "taskId": 304585842,
+        "taskName": "dwa_search_traffic_ecom_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "xiangfeng.2025",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0",
+          "ad_dwd.dwd_search_traffic_ecom_metrics_di_utc0",
+          "ad_dim.dim_search_session_info_di_utc0",
+          "ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_search_session_info_di_utc0",
+      "ad_dwd.dwd_search_traffic_ecom_metrics_di_utc0",
+      "ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1276137,
+        "datasetName": "Search Ads Traffic Metrics",
+        "datasetWikiPath": "/wiki/search/datasets/search-ads-traffic-metrics.md",
+        "datahubNodeId": 2443,
+        "datahubDisplayName": "Search Traffic Metrics(Inner &Out Flow)",
+        "relation": "table node 来源表；DataHub 展示名 `Search Traffic Metrics(Inner &Out Flow)`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_metrics_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "p_date",
+      "search_new_source",
+      "zone",
+      "country_code",
+      "app_id",
+      "is_standalone_toko"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_metrics_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_metrics_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_metrics_di_utc0@6",
+    "guid": "1d9162b4-50f6-486e-b0d2-f6a03f944b8f",
+    "description": "非中商业化搜索广告流量与指标统计天级表，包含搜索标签、新来源、国家、广告位置、nlp意图标签等维度的PV、展示、点击、转化、成本等核心指标，按日期和区域分区存储",
+    "aiDescription": "",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260725/zone=us",
+    "oldestPartitionName": "p_date=20250727/zone=us",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 285,
+    "sampleFields": [
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "Search tab"
+      },
+      {
+        "name": "search_new_source",
+        "dataType": "string",
+        "comment": "New search source field, search entrance"
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "Country code"
+      },
+      {
+        "name": "rit",
+        "dataType": "bigint",
+        "comment": "The actual promotion position of the advertisement, enumerated with inventory_type."
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "nlp intent label level1"
+      },
+      {
+        "name": "label_level2",
+        "dataType": "string",
+        "comment": "nlp intent label level2"
+      },
+      {
+        "name": "label_level3",
+        "dataType": "string",
+        "comment": "nlp intent label level3"
+      },
+      {
+        "name": "search_pv",
+        "dataType": "bigint",
+        "comment": "User search pv"
+      },
+      {
+        "name": "inner_search_pv",
+        "dataType": "bigint",
+        "comment": "User search pv of inner flow video"
+      },
+      {
+        "name": "search_result_show_cnt",
+        "dataType": "bigint",
+        "comment": "The number of times the search result has been showed"
+      },
+      {
+        "name": "search_result_click_cnt",
+        "dataType": "bigint",
+        "comment": "The number of times the search result has been clicked"
+      },
+      {
+        "name": "search_result_show_num",
+        "dataType": "bigint",
+        "comment": "The number of the search result were showed"
+      }
+    ],
+    "queryCount30Days": 18,
+    "viewCount30Days": 16,
+    "producerTask": {
+      "taskId": 304620016,
+      "taskName": "dwa_search_traffic_metrics_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "liuhaotian.leeyx",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304620016,
+        "taskName": "dwa_search_traffic_metrics_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwi.dwi_overseas_search_adengine_request_log_hourly",
+          "ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0",
+          "ad_dwa.dwa_search_session_ad_profile_di_utc0",
+          "ad_dim.dim_search_session_info_di_utc0",
+          "ad_dwa.dwa_search_traffic_metrics_di_utc0",
+          "ad_dim.dim_overseas_ad"
+        ]
+      },
+      {
+        "taskId": 305813339,
+        "taskName": "distcp_va_to_sg_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+        "taskType": "shell",
+        "taskOwner": "zhuyihua.0033",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": []
+      },
+      {
+        "taskId": 304571016,
+        "taskName": "des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+        "taskType": "global_hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_metrics_di_utc0"
+        ]
+      },
+      {
+        "taskId": 304571044,
+        "taskName": "des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0",
+        "taskType": "global_hsql",
+        "taskOwner": "liuhaotian.leeyx",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_metrics_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dim.dim_overseas_ad",
+      "ad_dim.dim_search_session_info_di_utc0",
+      "ad_dwa.dwa_search_session_ad_profile_di_utc0",
+      "ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0",
+      "ad_dwi.dwi_overseas_search_adengine_request_log_hourly"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1276137,
+        "datasetName": "Search Ads Traffic Metrics",
+        "datasetWikiPath": "/wiki/search/datasets/search-ads-traffic-metrics.md",
+        "datahubNodeId": 2443,
+        "datahubDisplayName": "Search Traffic Metrics(Inner &Out Flow)",
+        "relation": "table node 来源表；DataHub 展示名 `Search Traffic Metrics(Inner &Out Flow)`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "p_date",
+      "search_new_source",
+      "zone",
+      "country_code",
+      "app_id",
+      "is_standalone_toko"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_query_accumulate_df_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-accumulate-df-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_query_accumulate_df_utc0@6",
+    "guid": "a79a6607-889a-45f0-84a9-e29667b9b6f5",
+    "description": "search query category ",
+    "aiDescription": "搜索query维度的分类标签累积表，存储query的多级分类标签、行业意图识别和变现价值评估信息，包括电商、旅游、娱乐、游戏、汽车等行业的意图分类和标签，以及变现价值和高价值标识，通过FULL OUTER JOIN方式将历史累积数据与当日新增数据进行合并更新，仅保留有标签信息的query数据以保证数据量级可控",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260724",
+    "oldestPartitionName": "p_date=20250725",
+    "partitions": [
+      "p_date"
+    ],
+    "fieldCount": 23,
+    "sampleFields": [
+      {
+        "name": "query",
+        "dataType": "string",
+        "comment": "User input search query text for TikTok non-China search ads."
+      },
+      {
+        "name": "label_level1",
+        "dataType": "string",
+        "comment": "Top level of hierarchical search query intent classification."
+      },
+      {
+        "name": "label_level2",
+        "dataType": "string",
+        "comment": "Second level of hierarchical search query intent classification."
+      },
+      {
+        "name": "label_level3",
+        "dataType": "string",
+        "comment": "Third level of hierarchical search query intent classification."
+      },
+      {
+        "name": "label_level4",
+        "dataType": "string",
+        "comment": "Fourth level of hierarchical search query intent classification."
+      },
+      {
+        "name": "label_level5",
+        "dataType": "string",
+        "comment": "Fifth level of hierarchical search query intent classification."
+      },
+      {
+        "name": "ecom_intent_cate",
+        "dataType": "string",
+        "comment": "E-commerce intent category of TikTok search ad queries."
+      },
+      {
+        "name": "is_experience_intent",
+        "dataType": "bigint",
+        "comment": "Whether the search query indicates experience-seeking intent."
+      },
+      {
+        "name": "is_high_monetization_value",
+        "dataType": "bigint",
+        "comment": "Is Hign Monetization Value"
+      },
+      {
+        "name": "travel_intent",
+        "dataType": "string",
+        "comment": "Travel intent classification of the TikTok search query."
+      },
+      {
+        "name": "travel_tag",
+        "dataType": "string",
+        "comment": "Travel-related content tag assigned to the search query."
+      },
+      {
+        "name": "ent_intent",
+        "dataType": "string",
+        "comment": "Entertainment intent classification of the TikTok search query."
+      }
+    ],
+    "queryCount30Days": 3,
+    "viewCount30Days": 14,
+    "producerTask": {
+      "taskId": 304610132,
+      "taskName": "dwa_search_traffic_query_accumulate_df_utc0",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304610132,
+        "taskName": "dwa_search_traffic_query_accumulate_df_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "ad_dwa.dwa_search_traffic_query_accumulate_df_utc0",
+          "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1227772,
+        "datasetName": "TTSA Ads Query Analysis Dataset(Global ,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md",
+        "datahubNodeId": 2448,
+        "datahubDisplayName": "TTSA Ads Query  Analysis",
+        "relation": "sql node 来源表；DataHub 展示名 `TTSA Ads Query  Analysis`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_crm_cdl_advertiser_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-delivery-query-ad-stats-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "lower_query",
+      "dim_query",
+      "advertiser_id"
+    ]
+  },
+  {
+    "table": "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+    "dbName": "ad_dwa",
+    "tableName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+    "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///ad_dwa/dwa_search_traffic_query_daily_stats_global_di_utc0@6",
+    "guid": "c5478245-b2a8-4117-8b18-425623a08179",
+    "description": "search daily query data （Global，UTC0）",
+    "aiDescription": "该表为ad_dwa库下的数仓应用层表，归属非中商业化业务线，表负责人为gezhipeng，别名是搜索每天增量query数据（Global，UTC0），存储全球范围UTC0时区的搜索查询日度增量统计数据。表采用双分区键存储，p_date为日期分区，格式为yyyyMMdd，从任务参数获取当日值写入；zone为区域分区，枚举值为row（非美国）、eu（欧洲）、us（美国），部分硬编码生成，部分来自上游表的zone字段。表的统计粒度为查询词query、搜索入口search_tab、是否主动搜索is_active_search、广告投放国家码country_code、应用标识app_code，按日分区聚合。表内包含搜索PV、广告请求PV、有效展示PV、各类广告位的展示、点击、转化、花费、收入指标，还包含query标签、业务意图标签、分操作系统的搜索量、AI搜索相关指标、GMV等全链路搜索流量及商业化核心统计指标，加工时会过滤掉detection_uv小于1000的行以满足合规要求。该表的数据由两部分合并生成：第一部分取上游ad_dwd.dwd_overseas_search_pv_detail_daily_utc0的当日搜索明细数据，关联dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d的AI搜索会话数据、ad_dwa.dwa_search_traffic_query_info_di_utc0的query标签数据，聚合生成当日新增的维度统计数据；第二部分取上游ad_dwa.dwa_search_traffic_query_l200d_acc_di_utc0的200天累计统计数据，用200天累计值减去199天累计值计算当日增量数据，两部分数据合并后写入当日分区。表的主键为query,search_tab,is_active_search,country_code,app_code",
+    "layer": "DWA",
+    "region": "sg",
+    "latestPartitionName": "p_date=20260724/zone=us",
+    "oldestPartitionName": "p_date=20250819/zone=us",
+    "partitions": [
+      "p_date",
+      "zone"
+    ],
+    "fieldCount": 192,
+    "sampleFields": [
+      {
+        "name": "query",
+        "dataType": "string",
+        "comment": "Search Query"
+      },
+      {
+        "name": "search_tab",
+        "dataType": "string",
+        "comment": "search entrance"
+      },
+      {
+        "name": "is_active_search",
+        "dataType": "string",
+        "comment": "whether is active search "
+      },
+      {
+        "name": "country_code",
+        "dataType": "string",
+        "comment": "It means ads delivery country, the country of ad events"
+      },
+      {
+        "name": "app_code",
+        "dataType": "string",
+        "comment": "App Code"
+      },
+      {
+        "name": "query_lang",
+        "dataType": "string",
+        "comment": "Language of search query"
+      },
+      {
+        "name": "search_pv",
+        "dataType": "bigint",
+        "comment": "The volume of search "
+      },
+      {
+        "name": "ad_request_pv",
+        "dataType": "bigint",
+        "comment": "The volume of search  which has ads request "
+      },
+      {
+        "name": "show_valid_pv",
+        "dataType": "bigint",
+        "comment": "The volume of search  which has ads show"
+      },
+      {
+        "name": "bpm_dollar_cost",
+        "dataType": "bigint",
+        "comment": "Bpm dollar Cost"
+      },
+      {
+        "name": "bpm_dollar_grant_cost",
+        "dataType": "bigint",
+        "comment": "Bpm dollar grant cost"
+      },
+      {
+        "name": "send_count",
+        "dataType": "bigint",
+        "comment": "Send Count"
+      }
+    ],
+    "queryCount30Days": 56,
+    "viewCount30Days": 67,
+    "producerTask": {
+      "taskId": 304651960,
+      "taskName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+      "taskType": "hsql",
+      "taskOwner": "gezhipeng",
+      "projectId": 150000021,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 304651960,
+        "taskName": "dwa_search_traffic_query_daily_stats_global_di_utc0",
+        "taskType": "hsql",
+        "taskOwner": "gezhipeng",
+        "projectId": 150000021,
+        "canAccess": true,
+        "directSqlTables": [
+          "dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d",
+          "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+          "ad_dwd.dwd_overseas_search_pv_detail_daily_utc0",
+          "ad_dwa.dwa_search_traffic_query_info_di_utc0",
+          "ad_dwa.dwa_search_traffic_query_l200d_acc_di_utc0"
+        ]
+      }
+    ],
+    "upstreamSqlTables": [
+      "ad_dwa.dwa_search_traffic_query_info_di_utc0",
+      "ad_dwa.dwa_search_traffic_query_l200d_acc_di_utc0",
+      "ad_dwd.dwd_overseas_search_pv_detail_daily_utc0",
+      "dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d"
+    ],
+    "consumingDatasets": [
+      {
+        "datasetId": 1252739,
+        "datasetName": "TTSA Daily Query Dataset(Global,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md",
+        "datahubNodeId": 2446,
+        "datahubDisplayName": "Search Ads&Organic Query",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Ads&Organic Query`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md"
+      },
+      {
+        "table": "brand_ads.ttsa_query_category_industry_cls_result",
+        "tableWikiPath": "/wiki/search/tables/ttsa-query-category-industry-cls-result.md"
+      }
+    ],
+    "joinKeys": [
+      "query",
+      "brand_query",
+      "country_code",
+      "query_country",
+      "category_term_query",
+      "p_date"
+    ]
+  },
+  {
+    "table": "brand_ads.ttsa_query_category_industry_cls_result",
+    "dbName": "brand_ads",
+    "tableName": "ttsa_query_category_industry_cls_result",
+    "tableWikiPath": "/wiki/search/tables/ttsa-query-category-industry-cls-result.md",
+    "metadataOk": true,
+    "metadataError": "",
+    "tasksOk": true,
+    "tasksError": "",
+    "qualifiedName": "HiveTable:///brand_ads/ttsa_query_category_industry_cls_result@6",
+    "guid": "f75983e8-447c-45fe-9e5b-47bda2b18c08",
+    "description": "",
+    "aiDescription": "",
+    "layer": "other",
+    "region": "sg",
+    "latestPartitionName": "date=20260724",
+    "oldestPartitionName": "date=20260501",
+    "partitions": [
+      "date"
+    ],
+    "fieldCount": 6,
+    "sampleFields": [
+      {
+        "name": "query",
+        "dataType": "string",
+        "comment": "query"
+      },
+      {
+        "name": "has_category",
+        "dataType": "string",
+        "comment": "has_category"
+      },
+      {
+        "name": "category_term",
+        "dataType": "array<string>",
+        "comment": "category_term"
+      },
+      {
+        "name": "is_offensive",
+        "dataType": "string",
+        "comment": "is_offensive"
+      },
+      {
+        "name": "model_output",
+        "dataType": "string",
+        "comment": "model_output"
+      },
+      {
+        "name": "query_en",
+        "dataType": "string",
+        "comment": "query_en"
+      }
+    ],
+    "queryCount30Days": 3,
+    "viewCount30Days": 29,
+    "producerTask": {
+      "taskId": 306667560,
+      "taskName": "HPSensor_brand_ads.ttsa_query_category_industry_cls_result_#1",
+      "taskType": "hive_partition-sensor",
+      "taskOwner": "SYSTEM",
+      "projectId": 5,
+      "canAccess": true
+    },
+    "doradoTasks": [
+      {
+        "taskId": 306667560,
+        "taskName": "HPSensor_brand_ads.ttsa_query_category_industry_cls_result_#1",
+        "taskType": "hive_partition-sensor",
+        "taskOwner": "SYSTEM",
+        "projectId": 5,
+        "canAccess": true,
+        "directSqlTables": []
+      }
+    ],
+    "upstreamSqlTables": [],
+    "consumingDatasets": [
+      {
+        "datasetId": 1252739,
+        "datasetName": "TTSA Daily Query Dataset(Global,UTC0)",
+        "datasetWikiPath": "/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md",
+        "datahubNodeId": 2446,
+        "datahubDisplayName": "Search Ads&Organic Query",
+        "relation": "sql node 来源表；DataHub 展示名 `Search Ads&Organic Query`"
+      }
+    ],
+    "siblingTables": [
+      {
+        "table": "ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0",
+        "tableWikiPath": "/wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md"
+      },
+      {
+        "table": "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+        "tableWikiPath": "/wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md"
+      }
+    ],
+    "joinKeys": [
+      "query",
+      "brand_query",
+      "country_code",
+      "query_country",
+      "category_term_query",
+      "p_date"
+    ]
+  }
+]

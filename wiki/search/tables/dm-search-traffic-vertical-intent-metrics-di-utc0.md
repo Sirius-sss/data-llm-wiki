@@ -3,13 +3,14 @@ business: search
 type: table
 title: "ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0"
 created: "2026-07-24"
-updated: "2026-07-24"
+updated: "2026-07-26"
 description: "Search Ads vertical intent 指标物理表，按 UTC0 日期和 zone 分区，承载 TTSA vertical traffic dataset 的主 SQL node 输入。"
 owner: "gezhipeng"
 region: "sg"
 data_layer: "DM"
-dorado_task_id: "307012356"
-dorado_project_id: "5"
+dorado_task_id: "NP0jeydkB"
+dorado_project_id: "1156"
+dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NP0jeydkB?project=global_1156"
 status: "verified"
 tags:
   - table
@@ -43,19 +44,20 @@ tags:
 
 ## 开发任务链接
 
-- 优先入口：Coral 本次只核到自动 sensor `HPSensor_ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0_#1`，未核到主 producer SQL 任务。
+- 优先入口：[dm_search_traffic_vertical_intent_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NP0jeydkB?project=global_1156)；Oceanus Global node（project `1156`）。
 - Regional local task ids：`307012356`（`hive_partition-sensor`，owner `SYSTEM`）。
-- 任务 caveat：sensor 不是生产 SQL；生产任务需要后续通过 lineage / Dorado 继续补核。
+- 同步 / 传输任务链接：已用表名 / producer task name 检索 Oceanus Global，未核到同步 / 传输 Global node。
+- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；Coral local Dorado task 只作为 regional mapping 摘要，未在本次补查中深挖 task code / outputs。
 
 ## 表机房信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：`zone` 分区包含 `row`、`us` 语义。
-- 副本 / 同步：Coral metadata 显示 `hive.replica.table.type=PRIMARY`，`globalTables` 有 GLOBAL 表映射，replicaCids=`[1]`；具体同步任务未核到。
+- 副本 / 同步：已按 Oceanus Global project `1156` 搜索初筛；未核到同步 / 传输 Global node。
 - 同步表 / 传输表：未核到。
 - 同步 / 传输任务链接：未核到。
 - DECC 工单与链接：未核到。
-- 同步 caveat：本次只做只读 metadata / dataset model info 检查，未做跨机房 Dorado 血缘深挖。
+- 同步 caveat：本次补充重点是 Global 开发入口和同步 / 传输 Global node；未读取任务代码、outputs 或 DECC 工单，因此不要把这些入口直接理解为完整同步链路。
 
 ## 上下游（1级）
 
@@ -70,11 +72,14 @@ tags:
 
 ## 相关页面
 
+- [DataHub Common table inventory](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：本表出现在 Common dataset model 底表清单中。
 - [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)：消费层 dataset 通过 SQL node 读取本表。
 - [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)：同一 dataset 的 joined view node。
 
 ## 证据
 
+- [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
+- [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表在 DataHub Common dataset model 中的消费关系。
 - [ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md](/raw/references/ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md)：支撑 owner、字段数、分区、primary key、sensor 和 dataset source node。
 - [aeolus-dataset-1274164-field-heat-2026-07-24.csv](/raw/references/aeolus-dataset-1274164-field-heat-2026-07-24.csv)：支撑字段在 Aeolus dataset 中的暴露和热度分类。
 - [ttsa-vertical-traffic-dataset-sql-node-2026-07-24.sql](/raw/code/ttsa-vertical-traffic-dataset-sql-node-2026-07-24.sql)：支撑 dataset SQL node 对本表的读取。

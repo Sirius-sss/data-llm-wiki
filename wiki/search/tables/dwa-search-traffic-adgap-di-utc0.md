@@ -76,7 +76,7 @@ tags:
 - [search-pv](/wiki/search/metrics/core/search-pv.md)：本表的核心 PV 指标。
 - [is-ecom-intent](/wiki/search/dimensions/core/is-ecom-intent.md)：本表暴露的电商意图布尔维度。
 - [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)：Aeolus 消费层 dataset。
-- [search-adgap-intent-demo-lineage](/wiki/search/pipelines/search-adgap-intent-demo-lineage.md)：本次展示链路页。
+- [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position](/wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md)：从本 DWA 表到 TTSA Adgap&Start Position dataset 的主生产链路页。
 
 ## 证据
 
