@@ -22,11 +22,6 @@
 
 ### 目前提供的Skills
 
-Skill 文件按职责分两类存储：
-
-- `skills/atomic/`：可被 workflow 复用的原子能力，只处理单一边界，例如澄清、diff 展示。
-- `skills/workflows/`：面向完整场景的编排流程，可以调用 atomic skill，并负责 import / ingest 前后的边界控制。
-
 Atomic skills：
 
 - `grilling`：用于在执行 import / ingest / 规则修改前逐个澄清阻塞问题，确认边界后再继续。
@@ -187,7 +182,7 @@ python3 scripts/inite_business.py app
 
 - 如果仓库目录结构发生变动，或新增了全局脚本 / 模板，需要通过 `agent change：...（具体修改内容）...` 同步更新 `AGENTS.md` 中的仓库目录结构说明。
 
-# 当前仓库内容包含
+# 当前仓库内容页面包含
 
 当前 `wiki/` 已覆盖 `search` 业务方向，共 `2792` 个编译页面，约 `206,756` 行内容。
 
@@ -217,4 +212,3 @@ python3 scripts/inite_business.py app
 | `shared_core` | 174 |
 | `public_large` | 8 |
 
-除 `wiki/` 外，仓库还包含 `raw/` 下的原始证据、`template/` 下的页面模板和 `skills/` 下的 atomic / workflow 技能说明。

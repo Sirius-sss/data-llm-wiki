@@ -50,6 +50,7 @@ ad_dm.dm_search_delivery_ads_metrics_utc0_di_view
 | 2026-07-28 | 线上 Tech Design 只读核对 PV 相关字段命名 | 确认用户希望按 dataset 公式和底表现有字段风格人工取名；线上文档不由 Codex 修改。 |
 | 2026-07-28 | 建立本地开发文档和证据边界 | 后续本需求默认只参考本文“相关页面边界”列出的页面 / 证据，除非用户显式扩展。 |
 | 2026-07-28 | 核对 `Search PV` / `Outer Search PV` dataset 公式 | `Search PV` 不是简单 `search_pv`；`Outer Search PV` 对 `toko_mall` 使用 `ecom_content_show_pv`，严格对齐时可能需要 ecom 分支字段。 |
+| 2026-07-28 | 判断当前需求是否会使用 `toko_mall` 分支 | 会。PRD 的 PVR 指标数据源包含 `dwa_search_traffic_ecom_metrics_di_utc0`，且 TOP1 / TOP4 分母使用 `Outer Search PV` 或 `Search PV`；dataset join keys 又把 `app_id in (573733,921108)` 映射成 `toko_mall`，所以未显式排除 Toko 时必须按会覆盖 Toko/ecom 分支处理。 |
 
 ## 1. `Search PV` 不是简单 `search_pv`
 
@@ -71,7 +72,20 @@ end
 
 结论：如果 PRD 的分母要严格按 `Search PV(is_local_service_poi_strong_intent = 1)` 对齐，不能只在 `ad_dwa.dwa_search_traffic_metrics_di_utc0` 加一个 `is_local_service_poi_strong_intent_search_pv` 就结束。要么在 dataset 层确认过滤维度能安全作用到 `Search PV` 的所有 source node；要么同时补主 traffic 分支和 ecom / Toko 分支所需字段。
 
-## 2. 空字段命名建议
+## 2. 当前需求会使用 `toko_mall` 分支吗？
+
+结论：会，除非业务明确在看板 / dataset 指标里排除 Toko / `app_id in (573733,921108)` / `search_tab='toko_mall'`。
+
+依据：
+
+- PRD 的 PVR 指标数据源写到了 `ad_dwa.dwa_search_traffic_metrics_di_utc0` 和 `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0`，不是只用主 traffic 表。
+- `Search Ads Traffic Metrics` dataset 的 join keys 已把 `app_id in (573733,921108)` 的两侧 `search_tab` 统一映射成 `toko_mall`，并通过 `is_standalone_toko` 参与 join。
+- dataset 的 `Outer Search PV` 公式对 `search_tab='toko_mall'` 特判为 `ecom_content_show_pv`；`Search PV` 又是 `Inner Search PV` 和 `Outer Search PV` 的组合。
+- 本次 6 个 PVR 指标的分母使用 `Search PV` 或 `Outer Search PV`，因此在未排除 Toko 的情况下会落到 `ecom_content_show_pv` 分支。
+
+开发含义：如果要严格对齐现有 `Search PV / Outer Search PV` 口径，就需要评估 `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0` 是否新增 `is_local_service_poi_strong_intent_ecom_content_show_pv`，或者在 dataset 层通过维度过滤证明 `is_local_service_poi_strong_intent` 能安全作用到 ecom source node。只改 `dwa_search_traffic_metrics_di_utc0` 会漏掉 Toko 分支。
+
+## 3. 空字段命名建议
 
 | 线上 PV 小节中的空位 / 口径 | 建议字段名 | 层级 | 依据 |
 | - | - | - | - |
@@ -88,7 +102,7 @@ end
 | `sum([g_pos_0_to_3_ad_show_pv])(is_local_service_poi_strong_intent = 1)` | `is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv` | traffic 主表物理字段 | 主表已有 `g_pos_0_to_3_ad_show_pv`。 |
 | `sum([g_pos_0_to_3_ad_show_pv_without_pseudo_ads])(is_local_service_poi_strong_intent = 1)` | `is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads` | traffic 主表物理字段 | 主表已有 `g_pos_0_to_3_ad_show_pv_without_pseudo_ads`。 |
 
-## 3. `show_valid_pv` vs `ad_show_pv` 的当前结论
+## 4. `show_valid_pv` vs `ad_show_pv` 的当前结论
 
 当前需求如果严格参考 `Search Ads Traffic Metrics` 主表已有通用字段命名，通用广告 PV 更应沿用 `ad_show_pv` 系列，而不是新造 `ad_show_valid_pv`。
 
