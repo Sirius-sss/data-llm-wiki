@@ -26,6 +26,7 @@ Atomic skills：
 
 - `grilling`：用于在执行 import / ingest / 规则修改前逐个澄清阻塞问题，确认边界后再继续。
 - `diff-show`：用于把两份文本、代码或文档内容转成 Codex 原生 diff，方便审查差异。
+- `datapi-metadata-query`：用户明确提出 DataPi 查询或核对需求时，自动提供指标、维度、别名、adlog 元数据及真实口径的只读查询。
 
 Workflow skills：
 
@@ -100,6 +101,7 @@ classDef fix fill:#fff0f0,stroke:#e3aaa7,color:#6b2c2c;
 | `bytedcli` | 统一访问数据平台和内部搜索能力。     | `aeolus`、`coral`、`hive`、`dorado`、`oceanus`、`insearch`；跨区同步 / DECC 链路需要 `decc`。                                                          |
 | `lark-cli` | 读写飞书文档、wiki、表格和云盘文件。 | `docs` / `docx`、`wiki`、`drive`、`sheets`；字段表 workflow 至少需要 `drive +inspect`、`sheets +workbook-info`、`sheets +csv-get`、`sheets +csv-put`。 |
 | `python3`  | 执行本仓库维护脚本。           | `scripts/ingest_check.py`、`scripts/dataset_field_check.py` 等。                                                                           |
+| `curl`     | 只读访问 DataPi 元数据接口。     | `datapi-metadata-query` 仅允许调用技能内登记的 DataPi 只读 endpoint。                                                                        |
 | `node`     | 导出 Aeolus 字段热度。      | `scripts/export_aeolus_field_heat.mjs`。                                                                                                 |
 
 ### 平台权限（按需）
@@ -133,6 +135,7 @@ lark-cli sheets --help
 lark-cli docs --help
 
 python3 --version
+curl --version
 node --version
 python3 scripts/ingest_check.py --help
 ```
