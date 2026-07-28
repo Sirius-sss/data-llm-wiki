@@ -15,3 +15,4 @@ tables_datasets_v2.xml
 .data-adk/telemetry/
 # <<< data-adk gitignore (managed) <<<
 log/
+.local-change.log

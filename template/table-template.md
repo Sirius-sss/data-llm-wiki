@@ -68,6 +68,10 @@ tags:
 - 先查表实际 region、`PRIMARY / SECONDARY`、producer task、global table / replica 信息；不要用平台通用枚举猜。
 - Dorado upstream / downstream 必须使用 local Dorado `projectId`，不要用 Oceanus Global project id 代替。
 - 重点识别 `replica_sync`、`global_hsql`、`des_hdfs_*`、`*_cross_region`、`distcp_*`、`common-dts-*`、`hive_to_*` 等候选；只有 task code、data outputs、实例日志或 owner 证据能确认时，才写成实际同步 / 传输链路。
+- 一旦最终页已经核到 `des_hdfs_*`、`outbound`、`*_cross_region`、`replica_sync`、`distcp_*`、`common-dts-*`、`hive_to_*` 等同步 / 传输任务链接或 local task id，必须继续读取对应 local task 的 `dorado task code` 和 `dorado task data-outputs`，并从同步任务配置补查 DECC / DES-HDFS 信息。没执行这一步时，最终页写 `未深挖：已核到同步任务，但未读取 task code / data outputs / DECC detail`；不能写成 `未核到`。
+- DES-HDFS outbound 的 DECC 工单获取必须严格按此流程：先定位目标表的 DES-HDFS 同步任务（例如 `des_hdfs_us_outbound_*` / `des_hdfs_eu_outbound_*`）-> 打开或读取该同步任务的「源机房设置」-> 按每个源机房记录 `DES-HDFS Database`、`DES-HDFS Hive Table`、owner、Yarn 队列 -> 用 `dorado decc datas --endpoint-id <DES-HDFS Database> --decc-region <源区域> --target-region <目标区域>` 核 `DES-HDFS Hive Table` 对应的 data id / 链接。最终页的 DECC 同步表名以「源机房设置」里的 `DES-HDFS Hive Table` 为准。
+- task code 注释中的 `DECC Link`、`DECC Transfer Job ID`、`DECC Channel Data ID`、`DECC Channel ID`、`HIVE Table Name` 只能作为补充证据；如果 code 注释和「源机房设置」不一致，以「源机房设置」的 `DES-HDFS Database` / `DES-HDFS Hive Table` 为准，不能把 code 注释里的 `HIVE Table Name` 当成真正的 DECC 同步表名。
+- `DECC 工单与链接` 的语义区分：`未核到` 只用于已经读取同步任务 code / outputs / DECC detail 后仍无 DECC 信息；`未深挖` 用于取证范围没有覆盖 DECC；`不适用` 用于没有同步 / 传输 / 跨区链路的普通本地生产表。
 - 最终页只写 Global 任务链接；local transfer URL、DECC Link、DECC Transfer Job ID、Channel ID、ticket 等细节沉淀到 raw，正文保留必要摘要和 caveat。
 - `replica_sync`、`des_hdfs_*`、`*_cross_region` 角色不同，分别写清；不要把副本同步、跨区汇聚和 DECC / DES-HDFS outbound 合并成一条链路。
 
@@ -157,14 +161,14 @@ tags:
 - Regional local task ids：{{只在已核到时填写，例如 Singapore=304571239, US-TTP=102418830, EU-TTP2=100003842；未核到则写未核到}}
 - 任务 caveat：{{global/local id 是否容易混淆、是否未核到代码版本等}}
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：{{例如 Singapore / US-TTP / EU-TTP2；未知则删除}}
 - DC / Zone：{{如 sg, row, my2, useast 等；未知则写未核到}}
 - 副本 / 同步：{{同步方向、replica_sync / DECC / DTS / Blade / hive->ch 等；未核到则写未核到}}
 - 同步表 / 传输表：{{source -> target 表、storageRegion、分区映射；无则写未核到}}
 - 同步 / 传输任务链接：{{只写 Oceanus Global 任务链接，链接文字用任务名；例如 [des_hdfs_us_outbound_<db>_<table>](<global_url>)；无则写未核到}}
-- DECC 工单与链接：{{DECC Link、DECC Transfer Job ID、DECC Channel Data ID、DECC Channel ID、ticket / 工单链接；无则写未核到}}
+- DECC 工单与链接：{{DES-HDFS Database、DES-HDFS Hive Table、DECC data id / link、DECC Transfer Job ID、Channel Data ID、Channel ID、ticket / 工单链接；DES-HDFS outbound 必须以源机房设置为准；按上方同步 / DECC 规则写未核到 / 未深挖 / 不适用}}
 - 同步 caveat：{{例如 code 注释与 sourceRegionInfos 不一致、shell code 为空、跨站点鉴权失败}}
 
 ## 上下游（1级）

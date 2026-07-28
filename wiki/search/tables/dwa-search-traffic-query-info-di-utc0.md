@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_query_info_di_utc0"
 created: "2026-07-23"
-updated: "2026-07-23"
+updated: "2026-07-27"
 description: "搜索 query 级标签画像 DWA 表，以每日搜索 session 中出现的 lower(query) 为粒度，拼接多行业 intent/tag、query 类目和 UV 等字段。"
 owner: "gezhipeng"
 region: "sg, va, us-ttp, eu-ttp2"
@@ -51,15 +51,15 @@ tags:
 - Regional local task ids：Global node `NHRvziBjd` 映射 SG `304609852`、US-TTP `102786080`、EU-TTP2 `100047678`；cross-region Global node `N34noa7fQ` 映射 SG `304610044`；SG -> VA replica sync local task `305126859`。
 - 任务 caveat：[dwa_search_traffic_query_info_di_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N34noa7fQ?project=global_1156) 只负责把 US/EU 分区 union 回 primary，`305126859` 只负责 primary 到 VA 的 replica copy；真正包含 `query_cate` 版本选择和 `left join` 逻辑的是主 detailed producer。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：VA secondary catalog 可查到本表；SG 任务链负责 primary 生产、跨区汇聚和 VA replica sync。
 - DC / Zone：`zone=row/us/eu`；SG detailed producer 写 `zone='{{zone}}'`，cross-region task 写入 `zone=eu/us`。
 - 副本 / 同步：SG primary -> VA secondary 通过 `replica_sync` task `305126859` 执行 `copy overwrite ... from primary partition (p_date='${date}') to (VA)`。
 - 同步表 / 传输表：`EU2.ad_dwa.dwa_search_traffic_query_info_di_utc0(zone=eu) -> ad_dwa.dwa_search_traffic_query_info_di_utc0`；`US.ad_dwa.dwa_search_traffic_query_info_di_utc0(zone=us) -> ad_dwa.dwa_search_traffic_query_info_di_utc0`。
 - 同步 / 传输任务链接：[dwa_search_traffic_query_info_di_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N34noa7fQ?project=global_1156)；VA replica sync 本次只核到 local task id `305126859`，未核到 Global URL。
-- DECC 工单与链接：未核到。
-- 同步 caveat：US / EU local detailed producer code 因鉴权未读到；如果要把 `Gaming / Ent version=0` 过滤逻辑上线到全区域，需要补查并同步改对应区域任务。
+- DECC 工单与链接：已读取 cross-region local task `304610044` code / data outputs，未发现 `DECC Link`、`DECC Transfer Job ID` 或工单链接；VA replica local task `305126859` 为 `copy overwrite ... from primary ... to (VA)` 逻辑，未发现 DECC Link。
+- 同步 caveat：US / EU local detailed producer code 因鉴权未读到；如果要把 `Gaming / Ent version=0` 过滤逻辑上线到全区域，需要补查并同步改对应区域任务。VA replica copy 不等同于 DES-HDFS outbound，当前只能写成已核但未发现 DECC 信息。
 
 ## 上下游（1级）
 
@@ -82,3 +82,5 @@ tags:
 - [dwa-search-traffic-query-info-di-utc0-platform-check-2026-07-23.md](/raw/references/dwa-search-traffic-query-info-di-utc0-platform-check-2026-07-23.md)：支撑表 metadata、owner、分区、任务链、区域 caveat，以及 `Gaming / Ent version=0` 过滤影响的解释。
 - [dwa-search-traffic-query-info-di-utc0-producer-304609852-sg-2026-07-23.sql](/raw/code/dwa-search-traffic-query-info-di-utc0-producer-304609852-sg-2026-07-23.sql)：支撑 SG detailed producer 的 `query_cate` 版本选择、`session_tb` 主驱动表、`left join` 连接方式和字段写入逻辑。
 - [dwa-search-traffic-query-info-di-utc0-cross-region-304610044-sg-2026-07-23.sql](/raw/code/dwa-search-traffic-query-info-di-utc0-cross-region-304610044-sg-2026-07-23.sql)：支撑 EU / US 分区 union 回 primary 表的跨区汇聚逻辑。
+- [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md)：支撑本表 cross-region task code / outputs 与 VA replica task code 已读且未发现 DECC Link / Transfer Job ID 的结论。
+- [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md)：支撑本表同步链路为 cross-region 汇聚和 replica copy，不是 DES-HDFS outbound。

@@ -51,7 +51,7 @@ tags:
 - 同步 / 传输任务链接：已用 local task + `--region Singapore`、表名 / producer task name 检索 Oceanus Global，未核到同步 / 传输 Global node。
 - 任务 caveat：本链接由 local Dorado task id 使用 Oceanus `global-node-uid get --region Singapore` 反查得到；同一 local task id 传短 region key `sg` 可能返回空，不能据此判定无 Global。Coral local Dorado task 只作为 regional mapping 摘要。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：未核到明确 zone 字段。

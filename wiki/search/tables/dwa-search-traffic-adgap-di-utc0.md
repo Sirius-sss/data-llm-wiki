@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_adgap_di_utc0"
 created: "2026-07-22"
-updated: "2026-07-22"
+updated: "2026-07-27"
 description: "搜索广告 adgap 与 start_position 的 UTC0 日粒度 DWA 汇总表，按搜索入口、国家、广告位、gap、数据范围和意图维度聚合 PV、展现、成本和 UV。"
 owner: "liuhaotian.leeyx"
 region: "sg, us-ttp, eu-ttp2"
@@ -49,15 +49,15 @@ tags:
 - Regional local task ids：Global node `zkWTwT3r` 映射 SG `304619927`、US-TTP `102340121`、EU-TTP2 `100016846`；US outbound Global node `N4Bv1f9mj` 映射 SG `304571270`；EU outbound Global node `Nx4LmB2aP` 映射 SG `304570265`。
 - 任务 caveat：`coral hive table dorado-tasks` 返回的主 producer SQL 可以直接支撑字段口径；本页 Global 链接已由 Oceanus `tree-node search` 与 `node local-task-id get` 补核。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：SG primary，并有 US / EU / ROW region tags。
 - DC / Zone：`zone=row/us/eu`；Coral latest partition 为 `p_date=20260721/zone=row`，oldest partition 为 `p_date=20250722/zone=eu`。
 - 副本 / 同步：US / EU 分区通过 DES-HDFS outbound global_hsql 写回目标表；SG / ROW 主生产由 `304619927` 写入。
 - 同步表 / 传输表：`US.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=us)`；`EU2.ad_dwa.dwa_search_traffic_adgap_di_utc0 -> ad_dwa.dwa_search_traffic_adgap_di_utc0(zone=eu)`。
 - 同步 / 传输任务链接：[des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4Bv1f9mj?project=global_1156)；[des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_adgap_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nx4LmB2aP?project=global_1156)。
-- DECC 工单与链接：US `DECC Transfer Job ID=7523124233824829752`、`Channel Data ID=7308671517221536005`、`Channel ID=7008798765637370159`；EU `DECC Transfer Job ID=7522789413428986117`、`Channel Data ID=7308673720997069061`、`Channel ID=7224003337207841030`。
-- 同步 caveat：DECC 信息来自 Dorado task code 注释；本次未继续查询 DECC detail/list，因此只沉淀为 task code 证据，不扩展成 DECC 平台已二次核验结论。
+- DECC 工单与链接：源机房设置核到真正 DES-HDFS 同步表为 `dwa_search_traffic_adgap_di_utc0`。US `DES-HDFS Database=7008798765637370159`、[DES-HDFS Hive Table data 7308671517221536005](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7308671517221536005)、Transfer Job ID `7523124233824829752`；EU `DES-HDFS Database=7224003337207841030`、[DES-HDFS Hive Table data 7308673720997069061](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7308673720997069061)、Transfer Job ID `7522789413428986117`。
+- 同步 caveat：DES-HDFS outbound 的同步表名以源机房设置里的 `DES-HDFS Hive Table` 为准；本次只补同步链路证据，不改变 adgap / start position 业务口径。
 
 ## 上下游（1级）
 
@@ -82,3 +82,5 @@ tags:
 
 - [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑表 metadata、producer task、字段、dataset backing 和同步任务摘要。
 - [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑本表服务的看板需求背景、PV 指标和意图维度诉求。
+- [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md)：支撑本表 US / EU DES-HDFS outbound 的 DECC Link、Transfer Job ID、Channel Data ID 和 Channel ID。
+- [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md)：支撑本表 US / EU 源机房设置中真正 DES-HDFS Hive Table 为 `dwa_search_traffic_adgap_di_utc0`。

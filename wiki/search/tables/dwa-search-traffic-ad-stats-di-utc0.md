@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_ad_stats_di_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-07-27"
 description: "搜索广告流量统计天级表，包含广告维度（如广告ID、广告组ID、广告活动ID、广告主ID、国家代码、应用代码等）、广告位置（如实际推广位置、广告组内位置等）、广告类型（如投放类型、定价类型、广告形式等）、搜索意图（如品牌意图、体验意图、搜索类别等）、统计指标（如请求次数、展示次数、点击次数、转化次数、GMV等）以及区域（按非美、美、全球分区）和日期维度的数据"
 owner: "liuhaotian.leeyx"
 region: "sg"
@@ -49,17 +49,17 @@ tags:
 - 优先入口：[dwa_search_traffic_ad_stats_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/AiBuQODQ?project=global_1156)；Oceanus Global node（project `1156`）。
 - Regional local task ids：global_hsql `dwa_search_traffic_ad_stats_di_utc0_cross_region`=`304618522`；hsql `dwa_search_traffic_ad_stats_di_utc0`=`304618293`
 - 同步 / 传输任务链接：[dwa_search_traffic_ad_stats_di_utc0_cross_region_Norway](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nuni63xjj?project=global_1156)；[dwa_search_traffic_ad_stats_di_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4dGfBi8d?project=global_1156)
-- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；Coral local Dorado task 只作为 regional mapping 摘要，未在本次补查中深挖 task code / outputs。
+- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；cross-region local task 已读取 code / outputs，Norway 相关 node 已读取 Oceanus node 信息但未反查到 local mapping。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：`zone` 分区已核到；具体枚举以分区和生产 SQL 为准。
-- 副本 / 同步：已核到 Oceanus Global 同步 / 传输节点；具体同步方向需后续用 Dorado code / data outputs / DECC 继续确认。
-- 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`dwa_search_traffic_ad_stats_di_utc0_cross_region_Norway`、`dwa_search_traffic_ad_stats_di_utc0_cross_region`；source -> target 表和 storageRegion 待用 task outputs / DECC 补核。
+- 副本 / 同步：已读取 cross-region task code / data outputs；`dwa_search_traffic_ad_stats_di_utc0_cross_region` outputs 写入 `ad_dwa.dwa_search_traffic_ad_stats_di_utc0` 的 SG 分区。
+- 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`dwa_search_traffic_ad_stats_di_utc0_cross_region_Norway`、`dwa_search_traffic_ad_stats_di_utc0_cross_region`；Norway 节点本次只核到 Oceanus node 信息，未反查到 local task id。
 - 同步 / 传输任务链接：[dwa_search_traffic_ad_stats_di_utc0_cross_region_Norway](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/Nuni63xjj?project=global_1156)；[dwa_search_traffic_ad_stats_di_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N4dGfBi8d?project=global_1156)
-- DECC 工单与链接：未核到。
-- 同步 caveat：本次补充重点是 Global 开发入口和同步 / 传输 Global node；未读取任务代码、outputs 或 DECC 工单，因此不要把这些入口直接理解为完整同步链路。
+- DECC 工单与链接：已读取 cross-region local task code / data outputs，未发现 `DECC Link`、`DECC Transfer Job ID` 或工单链接；Norway 相关 node code 显示为 remote view / direct transfer 相关逻辑，未发现 DECC Link。
+- 同步 caveat：本表同步链路不是 DES-HDFS outbound 形态；当前只能写成已核但未发现 DECC 信息，不能写成已有 DECC 工单。
 
 ## 上下游（1级）
 
@@ -85,3 +85,5 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：支撑本表来自 DataHub Common dataset model。
+- [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md)：支撑本表 cross-region task code / outputs 已读且未发现 DECC Link / Transfer Job ID 的结论。
+- [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md)：支撑本表同步节点不是 DES-HDFS outbound，不能构造 DES-HDFS Hive Table 工单链接。

@@ -17,10 +17,15 @@
 - `raw/` ：共享证据层。
 - `wiki/<business>/` ：编译后的知识层。
 - `template/` ：编译模板和日志模板。
-- `skills/` ：用户私有技能目录。
+- `skills/` ：用户私有技能目录，按 `atomic/` 和 `workflows/` 分层维护。
 - `scripts/` ：导入、检查和维护脚本目录。
 
 ### 目前提供的Skills
+
+Skill 文件按职责分两类存储：
+
+- `skills/atomic/`：可被 workflow 复用的原子能力，只处理单一边界，例如澄清、diff 展示。
+- `skills/workflows/`：面向完整场景的编排流程，可以调用 atomic skill，并负责 import / ingest 前后的边界控制。
 
 Atomic skills：
 
@@ -30,8 +35,10 @@ Atomic skills：
 
 Workflow skills：
 
-- `workflow-dataset-to-fields`：用于导出 Aeolus dataset 的全量字段、维度 / 指标角色和字段热度，并在用户确认后支持继续 ingest。
+- `workflow-dataset-to-fields`：用于导出 Aeolus dataset 的全量字段、维度 / 指标角色和字段库存热度，并在用户确认后支持继续 ingest。
+- `workflow-dataset-to-fields-from-log`：用于基于 Aeolus 字段查询日志 PV/UV ingest 4 个 Search 流量数据集字段，并按 core / other 与维护类型分类。
 - `workflow-table-to-fields`：用于导出 Coral / Hive 表字段、分区字段和字段使用热度，并在用户确认后支持继续 ingest。
+- `workflow-tech-design`：用于围绕 KDB 开发需求进行澄清、起草和修订 tech design 文档。
 
 ### 一次 ingest 需求流程
 
@@ -119,7 +126,7 @@ classDef fix fill:#fff0f0,stroke:#e3aaa7,color:#6b2c2c;
 
 1. 通过 Data ADK 安装 `bytedcli` 和本仓库需要的数据平台插件 / domain。安装文档可在飞书或内部搜索中查 `Data ADK bytedcli install`、`dleap CLI`、`bytedcli aeolus dorado coral oceanus`。[安装指南](https://bytedance.sg.larkoffice.com/docx/WrsedSTw1ozIvoxQij9lVRFjg6f)
 2. 安装并登录 `lark-cli`，确保可以访问飞书 wiki / doc / drive / sheets。安装文档可在飞书或内部搜索中查 `lark-cli install`、`lark-cli sheets csv-put`、`lark docs fetch`。[安装指南](https://bytedance.larkoffice.com/docx/PxZadXlz2o4mCmxjAvfc30H3nQg)
-3. 校验 ：
+3. 校验 `bytedcli`：
 ```bash
 bytedcli --json auth status
 bytedcli aeolus --help
@@ -182,12 +189,12 @@ python3 scripts/inite_business.py app
 
 # 当前仓库内容包含
 
-当前 `wiki/` 已覆盖 `search` 业务方向，共 `2807` 个编译页面，约 `193,722` 行内容。
+当前 `wiki/` 已覆盖 `search` 业务方向，共 `2792` 个编译页面，约 `206,756` 行内容。
 
 | 内容类型 | 页面数 | 说明 |
 |---|---:|---|
-| `metrics` | 2112 | Search 相关指标字段页，包含基础公共指标、局部指标、同名字段差异、来源 dataset / table 和 raw 证据链接。 |
-| `dimensions` | 638 | Search 相关维度字段页，包含公共大维度、共享核心维度、局部维度、取值口径、适用范围和字段差异。 |
+| `metrics` | 2109 | Search 相关指标字段页，包含基础公共指标、局部指标、同名字段差异、来源 dataset / table 和 raw 证据链接。 |
+| `dimensions` | 626 | Search 相关维度字段页，包含公共大维度、共享核心维度、局部维度、取值口径、适用范围和字段差异。 |
 | `tables` | 33 | Search 相关底表 / 维表页面，覆盖表描述、分区、开发任务入口、上下游和关联 dataset。 |
 | `datasets` | 12 | Search 相关 Aeolus / DataHub dataset 页面，覆盖数据集信息、模型关系、底表依赖、业务场景和证据。 |
 | `pipelines` | 12 | Search 相关生产链路页面，覆盖 dataset / table 的血缘、调度、基线、同步和 caveat。 |
@@ -196,18 +203,18 @@ python3 scripts/inite_business.py app
 
 | 分层目录 | 页面数 |
 |---|---:|
-| `wiki/search/metrics/core/` | 625 |
-| `wiki/search/metrics/other/` | 1487 |
-| `wiki/search/dimensions/core/` | 167 |
-| `wiki/search/dimensions/other/` | 471 |
+| `wiki/search/metrics/core/` | 672 |
+| `wiki/search/metrics/other/` | 1437 |
+| `wiki/search/dimensions/core/` | 176 |
+| `wiki/search/dimensions/other/` | 450 |
 
 字段维护类型当前覆盖如下：
 
 | 维护类型 tag | 页面数 |
 |---|---:|
-| `foundation` | 494 |
-| `local` | 2071 |
-| `shared_core` | 167 |
-| `public_large` | 18 |
+| `foundation` | 174 |
+| `local` | 2379 |
+| `shared_core` | 174 |
+| `public_large` | 8 |
 
 除 `wiki/` 外，仓库还包含 `raw/` 下的原始证据、`template/` 下的页面模板和 `skills/` 下的 atomic / workflow 技能说明。

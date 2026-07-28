@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_metrics_di_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-07-27"
 description: "非中商业化搜索广告流量与指标统计天级表，包含搜索标签、新来源、国家、广告位置、nlp意图标签等维度的PV、展示、点击、转化、成本等核心指标，按日期和区域分区存储"
 owner: "liuhaotian.leeyx"
 region: "sg"
@@ -49,17 +49,17 @@ tags:
 - 优先入口：[dwa_search_traffic_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/ch9djKZ1?project=global_1156)；Oceanus Global node（project `1156`）。
 - Regional local task ids：hsql `dwa_search_traffic_metrics_di_utc0`=`304620016`；shell `distcp_va_to_sg_ad_dwa_dwa_search_traffic_metrics_di_utc0`=`305813339`；global_hsql `des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0`=`304571016`；global_hsql `des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0`=`304571044`
 - 同步 / 传输任务链接：[des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NvjmwtsRf?project=global_1156)；[des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N7y6k0oGk?project=global_1156)
-- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；Coral local Dorado task 只作为 regional mapping 摘要，未在本次补查中深挖 task code / outputs。
+- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；DES-HDFS outbound 已读取 local task code / outputs 并补核 DECC 注释，local transfer 细节见 raw 证据。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：`zone` 分区已核到；具体枚举以分区和生产 SQL 为准。
-- 副本 / 同步：已核到 Oceanus Global 同步 / 传输节点；具体同步方向需后续用 Dorado code / data outputs / DECC 继续确认。
-- 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0`、`des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0`；source -> target 表和 storageRegion 待用 task outputs / DECC 补核。
+- 副本 / 同步：US / EU 分区通过 DES-HDFS outbound global_hsql 写回目标表；SG / ROW 主生产由主 producer 写入。
+- 同步表 / 传输表：`US.ad_dwa.dwa_search_traffic_metrics_di_utc0 -> ad_dwa.dwa_search_traffic_metrics_di_utc0(zone=us)`；`EU2.ad_dwa.dwa_search_traffic_metrics_di_utc0 -> ad_dwa.dwa_search_traffic_metrics_di_utc0(zone=eu)`。
 - 同步 / 传输任务链接：[des_hdfs_us_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NvjmwtsRf?project=global_1156)；[des_hdfs_eu_outbound_ad_dwa_dwa_search_traffic_metrics_di_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N7y6k0oGk?project=global_1156)
-- DECC 工单与链接：未核到。
-- 同步 caveat：本次补充重点是 Global 开发入口和同步 / 传输 Global node；未读取任务代码、outputs 或 DECC 工单，因此不要把这些入口直接理解为完整同步链路。
+- DECC 工单与链接：源机房设置核到真正 DES-HDFS 同步表为 `dwa_search_traffic_overall_metrics_di_utc0`。US `DES-HDFS Database=7008798765637370159`、[DES-HDFS Hive Table data 7569191967385534732](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7569191967385534732)；EU `DES-HDFS Database=7224003337207841030`、[DES-HDFS Hive Table data 7569204888463245580](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7569204888463245580)。task code 注释另有 US data `7303372901829624070` / Transfer Job ID `7523062121882501382`、EU data `7303402539876385030` / Transfer Job ID `7523100383263293701`，仅作补充 code 证据。
+- 同步 caveat：DES-HDFS outbound 的同步表名以源机房设置里的 `DES-HDFS Hive Table` 为准；task code 注释里的 `HIVE Table Name=dwa_search_traffic_metrics_di_utc0` 不是本次记录的真实 DES-HDFS Hive Table。schema 字段新增仍需另走 DECC / schema 工单审批，不能用已有 outbound transfer link 替代字段新增工单。
 
 ## 上下游（1级）
 
@@ -84,3 +84,5 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：支撑本表来自 DataHub Common dataset model。
+- [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md)：支撑本表 US / EU DES-HDFS outbound 的 DECC Link、Transfer Job ID、Channel Data ID 和 Channel ID。
+- [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md)：支撑本表 US / EU 源机房设置中真正 DES-HDFS Hive Table 为 `dwa_search_traffic_overall_metrics_di_utc0`。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "workflow-tech-design"
+  short_description: "Draft, grill, review, and revise KDB Tech Design docs for Search Ads data-platform work."
+  default_prompt: "Use workflow-tech-design to draft or review a KDB Tech Design. First invoke grilling if the simple/complex format, source evidence, document target, author, or blocking design decisions are unclear. Resolve the author from the request or target document instead of using a personal default. For local repo output, write only under raw/references/ with tech-design-<topic-slug> names, never in the repo root. Use evidence-backed Research and invoke painting-blood for the required lineage diagram unless I explicitly say not to include one."

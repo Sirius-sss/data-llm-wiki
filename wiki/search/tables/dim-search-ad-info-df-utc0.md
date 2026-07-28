@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_search_ad_info_df_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-07-27"
 description: "搜索广告Ad维度表"
 owner: "xiangfeng.2025"
 region: "sg"
@@ -48,17 +48,17 @@ tags:
 - 优先入口：[dim_search_ad_info_df_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NtiH9n43B?project=global_1156)；Oceanus Global node（project `1156`）。
 - Regional local task ids：hsql `dim_search_ad_info_df_utc0`=`304979930`
 - 同步 / 传输任务链接：[dim_search_ad_info_df_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156)
-- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；Coral local Dorado task 只作为 regional mapping 摘要，未在本次补查中深挖 task code / outputs。
+- 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；cross-region node 已补查 Oceanus Global metadata，regional task code 因 `AUTH_REQUIRED` 未直接读到。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：未核到明确 zone 字段。
-- 副本 / 同步：已核到 Oceanus Global 同步 / 传输节点；具体同步方向需后续用 Dorado code / data outputs / DECC 继续确认。
-- 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`dim_search_ad_info_df_utc0_cross_region`；source -> target 表和 storageRegion 待用 task outputs / DECC 补核。
+- 副本 / 同步：已核到 Oceanus Global cross-region node metadata，其中 `sourceRegionInfos` 返回 DECC Endpoint / Data 信息；regional task code 因鉴权未直接读到。
+- 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`dim_search_ad_info_df_utc0_cross_region`；Oceanus metadata 中 DECC Data Name 为 `dim_search_ad_info_df_utc0`。
 - 同步 / 传输任务链接：[dim_search_ad_info_df_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156)
-- DECC 工单与链接：未核到。
-- 同步 caveat：本次补充重点是 Global 开发入口和同步 / 传输 Global node；未读取任务代码、outputs 或 DECC 工单，因此不要把这些入口直接理解为完整同步链路。
+- DECC 工单与链接：Oceanus Global metadata 核到 `DECC Endpoint ID=7023588481016398085`、`Endpoint Name=ad_dim`、[DECC data 7577607094116073784](https://decc.tiktok-row.net/des_hdfs/data/7577607094116073784)、`DECC Data Name=dim_search_ad_info_df_utc0`；`DECC Transfer Job ID` 未返回。
+- 同步 caveat：本页 DECC 信息来自 Oceanus Global metadata 和 DECC data list；regional local task `100091290` / `103079386` 代码读取返回 `AUTH_REQUIRED`，因此不能补充更细的 regional task code 结论。
 
 ## 上下游（1级）
 
@@ -86,3 +86,5 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：支撑本表来自 DataHub Common dataset model。
+- [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md)：支撑本表 cross-region Oceanus metadata 中的 DECC Endpoint / Data ID，以及 regional task code 权限 caveat。
+- [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md)：支撑本表当前只核到 Oceanus Global metadata 的 DECC data id，不按 DES-HDFS outbound 源机房设置写同步表名。

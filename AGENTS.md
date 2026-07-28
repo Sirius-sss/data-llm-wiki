@@ -4,9 +4,11 @@
 
 - `raw/` 全局共用，不按业务拆分；后续新增业务也不能新增 raw 一级目录。
 - `wiki/` 按业务拆分，所有编译页必须落在 `wiki/<business>/...`。
+- 默认开发环境和开发产物都落在 ROW 方向；禁止为临时设计、代码建议或开发输出新建根目录，后续生成内容优先放入已有 ROW 相关目录中。
 - 一个页面只属于一个业务，不能同时承担多个业务的 canonical 角色。
 - 一次 `ingest` 最多只动一个业务方向。
 - 平台线上操作默认只读：允许读取线上版本、代码、配置、元数据用于分析；禁止默认执行、测试运行、回填、重跑、上线、提交审批、发布、commit、online、修改草稿或任何会改变平台状态的动作。只有用户在当前消息中明确授权具体写操作时，才允许执行对应动作。
+- 每次修改本地文件后，必须用 `scripts/log.py "<本次修改摘要>"` 写入本地日志；日志落在 `log/YYYY-MM-DD.log`，不进入 git。
 
 # 目录结构
 
@@ -16,7 +18,9 @@
 - `wiki/<business>/dimensions/{core,other}/`：核心 / 其他维度。
 - `template/`：页面成形和最低取证要求；写 wiki 时按对应模板。
 - `scripts/`：维护脚本；执行 ingest 时必须使用 `scripts/ingest_check.py`。
-- `skills/`：场景化 workflow。整 dataset 字段用 `workflow-dataset-to-fields`，整 Hive/Coral 表字段用 `workflow-table-to-fields`；确认边界用 `grilling`。不要把这些长流程展开写进本文件。
+- `skills/`：项目技能目录，按职责分为 `skills/atomic/` 和 `skills/workflows/`。
+- `skills/atomic/`：原子 skill，只处理单一、可复用能力，例如 `grilling` 用于确认边界、`diff-show` 用于展示差异。
+- `skills/workflows/`：场景化 workflow。整 dataset 字段库存用 `workflow-dataset-to-fields`，4 个 Search 流量数据集的字段日志 PV/UV ingest 用 `workflow-dataset-to-fields-from-log`，整 Hive/Coral 表字段用 `workflow-table-to-fields`，Tech Design 用 `workflow-tech-design`；workflow 可以调用 atomic skill。不要把这些长流程展开写进本文件。
 
 # import workflow
 
@@ -60,7 +64,7 @@ import 阶段禁止写 `wiki/`、禁止写 `WIKI-LOG.md`、禁止在业务方向
 
 1. 如果是纯技术统计、中间列、一次性展示列、低热长尾组合变体，且不承担复用口径，则判为 `other`。
 2. 否则如果在 metric 内热度 / 使用量排名 Top 20% 且有明确业务含义，则判为 `core`。
-3. 否则如果是基础经营或流量指标，例如 PV/UV、收入、消耗、展现、点击、转化、GMV、CTR/CVR/CPA/PVR/CPM，则判为 `core`。
+3. 否则如果是基础经营或流量原子指标 / 通用派生指标，例如 PV/UV、收入、消耗、展现、点击、转化、GMV、CTR/CVR/CPA/PVR/CPM，则判为 `core`；但带垂类、位置、format、pseudo/promote、实验或其他强场景限定的低热长尾组合指标，不因为字段名包含 show/cost/pv 等词就自动判为 `core`。
 4. 否则如果是核心派生指标的分子 / 分母，或被多个 dataset/table/dashboard 复用且口径需要统一，则判为 `core`。
 5. 否则如果低热但口径复杂、容易误用、经常影响答疑或开发判断，则可判为 `core`，但必须写明原因。
 6. 其他 metric 判为 `other`。

@@ -50,7 +50,7 @@ model diff数据
 - 同步 / 传输任务链接：已用表名 / producer task name 检索 Oceanus Global，未核到同步 / 传输 Global node。
 - 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；Coral local Dorado task 只作为 regional mapping 摘要，未在本次补查中深挖 task code / outputs。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：`zone` 分区已核到；具体枚举以分区和生产 SQL 为准。

@@ -1,4 +1,96 @@
 # Change Log
+## 2026-07-28-字段日志热度-ingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `aeolus-field-usage-log-2026-07-26.csv` | [aeolus-field-usage-log-2026-07-26.csv](/raw/references/aeolus-field-usage-log-2026-07-26.csv) |
+| `aeolus-field-usage-log-2026-07-26.md` | [aeolus-field-usage-log-2026-07-26.md](/raw/references/aeolus-field-usage-log-2026-07-26.md) |
+| `aeolus-field-usage-log-diff-2026-07-26.md` | [aeolus-field-usage-log-diff-2026-07-26.md](/raw/references/aeolus-field-usage-log-diff-2026-07-26.md) |
+| `Lark sheet` | [https://bytedance.sg.larkoffice.com/sheets/JFGNs72HJhISUbtPcfzlejHhgDf?sheet=7e3951](https://bytedance.sg.larkoffice.com/sheets/JFGNs72HJhISUbtPcfzlejHhgDf?sheet=7e3951) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 范围 | 数量 | 具体修改内容 |
+|---|---:|---|
+| `wiki/search/dimensions/core/` | 78 | 按 Aeolus query log 180 天字段 PV/UV 更新 4 个 Search 流量 dataset 的核心维度页，并写入 `public_large / shared_core / local` 维护类型。 |
+| `wiki/search/dimensions/other/` | 7 | 按日志热度和维度规则更新局部 / 技术 / 低频维度页；如分类变化则移动到对应目录。 |
+| `wiki/search/metrics/core/` | 556 | 按日志热度和基础指标规则更新核心指标页，并写入 `foundation / local` 维护类型。 |
+| `wiki/search/metrics/other/` | 1041 | 按日志热度更新局部低频、模型中间和长尾指标页；如分类变化则移动到对应目录。 |
+
+### 本次修改的原因
+
+用户要求使用 `workflow-dataset-to-fields-from-log`，以 Lark sheet 中的 Aeolus 字段查询日志 PV/UV 为准，把 4 个已 ingested Search 流量数据集的每一个字段全部 ingest 到 wiki；已有字段页需要更新，core / other 分类不一致的需要移动。本次唯一业务方向为 `search`。
+
+### 本次修改的冲突点和解决方式
+
+本次热度来源从旧的 dataset field preview heat 切换为 Aeolus query log：`dataset_field_uv` 表示 180 天窗口内使用字段的 Aeolus 查询用户数，`dataset_field_pv` 表示字段查询 / 使用次数，不代表业务流量 PV/UV。分类时先按 dataset + role 内部的日志 UV/PV Top 20% 判定，再结合基础公共指标、主业务下钻维度、join/filter/group key、分区 / 技术字段等规则；带垂类、位置、format、pseudo/promote 等强限定的长尾组合指标，未进入有效 Top 20% 时按 `local/other` 维护。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin $(cat /tmp/field-usage-log-ingest-paths.txt)
+python3 scripts/ingest_check.py --finish-version <version> $(cat /tmp/field-usage-log-ingest-paths.txt)
+```
+
+## 2026-07-27-2055
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-table-decc-source-setting-evidence-2026-07-27.md` | [search-table-decc-source-setting-evidence-2026-07-27.md](/raw/references/search-table-decc-source-setting-evidence-2026-07-27.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 范围 | 数量 | 具体修改内容 |
+|---|---:|---|
+| `wiki/search/tables/` | 33 | 统一将章节标题 `表机房信息` 改为 `表机房同步信息`。 |
+| `wiki/search/tables/` | 6 | 按新规则复核已核到同步节点的表：`dwa_search_traffic_metrics_di_utc0` 改为以源机房设置里的 DES-HDFS Hive Table `dwa_search_traffic_overall_metrics_di_utc0` 为准；`dwa_search_traffic_adgap_di_utc0` 补充源机房设置中的 DES-HDFS Database / Hive Table；cross-region / replica 类表保留非 DES-HDFS caveat，不构造 DES-HDFS 工单。 |
+
+### 本次修改的原因
+
+用户指出 DES-HDFS outbound 的真正 DECC 同步表名必须从同步任务「源机房设置」里的 `DES-HDFS Database` / `DES-HDFS Hive Table` 获取，而不是从 task code 注释里的 `HIVE Table Name` 获取。本次修正 table 页和模板规则，避免后续 ingest 把 code 注释中的目标表名误写为 DECC 同步表名。
+
+### 本次修改的冲突点和解决方式
+
+`dwa_search_traffic_metrics_di_utc0` 的 task code 注释中 `HIVE Table Name=dwa_search_traffic_metrics_di_utc0`，但源机房设置和 `dorado decc datas` 核到的 DES-HDFS Hive Table 是 `dwa_search_traffic_overall_metrics_di_utc0`，US data id `7569191967385534732`、EU data id `7569204888463245580`。解决方式是：最终表页和 tech design 使用源机房设置的 DES-HDFS Hive Table / data id，task code 注释中的旧 data id 只作为补充证据。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin $(cat /tmp/search-table-decc-source-setting-paths.txt)
+```
+
+## 2026-07-27-2031
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-table-decc-sync-evidence-2026-07-27.md` | [search-table-decc-sync-evidence-2026-07-27.md](/raw/references/search-table-decc-sync-evidence-2026-07-27.md) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 范围 | 数量 | 具体修改内容 |
+|---|---:|---|
+| `wiki/search/tables/` | 6 | 补齐已核到同步 / 传输 Global node 的表页 DECC 信息：`dwa_search_traffic_metrics_di_utc0`、`dwa_search_traffic_adgap_di_utc0` 写入 DES-HDFS outbound DECC Link / Transfer Job ID / Channel 信息；`dwa_search_traffic_ad_stats_di_utc0`、`dwa_search_traffic_ecom_metrics_di_utc0`、`dwa_search_traffic_query_info_di_utc0` 写明已读取 code / outputs 但未发现 DECC；`dim_search_ad_info_df_utc0` 写入 Oceanus metadata 中核到的 DECC Endpoint / Data ID 与 regional code 权限 caveat。 |
+
+### 本次修改的原因
+
+用户指出表页一开始 ingest 时没有把 DECC 工单放进去，要求把当前 wiki 中已有表如果有 DECC 工单 / 链接就补上，并把 table template 中的规则固化。本次唯一业务方向为 `search`，只触达已经核到同步 / 传输 Global node 或 replica local task 的表页；其余表页仅核到主生产入口或已搜索但未命中同步节点，不强行构造 DECC 结论。
+
+### 本次修改的冲突点和解决方式
+
+此前部分表页把“已核到同步节点但未读 task code / outputs / DECC detail”的状态写成了“DECC 工单与链接：未核到”，语义不准确。修正方式是先把补核过程沉淀到 raw 证据，再按证据区分：DES-HDFS outbound 有 DECC Link 的写入具体链接和 ID；cross-region / replica 已读 code 但没有 DECC 注释的写“已读取但未发现”；regional task code 因 `AUTH_REQUIRED` 读不到的保留权限 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/search-table-decc-sync-evidence-2026-07-27.md wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-query-info-di-utc0.md wiki/search/tables/dim-search-ad-info-df-utc0.md WIKI-LOG.md
+```
+
 ## 2026-07-27-1243
 
 ### 本次 ingest 的来源文件

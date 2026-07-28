@@ -50,7 +50,7 @@ brand_ads.ttsa_query_category_industry_cls_result 是 other 层表，作为 TTSA
 - 同步 / 传输任务链接：已用 local task + `--region Singapore`、表名 / producer task name 检索 Oceanus Global，未核到同步 / 传输 Global node。
 - 任务 caveat：本页按新模板要求在 frontmatter 标记 `dorado_task_url: "未获取到"`；后续需要主生产任务名或 Global 链接继续补证。
 
-## 表机房信息
+## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：未核到明确 zone 字段。
