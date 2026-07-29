@@ -5,6 +5,9 @@
 - 默认开发环境和开发产物都落在 ROW 方向；禁止为临时设计、代码建议或开发输出新建根目录，后续生成内容优先放入已有 ROW 相关目录中。
 - 默认修改本地row中内容；在用户未明确授权具体写操作时，不允许执行线上动作。
 - 任何项目改动后，须用 `scripts/log.py "<本次修改摘要>"` 写入本地日志；日志落在根目录 `log/YYYY-MM-DD.log`。
+- wiki ingest 宁可多花时间和 token，也不能省略可通过平台核到的关键链路信息；表页 / 数据集页 / pipeline 页中的 Dorado/Oceanus 开发任务、DECC 工单 / 同步表、表机房同步信息、producer task、上下游血缘、消费数据集属于关键字段，缺失前必须完成补证循环。
+- 关键字段只有在穷尽当前 scope 内合理工具和来源后才允许写 `未获取到` / `未核到`；同时必须写明已尝试的证据来源、关键命令或平台入口、失败原因、下一步人工核验方向，禁止因为时间、token 或批量页面数量多而直接留空。
+- 批量 ingest 表页时必须做覆盖率审计：finish 前用搜索 / 脚本检查本批页面是否存在空链接、错误 project、缺失 `表机房同步信息`、缺失 Dorado/Oceanus、缺失 DECC caveat 等问题；发现缺口要回到补证循环，不能直接通过。
 
 # 目录结构
 
@@ -38,21 +41,24 @@ import 阶段禁止写 `wiki/`、禁止写 `WIKI-LOG.md`、禁止在业务方向
 # ingest workflow
 
 只有用户明确给出 `ingest` 指令/或者相关skill调用ingest指令时，才允许进行知识编译。
-- 不要在同一次 ingest 里触达两个业务目录。
-- 不要在没有 active business 的情况下写 `wiki/`。
-- 必须执行 `scripts/ingest_check.py --begin` / `--finish-version`。
-- 不要在用户未明确发出 `ingest roll back` 时主动回滚。
 
-## 主流程
+## 主流程（必须严格执行）
 
-1. 判定唯一业务方向 `<business>`；不能高置信判断时先grilling用户，要求其必须澄清业务边界。
-2. 确认已有最小必要 `raw/` 证据和对应 `template/`。
-3. 选出最小必要触达路径：`wiki/<business>/...` 页面和 `WIKI-LOG.md`；写入前说明为什么写这些页、为什么落在该业务和分类。
+1. 判定唯一业务方向 `<business>`；不能判断时先grilling用户，要求其必须澄清业务边界，一次 ingest 里只能修改一个业务方向wiki。
+2. 确认已有最小必要证据来源 `raw/`并结合用户提供的上下文信息
+3. 选出最小必要触达页面集合：`wiki/<business>/...` 页面和 `WIKI-LOG.md`；写入前说明为什么写这些页、为什么落在该业务和分类。
 	1. 根据下面pipeline ingest 判断是否需要落pipeline页面
 	2. 根据下面metircs 和dimensions的是否核心判定规则，判断落/core还是/other
-4. 同步写 `WIKI-LOG.md`
-5. 运行 `scripts/ingest_check.py --begin <触达路径...>` 保存 before 版本；后续写入和 finish 必须使用同一批路径，路径变化则重新 begin。
-6. 运行 `scripts/ingest_check.py --finish-version <begin 输出版本号> <同一批路径...>`；通过后才算 ingest 完成，并向用户说明已保存版本。
+	3. 根据下面的规则判断pipeline 页面是否需要新增或更新
+4. 严格对照触达页面在`template/`下的对应模板：对页面集合中的所有页面进行新增/修改
+	1. 补全和检查模板中全部信息，不可缺漏
+	2. 对于页面中包含的链接进行2次检查，确保信息完备
+5. 页面生层后写 `WIKI-LOG.md`，严格按照`template/`下的模板进行新日志快块生成。
+6. 运行 `scripts/ingest_check.py --begin <触达路径...>` 保存 before 版本；后续写入和 finish 必须使用同一批路径，路径变化则重新 begin。
+7. 运行 `scripts/ingest_check.py --finish-version <begin 输出版本号> <同一批路径...>`；通过后才算 ingest 完成，并向用户说明已保存版本。
+8. 输出：
+	1. 提示用户可以通过`ingest roll back`指令进行本次ingest操作的回滚；不要在用户未明确发出 `ingest roll back` 时主动回滚
+	2. 向用户返回本次修改的全部页面链接及日志链接
 
 ## pipeline ingest 判断
 
