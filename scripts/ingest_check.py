@@ -7,6 +7,7 @@ Checks only the mechanical ingest rules:
 - one ingest may touch wiki pages for at most one business;
 - any wiki ingest must include an updated WIKI-LOG.md;
 - ingest starts with a before snapshot, then finishes with an after snapshot;
+- WIKI-LOG.md entries are prepended immediately after the # Change Log heading;
 - rollback restores only saved paths and refuses to overwrite later manual edits;
 - only the newest five finished versions are kept.
 """
@@ -182,6 +183,52 @@ def snapshot_matches(items: list[dict]) -> bool:
     return True
 
 
+def snapshot_text(version_dir: Path, name: str, path: Path) -> str:
+    source = version_dir / name / path
+    return source.read_text(encoding="utf-8") if source.is_file() else ""
+
+
+def log_body_start(text: str) -> int | None:
+    if not text.startswith("# Change Log"):
+        return None
+    first_line_end = text.find("\n")
+    if first_line_end == -1:
+        return len(text)
+    return first_line_end + 1
+
+
+def validate_wiki_log_prepend(version_dir: Path, paths: list[Path]) -> list[str]:
+    if LOG_FILE not in paths:
+        return []
+
+    before = snapshot_text(version_dir, "before", LOG_FILE)
+    after = (ROOT / LOG_FILE).read_text(encoding="utf-8") if (ROOT / LOG_FILE).is_file() else ""
+    before_start = log_body_start(before)
+    after_start = log_body_start(after)
+    errors: list[str] = []
+
+    if before_start is None or after_start is None:
+        return ["WIKI-LOG.md must start with '# Change Log'."]
+
+    before_tail = before[before_start:]
+    after_tail = after[after_start:]
+    if not after_tail.endswith(before_tail):
+        errors.append("WIKI-LOG.md new ingest entry must be prepended immediately after '# Change Log', not appended or mixed into older entries.")
+        return errors
+
+    inserted = after_tail[: len(after_tail) - len(before_tail)] if before_tail else after_tail
+    if not inserted.strip():
+        errors.append("WIKI-LOG.md has no new prepended ingest entry.")
+        return errors
+    if not inserted.lstrip().startswith("## "):
+        errors.append("WIKI-LOG.md prepended content must start with a level-2 ingest heading, e.g. '## YYYY-MM-DD-timestamp'.")
+        return errors
+    first_heading = inserted.lstrip().splitlines()[0]
+    if not re.match(r"^## \d{4}-\d{2}-\d{2}-.+", first_heading):
+        errors.append("WIKI-LOG.md newest ingest heading must use '## YYYY-MM-DD-timestamp'.")
+    return errors
+
+
 def restore_snapshot(version_dir: Path, items: list[dict], name: str) -> None:
     tracked = [Path(item["path"]) for item in items if path_is_tracked(Path(item["path"]))]
     if tracked:
@@ -245,6 +292,10 @@ def finish_version(version_id: str | None, paths: list[Path]) -> tuple[str | Non
         return manifest.get("version_id"), False, []
     if manifest.get("paths") != [str(path) for path in paths]:
         return None, False, ["finish paths do not match the pending before snapshot paths."]
+
+    log_errors = validate_wiki_log_prepend(version_dir, paths)
+    if log_errors:
+        return None, False, log_errors
 
     before = manifest.get("before", [])
     after = snapshot(version_dir, "after", paths)

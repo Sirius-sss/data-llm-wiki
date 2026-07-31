@@ -41,24 +41,23 @@ tags:
 
 - 分区字段：`p_date`、`ad_version`。
 - 必带过滤：建议查询时至少带 `p_date`、`ad_version`；dataset model 中的 required filters 以对应 dataset 页面为准。
-- 分区 caveat：latest partition `p_date=20260725`，oldest partition `p_date=20200827`；跨区 / zone 语义本次未展开 Dorado 同步链路深挖。
+- 分区 caveat：latest partition `p_date=20260728`；本次未展开更上游 ODS 链路。
 
 ## 开发任务链接
 
 - 优先入口：[dim_overseas_ad](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/3jl5wdFN?project=global_1156)；Oceanus Global node（project `1156`）。
-- Regional local task ids：hsql `dim_overseas_ad`=`150868330`；hive_partition-sensor `HPSensor_ad_dim.dim_overseas_ad_#41`=`307222761`；hive_partition-sensor `HPSensor_ad_dim.dim_overseas_ad_#33`=`304899439`；hive_partition-sensor `HPSensor_ad_dim.dim_overseas_ad_#2`=`302938909`；hive_partition-sensor `HPSensor_ad_dim.dim_overseas_ad_#12`=`303302664`
+- Regional local task ids：hsql `dim_overseas_ad`=`150868330`；replica_sync `replica_sg_to_va_dim_overseas_ad`=`304113531`；hive_partition-sensor 候选保留为非主 producer。
 - 同步 / 传输任务链接：已用 local task + `--region Singapore`、表名 / producer task name 检索 Oceanus Global，未核到同步 / 传输 Global node。
 - 任务 caveat：本链接由 local Dorado task id 使用 Oceanus `global-node-uid get --region Singapore` 反查得到；同一 local task id 传短 region key `sg` 可能返回空，不能据此判定无 Global。Coral local Dorado task 只作为 regional mapping 摘要。
 
 ## 表机房同步信息
-
 - 平台展示机房：Singapore / `sg`。
-- DC / Zone：未核到明确 zone 字段。
-- 副本 / 同步：已核到主 Oceanus Global 开发节点；本次未新增同步 / 传输 Global node。
-- 同步表 / 传输表：未核到。
-- 同步 / 传输任务链接：未核到。
-- DECC 工单与链接：未核到。
-- 同步 caveat：本次补充重点是主 Global 开发入口；未读取任务代码、outputs 或 DECC 工单，因此不要把该入口直接理解为完整同步链路。
+- DC / Zone：未核到明确 zone 字段；分区字段为 `p_date`。
+- 副本 / 同步：主 hsql `150868330` / Global `3jl5wdFN` 输出 `ad_dim.dim_overseas_ad(p_date=${date})`；另核到 replica_sync local task `304113531`，code 为 `copy overwrite ad_dim.dim_overseas_ad from primary ... to (VA)`，未返回 Global mapping。
+- 同步表 / 传输表：`ad_dim.dim_overseas_ad` primary -> VA replica。
+- 同步 / 传输任务链接：未核到 replica_sync Global node。
+- DECC 工单与链接：不适用；已读取主 producer / replica_sync code 和 outputs，未发现 DECC / DES-HDFS 信息。
+- 同步 caveat：replica_sync 为 Hive replica copy 形态，不按 DES-HDFS outbound 工单处理；最终页不构造 local URL。
 
 ## 上下游（1级）
 
@@ -80,6 +79,7 @@ tags:
 
 ## 证据
 
+- [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 latest metadata、main producer、replica_sg_to_va local task、outputs/code 和 DECC 未发现结论。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

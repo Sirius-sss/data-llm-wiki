@@ -82,11 +82,11 @@ PRD: <prd_link>
 | - | - | - | - | - |
 | <field_name> | <data_type> | <business meaning> | <source field / formula> | <calculation, mapping, filter, compatibility notes> |
 
-## 3 DECC合规工单
+## 3 DECC / Schema 工单
 
-| Scope | Requirement | 工单链接 | Status | Notes |
-| - | - | - | - | - |
-| <region / table / dataset> | <compliance requirement or not applicable> | <ticket link / 待创建，创建后回填真实工单链接 / N/A> | <待申请 / 审批中 / 已通过 / N/A> | <notes> |
+| Scope | 变更类型 | DDL / 字段变更 | 工单链接 | Status | Notes |
+| - | - | - | - | - | - |
+| <region / db.table / sync target> | <ADD COLUMNS / MODIFY COLUMN / N/A> | <按 `references/decc-ddl-template.md` 生成的 DDL / raw/code DDL artifact link / N/A> | <ticket link / 待创建，创建后回填真实工单链接 / N/A> | <待申请 / 审批中 / 已通过 / N/A> | <先 schema 工单后开发任务；多机房同步说明；若无需工单，写明已核来源和原因> |
 
 ## 4 Dataset | 数据集
 

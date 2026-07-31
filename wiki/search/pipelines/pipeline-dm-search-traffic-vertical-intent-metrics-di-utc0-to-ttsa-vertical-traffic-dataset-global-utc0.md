@@ -3,7 +3,7 @@ business: "search"
 type: pipeline
 title: "pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0"
 created: "2026-07-27"
-updated: "2026-07-27"
+updated: "2026-07-29"
 description: "TTSA Vertical Traffic Dataset( Global ,UTC0) pipeline，消费 vertical intent DM 表和 ad vertical intent view；DM producer SQL 未核到，只能补 view 分支到 search ad stats DWD。"
 status: "partial"
 tags:
@@ -42,12 +42,14 @@ Aeolus dataset 1274164"]
 
     click main "/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md" "打开表页面"
     click view_table "/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md" "打开表页面"
+    click dwd_ad_stats "/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md" "打开表页面"
+    click dim_session "/wiki/search/tables/dim-search-session-info-di-utc0.md" "打开表页面"
     click dataset "/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md" "打开 dataset 页面"
 ```
 
 ## SQL 血缘
 
-- `ad_dwd.dwd_search_traffic_ad_stats_di_utc0` + `ad_dim.dim_search_session_info_di_utc0` -> [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)：Aeolus view 分支能上推到 search ad stats DWD 和 session DIM。
+- [ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md) + [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)：Aeolus view 分支能上推到 search ad stats DWD 和 session DIM。
 - [ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md) + view 分支 -> [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)：Aeolus dataset 按 vertical / intent / country / zone 等字段 join。
 - SQL caveat：`ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0` 本次只核到 HPSensor / producer 摘要，未核到可展开 producer SQL 直接读表；因此本页保持 `partial`，不能伪装为完整链路。
 
@@ -65,7 +67,7 @@ Aeolus dataset 1274164"]
 
 ## 相关页面
 
-- Tables：[ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
+- Tables：[ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md)、[ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md)、[ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md)
 - Datasets：[TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)
 - Metrics / Dimensions：详见对应 dataset 页面和字段 workflow raw；本页不重复展开字段清单。
 
@@ -74,4 +76,4 @@ Aeolus dataset 1274164"]
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、source nodes、required filters 和 join key。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑 Common model 底表 inventory、producer task 摘要、latest partition、direct SQL 粗解析和 task alarm / baseline 摘要。
 - [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、DWD / ODS / DIM 上推结果和仍未核到的缺口。
-
+- [search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md](/raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md)：支撑本次新增 upstream table 页和 vertical view 上游表链接补齐。

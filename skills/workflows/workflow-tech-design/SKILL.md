@@ -77,6 +77,7 @@ Local empty templates:
 
 - Simple: `references/simple-tech-design-template.md`
 - Complex: `references/complex-tech-design-template.md`
+- DECC-DDL: `references/decc-ddl-template.md`
 
 ## Choose Document Target
 
@@ -185,7 +186,12 @@ For complex docs, write enough detail that the Tech Design can act as the implem
 - Always include a dedicated `血缘图` section near `Data Models`, and render the lineage as an actual Feishu whiteboard via `painting-blood`.
 - Data Models / Dataset: include only datasets that truly exist in the demand. Avoid status columns unless the user asks.
 - Tables&Datasets: for simple Tech Designs, write one implementation-chain table that combines the development recommendation and touched assets. Do not split each table / dataset into separate mini tables unless the user explicitly asks.
-- If any table schema changes are required, include `DECC / Schema 工单` immediately after `Tables&Datasets` and before the metric/field table. The section must contain at least: scope, DDL artifact, ticket link, status, and notes.
+- Tables&Datasets must use the strict development-carrier style from the 2026-07-29 Search local-service adload/PVR revision: one row per concrete development carrier, ordered upstream to downstream, with the `开发说明` cell explaining exactly which fields/metrics are developed on that carrier and why they belong there. Treat views, physical tables, datasets, sync targets, and dashboards as separate carriers when they have different work.
+- The `开发说明` cell must be implementation-facing, not a generic description. For every row, state the specific new/modified fields or metric display names, whether the row is a physical schema change, a view projection, a dataset formula/config change, a sync/schema approval item, or dashboard configuration, plus the source/denominator/numerator ownership when relevant.
+- When a metric spans multiple sources, explicitly split the physical fields by source table/view and put the final ratio/formula only in the dataset row. Example: adload numerator from a Fabric/view row, Search Result Show or request-level PV from a traffic table row, ecom/Toko denominator branch from an ecom table row, and final `local_service_*` ratios from the Aeolus/Fabric dataset row.
+- If a row touches a table or view, the `开发说明` must think through DECC/schema/sync even when the conclusion is no existing DECC: preserve any existing DECC/outbound/cross-region/replica links already present in the target document or verified sources; state whether field新增 still needs a separate schema/DECC ticket; if no DECC is found after code/outputs review, write that explicitly instead of omitting it.
+- Do not drop existing DECC links while rewriting Tables&Datasets. If the old row contains DECC data links, Transfer Job IDs, outbound links, or caveats, carry them forward unless new evidence proves they are wrong.
+- If any table schema changes are required, include `DECC / Schema 工单` immediately after `Tables&Datasets` and before the metric/field table. The section must contain at least: scope, DDL artifact or inline DDL, ticket link, status, and notes. If the target document's current structure has a `Dataset 新增指标` / metric table and the user asks for DDL after it, add a dedicated `新增字段 DDL` subsection immediately after that dataset metric table as well.
 - The `Tables&Datasets` section must follow this format:
 
 ```text
@@ -200,6 +206,10 @@ For complex docs, write enough detail that the Tech Design can act as the implem
 
 - Add one row per touched table, dataset, downstream dashboard, or sync target, ordered upstream to downstream.
 - The chain table should answer the full development path: which source table supplies the field / metric, whether table schema changes are needed, where dataset formulas or dimensions are added, and which downstream dashboard / product needs configuration.
+- The table must be complete enough that an engineer can answer `which table/view/dataset owns each development metric?` without reading later sections. If a requested metric requires 1 view, 2 tables, and 1 dataset, all 4 carriers must appear in the table.
+- For table/view rows, include DECC/schema notes inside `开发说明` even when there is also a separate DECC section. Mention existing sync links/caveats inline so reviewers do not lose them during copy-editing.
+- For dataset rows, list the final user-facing metric names and specify which table/view fields feed numerator and denominator. Avoid hiding physical field ownership behind a vague `dataset新增指标` phrase.
+- DDL format for schema tickets should be generated from `references/decc-ddl-template.md`, using concrete `ALTER TABLE <db>.<table_or_view> ADD COLUMNS (...)` blocks with field type and English COMMENT. Keep ratio metrics out of Hive DDL when they are dataset-calculated fields.
 - Field tables: keep columns to Type, Name, Description, Data Source, Calculation Logic unless another column changes implementation.
 - Test Case: short unordered list of required checks, then SQL snippets.
 

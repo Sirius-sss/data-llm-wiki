@@ -41,7 +41,7 @@ ad_dim.dim_overseas_inventory_type 是 DIM 层表，作为 TTSA Delivery Debug b
 
 - 分区字段：`p_date`。
 - 必带过滤：建议查询时至少带 `p_date`；dataset model 中的 required filters 以对应 dataset 页面为准。
-- 分区 caveat：latest partition `p_date=20260725`，oldest partition `p_date=20180708`；跨区 / zone 语义本次未展开 Dorado 同步链路深挖。
+- 分区 caveat：latest partition `p_date=20260728`；本次未展开更上游 ODS 链路。
 
 ## 开发任务链接
 
@@ -51,14 +51,13 @@ ad_dim.dim_overseas_inventory_type 是 DIM 层表，作为 TTSA Delivery Debug b
 - 任务 caveat：本链接由 local Dorado task id 使用 Oceanus `global-node-uid get --region Singapore` 反查得到；同一 local task id 传短 region key `sg` 可能返回空，不能据此判定无 Global。Coral local Dorado task 只作为 regional mapping 摘要。
 
 ## 表机房同步信息
-
 - 平台展示机房：Singapore / `sg`。
-- DC / Zone：未核到明确 zone 字段。
-- 副本 / 同步：已核到主 Oceanus Global 开发节点；本次未新增同步 / 传输 Global node。
-- 同步表 / 传输表：未核到。
-- 同步 / 传输任务链接：未核到。
-- DECC 工单与链接：未核到。
-- 同步 caveat：本次补充重点是主 Global 开发入口；未读取任务代码、outputs 或 DECC 工单，因此不要把该入口直接理解为完整同步链路。
+- DC / Zone：未核到明确 zone 字段；分区字段为 `p_date`。
+- 副本 / 同步：已核到主 hsql `250014123` / Global `7CU9fnGZ`，另核到 `[VA]dim_overseas_inventory_type` local task `150871293` / Global `ZVo92G80`，两者均输出 `ad_dim.dim_overseas_inventory_type`。
+- 同步表 / 传输表：主任务输出 `p_date=latest`；VA 任务输出 `p_date=${date}`。
+- 同步 / 传输任务链接：[dim_overseas_inventory_type](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/7CU9fnGZ?project=global_1156)；[[VA]dim_overseas_inventory_type](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/ZVo92G80?project=global_1156)
+- DECC 工单与链接：不适用；已读取主 / VA task outputs，未发现 DES-HDFS / DECC 信息。
+- 同步 caveat：`[VA]` 任务是区域 hsql 候选，不等同于 DES-HDFS outbound；未构造 DECC 工单。
 
 ## 上下游（1级）
 
@@ -80,6 +79,7 @@ ad_dim.dim_overseas_inventory_type 是 DIM 层表，作为 TTSA Delivery Debug b
 
 ## 证据
 
+- [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 main / VA Global node、outputs 和 DECC 未发现结论。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

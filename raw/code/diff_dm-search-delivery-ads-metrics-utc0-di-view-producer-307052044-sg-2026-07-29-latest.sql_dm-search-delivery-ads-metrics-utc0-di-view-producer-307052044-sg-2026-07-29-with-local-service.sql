@@ -30,6 +30,7 @@ SELECT   country_code
         ,reporting_tag_l1
         ,reporting_tag_l2
         ,reporting_tag_l3
+        ,is_local_service_poi_strong_intent
         ,sum(send_count)                                                                                                                                                   AS send_count
         ,sum(show_count)                                                                                                                                                   AS show_count
         ,sum(click_count)                                                                                                                                                  AS click_count
@@ -57,4 +58,5 @@ GROUP BY
         ,reporting_tag_l1
         ,reporting_tag_l2
         ,reporting_tag_l3
+        ,is_local_service_poi_strong_intent
         ,p_date

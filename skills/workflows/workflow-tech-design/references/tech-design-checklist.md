@@ -37,3 +37,7 @@ Use this checklist when drafting or reviewing a technical design.
 - List upstream tables/jobs and downstream dashboards/datasets.
 - Include validation SQL or reconciliation plan.
 - Include backfill scope, cost, SLA, and rollback.
+- In `Tables&Datasets`, use one row per concrete development carrier: source view, physical table, sync target, dataset, and dashboard. The row must say exactly which fields/metrics are developed there.
+- For every table/view row, check DECC / schema / sync: preserve existing DECC/outbound/cross-region links, state whether field新增 needs a separate schema/DECC ticket, and write the verified no-DECC conclusion when applicable.
+- For metrics spanning multiple sources, split physical numerator/denominator fields by table/view and put only final ratio/display logic in the dataset row.
+- If physical fields are added, include concrete `ALTER TABLE ... ADD COLUMNS (...)` DDL with type and English COMMENT. Do not put dataset-calculated ratio metrics into Hive DDL.

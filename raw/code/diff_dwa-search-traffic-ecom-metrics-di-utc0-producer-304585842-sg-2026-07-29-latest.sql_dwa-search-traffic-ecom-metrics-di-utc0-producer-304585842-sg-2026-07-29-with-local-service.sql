@@ -13,6 +13,7 @@ SELECT   search_tab
         ,sum(search_result_show_cnt)                                                                        AS search_result_show_cnt
         ,sum(ecom_content_show_cnt)                                                                         AS ecom_content_show_cnt
         ,count(if(ecom_content_show_cnt > 0, ecom.search_id, NULL))                                         AS ecom_content_show_pv
+        ,count(if(ecom_content_show_cnt > 0 AND dim_session.is_local_service_poi_strong_intent = 1, ecom.search_id, NULL)) AS is_local_service_poi_strong_intent_ecom_content_show_pv
         ,sum(normal_loose_gmv)                                                                              AS normal_loose_gmv
         ,sum(normal_loose_live_gmv)                                                                         AS normal_loose_live_gmv
         ,sum(normal_loose_video_gmv)                                                                        AS normal_loose_video_gmv
@@ -121,6 +122,7 @@ LEFT JOIN
             SELECT   search_id
                     ,authority_doc_cnt
                     ,if(authority_doc_cnt IN ('0', '1', '2', '3', '4'), 1, 0) AS is_authority_traffic
+                    ,is_local_service_poi_strong_intent
             FROM    ad_dim.dim_search_session_info_di_utc0
             WHERE   p_date = '${date}'
         ) dim_session
@@ -152,6 +154,7 @@ SELECT   search_tab
         ,sum(search_result_show_cnt)                                                                        AS search_result_show_cnt
         ,sum(ecom_content_show_cnt)                                                                         AS ecom_content_show_cnt
         ,count(if(ecom_content_show_cnt > 0, ecom.search_id, NULL))                                         AS ecom_content_show_pv
+        ,count(if(ecom_content_show_cnt > 0 AND dim_session.is_local_service_poi_strong_intent = 1, ecom.search_id, NULL)) AS is_local_service_poi_strong_intent_ecom_content_show_pv
         ,sum(normal_loose_gmv)                                                                              AS normal_loose_gmv
         ,sum(normal_loose_live_gmv)                                                                         AS normal_loose_live_gmv
         ,sum(normal_loose_video_gmv)                                                                        AS normal_loose_video_gmv
@@ -258,6 +261,7 @@ LEFT JOIN
             SELECT   search_id
                     ,authority_doc_cnt
                     ,if(authority_doc_cnt IN ('0', '1', '2', '3', '4'), 1, 0) AS is_authority_traffic
+                    ,is_local_service_poi_strong_intent
             FROM    ad_dim.dim_search_session_info_di_utc0
             WHERE   p_date = '${date}'
         ) dim_session

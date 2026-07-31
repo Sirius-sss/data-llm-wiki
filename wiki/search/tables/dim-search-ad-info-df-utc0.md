@@ -46,19 +46,19 @@ tags:
 ## 开发任务链接
 
 - 优先入口：[dim_search_ad_info_df_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/NtiH9n43B?project=global_1156)；Oceanus Global node（project `1156`）。
-- Regional local task ids：hsql `dim_search_ad_info_df_utc0`=`304979930`
-- 同步 / 传输任务链接：[dim_search_ad_info_df_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156)
+- Regional local task ids：hsql `dim_search_ad_info_df_utc0`=`304979930`；replica_sync `sg_to_va_dim_search_ad_info_df_utc0_sg_to_va`=`305056054`
+- 同步 / 传输任务链接：[dim_search_ad_info_df_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156)；[sg_to_va_dim_search_ad_info_df_utc0](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N5RRyxRas?project=global_1156)
 - 任务 caveat：Global node 来自 Oceanus `tree-node search --project-id 1156` 的表名 / 任务名匹配；cross-region node 已补查 Oceanus Global metadata，regional task code 因 `AUTH_REQUIRED` 未直接读到。
 
 ## 表机房同步信息
 
 - 平台展示机房：Singapore / `sg`。
 - DC / Zone：未核到明确 zone 字段。
-- 副本 / 同步：已核到 Oceanus Global cross-region node metadata，其中 `sourceRegionInfos` 返回 DECC Endpoint / Data 信息；regional task code 因鉴权未直接读到。
+- 副本 / 同步：已核到 Oceanus Global cross-region node metadata，其中 `sourceRegionInfos` 返回 DECC Endpoint / Data 信息；本次另核到 replica_sync `305056054` / Global `N5RRyxRas`，outputs 为 `ad_dim.dim_search_ad_info_df_utc0(p_date=${date})`。
 - 同步表 / 传输表：任务名显示与本表跨机房同步 / 传输相关：`dim_search_ad_info_df_utc0_cross_region`；Oceanus metadata 中 DECC Data Name 为 `dim_search_ad_info_df_utc0`。
 - 同步 / 传输任务链接：[dim_search_ad_info_df_utc0_cross_region](https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N65w8G78Q?project=global_1156)
 - DECC 工单与链接：Oceanus Global metadata 核到 `DECC Endpoint ID=7023588481016398085`、`Endpoint Name=ad_dim`、[DECC data 7577607094116073784](https://decc.tiktok-row.net/des_hdfs/data/7577607094116073784)、`DECC Data Name=dim_search_ad_info_df_utc0`；`DECC Transfer Job ID` 未返回。
-- 同步 caveat：本页 DECC 信息来自 Oceanus Global metadata 和 DECC data list；regional local task `100091290` / `103079386` 代码读取返回 `AUTH_REQUIRED`，因此不能补充更细的 regional task code 结论。
+- 同步 caveat：本页 DECC 信息来自 Oceanus Global metadata 和 DECC data list；regional local task `100091290` / `103079386` 代码读取返回 `AUTH_REQUIRED`，因此不能补充更细的 regional task code 结论。本次新增核到的 `sg_to_va` replica_sync 已读 code / outputs，未发现 DECC / DES-HDFS 信息。
 
 ## 上下游（1级）
 
@@ -82,6 +82,7 @@ tags:
 
 ## 证据
 
+- [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：补充本表 replica_sync Global node、outputs/code 和已有 DECC caveat 的复核结果。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

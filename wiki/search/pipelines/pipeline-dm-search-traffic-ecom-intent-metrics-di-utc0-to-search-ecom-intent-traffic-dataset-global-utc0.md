@@ -3,7 +3,7 @@ business: "search"
 type: pipeline
 title: "pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0"
 created: "2026-07-27"
-updated: "2026-07-27"
+updated: "2026-07-29"
 description: "Search Ecom Intent Traffic Dataset(Global,UTC0) pipeline，上推到 search ad stats DWD、session DIM、doc summary 和 ecom metrics DWD，再由 DWA intent 聚合表沉淀到 Aeolus dataset。"
 status: "partial"
 tags:
@@ -69,15 +69,21 @@ Aeolus dataset 1292417"]
 
     click dm_table "/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md" "打开表页面"
     click view_table "/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md" "打开表页面"
+    click dwd_ad_stats "/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md" "打开表页面"
+    click dim_session "/wiki/search/tables/dim-search-session-info-di-utc0.md" "打开表页面"
+    click doc_sum "/wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md" "打开表页面"
+    click dwd_ecom "/wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md" "打开表页面"
+    click ad_metrics_main "/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md" "打开表页面"
+    click user_metrics_main "/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md" "打开表页面"
     click dataset "/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md" "打开 dataset 页面"
 ```
 
 ## SQL 血缘
 
-- `ad_dwd.dwd_search_traffic_ad_stats_di_utc0` -> `ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0`：广告侧 intent metrics 分支，按 country / search tab / app / intent 标签等维度聚合广告展示、点击、转化、成本等指标；US / EU 同名表通过 cross-region 同步进入 Global 资产框。
-- `ad_dim.dim_search_session_info_di_utc0` + `dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d` + `ad_dwd.dwd_search_traffic_ecom_metrics_di_utc0` -> `ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0`：用户侧 intent metrics 分支，按 search_id 拼接 session、doc summary 和 ecom metrics 后聚合 PV / UV / content show 等指标；US / EU 同名表通过 cross-region 同步进入 Global 资产框。
-- `ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0` + `ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0` -> [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)：DM 层按 intent 维度合并广告侧和用户侧指标，作为 dataset 主消费表。
-- `ad_dwd.dwd_search_traffic_ad_stats_di_utc0` -> [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)：Aeolus 第二个 source node 的 view 分支，提供 ad intent stats 消费层视图。
+- [ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md)：广告侧 ecom intent metrics 分支，按 country / search tab / app / ecom intent 维度聚合广告展示、点击、转化、成本等指标；US / EU 同名表通过 cross-region 任务进入 Global 资产框。
+- [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md) + [dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d](/wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md) + [ad_dwd.dwd_search_traffic_ecom_metrics_di_utc0](/wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md)：用户侧 ecom intent metrics 分支，按 search_id 拼接 session、doc summary 和 ecom metrics 后聚合 PV / UV / content show / GMV 等指标；US / EU 同名表通过 cross-region 任务进入 Global 资产框。
+- [ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md) + [ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md) -> [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)：DM 层按 ecom intent 维度合并广告侧和用户侧指标，作为 dataset 主消费表。
+- [ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)：Aeolus 第二个 source node 的 view 分支，提供 ad intent stats 消费层视图。
 - [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md) + [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md) -> [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)：Aeolus dataset 通过 join key 合并主 DM 表和 view 分支；join key 以 raw 中 model info 为准。
 - SQL caveat：`ad_dim.dim_search_session_info_di_utc0` 自身更上游链路在 adgap pipeline 已完整展开，本页只引用该 DIM 节点；view 的底层 SQL 本次按 direct read 摘要表达，未单独新建 view producer 页面，故保持 `partial`。
 
@@ -96,7 +102,7 @@ Aeolus dataset 1292417"]
 
 ## 相关页面
 
-- Tables：[ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)
+- Tables：[ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md)、[ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md)、[dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d](/wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md)、[ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)
 - Datasets：[Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)
 - Metrics / Dimensions：详见对应 dataset 页面和字段 workflow raw；本页不重复展开字段清单。
 
@@ -105,3 +111,4 @@ Aeolus dataset 1292417"]
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、source nodes、required filters 和 join key。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑 Common model 底表 inventory、producer task 摘要、latest partition、direct SQL 粗解析和 task alarm / baseline 摘要。
 - [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、DWD / ODS / DIM 上推结果和仍未核到的缺口。
+- [search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md](/raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md)：支撑本次新增 upstream table 页、Global node、region mapping 和同步 / DECC caveat。

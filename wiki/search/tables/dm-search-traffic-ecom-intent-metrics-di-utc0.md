@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-07-29"
 description: "搜索电商意图流量表"
 owner: "gezhipeng"
 region: "sg"
@@ -63,7 +63,7 @@ tags:
 
 ## 上下游（1级）
 
-- SQL 直接读表：`ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0`、`ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0`
+- SQL 直接读表：[ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md)、[ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md)
 - 调度直接上游：本次未做 Dorado upstream/downstream 深挖；producer task 摘要见 raw 证据。
 - 直接下游：
 - [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)：sql node 来源表；DataHub 展示名 `Search Ecom Intent Analysis`
@@ -76,6 +76,8 @@ tags:
 ## 相关页面
 
 - [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)：消费本表作为 dataset model 来源。
+- [ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md)：广告侧 ecom intent metrics 上游。
+- [ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md)：用户侧 ecom intent metrics 上游。
 - [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)
 
 ## 证据
@@ -84,3 +86,4 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：支撑本表来自 DataHub Common dataset model。
+- [search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md](/raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md)：支撑本次补齐的上游 DWA 表页、Global node 和同步 caveat。

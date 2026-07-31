@@ -1,4 +1,286 @@
 # Change Log
+## 2026-07-29-1711-four-traffic-datasets-upstream-tables-ingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md` | [search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md](</raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwd-search-traffic-ad-stats-di-utc0.md` | [dwd-search-traffic-ad-stats-di-utc0.md](</wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md>) | 新增 `ad_dwd.dwd_search_traffic_ad_stats_di_utc0` 表页，补 SG / US / EU Global region mapping、producer SQL 直接读表和 intent / ecom intent 下游。 |
+| `dwa-search-traffic-ad-metrics-di-utc0.md` | [dwa-search-traffic-ad-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ad-metrics-di-utc0.md>) | 新增 Search Intent 广告侧 metrics 表页，补主 producer、DES-HDFS outbound、DECC sourceRegionInfos 和 DM 下游。 |
+| `dwa-search-traffic-intent-user-metrics-di-utc0.md` | [dwa-search-traffic-intent-user-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-intent-user-metrics-di-utc0.md>) | 新增 Search Intent 用户侧 metrics 表页，补 session / doc summary / ecom metrics 上游、DES-HDFS outbound 和 DM 下游。 |
+| `dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md` | [dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md>) | 新增 Search Ecom Intent 广告侧 metrics 表页，补主 producer、cross-region node、sourceRegionInfos 和 DM 下游。 |
+| `dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md` | [dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md>) | 新增 Search Ecom Intent 用户侧 metrics 表页，补 session / doc summary / ecom metrics 上游、cross-region node 和 DM 下游。 |
+| `dwm-flow-mt-merge-search-core-doc-sum-1d.md` | [dwm-flow-mt-merge-search-core-doc-sum-1d.md](</wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md>) | 新增 TT Search doc summary DWM 表页，补 Global node、regional local tasks、doc 粒度和 user metrics 下游。 |
+| `dm-search-traffic-intent-metrics-di-utc0.md` | [dm-search-traffic-intent-metrics-di-utc0.md](</wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md>) | 更新 SQL 直接读表为可点击上游 DWA 表链接，并补本次 raw 证据。 |
+| `dm-search-traffic-ecom-intent-metrics-di-utc0.md` | [dm-search-traffic-ecom-intent-metrics-di-utc0.md](</wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md>) | 更新 SQL 直接读表为可点击 ecom intent 上游 DWA 表链接，并补本次 raw 证据。 |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](</wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md>) | 补齐 mermaid click 和 SQL 血缘中的上游表页链接。 |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md>) | 补齐 mermaid click 和 SQL 血缘中的上游表页链接。 |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | 补齐 vertical view 上游表页链接和本次 raw 证据。 |
+
+### 本次修改的原因
+
+用户要求把四个流量相关 dataset 的上游血缘设计表 ingest 到 wiki。此前 pipeline 图已经出现部分上游节点，但缺少对应 table wiki 页面，导致查询 / 答疑时只能看到链路名，不能跳转到表粒度、任务链接、同步 caveat 和上下游说明。本次补齐缺失表页，并让 pipeline / DM 表页反链到这些表。
+
+### 本次修改的冲突点和解决方式
+
+本次没有无限递归展开所有上游 ODS / DWD / Search BP 依赖，只处理四个 dataset 现有 pipeline 已涉及的上游表；因此部分页面保持 `partial`。多个 DES-HDFS / cross-region node 的 `sourceRegionInfos` 返回的 DECC data id 指向 `dwa_search_traffic_overall_metrics_di_utc0`，而 endpoint 下也存在目标表同名 data id；最终页面按 sourceRegionInfos 作为唯一 DECC 源机房设置口径，并把同名目标表 data id 仅作为 caveat，避免用表名反查替代源设置。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md wiki/search/tables/dwa-search-traffic-ad-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-intent-user-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md wiki/search/tables/dm-search-traffic-intent-metrics-di-utc0.md wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260729-171147-search <same paths>
+```
+
+## 2026-07-29-1646-dwa-search-traffic-ecom-metrics-decc-link-cleanup
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md` | [dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md](</raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>) | 在 `DECC 工单与链接` 中补入 US / EU 可点击 DECC data 链接，并删除目标表名反查命中的冗余说明；正文只保留源机房设置选中的 DES-HDFS 同步表和必要 caveat。 |
+
+### 本次修改的原因
+
+上一版只写了 DECC data id，没有把 DECC data link 落到 wiki 表页，用户在页面里无法直接跳转核验。本次按源机房设置口径补充链接：US `https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7569191967385534732`，EU `https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=7569204888463245580`。
+
+### 本次修改的冲突点和解决方式
+
+为避免页面过重，删除“目标表名也能在 endpoint 下查到”的长说明；该信息不作为 DECC 同步表结论。最终页只写 `Naeu8LtLo` 源机房设置选中的 `dwa_search_traffic_overall_metrics_di_utc0` 和对应 DECC data link。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md
+python3 scripts/ingest_check.py --finish-version 20260729-164612-search wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md
+```
+
+## 2026-07-29-1634-dwa-search-traffic-ecom-metrics-source-setting-reingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md` | [dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md](</raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>) | 重新补充当前平台返回的 Oceanus / Dorado 信息：主 Global node `Nfni1jGPf`、cross-region Global node `Naeu8LtLo`、local task mapping、SG/VA outputs、一跳上下游，并把 DECC 结论明确改为只来自 `Naeu8LtLo` 的「源机房设置」/ `sourceRegionInfos`。 |
+
+### 本次修改的原因
+
+用户要求重新补充 `dwa_search_traffic_ecom_metrics_di_utc0` 表信息，并明确 DECC 工单获取方式只能通过同步任务「源机房设置」。本次按新的 hard rule 重新核验 `Naeu8LtLo`：Oceanus `node get` 已返回 `sourceRegionInfos`，其中 US-TTP / EU-TTP2 源机房设置均选中 `dwa_search_traffic_overall_metrics_di_utc0`，因此 wiki 页面以该设置为唯一 DECC 依据。
+
+### 本次修改的冲突点和解决方式
+
+`dorado decc datas` 在 US / EU endpoint 下也能查到目标表名 `dwa_search_traffic_ecom_metrics_di_utc0`，但这只能说明 endpoint 下存在同名 data，不能作为 DECC 同步表名。最终页面只写源机房设置里的 DES-HDFS Hive Table：US data id `7569191967385534732`，EU data id `7569204888463245580`；目标表名命中的 ecom data id 只作为 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md template/table-template.md
+python3 scripts/ingest_check.py --finish-version 20260729-163251-search wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md template/table-template.md
+```
+
+## 2026-07-29-1629-dwa-search-traffic-ecom-metrics-decc-source-room-fix
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md` | [dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md](</raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>) | 修正 cross-region `Naeu8LtLo` 的 DECC / DES-HDFS 取证口径：以「源机房设置」中的 DES-HDFS Database / Hive Table 为准，补入 US-TTP、EU-TTP2 endpoint 和 data id，不再把 code / outputs 未出现 DECC 关键字写成 DECC 未核到。 |
+| `table-template.md` | [table-template.md](</template/table-template.md>) | 补强 DECC 规则：`*_cross_region` / `global_hsql` 同样必须读取「源机房设置」，`dorado decc datas` 只能验证源机房设置中的 endpoint/table，禁止先按目标表名搜索反推 DECC 结论。 |
+
+### 本次修改的原因
+
+用户指出 Oceanus Global node `Naeu8LtLo` 的「源机房设置」里明确存在 US-TTP / EU-TTP2 的 DES-HDFS Database 与 Hive Table；上一版 ingest 只读 task code / outputs 并做关键字搜索，误写成 DECC 未核到。该方式不适用于含源机房设置的 cross-region / global_hsql 任务。
+
+### 本次修改的冲突点和解决方式
+
+`dorado decc datas` 在 US / EU endpoint 下都能查到目标表名 `dwa_search_traffic_ecom_metrics_di_utc0`，但这不能作为 DECC 同步表名结论。最终页面以 `Naeu8LtLo` 源机房设置选中的 `dwa_search_traffic_overall_metrics_di_utc0` 为准：US data id `7569191967385534732`，EU data id `7569204888463245580`；目标表名命中的 ecom data id 只作为 caveat 写入 raw / 表页。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md template/table-template.md
+python3 scripts/ingest_check.py --finish-version 20260729-162754-search wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md template/table-template.md
+```
+
+## 2026-07-29-1617-dwa-search-traffic-ecom-metrics-reingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md` | [dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md](</raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md>) |
+| `search-local-service-requirement-table-lineage-reingest-2026-07-29.md` | [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](</raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>) | 重新补齐 Hive metadata、Oceanus Global / regional local mapping、SG main producer、cross-region loader、VA replica_sync、SQL 直接上游、Dorado 一跳上下游和 DECC 未核到 caveat。 |
+
+### 本次修改的原因
+
+用户要求重新 ingest `dwa_search_traffic_ecom_metrics_di_utc0` 表信息。上一版页面已有基础内容，但对 Global 主节点当前状态、US/EU/SG local mapping、VA replica_sync output、Dorado 一跳下游和 `is_local_service_poi_strong_intent_ecom_content_show_pv` 生产口径表达不够完整。本次按 table template 重新只读补证并重编表页。
+
+### 本次修改的冲突点和解决方式
+
+本次只处理 `search` 业务下单张表页，不改 dataset / pipeline 页面；已有 pipeline 已包含本表所在 ecom 分支。同步信息区分三类任务：主 SG producer 写 `zone=row`，cross-region Global task 从 EU / US 区域表写 SG 动态 `zone` 分区，replica_sync local task 复制 primary 分区到 VA。已读取三类任务的 code / outputs，未发现 DECC / DES-HDFS 信息，因此页面写为“未核到”而不是留空。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md
+python3 scripts/ingest_check.py --finish-version 20260729-161745-search wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md WIKI-LOG.md raw/references/dwa-search-traffic-ecom-metrics-di-utc0-reingest-2026-07-29.md
+```
+
+## 2026-07-29-1551-search-local-service-table-reingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-local-service-requirement-table-lineage-reingest-2026-07-29.md` | [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](</raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名                                                  | 链接                                                                                                                             | 具体修改内容                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `dwa-search-traffic-metrics-di-utc0.md`              | [dwa-search-traffic-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md>)                           | 复核 latest metadata、producer / DES-HDFS outbound / replica_sync 任务，并补充本次 raw 证据。                                    |
+| `dwa-search-traffic-ecom-metrics-di-utc0.md`         | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>)                 | 补充 cross-region / replica_sync outputs/code 复核和 DECC 未发现结论。                                                        |
+| `dm-search-delivery-ads-metrics-utc0-di-view.md`     | [dm-search-delivery-ads-metrics-utc0-di-view.md](</wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md>)         | 补齐 Fabric view producer outputs/code 已读、未发现同步 / DECC 候选的结论。                                                        |
+| `dim-search-session-info-di-utc0.md`                 | [dim-search-session-info-di-utc0.md](</wiki/search/tables/dim-search-session-info-di-utc0.md>)                                 | 补齐 Global producer `xe0CbL2C`、replica_sync local task，以及 producer SQL 中 `is_local_service_poi_strong_intent` 字段证据。 |
+| `dwa-search-session-ad-profile-di-utc0.md`           | [dwa-search-session-ad-profile-di-utc0.md](</wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md>)                     | 补充 producer outputs/code 已读、未发现同步 / DECC 候选的结论。                                                                    |
+| `dwd-search-traffic-user-metrics-detail-di-utc0.md`  | [dwd-search-traffic-user-metrics-detail-di-utc0.md](</wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md>)   | 补充 replica_sync local task、outputs/code 和 DECC 未发现结论。                                                              |
+| `dwi-overseas-search-adengine-request-log-hourly.md` | [dwi-overseas-search-adengine-request-log-hourly.md](</wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md>) | 补充 rtsync Global node、同步形态和 DECC 不适用结论。                                                                            |
+| `dim-overseas-ad.md`                                 | [dim-overseas-ad.md](</wiki/search/tables/dim-overseas-ad.md>)                                                                 | 补充 replica_sg_to_va local task、outputs/code 和 DECC 未发现结论。                                                          |
+| `dwd-overseas-search-stats-hourly.md`                | [dwd-overseas-search-stats-hourly.md](</wiki/search/tables/dwd-overseas-search-stats-hourly.md>)                               | 补充 rtsync Global node、outputs/code 和 DECC 不适用结论。                                                                   |
+| `dwd-search-traffic-ecom-metrics-di-utc0.md`         | [dwd-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md>)                 | 补充 producer outputs/code、replica_sync local task 和 DECC 未发现结论。                                                     |
+| `dwa-search-delivery-adengine-stats-di-utc0.md`      | [dwa-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md>)           | 补齐 US/EU DES-HDFS outbound Global node、DECC data exact lookup 和 replica_sync caveat。                               |
+| `dim-search-ad-info-df-utc0.md`                      | [dim-search-ad-info-df-utc0.md](</wiki/search/tables/dim-search-ad-info-df-utc0.md>)                                           | 补充 sg_to_va replica_sync Global node，并保留既有 cross-region / DECC caveat。                                             |
+| `traffic-arbitrage-adv-daily-raw.md`                 | [traffic-arbitrage-adv-daily-raw.md](</wiki/search/tables/traffic-arbitrage-adv-daily-raw.md>)                                 | 补齐 SG Hive exact metadata、owner、date 分区和 producer 未核到的穷尽说明。                                                        |
+| `dim-overseas-inventory-type.md`                     | [dim-overseas-inventory-type.md](</wiki/search/tables/dim-overseas-inventory-type.md>)                                         | 补充 main / VA Global node、outputs 和 DECC 不适用结论。                                                                     |
+| `dim-overseas-pub-app.md`                            | [dim-overseas-pub-app.md](</wiki/search/tables/dim-overseas-pub-app.md>)                                                       | 补充 main / latest producer outputs/code 已读和 DECC 未发现结论。                                                             |
+| `dim-adengine-creative-analytics-df-utc0.md`         | [dim-adengine-creative-analytics-df-utc0.md](</wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md>)                 | 补齐 SG Hive exact metadata、Global producer `Nv3iykt7y`、outputs/code 和 DECC 未发现结论。                                   |
+| `dm-search-delivery-adengine-stats-di-utc0.md`       | [dm-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md>)             | 补充 producer outputs/code、replica_sync local task 和 DECC 未发现结论。                                                     |
+
+### 本次修改的原因
+
+用户要求重新用 ingest 命令编译本需求链路上的所有 table 信息。上一版 table 页虽然有基本结构，但部分页面仍停留在 `未深挖`，尤其是 Dorado/Oceanus、同步 / replica、DECC 相关字段。本次按当前需求链路重新取证：Search Ads Traffic Metrics 三个 dataset source node、source producer SQL 的直接读表，以及 Fabric / delivery ads 分支的一层输入表。
+
+### 本次修改的冲突点和解决方式
+
+本次不递归扩展 ODS / 公司全域血缘，只处理当前需求链路的一层表；能通过 Hive / Dorado / Oceanus / DECC 核到的链接和任务全部补入页面，不能核到的必须写明已尝试的入口和失败原因。DES-HDFS outbound 保持 Global first 链接；`dwa_search_traffic_metrics_di_utc0` 仍以既有 source-setting playbook 的 DES-HDFS Hive Table 结论为准，不被 task code 注释覆盖。`dwa_search_delivery_adengine_stats_di_utc0` 本次只核到 code 注释 + `dorado decc datas` exact lookup，页面保留“未单独读取源机房设置”的 caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md wiki/search/tables/dim-search-session-info-di-utc0.md wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md wiki/search/tables/dim-overseas-ad.md wiki/search/tables/dwd-overseas-search-stats-hourly.md wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/dim-search-ad-info-df-utc0.md wiki/search/tables/traffic-arbitrage-adv-daily-raw.md wiki/search/tables/dim-overseas-inventory-type.md wiki/search/tables/dim-overseas-pub-app.md wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260729-155106-search <same paths>
+```
+## 2026-07-29-1526
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwa-search-session-ad-profile-di-utc0.md` | [dwa-search-session-ad-profile-di-utc0.md](</wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md>) | 补充 Oceanus Global 开发链接，修正 frontmatter task id / project id。 |
+| `dwd-search-traffic-user-metrics-detail-di-utc0.md` | [dwd-search-traffic-user-metrics-detail-di-utc0.md](</wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md>) | 补充 Oceanus Global 开发链接，修正 producer task 选择。 |
+| `dwi-overseas-search-adengine-request-log-hourly.md` | [dwi-overseas-search-adengine-request-log-hourly.md](</wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md>) | 补充 Oceanus Global 开发链接，修正 producer task 选择。 |
+| `dwd-search-traffic-ecom-metrics-di-utc0.md` | [dwd-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md>) | 补充 Oceanus Global 开发链接，修正 producer task 选择。 |
+| `dm-search-delivery-adengine-stats-di-utc0.md` | [dm-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md>) | 补充 Oceanus Global 开发链接，修正 producer task 选择。 |
+| `dm-search-delivery-ads-metrics-utc0-di-view.md` | [dm-search-delivery-ads-metrics-utc0-di-view.md](</wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md>) | 补充 Oceanus Global 开发链接和 local task id。 |
+| `dwd-overseas-search-stats-hourly.md` | [dwd-overseas-search-stats-hourly.md](</wiki/search/tables/dwd-overseas-search-stats-hourly.md>) | 补充 Oceanus Global 开发链接，修正 producer task 选择。 |
+| `dwa-search-delivery-adengine-stats-di-utc0.md` | [dwa-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md>) | 补充 Oceanus Global 开发链接。 |
+
+### 本次修改的原因
+
+上一轮 upstream lineage ingest 只写了 Catalog producer task id，没有继续执行 table template 要求的 Global first 链路解析；同时部分页面误用了 DR / ByteLake 转储任务作为主 producer。此次按 local task id 反查 Oceanus Global node，并把任务名与表名精确一致的 producer task 作为优先入口。
+
+### 本次修改的冲突点和解决方式
+
+local Dorado projectId 为 `150000021`，Oceanus Global URL 使用 project `global_1156`；两者不能混用。页面 frontmatter 的 `dorado_project_id` 跟随 Global URL 写 `1156`，local projectId 放入 task caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260729-152614-search raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md wiki/search/tables/dwd-overseas-search-stats-hourly.md wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md WIKI-LOG.md
+```
+## 2026-07-29-1503
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+| `datahub-common-datasets-platform-check-2026-07-26.md` | [datahub-common-datasets-platform-check-2026-07-26.md](</raw/references/datahub-common-datasets-platform-check-2026-07-26.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](</wiki/search/datasets/search-ads-traffic-metrics.md>) | 补充当前 dataset 第三个 source node `ad_dm.dm_search_delivery_ads_metrics_utc0_di_view`，并更新 backing table / required filter / 相关页面。 |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md>) | 血缘图补齐 traffic、ecom、delivery ads / Fabric 三条 source 分支及其上游表。 |
+| `dim-search-session-info-di-utc0.md` | [dim-search-session-info-di-utc0.md](</wiki/search/tables/dim-search-session-info-di-utc0.md>) | 新建 Search session 画像维表页面。 |
+| `dwa-search-session-ad-profile-di-utc0.md` | [dwa-search-session-ad-profile-di-utc0.md](</wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md>) | 新建 Search session 广告画像中间表页面。 |
+| `dwd-search-traffic-user-metrics-detail-di-utc0.md` | [dwd-search-traffic-user-metrics-detail-di-utc0.md](</wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md>) | 新建搜索广告用户侧明细表页面。 |
+| `dwi-overseas-search-adengine-request-log-hourly.md` | [dwi-overseas-search-adengine-request-log-hourly.md](</wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md>) | 新建海外搜索广告请求日志小时表页面。 |
+| `dwd-search-traffic-ecom-metrics-di-utc0.md` | [dwd-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md>) | 新建搜索流量电商指标明细表页面。 |
+| `dm-search-delivery-adengine-stats-di-utc0.md` | [dm-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md>) | 新建搜索投放数据聚合表页面。 |
+| `dm-search-delivery-ads-metrics-utc0-di-view.md` | [dm-search-delivery-ads-metrics-utc0-di-view.md](</wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md>) | 新建 delivery ads / Fabric 聚合 view 页面。 |
+| `dwd-overseas-search-stats-hourly.md` | [dwd-overseas-search-stats-hourly.md](</wiki/search/tables/dwd-overseas-search-stats-hourly.md>) | 新建海外搜索广告 stats 小时明细表页面。 |
+| `dwa-search-delivery-adengine-stats-di-utc0.md` | [dwa-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md>) | 新建 DWA 搜索广告投放统计表页面。 |
+| `traffic-arbitrage-adv-daily-raw.md` | [traffic-arbitrage-adv-daily-raw.md](</wiki/search/tables/traffic-arbitrage-adv-daily-raw.md>) | 新建 producer SQL 引用的 audit raw 表 partial 页面。 |
+| `dim-adengine-creative-analytics-df-utc0.md` | [dim-adengine-creative-analytics-df-utc0.md](</wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md>) | 新建 producer SQL 引用的 creative analytics 维表 partial 页面。 |
+| `dwa-search-traffic-metrics-di-utc0.md` | [dwa-search-traffic-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md>) | 将 SQL 直接上游表名链接到新建 / 已有 table 页面。 |
+| `dwa-search-traffic-ecom-metrics-di-utc0.md` | [dwa-search-traffic-ecom-metrics-di-utc0.md](</wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md>) | 将 SQL 直接上游表名链接到新建 table 页面。 |
+
+### 本次修改的原因
+
+用户要求把当前 traffic metrics 数据集的上游血缘全部表 ingest 到 wiki。本次以 `Search Ads Traffic Metrics` dataset `1276137` 为唯一业务对象，按当前 Aeolus model info 的 3 个 source node 展开，并把 source producer SQL 的直接读表补成 table 页面和 pipeline 血缘图。
+
+### 本次修改的冲突点和解决方式
+
+本次血缘边界限定为 dataset source nodes + source producer SQL direct-read tables；不继续递归展开 ODS / DR / ByteLake 转储链路，避免把本次 ingest 扩散成全域 lineage crawl。`ad_audit_data.traffic_arbitrage_adv_daily_raw` 和 `ad_dim.dim_adengine_creative_analytics_df_utc0` 在 SG Catalog exact search 未命中，只写 producer SQL 引用关系和 partial caveat。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260729-150344-search raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md wiki/search/datasets/search-ads-traffic-metrics.md wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dim-search-session-info-di-utc0.md wiki/search/tables/dwa-search-session-ad-profile-di-utc0.md wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md wiki/search/tables/dwi-overseas-search-adengine-request-log-hourly.md wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md wiki/search/tables/dwd-overseas-search-stats-hourly.md wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/traffic-arbitrage-adv-daily-raw.md wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md WIKI-LOG.md
+```
 ## 2026-07-28-字段日志热度-ingest
 
 ### 本次 ingest 的来源文件
@@ -12,12 +294,12 @@
 
 ### 本次修改 / 新增的 wiki 文件
 
-| 范围 | 数量 | 具体修改内容 |
-|---|---:|---|
-| `wiki/search/dimensions/core/` | 78 | 按 Aeolus query log 180 天字段 PV/UV 更新 4 个 Search 流量 dataset 的核心维度页，并写入 `public_large / shared_core / local` 维护类型。 |
-| `wiki/search/dimensions/other/` | 7 | 按日志热度和维度规则更新局部 / 技术 / 低频维度页；如分类变化则移动到对应目录。 |
-| `wiki/search/metrics/core/` | 556 | 按日志热度和基础指标规则更新核心指标页，并写入 `foundation / local` 维护类型。 |
-| `wiki/search/metrics/other/` | 1041 | 按日志热度更新局部低频、模型中间和长尾指标页；如分类变化则移动到对应目录。 |
+| 范围                              |   数量 | 具体修改内容                                                                                                          |
+| ------------------------------- | ---: | --------------------------------------------------------------------------------------------------------------- |
+| `wiki/search/dimensions/core/`  |   78 | 按 Aeolus query log 180 天字段 PV/UV 更新 4 个 Search 流量 dataset 的核心维度页，并写入 `public_large / shared_core / local` 维护类型。 |
+| `wiki/search/dimensions/other/` |    7 | 按日志热度和维度规则更新局部 / 技术 / 低频维度页；如分类变化则移动到对应目录。                                                                      |
+| `wiki/search/metrics/core/`     |  556 | 按日志热度和基础指标规则更新核心指标页，并写入 `foundation / local` 维护类型。                                                              |
+| `wiki/search/metrics/other/`    | 1041 | 按日志热度更新局部低频、模型中间和长尾指标页；如分类变化则移动到对应目录。                                                                           |
 
 ### 本次修改的原因
 
@@ -33,7 +315,6 @@
 python3 scripts/ingest_check.py --begin $(cat /tmp/field-usage-log-ingest-paths.txt)
 python3 scripts/ingest_check.py --finish-version <version> $(cat /tmp/field-usage-log-ingest-paths.txt)
 ```
-
 ## 2026-07-27-2055
 
 ### 本次 ingest 的来源文件
@@ -62,7 +343,6 @@ python3 scripts/ingest_check.py --finish-version <version> $(cat /tmp/field-usag
 ```bash
 python3 scripts/ingest_check.py --begin $(cat /tmp/search-table-decc-source-setting-paths.txt)
 ```
-
 ## 2026-07-27-2031
 
 ### 本次 ingest 的来源文件
@@ -90,7 +370,6 @@ python3 scripts/ingest_check.py --begin $(cat /tmp/search-table-decc-source-sett
 ```bash
 python3 scripts/ingest_check.py --begin raw/references/search-table-decc-sync-evidence-2026-07-27.md wiki/search/tables/dwa-search-traffic-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md wiki/search/tables/dwa-search-traffic-ad-stats-di-utc0.md wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md wiki/search/tables/dwa-search-traffic-query-info-di-utc0.md wiki/search/tables/dim-search-ad-info-df-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-27-1243
 
 ### 本次 ingest 的来源文件
@@ -121,7 +400,6 @@ python3 scripts/ingest_check.py --begin raw/references/search-table-decc-sync-ev
 ```bash
 python3 scripts/ingest_check.py --begin raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-27-1205
 
 ### 本次 ingest 的来源文件
@@ -165,7 +443,6 @@ python3 scripts/ingest_check.py --begin raw/references/datahub-common-pipeline-l
 python3 scripts/ingest_check.py --begin $(cat /tmp/data-llm-wiki-field-ingest-paths.txt)
 python3 scripts/ingest_check.py --finish-version 20260727-120522-search $(cat /tmp/data-llm-wiki-field-ingest-paths.txt)
 ```
-
 ## 2026-07-27-1155
 
 ### 本次 ingest 的来源文件
@@ -207,7 +484,6 @@ Common dataset 的 source model 多数只核到 Aeolus model 底表和 Coral pro
 python3 scripts/ingest_check.py --begin <11 pipeline paths> <11 dataset paths> raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md WIKI-LOG.md
 python3 scripts/ingest_check.py --finish-version 20260727-115329-search <同一批路径>
 ```
-
 ## 2026-07-27-1145
 
 ### 本次 ingest 的来源文件
@@ -237,7 +513,6 @@ python3 scripts/ingest_check.py --finish-version 20260727-115329-search <同一�
 python3 scripts/ingest_check.py --begin template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 python3 scripts/ingest_check.py --finish-version 20260727-114326-search template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
-
 ## 2026-07-27-1128
 
 ### 本次 ingest 的来源文件
@@ -267,7 +542,6 @@ python3 scripts/ingest_check.py --finish-version 20260727-114326-search template
 python3 scripts/ingest_check.py --begin template/pipeline-template.md raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/dwa-search-traffic-adgap-to-ttsa-adgap-start-position.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md <引用旧 pipeline 的 wiki 页面> WIKI-LOG.md
 python3 scripts/ingest_check.py --finish-version 20260727-112807-search <同一批路径>
 ```
-
 ## 2026-07-27-1037
 
 ### 本次 ingest 的来源文件
@@ -298,7 +572,6 @@ python3 scripts/ingest_check.py --finish-version 20260727-112807-search <同一�
 python3 scripts/ingest_check.py --begin raw/references/search-adgap-template-demo-platform-check-2026-07-22.md wiki/search/pipelines/search-adgap-intent-demo-lineage.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md <引用旧 pipeline 的 wiki 页面> WIKI-LOG.md
 python3 scripts/ingest_check.py --finish-version 20260727-103715-search <同一批路径>
 ```
-
 ## 2026-07-26-2330
 
 ### 本次 ingest 的来源文件
@@ -337,7 +610,6 @@ python3 scripts/ingest_check.py --finish-version 20260727-103715-search <同一�
 ```bash
 python3 scripts/ingest_check.py --finish-version 20260726-232257-search <本次 raw/wiki/template 精确路径列表> WIKI-LOG.md
 ```
-
 ## 2026-07-26-2320
 
 ### 本次 ingest 的来源文件
@@ -397,7 +669,6 @@ python3 scripts/ingest_check.py --finish-version 20260726-232257-search <本次 
 ```bash
 python3 scripts/ingest_check.py --finish-version 20260726-231357-search <本次 raw/wiki 精确路径列表> WIKI-LOG.md
 ```
-
 ## 2026-07-26-2315
 
 ### 本次 ingest 的来源文件
@@ -468,7 +739,6 @@ python3 scripts/ingest_check.py --finish-version 20260726-231357-search <本次 
 ```bash
 python3 scripts/ingest_check.py --finish-version 20260726-225418-search <本次 raw/wiki 精确路径列表> WIKI-LOG.md
 ```
-
 ## 2026-07-26-2235
 
 ### 本次 ingest 的来源文件
@@ -507,7 +777,6 @@ DataHub 节点展示名不总是 Aeolus dataset 原名，例如 `Search Ads&Orga
 ```bash
 python3 scripts/ingest_check.py --finish-version 20260726-222925-search raw/references/datahub-common-datasets-platform-check-2026-07-26.md raw/references/datahub-common-datasets-platform-check-2026-07-26.json wiki/search/datasets/search-core-metrics-by-country.md wiki/search/datasets/search-adengine-stats-sg.md wiki/search/datasets/search-intent-dataset-new-sg.md wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/datasets/search-ads-traffic-metrics.md wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md wiki/search/datasets/ttsa-model-diff-v3-sg.md wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-24-1600
 
 ### 本次 ingest 的来源文件
@@ -545,7 +814,6 @@ python3 scripts/ingest_check.py --finish-version 20260726-222925-search raw/refe
 ```bash
 python3 scripts/ingest_check.py <本次 raw/wiki 精确路径列表> WIKI-LOG.md
 ```
-
 ## 2026-07-24-0000
 
 ### 本次 ingest 的来源文件
@@ -603,7 +871,6 @@ python3 scripts/ingest_check.py <本次 raw/wiki 精确路径列表> WIKI-LOG.md
 ```bash
 python3 scripts/ingest_check.py raw/references/aeolus-dataset-1292403-field-check-2026-07-24.md wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/metrics/core wiki/search/metrics/other wiki/search/dimensions/core wiki/search/dimensions/other WIKI-LOG.md
 ```
-
 ## 2026-07-23-1758
 
 ### 本次 ingest 的来源文件
@@ -633,7 +900,6 @@ python3 scripts/ingest_check.py raw/references/aeolus-dataset-1292403-field-chec
 ```bash
 python3 scripts/ingest_check.py wiki/search/tables/dwa-search-traffic-query-info-di-utc0.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-23-1744
 
 ### 本次 ingest 的来源文件
@@ -663,7 +929,6 @@ python3 scripts/ingest_check.py wiki/search/tables/dwa-search-traffic-query-info
 ```bash
 python3 scripts/ingest_check.py wiki/search/tables/dwa-search-traffic-query-info-di-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-23-1445
 
 ### 本次 ingest 的来源文件
@@ -695,7 +960,6 @@ PRD 明确给出的是 DataHub portal 看板链接，不是风神 dataset 链接
 ```bash
 python3 scripts/ingest_check.py template/dataset-template.md wiki/search/datasets/ttsa-adgap-start-position.md WIKI-LOG.md
 ```
-
 ## 2026-07-22-1705
 
 ### 本次 ingest 的来源文件
@@ -724,7 +988,6 @@ python3 scripts/ingest_check.py template/dataset-template.md wiki/search/dataset
 ```bash
 python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
-
 ## 2026-07-22-1703
 
 ### 本次 ingest 的来源文件
@@ -753,7 +1016,6 @@ python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-
 ```bash
 python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
-
 ## 2026-07-22-1700
 
 ### 本次 ingest 的来源文件
@@ -787,7 +1049,6 @@ python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-
 ```bash
 python3 scripts/ingest_check.py wiki/search/datasets/ttsa-adgap-start-position.md wiki/search/dimensions/core/is-ecom-intent.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md WIKI-LOG.md
 ```
-
 ## 2026-07-22-1656
 
 ### 本次 ingest 的来源文件
@@ -817,7 +1078,6 @@ pipeline 页面只写文字血缘不够直观，用户明确指出血缘需要�
 ```bash
 python3 scripts/ingest_check.py wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md WIKI-LOG.md
 ```
-
 ## 2026-07-22-1645
 
 ### 本次 ingest 的来源文件

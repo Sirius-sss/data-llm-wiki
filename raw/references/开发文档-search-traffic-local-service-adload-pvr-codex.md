@@ -51,6 +51,8 @@ ad_dm.dm_search_delivery_ads_metrics_utc0_di_view
 | 2026-07-28 | 建立本地开发文档和证据边界 | 后续本需求默认只参考本文“相关页面边界”列出的页面 / 证据，除非用户显式扩展。 |
 | 2026-07-28 | 核对 `Search PV` / `Outer Search PV` dataset 公式 | `Search PV` 不是简单 `search_pv`；`Outer Search PV` 对 `toko_mall` 使用 `ecom_content_show_pv`，严格对齐时可能需要 ecom 分支字段。 |
 | 2026-07-28 | 判断当前需求是否会使用 `toko_mall` 分支 | 会。PRD 的 PVR 指标数据源包含 `dwa_search_traffic_ecom_metrics_di_utc0`，且 TOP1 / TOP4 分母使用 `Outer Search PV` 或 `Search PV`；dataset join keys 又把 `app_id in (573733,921108)` 映射成 `toko_mall`，所以未显式排除 Toko 时必须按会覆盖 Toko/ecom 分支处理。 |
+| 2026-07-29 | 同步用户在线上 Tech Design 的人工修改 | 当前方案已收敛为：纯广告 adload 分子通过 Fabric view `ad_dm.dm_search_delivery_ads_metrics_utc0_di_view` 新增预过滤字段；traffic 主表补 Search Result Show 分母和 request-level PV 原子字段；ecom metrics 表补 `toko_mall` 分支的 `is_local_service_poi_strong_intent_ecom_content_show_pv`；dataset 层只新增 9 个最终 ratio 指标。 |
+| 2026-07-29 | 修正 `Dataset 新增指标` 的真实 Aeolus 公式 | 线上 `Calculation Logic` 不应再写 `sum([旧字段])(is_local_service_poi_strong_intent = 1)`，而应直接引用新增的 `is_local_service_poi_strong_intent_*` 预过滤字段，并在 PVR 分母中按现有 `Search PV` / `Outer Search PV` 公式展开 inner / outer / `toko_mall` 分支。 |
 
 ## 1. `Search PV` 不是简单 `search_pv`
 
@@ -120,8 +122,37 @@ is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv
 is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads
 ```
 
+## 5. 2026-07-29 线上人工修改后的开发方案
+
+用户在线上 Tech Design 已将方案从“dataset 维度过滤旧字段”调整为“新增生服意图预过滤原子字段 + dataset 计算最终 ratio”。本地后续开发建议以该方案为准。
+
+| 开发载体 | 新增 / 透传字段 | 用途 |
+| - | - | - |
+| `ad_dm.dm_search_delivery_ads_metrics_utc0_di_view` | `is_local_service_poi_strong_intent_show_count_without_pseudo_ads`、`is_local_service_poi_strong_intent_show_num`、`is_local_service_poi_strong_intent_show_num_without_pseudo_ads`、`is_local_service_poi_strong_intent` | Fabric 纯广告 adload 分子字段和生服维度透传。 |
+| `ad_dwa.dwa_search_traffic_metrics_di_utc0` | `is_local_service_poi_strong_intent_search_result_show_cnt`、`is_local_service_poi_strong_intent_search_result_show_num`、`is_local_service_poi_strong_intent_show_valid_pv`、`is_local_service_poi_strong_intent_inner_search_pv`、`is_local_service_poi_strong_intent_search_pv`、`is_local_service_poi_strong_intent_inner_ad_show_pv`、`is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads`、`is_local_service_poi_strong_intent_g_pos_0_ad_show_pv`、`is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads`、`is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv`、`is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads` | Search Result Show 分母、普通 PVR 分子、inner / outer Search PV 分母、首位 / top4 PVR 分子。 |
+| `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0` | `is_local_service_poi_strong_intent_ecom_content_show_pv` | 对齐 dataset `Outer Search PV` 中 `search_tab='toko_mall'` 使用 `ecom_content_show_pv` 的分支，避免生服 PVR 分母漏 Toko。 |
+| Search Ads Traffic Metrics dataset `1276137` | 9 个 `local_service_*` 指标 | 只在 dataset 层计算最终 adload / PVR ratio；不新增 `non_local_service_*`。 |
+
+## 6. Dataset 新增指标公式（线上待写入 Calculation Logic）
+
+下面公式是“真正放到 dataset 计算逻辑里”的版本：不再对旧字段写 `(is_local_service_poi_strong_intent = 1)` 过滤，而是直接使用新增后的预过滤字段。
+
+| Dataset 指标 | Calculation Logic |
+| - | - |
+| `local_service_adload (Excluding Pseudo Ads)` | `sum([is_local_service_poi_strong_intent_show_count_without_pseudo_ads]) / sum([is_local_service_poi_strong_intent_search_result_show_cnt])` |
+| `local_service_adload(去重)` | `sum([is_local_service_poi_strong_intent_show_num]) / sum([is_local_service_poi_strong_intent_search_result_show_num])` |
+| `local_service_adload(去重excluding pseudo ads)` | `sum([is_local_service_poi_strong_intent_show_num_without_pseudo_ads]) / sum([is_local_service_poi_strong_intent_search_result_show_num])` |
+| `local_service_PVR` | `sum([is_local_service_poi_strong_intent_show_valid_pv]) / sum(if((search_tab in ('tiktok_general','musically_general','tiktok_video','musically_video','tiktok_mall','tiktok_ecom','musically_live','tiktok_live','tiktok_product_detail','tiktok_product','tiktok_store','tiktok_store_tab','tiktok_mall_photo_search','tiktok_mall_live_tab','tiktok_showcase','tiktok_fashion','tiktok_flash_sale','tiktok_brand_diskon') or search_tab like 'tiktok_ecom_%'), if([Search Tab]='inner_flow_video',[is_local_service_poi_strong_intent_inner_search_pv], if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])), 0))` |
+| `local_service_PVR (Excluding Pseudo Ads)` | `sum(if([Search Tab]='inner_flow_video',[is_local_service_poi_strong_intent_inner_ad_show_pv],[is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads])) / sum(if([Search Tab]='inner_flow_video',[is_local_service_poi_strong_intent_inner_search_pv], if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])))` |
+| `local_service_top1_PVR` | `sum([is_local_service_poi_strong_intent_g_pos_0_ad_show_pv]) / sum(if([Search Tab]='inner_flow_video',0, if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])))` |
+| `local_service_top1_PVR(Excluding Pseudo Ads)` | `sum([is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads]) / sum(if([Search Tab]='inner_flow_video',0, if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])))` |
+| `local_service_top4_PVR` | `sum([is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv]) / sum(if([Search Tab]='inner_flow_video',[is_local_service_poi_strong_intent_inner_search_pv], if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])))` |
+| `local_service_top4_PVR(Excluding Pseudo Ads)` | `sum([is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads]) / sum(if([Search Tab]='inner_flow_video',[is_local_service_poi_strong_intent_inner_search_pv], if([Search Tab]='toko_mall',[is_local_service_poi_strong_intent_ecom_content_show_pv],[is_local_service_poi_strong_intent_search_pv])))` |
+
+公式依据：现有 Aeolus 字段中 `Search PV = sum(if([Search Tab]='inner_flow_video',[Inner Search PV],[Outer Search PV]))`；`Outer Search PV = case when search_tab='inner_flow_video' then 0 when search_tab='toko_mall' then ecom_content_show_pv else search_pv end`；首位 PVR 沿用现有 `sum([g_pos_0_ad_show_pv]) / sum([Outer Search PV])`；Top4 PVR 沿用现有 `sum([g_pos_0_to_3_ad_show_pv]) / [Search PV]`。
+
 # 待确认项
 
-1. 是否必须严格对齐 dataset 现有 `Search PV` 公式中的 Toko / ecom 分支。如果必须，则需要评估 `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0` 是否也要新增 `is_local_service_poi_strong_intent_ecom_content_show_pv`。
+1. 已确认当前线上方案严格对齐 dataset 现有 `Search PV` / `Outer Search PV` 的 Toko / ecom 分支，因此需要在 `ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0` 新增 `is_local_service_poi_strong_intent_ecom_content_show_pv`。
 2. 线上 Tech Design 中 TOP1 PVR 分母有的写 `Outer Search PV`，TOP4 有的写 `Search PV`。需要用户确认这是 PRD 原意，还是只是草稿中待统一的口径。
-3. 如果最终选择用 dataset 维度过滤 `is_local_service_poi_strong_intent`，需要先验证 joined sources 下过滤条件能否同时正确作用到 traffic 主表、ecom metrics 表和 Fabric 节点。
+3. 不再推荐最终 ratio 通过 dataset 维度过滤旧字段实现；当前推荐为新增预过滤原子字段后在 dataset 层计算 9 个 ratio。仍需在 Aeolus 发布前验证字段跨 source join 后不出现 null 放大或重复放大。

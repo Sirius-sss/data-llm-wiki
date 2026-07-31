@@ -239,22 +239,9 @@ WITH request_log AS (
             ,sum(position_4_plus_search_result_show_cnt)                               AS position_4_plus_search_result_show_cnt
             --新增loca_serveice 和电商意图show/search_result_show
             ,sum(if(is_local_service_poi_strong_intent=1,show_count,0))                             as is_local_service_poi_strong_intent_show_count
-            ,sum(if(is_local_service_poi_strong_intent=1,show_count-pseudo_ads_show_count,0))        as is_local_service_poi_strong_intent_show_count_without_pseudo_ads
             ,sum(if(is_local_service_poi_strong_intent=1,search_result_show_cnt,0))                 as is_local_service_poi_strong_intent_search_result_show_cnt
-            ,sum(if(is_local_service_poi_strong_intent=1,show_num,0))                               as is_local_service_poi_strong_intent_show_num
-            ,sum(if(is_local_service_poi_strong_intent=1,show_num-pseudo_ads_show_num,0))            as is_local_service_poi_strong_intent_show_num_without_pseudo_ads
-            ,sum(if(is_local_service_poi_strong_intent=1,search_result_show_num,0))                 as is_local_service_poi_strong_intent_search_result_show_num
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_show_valid_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND max(is_user_search)=1 AND CASE WHEN app_id IN (573733, 921108) THEN 'toko_mall' ELSE search_tab END='inner_flow_video',1,0) as is_local_service_poi_strong_intent_inner_search_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND max(is_user_search)=1,1,0) as is_local_service_poi_strong_intent_search_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(show_count)>0 AND CASE WHEN app_id IN (573733, 921108) THEN 'toko_mall' ELSE search_tab END='inner_flow_video' AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_inner_ad_show_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(show_count)-sum(pseudo_ads_show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads
             ,sum(if(is_local_service_poi_strong_intent=1,g_pos_0_ad_show_count,0))                  as is_local_service_poi_strong_intent_g_pos_0_ad_show_count
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(g_pos_0_ad_show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(g_pos_0_ad_show_count)-sum(g_pos_0_pseudo_ads_show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads
             ,sum(if(is_local_service_poi_strong_intent=1,g_pos_0_to_3_ad_show_count,0))             as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_count
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(g_pos_0_to_3_ad_show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv
-            ,if(max(if(search_session.is_local_service_poi_strong_intent=1,1,0))=1 AND sum(g_pos_0_to_3_ad_show_count)-sum(g_pos_0_to_3_pseudo_ads_show_count)>0 AND max(if(request_log.search_id IS NOT NULL,1,0))=1,1,0) as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads
             ,sum(if(ecom_intent_cate is not null,show_count,0))                                     as has_ecom_intent_show_count
             ,sum(if(ecom_intent_cate is not null,search_result_show_cnt,0))                         as has_ecom_intent_search_result_show_cnt
             ,sum(if(ecom_intent_cate is not null,g_pos_0_ad_show_count,0))                          as has_ecom_intent_g_pos_0_ad_show_count
@@ -598,19 +585,6 @@ SELECT   search_tab
         ,sum(has_ecom_intent_g_pos_0_ad_show_count)                          as has_ecom_intent_g_pos_0_ad_show_count
         ,sum(has_ecom_intent_g_pos_0_to_3_ad_show_count)                     as has_ecom_intent_g_pos_0_to_3_ad_show_count
         ,is_standalone_toko
-        ,sum(is_local_service_poi_strong_intent_show_count_without_pseudo_ads) as is_local_service_poi_strong_intent_show_count_without_pseudo_ads
-        ,sum(is_local_service_poi_strong_intent_show_num)                    as is_local_service_poi_strong_intent_show_num
-        ,sum(is_local_service_poi_strong_intent_show_num_without_pseudo_ads) as is_local_service_poi_strong_intent_show_num_without_pseudo_ads
-        ,sum(is_local_service_poi_strong_intent_search_result_show_num)      as is_local_service_poi_strong_intent_search_result_show_num
-        ,sum(is_local_service_poi_strong_intent_show_valid_pv)               as is_local_service_poi_strong_intent_show_valid_pv
-        ,sum(is_local_service_poi_strong_intent_inner_search_pv)             as is_local_service_poi_strong_intent_inner_search_pv
-        ,sum(is_local_service_poi_strong_intent_search_pv)                   as is_local_service_poi_strong_intent_search_pv
-        ,sum(is_local_service_poi_strong_intent_inner_ad_show_pv)            as is_local_service_poi_strong_intent_inner_ad_show_pv
-        ,sum(is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads) as is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads
-        ,sum(is_local_service_poi_strong_intent_g_pos_0_ad_show_pv)          as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv
-        ,sum(is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads) as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads
-        ,sum(is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv)     as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv
-        ,sum(is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads) as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads
 FROM    (
             SELECT   search_tab
                     ,search_new_source
@@ -897,19 +871,6 @@ FROM    (
                     ,0                                                                                           as has_ecom_intent_g_pos_0_ad_show_count
                     ,0                                                                                           as has_ecom_intent_g_pos_0_to_3_ad_show_count
                     ,is_standalone_toko
-                    ,0                                                                                           as is_local_service_poi_strong_intent_show_count_without_pseudo_ads
-                    ,0                                                                                           as is_local_service_poi_strong_intent_show_num
-                    ,0                                                                                           as is_local_service_poi_strong_intent_show_num_without_pseudo_ads
-                    ,sum(is_local_service_poi_strong_intent_search_result_show_num)                               as is_local_service_poi_strong_intent_search_result_show_num
-                    ,0                                                                                           as is_local_service_poi_strong_intent_show_valid_pv
-                    ,sum(is_local_service_poi_strong_intent_inner_search_pv)                                      as is_local_service_poi_strong_intent_inner_search_pv
-                    ,sum(is_local_service_poi_strong_intent_search_pv)                                            as is_local_service_poi_strong_intent_search_pv
-                    ,0                                                                                           as is_local_service_poi_strong_intent_inner_ad_show_pv
-                    ,0                                                                                           as is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads
-                    ,0                                                                                           as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv
-                    ,0                                                                                           as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads
-                    ,0                                                                                           as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv
-                    ,0                                                                                           as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads
             FROM    main_tb
             GROUP BY
                     search_tab
@@ -1214,19 +1175,6 @@ FROM    (
                     ,sum(has_ecom_intent_g_pos_0_ad_show_count)                                                                                                                                      as has_ecom_intent_g_pos_0_ad_show_count
                     ,sum(has_ecom_intent_g_pos_0_to_3_ad_show_count)                                                                                                                                 as has_ecom_intent_g_pos_0_to_3_ad_show_count
                     ,is_standalone_toko
-                    ,sum(is_local_service_poi_strong_intent_show_count_without_pseudo_ads)                                                                                                           as is_local_service_poi_strong_intent_show_count_without_pseudo_ads
-                    ,sum(is_local_service_poi_strong_intent_show_num)                                                                                                                                as is_local_service_poi_strong_intent_show_num
-                    ,sum(is_local_service_poi_strong_intent_show_num_without_pseudo_ads)                                                                                                             as is_local_service_poi_strong_intent_show_num_without_pseudo_ads
-                    ,0                                                                                                                                                                               as is_local_service_poi_strong_intent_search_result_show_num
-                    ,sum(is_local_service_poi_strong_intent_show_valid_pv)                                                                                                       as is_local_service_poi_strong_intent_show_valid_pv
-                    ,0                                                                                                                                                                               as is_local_service_poi_strong_intent_inner_search_pv
-                    ,0                                                                                                                                                                               as is_local_service_poi_strong_intent_search_pv
-                    ,sum(is_local_service_poi_strong_intent_inner_ad_show_pv)                                                                                                    as is_local_service_poi_strong_intent_inner_ad_show_pv
-                    ,sum(is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads)                                                                                       as is_local_service_poi_strong_intent_ad_show_pv_without_pseudo_ads
-                    ,sum(is_local_service_poi_strong_intent_g_pos_0_ad_show_pv)                                                                                                  as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv
-                    ,sum(is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads)                                                                               as is_local_service_poi_strong_intent_g_pos_0_ad_show_pv_without_pseudo_ads
-                    ,sum(is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv)                                                                                             as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv
-                    ,sum(is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads)                                                                          as is_local_service_poi_strong_intent_g_pos_0_to_3_ad_show_pv_without_pseudo_ads
             FROM    main_tb
             INNER JOIN
                     (
