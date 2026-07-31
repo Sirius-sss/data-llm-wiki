@@ -16,3 +16,4 @@ tables_datasets_v2.xml
 # <<< data-adk gitignore (managed) <<<
 log/
 .local-change.log
+skills/workflows/
