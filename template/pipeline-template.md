@@ -7,10 +7,11 @@
 
 ## 硬规则
 
-1. Pipeline 必须沉淀从最下游 dataset / table 向上追到可核实 DWD / ODS 层的完整生产链路；不能只停在 Aeolus dataset model 的 backing tables、SQL node、view node 或消费层 Join 关系。
-2. 每个进入血缘图的事实表 / 维表 / view 节点，都必须继续追 producer task、SQL 直接读表和调度上游，直到 DWD / ODS 层或明确可解释的源头表；只要某条关键支线未上推完成，页面 `status` 必须为 `partial`，并在 `SQL 血缘` 和 `证据` 中写明缺口。
-3. `verified` pipeline 不允许存在“底表生产上游以 table 页为准”“未逐表深挖上游”“仅沉淀 dataset model 层血缘”等 caveat；这些只能作为临时 partial 页，后续必须补证据和重写血缘。
-4. 文件名中的 `<血缘最上游>` 必须取已经核实到的 DWD / ODS 层主链路上游，不得用 dataset backing table 名称冒充完整 pipeline 上游。
+1. Pipeline 必须沉淀从最下游 dataset / table 向上追到可核实日志表或 ETL 链路的完整生产链路；追到 DWD / ODS / DIM 层只能算中间状态，不能视为完整血缘。
+2. 不能只停在 Aeolus dataset model 的 backing tables、SQL node、view node、消费层 Join 关系、DWD / ODS / DIM 表，或“明确可解释但未核到日志 / ETL 的源头表”。这些情况页面 `status` 必须为 `partial`。
+3. 每个进入血缘图的事实表 / 维表 / view 节点，都必须继续追 producer task、SQL 直接读表、调度上游、日志表或 ETL 链路；只要某条关键支线未追到日志表 / ETL 链路，页面 `status` 必须为 `partial`，并在 `SQL 血缘` 和 `证据` 中写明缺口。
+4. `verified` pipeline 不允许存在“底表生产上游以 table 页为准”“未逐表深挖上游”“仅沉淀 dataset model 层血缘”“仅追到 ODS / DWD / DIM，未追到日志表 / ETL 链路”等 caveat；这些只能作为临时 partial 页，后续必须补证据和重写血缘。
+5. 文件名中的 `<血缘最上游>` 必须取已经核实到的日志表或 ETL 链路主链路上游，不得用 dataset backing table、DWD / ODS / DIM 表名冒充完整 pipeline 上游。
 
 ## 落页判断
 
@@ -32,14 +33,14 @@ Pipeline page 只沉淀可复用的跨资产生产链路，不为每张表或每
 4. `相关页面`
 5. `证据`
 
-Pipeline page 沉淀从最上游 ODS / DWD / DIM 到最下游 dataset 的生产血缘和调度 / 基线，不重复 table 页面里已经有的同步任务明细、刷新入口或回填入口。血缘图必须自上而下，并强制上推到可核实的 ODS / DWD / DIM 层；只放表、dataset 等真实资产，不把非持久化 CTE、聚合步骤、透传步骤、report portal、dashboard 页面画成独立节点。
+Pipeline page 沉淀从最上游日志表 / ETL 链路到最下游 dataset 的生产血缘和调度 / 基线，不重复 table 页面里已经有的同步任务明细、刷新入口或回填入口。血缘图必须自上而下，并强制上推到可核实的日志表 / ETL 链路；只放表、dataset、ETL 任务等真实资产，不把非持久化 CTE、聚合步骤、透传步骤、report portal、dashboard 页面画成独立节点。
 
 ## Frontmatter 规则
 
 - `business` 必须和路径 `wiki/<business>/pipelines/...` 一致。
 - `type` 固定为 `pipeline`。
 - `description` 用中文一句话说明链路覆盖的完整 SQL 血缘、调度 / 基线和关键 caveat。
-- 文件名按 `pipeline-<血缘最上游>-to-<血缘最下游>.md`，多条上游时选主事实链路的最上游，其他上游在图和 SQL 血缘里展开。
+- 文件名按 `pipeline-<血缘最上游>-to-<血缘最下游>.md`，多条上游时选主事实链路已经核实到的日志表 / ETL 链路上游，其他上游在图和 SQL 血缘里展开。
 - pipeline 没有 `owner` 字段；具体表 / dataset / task owner 写在对应资产页或正文链接说明里。
 - `tags` 保留少量稳定短词，例如 `lineage/sync/backfill`。
 
@@ -51,7 +52,7 @@ Pipeline page 沉淀从最上游 ODS / DWD / DIM 到最下游 dataset 的生产�
 4. 用 Dorado / Oceanus 查 task/node、草稿 SQL、上线版本、依赖、监控 / 基线和实例关系；不要默认执行刷新、回填或重跑。
 5. 机房同步只在血缘图中以同一个框 / subgraph 表达，并给框内真实表节点加链接；同步任务明细留在 table 页面，不在 pipeline 页单列 `同步链路`。
 6. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
-7. 画血缘图时要从最下游 dataset / table 逐层向上追，必须推到可核实的 ODS / DWD / DIM；直接 SQL 读表、目标表、机房同步表、dataset 要分层表达。
+7. 画血缘图时要从最下游 dataset / table 逐层向上追，必须推到可核实的日志表 / ETL 链路；直接 SQL 读表、目标表、机房同步表、dataset、ETL 任务要分层表达。
 8. 聚合、透传、join、filter、分区写入等逻辑不要单独画节点；直接写进承载该逻辑的表或 dataset 节点文本，并在 `SQL 血缘` 中展开说明。
 9. 血缘图节点如果已有 wiki page，必须用 Mermaid `click <node_id> "<wiki path>" "打开页面"` 链接到对应页面；无页面时不要假造链接。
 10. 有机房同步的一组表使用 Mermaid `subgraph` 放在同一个框内，并用 `classDef` / `class` 改变框内节点颜色；图下或 SQL 血缘里说明同步任务明细见 table 页面。
@@ -123,8 +124,10 @@ tags:
 flowchart TD
     classDef sync fill:#E7F6EA,stroke:#2E7D32,stroke-width:1.5px,color:#111
     classDef dataset fill:#7E57C2,stroke:#4E2AA8,stroke-width:1.5px,color:#fff
+    classDef etl fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
 
-    ods_table["ods_db.ods_table"]
+    log_table["log_db.log_table"]
+    etl_task["ETL task / stream pipeline"]
     dwd_table["dwd_db.dwd_table\nfilter / normalize"]
 
     subgraph synced_target["target_db.target_table 机房同步组"]
@@ -135,16 +138,18 @@ flowchart TD
 
     downstream_dataset["downstream dataset name"]
 
-    ods_table --> dwd_table
+    log_table --> etl_task
+    etl_task --> dwd_table
     dwd_table --> target_table
     us_table --> target_table
     eu_table --> target_table
     target_table --> downstream_dataset
 
+    class etl_task etl
     class target_table,us_table,eu_table sync
     class downstream_dataset dataset
 
-    click ods_table "/wiki/{{business}}/tables/ods-table.md" "打开 ODS 表页面"
+    click log_table "/wiki/{{business}}/tables/log-table.md" "打开日志表页面"
     click dwd_table "/wiki/{{business}}/tables/dwd-table.md" "打开 DWD 表页面"
     click target_table "/wiki/{{business}}/tables/target-table.md" "打开 target 表页面"
     click downstream_dataset "/wiki/{{business}}/datasets/downstream-dataset.md" "打开 dataset 页面"

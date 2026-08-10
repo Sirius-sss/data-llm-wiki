@@ -3,8 +3,8 @@ business: search
 type: pipeline
 title: "pipeline-ods_overseas_log_ad_core_etl_pb-to-TTSA Adgap&Start Position"
 created: "2026-07-22"
-updated: "2026-07-27"
-description: "search adgap / start position 完整生产血缘页，从 ad log ODS / DWD、search session intent、ad 维表向下沉淀到 DWA adgap 汇总表和 TTSA Adgap&Start Position dataset。"
+updated: "2026-08-10"
+description: "search adgap / start position 生产血缘页，ad log 主事实链路已到 core ETL ODS / DWD，session intent 与 ad 维表分支未全部追到日志表 / ETL 链路，因此保持 partial。"
 status: "partial"
 tags:
   - pipeline
@@ -97,7 +97,7 @@ flowchart TD
 - `dw_ies_search.dwm_flow_mt_merge_search_core_session_sum_1d` + `dw_ies_search.dim_mt_tiktok_search_session_info_di` + `ecom.dwm_flw_search_query_category_info_di` + `dw_ies_search.dwm_log_cons_query_intents_di` -> `ad_dim.dim_search_session_info_di_utc0`：task `304571239` 以 `search_id` / `query` 拼接 session、ecom intent、local-service intent、query category 等字段。
 - `ad_dwd.dwd_overseas_search_stats_hourly` + `ad_dim.dim_search_session_info_di_utc0` + [ad_dim.dim_overseas_ad](/wiki/search/tables/dim-overseas-ad.md) -> [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)：task `304619927` 只取 `label='show'`，按 `search_id` 关联 intent 字段；US/EU 场景再用 ad 维表补 `detection_uv` 并过滤 `detection_uv > 1000`，ROW 用 `1001` 兜底。
 - `ad_dwa.dwa_search_traffic_adgap_di_utc0` -> [TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)：Aeolus dataset `1292403` 以 `p_date=${date}` 为 required row filter 消费 DWA 表，并在消费层暴露 `adgap = coalesce(adgap-1, -2)`、`Adgap Or Start Position(必选)`、`avgstartpos` 等字段。
-- SQL caveat：图中 US / EU 表放入同一个机房同步框，是为了表达资产层血缘；同步任务链接、DECC job id 和 local mapping 仍以 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) 的表页面为准，不在 pipeline 页重复维护。
+- SQL caveat：ad log 主事实链路已到 core ETL ODS / DWD；session intent、query category 和 ad 维表分支未全部追到日志表 / ETL 链路，因此本页保持 `partial`。图中 US / EU 表放入同一个机房同步框，是为了表达资产层血缘；同步任务链接、DECC job id 和 local mapping 仍以 [ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md) 的表页面为准，不在 pipeline 页重复维护。
 
 ## 调度与基线
 
@@ -124,12 +124,12 @@ flowchart TD
 
 - Tables：[ad_dwa.dwa_search_traffic_adgap_di_utc0](/wiki/search/tables/dwa-search-traffic-adgap-di-utc0.md)、[ad_dim.dim_overseas_ad](/wiki/search/tables/dim-overseas-ad.md)
 - Datasets：[TTSA Adgap&Start Position](/wiki/search/datasets/ttsa-adgap-start-position.md)
-- Metrics：[search_pv](/wiki/search/metrics/core/search-pv.md)、[show_count](/wiki/search/metrics/core/show-count.md)、[dollar_cost](/wiki/search/metrics/core/dollar-cost.md)、[detection_uv](/wiki/search/metrics/other/detection-uv.md)、[avgstartpos](/wiki/search/metrics/other/avgstartpos.md)
-- Dimensions：[adgap](/wiki/search/dimensions/core/adgap.md)、[start_position](/wiki/search/dimensions/core/start-position.md)、[Adgap Or Start Position(必选)](/wiki/search/dimensions/core/adgap-or-start-position.md)、[ecom_intent_cate](/wiki/search/dimensions/core/ecom-intent-cate.md)、[is_ecom_intent](/wiki/search/dimensions/core/is-ecom-intent.md)、[is_local_service_poi_strong_intent](/wiki/search/dimensions/core/is-local-service-poi-strong-intent.md)、[tag(必选)](/wiki/search/dimensions/core/tag.md)、[g_pos](/wiki/search/dimensions/core/g-pos.md)、[search_tab](/wiki/search/dimensions/core/search-tab.md)、[country_code](/wiki/search/dimensions/core/country-code.md)、[zone](/wiki/search/dimensions/core/zone.md)、[p_date](/wiki/search/dimensions/core/p-date.md)
+- Metrics：[search_pv](/wiki/search/metrics/core/search-pv.md)、[show_count](/wiki/search/metrics/core/show-count.md)、[dollar_cost](/wiki/search/metrics/core/dollar-cost.md)、[detection_uv](/wiki/search/metrics/core/detection-uv.md)、[avgstartpos](/wiki/search/metrics/other/avgstartpos.md)
+- Dimensions：[adgap](/wiki/search/dimensions/core/adgap.md)、[start_position](/wiki/search/dimensions/core/start-position.md)、[ecom_intent_cate](/wiki/search/dimensions/core/ecom-intent-cate.md)、[is_ecom_intent](/wiki/search/dimensions/core/is-ecom-intent.md)、[is_local_service_poi_strong_intent](/wiki/search/dimensions/core/is-local-service-poi-strong-intent.md)、[g_pos](/wiki/search/dimensions/core/g-pos.md)、[search_tab](/wiki/search/dimensions/core/search-tab.md)、[country_code](/wiki/search/dimensions/core/country-code.md)、[zone](/wiki/search/dimensions/other/zone.md)、[p_date](/wiki/search/dimensions/other/p-date.md)
 
 ## 证据
 
-- [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑表 metadata、producer SQL、Oceanus Global 开发任务、Dorado monitoring / baseline 查询结果、relation-nodes 摘要、完整上游 SQL 血缘、dataset backing 和同步任务摘要。
+- [search-adgap-template-demo-platform-check-2026-07-22.md](/raw/references/search-adgap-template-demo-platform-check-2026-07-22.md)：支撑表 metadata、producer SQL、Oceanus Global 开发任务、Dorado monitoring / baseline 查询结果、relation-nodes 摘要、上游 SQL 血缘、dataset backing 和同步任务摘要；按新规则仍需保留 session / 维表分支未全量追到日志表 / ETL 的缺口。
 - [aeolus-dataset-1292403-field-check-2026-07-24.md](/raw/references/aeolus-dataset-1292403-field-check-2026-07-24.md)：支撑 dataset 字段、表达式、字段角色和热度。
 - [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑业务需求、看板消费和核心分析场景。
 - [pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql)、[pasted_file2_search_gap.sql](/raw/code/pasted_file2_search_gap.sql)：支撑 adgap / PV min gap / intent join 的历史查询证据。

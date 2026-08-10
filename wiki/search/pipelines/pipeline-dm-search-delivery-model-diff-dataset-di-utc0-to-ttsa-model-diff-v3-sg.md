@@ -3,8 +3,8 @@ business: "search"
 type: pipeline
 title: "pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg"
 created: "2026-07-27"
-updated: "2026-07-27"
-description: "TTSA Model Diff V3_SG pipeline，上推到 delivery adengine stats、ROI2 shop stats、ODS mapping 和广告维表，再由 model diff 与 ROI2 health 表沉淀到 Aeolus dataset。"
+updated: "2026-08-10"
+description: "TTSA Model Diff V3_SG pipeline，当前只核到 delivery adengine、ROI2 stats、ODS mapping 和广告维表等直接输入；关键分支未追到日志表 / ETL 链路，保持 partial。"
 status: "partial"
 tags:
   - pipeline
@@ -20,7 +20,6 @@ flowchart TD
     classDef upstream fill:#E3F2FD,stroke:#1565C0,stroke-width:1.2px,color:#111
     classDef mid fill:#FFF8E1,stroke:#F9A825,stroke-width:1.2px,color:#111
     classDef dataset fill:#7E57C2,stroke:#4E2AA8,stroke-width:1.5px,color:#fff
-    classDef gap fill:#FFEBEE,stroke:#C62828,stroke-width:1.2px,color:#111
     delivery_dwa["ad_dwa.dwa_search_delivery_adengine_stats_di_utc0"]
     dim_ad_info["ad_dim.dim_search_ad_info_df_utc0"]
     audit_adv["ad_audit_data.traffic_arbitrage_adv_daily_raw"]
@@ -36,7 +35,6 @@ flowchart TD
     dim_ad["ad_dim.dim_overseas_ad"]
     roi2_stats["ad_dm.dm_search_shop_roi2_stats_di_utc0"]
     roi2_health["ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0"]
-    health_gap["ROI2 health tag producer not fully traced"]
     dataset["TTSA Model Diff V3_SG
 Aeolus dataset 1280608"]
 
@@ -53,13 +51,11 @@ Aeolus dataset 1280608"]
     dim_shop --> roi2_stats
     dim_ad --> roi2_stats
     roi2_stats --> roi2_health
-    health_gap --> roi2_health
     main --> dataset
     roi2_health --> dataset
 
     class delivery_dwa,dim_ad_info,audit_adv,dim_inv,dim_pub,creative_analytics,shop_delivery,rit_mapping,roi2_gmv,dim_shop,dim_ad upstream
     class dm_delivery,main,roi2_stats,roi2_health mid
-    class health_gap gap
     class dataset dataset
 
     click main "/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md" "打开表页面"
@@ -73,7 +69,7 @@ Aeolus dataset 1280608"]
 - `ad_dwa.dwa_search_delivery_adengine_stats_di_utc0` + `ad_dim.dim_search_ad_info_df_utc0` + `ad_audit_data.traffic_arbitrage_adv_daily_raw` + `ad_dim.dim_overseas_inventory_type` + `ad_dim.dim_overseas_pub_app` + `ad_dim.dim_adengine_creative_analytics_df_utc0` -> `ad_dm.dm_search_delivery_adengine_stats_di_utc0` -> [ad_dm.dm_search_delivery_model_diff_dataset_di_utc0](/wiki/search/tables/dm-search-delivery-model-diff-dataset-di-utc0.md)：model diff 主事实分支。
 - `ad_dm.dm_overseas_shop_m10n_ad_delivery_1d` + `ad_ods.ods_overseas_shop_m10n_rit_scenario_mapping_df_utc0` + `ad_dwa.dwa_search_roi2_gmv_di_utc0` + `ttmp_ecom.dim_overseas_shop_m10n_shop_utc0` + [ad_dim.dim_overseas_ad](/wiki/search/tables/dim-overseas-ad.md) -> `ad_dm.dm_search_shop_roi2_stats_di_utc0` -> [ad_dwa.dwa_search_shop_ads_roi2_health_tag_di_utc0](/wiki/search/tables/dwa-search-shop-ads-roi2-health-tag-di-utc0.md)：ROI2 health 分支。
 - 两个 source node -> [TTSA Model Diff V3_SG](/wiki/search/datasets/ttsa-model-diff-v3-sg.md)：Aeolus dataset 按 `campaign_id` 和 `p_date` join。
-- SQL caveat：ROI2 health tag 表自身 producer 未完全核到，故本页保持 `partial`。
+- SQL caveat：model diff 主事实、ROI2 health tag、ROI2 stats 和多张广告维表只核到直接输入层，未逐支线追到日志表 / ETL 链路；因此本页保持 `partial`，缺口不画成主链路节点。
 
 ## 调度与基线
 
@@ -83,7 +79,7 @@ Aeolus dataset 1280608"]
 
 | 层级 | 资产 / 任务 | 频率 | 调度定时时间 | 理想产出时间 | 平均调度时间 / 观察耗时 | 状态与 caveat |
 |---|---|---|---|---|---|---|
-| 0 | DWD / ODS / DIM / DWI 输入 | daily / hourly | 未获取到 | 未获取到 | 未获取到 | source 已核到，缺口见 SQL caveat |
+| 0 | 直接输入表 / 维表 | daily / hourly | 未获取到 | 未获取到 | 未获取到 | 已核直接输入，未逐支线追到日志表 / ETL 链路 |
 | 1 | `dm_search_delivery_model_diff_dataset_di_utc0` / `304619509` | daily | 见 raw task 摘要 | 未获取到 | 未获取到 | 无 baseline relate URL |
 | 2 | Aeolus dataset `1280608` | dataset refresh | 未获取到 | 未获取到 | 未获取到 | dataset refresh 耗时未取 |
 
@@ -97,5 +93,4 @@ Aeolus dataset 1280608"]
 
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、source nodes、required filters 和 join key。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑 Common model 底表 inventory、producer task 摘要、latest partition、direct SQL 粗解析和 task alarm / baseline 摘要。
-- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、DWD / ODS / DIM 上推结果和仍未核到的缺口。
-
+- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、历史 DWD / ODS / DIM 上推结果，以及按新规则仍未追到日志表 / ETL 链路的缺口。

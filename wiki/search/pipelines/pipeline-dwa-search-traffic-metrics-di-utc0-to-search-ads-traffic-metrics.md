@@ -3,8 +3,8 @@ business: "search"
 type: pipeline
 title: "pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics"
 created: "2026-07-27"
-updated: "2026-07-29"
-description: "Search Ads Traffic Metrics pipeline，上推到 search traffic、ecom traffic 和 delivery ads / Fabric 三条 source 分支，并沉淀到 Aeolus dataset。"
+updated: "2026-08-10"
+description: "Search Ads Traffic Metrics pipeline，当前核到 search traffic、ecom traffic 和 delivery ads / Fabric 三条 source 分支的 producer 直接读表；更上游未逐支线追到日志表 / ETL 链路，保持 partial。"
 status: "partial"
 tags:
   - pipeline
@@ -84,7 +84,7 @@ Aeolus dataset 1276137"]
 - [ad_dwd.dwd_search_traffic_ecom_metrics_di_utc0](/wiki/search/tables/dwd-search-traffic-ecom-metrics-di-utc0.md) + [ad_dim.dim_search_session_info_di_utc0](/wiki/search/tables/dim-search-session-info-di-utc0.md) + [ad_dwd.dwd_search_traffic_user_metrics_detail_di_utc0](/wiki/search/tables/dwd-search-traffic-user-metrics-detail-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-metrics-di-utc0.md)：ecom traffic metrics 分支。
 - [ad_dwa.dwa_search_delivery_adengine_stats_di_utc0](/wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md) + [ad_dim.dim_search_ad_info_df_utc0](/wiki/search/tables/dim-search-ad-info-df-utc0.md) + [ad_audit_data.traffic_arbitrage_adv_daily_raw](/wiki/search/tables/traffic-arbitrage-adv-daily-raw.md) + [ad_dim.dim_overseas_inventory_type](/wiki/search/tables/dim-overseas-inventory-type.md) + [ad_dim.dim_overseas_pub_app](/wiki/search/tables/dim-overseas-pub-app.md) + [ad_dim.dim_adengine_creative_analytics_df_utc0](/wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md) -> [ad_dm.dm_search_delivery_adengine_stats_di_utc0](/wiki/search/tables/dm-search-delivery-adengine-stats-di-utc0.md) -> [ad_dm.dm_search_delivery_ads_metrics_utc0_di_view](/wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md)：delivery ads / Fabric source 分支。
 - 三个 source nodes -> [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md)：Aeolus dataset joined model；traffic/ecom 分支按 `p_date / zone / country_code / app_id / search_tab / search_new_source / is_standalone_toko` 等 join key 合并，delivery ads view 作为独立 table node 暴露广告投放聚合字段。
-- SQL caveat：本页展开到 source producer SQL 的直接读表；更上游 ODS / DR / ByteLake 转储链路未继续递归展开，故保持 `partial`。
+- SQL caveat：本页展开到 source producer SQL 的直接读表；更上游日志表 / ETL / ODS / DR / ByteLake 转储链路未继续递归展开，故保持 `partial`。
 
 ## 调度与基线
 
@@ -94,7 +94,7 @@ Aeolus dataset 1276137"]
 
 | 层级 | 资产 / 任务 | 频率 | 状态与 caveat |
 |---|---|---|---|
-| 0 | DWD / DWI / DIM / audit 输入 | daily / hourly | source table 已补页；同步 / DECC 未深挖 |
+| 0 | DWD / DWI / DIM / audit 直接输入 | daily / hourly | source table 已补页；未逐支线追到日志表 / ETL 链路 |
 | 1 | `dwa_search_traffic_metrics_di_utc0` / `304620016` | daily | 主 traffic metrics source node |
 | 1 | `dwa_search_traffic_ecom_metrics_di_utc0` / `304585842` | daily | ecom metrics source node |
 | 1 | `dm_search_delivery_ads_metrics_utc0_di_view` / `307052044` | view | delivery ads / Fabric source node |

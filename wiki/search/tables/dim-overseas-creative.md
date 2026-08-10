@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_overseas_creative"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-07"
 description: "海外广告创意维度表，基于ods_ad_galaxy_creative_utc0等上游表加工生成，包含创意基础属性（创意ID、标题、素材类型、视频时长）、状态信息（创意状态、操作状态）、关联信息（广告计划ID、广告主ID、模板ID）、素材信息（图片信息、视频ID、视频URL）和扩展数据（购买类型、SPC模式、创作者模式）等维度数据。数据按创意ID、日期分区和广"
 owner: "waileong"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - dim
   - creative
 ---
@@ -85,6 +86,7 @@ tags:
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dim.dim_overseas_creative` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

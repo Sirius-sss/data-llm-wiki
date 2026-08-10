@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_overseas_ad"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-07"
 description: "归属ad_dim数据库，属于火山引擎业务线，由全球变现产品技术-变现数据-数据解决方案-数仓与基础-核心数据团队维护，是基础维度层的海外广告组维度表，按日期分区存储，分区键p_date为字符串类型，格式yyyyMMdd，用于按日期划分数据，最新分区为20260712。表数据清洗整合自上游4张表，分别为ad_ods库的ods_db_ad_galaxy_ad_u"
 owner: "wanpengcheng.wan"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - dim
 ---
 
@@ -79,6 +80,7 @@ tags:
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dim.dim_overseas_ad` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 latest metadata、main producer、replica_sg_to_va local task、outputs/code 和 DECC 未发现结论。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。

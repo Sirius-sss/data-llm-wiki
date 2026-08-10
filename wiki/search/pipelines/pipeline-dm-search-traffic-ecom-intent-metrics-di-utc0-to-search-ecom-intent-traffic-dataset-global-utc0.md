@@ -3,8 +3,8 @@ business: "search"
 type: pipeline
 title: "pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0"
 created: "2026-07-27"
-updated: "2026-07-29"
-description: "Search Ecom Intent Traffic Dataset(Global,UTC0) pipeline，上推到 search ad stats DWD、session DIM、doc summary 和 ecom metrics DWD，再由 DWA intent 聚合表沉淀到 Aeolus dataset。"
+updated: "2026-08-10"
+description: "Search Ecom Intent Traffic Dataset(Global,UTC0) pipeline，当前只核到 search ad stats DWD、session DIM、doc summary 和 ecom metrics DWD 等直接输入；未逐支线追到日志表 / ETL 链路，保持 partial。"
 status: "partial"
 tags:
   - pipeline
@@ -85,7 +85,7 @@ Aeolus dataset 1292417"]
 - [ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-ad-metrics-di-utc0.md) + [ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0](/wiki/search/tables/dwa-search-traffic-ecom-intent-user-metrics-di-utc0.md) -> [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)：DM 层按 ecom intent 维度合并广告侧和用户侧指标，作为 dataset 主消费表。
 - [ad_dwd.dwd_search_traffic_ad_stats_di_utc0](/wiki/search/tables/dwd-search-traffic-ad-stats-di-utc0.md) -> [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md)：Aeolus 第二个 source node 的 view 分支，提供 ad intent stats 消费层视图。
 - [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md) + [ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view](/wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md) -> [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)：Aeolus dataset 通过 join key 合并主 DM 表和 view 分支；join key 以 raw 中 model info 为准。
-- SQL caveat：`ad_dim.dim_search_session_info_di_utc0` 自身更上游链路在 adgap pipeline 已完整展开，本页只引用该 DIM 节点；view 的底层 SQL 本次按 direct read 摘要表达，未单独新建 view producer 页面，故保持 `partial`。
+- SQL caveat：本页只画当前 dataset 直接支撑链路；`ad_dim.dim_search_session_info_di_utc0` 在 adgap pipeline 中可继续上推，但本页未把所有 DWD / DIM / doc summary / view 分支逐支线追到日志表 / ETL 链路；view 的底层 SQL 本次按 direct read 摘要表达，未单独新建 view producer 页面，故保持 `partial`。
 
 ## 调度与基线
 
@@ -95,7 +95,7 @@ Aeolus dataset 1292417"]
 
 | 层级 | 资产 / 任务 | 频率 | 调度定时时间 | 理想产出时间 | 平均调度时间 / 观察耗时 | 状态与 caveat |
 |---|---|---|---|---|---|---|
-| 0 | DWD / DIM / doc summary 输入 | daily | 未获取到 | 未获取到 | 未获取到 | DWD / DIM source 已核到 |
+| 0 | DWD / DIM / doc summary 直接输入 | daily | 未获取到 | 未获取到 | 未获取到 | 已核直接输入，未逐支线追到日志表 / ETL 链路 |
 | 1 | `ad_dwa.dwa_search_traffic_ecom_intent_ad_metrics_di_utc0` / `ad_dwa.dwa_search_traffic_ecom_intent_user_metrics_di_utc0` | daily | 见 raw spot check | 未获取到 | 未获取到 | 含 US / EU 同步分支 |
 | 2 | `dm_search_traffic_ecom_intent_metrics_di_utc0` / `304618666` | daily | 见 raw task 摘要 | 未获取到 | 未获取到 | 无 baseline relate URL |
 | 3 | Aeolus dataset `1292417` | dataset refresh | 未获取到 | 未获取到 | 未获取到 | dataset refresh 耗时未取 |
@@ -110,5 +110,5 @@ Aeolus dataset 1292417"]
 
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、source nodes、required filters 和 join key。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑 Common model 底表 inventory、producer task 摘要、latest partition、direct SQL 粗解析和 task alarm / baseline 摘要。
-- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、DWD / ODS / DIM 上推结果和仍未核到的缺口。
+- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、历史 DWD / ODS / DIM 上推结果，以及按新规则仍未追到日志表 / ETL 链路的缺口。
 - [search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md](/raw/references/search-four-traffic-datasets-upstream-lineage-tables-ingest-2026-07-29.md)：支撑本次新增 upstream table 页、Global node、region mapping 和同步 / DECC caveat。

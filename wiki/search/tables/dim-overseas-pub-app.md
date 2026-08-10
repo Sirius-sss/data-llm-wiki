@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_overseas_pub_app"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-07"
 description: "ad_dim.dim_overseas_pub_app 是 DIM 层表，作为 TTSA Intent Ad Stats (Only Search)_SG、TTSA Delivery Debug by Ad Group 的模型来源表；本页仅沉淀平台 metadata、分区和 dataset 消费关系。"
 owner: "tiancheng.liu"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - dim
 ---
 
@@ -81,6 +82,7 @@ ad_dim.dim_overseas_pub_app 是 DIM 层表，作为 TTSA Intent Ad Stats (Only S
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dim.dim_overseas_pub_app` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 main / latest Global node、outputs/code 和 DECC 未发现结论。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。

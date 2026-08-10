@@ -176,6 +176,20 @@ python3 scripts/inite_business.py app
 - `ingest` 过程会触发 `scripts/ingest_check.py` 的硬规则检查；该检查只要求用于 ingest，普通查询、import 或模板 / 脚本 / 文档维护不需要跑
 - `scripts/ingest_check.py` 检查通过后会在项目内保存本次 ingest 的可回滚版本；如果审查后需要完整回退，可对 Agent 发出 `ingest roll back`
 
+### Metric / Dimension 开发规则
+
+Metric 和 dimension 页面只在明确 `ingest` 时创建或更新；先确认唯一业务方向、已有 `raw/` 证据和最小触达页面集合，再按 `template/metric-template.md` 或 `template/dimension-template.md` 编译到 `wiki/<business>/metrics/{core,other}/` 或 `wiki/<business>/dimensions/{core,other}/`。字段热度只采用已 import 到 `raw/` 的字段表或字段 workflow 输出；没有可信热度时跳过热度条件，不临时调用脚本替代证据。
+
+Metric 的 core / other 判定：先排除纯技术统计、中间列、一次性展示列、低热长尾组合变体；剩余字段如果命中 metric 内热度 / 使用量 Top 20% 且有明确业务含义，或属于 PV/UV、收入、消耗、展现、点击、转化、GMV、CTR/CVR/CPA/PVR/CPM 等基础经营、流量原子指标或通用派生指标，判为 `core`。核心派生指标的分子 / 分母、多个 dataset / table / dashboard 复用且口径需要统一的指标，以及低热但口径复杂且容易误用的指标，也可以判为 `core`，但必须写清原因；其他判为 `other`。
+
+Metric 还必须写 `metric_maintenance_type` tag，且只能二选一：`foundation` 适用于 PV/UV、send/show/click/convert、cost/revenue/GMV、CTR/CVR/CPA/CPM/PVR/CPPV 等基础公共指标，重点维护业务定义、分子分母、聚合方式、过滤边界和时间口径，只链接权威来源表 / 任务和少量核心 dataset / dashboard；`local` 适用于单表、单数据集、单看板、单需求使用的低频指标、实验指标、debug 指标和临时组合指标，重点维护上下文、来源资产、计算方式和使用限制，并链接所有已知相关 dataset / table / dashboard wiki 页面。
+
+Dimension 的 core / other 判定：如果在数据集 / 表内热度排名 Top 20% 且有明确业务切分含义，判为 `core`；否则如果是国家 / 区域、入口、app、行业、intent/tag、实验、流量类型、广告位置、用户 / 请求类型等主要业务下钻维度，也判为 `core`。join key、required filter、主分组键、决定指标口径边界的维度，以及枚举或映射复杂、容易和近似字段混淆且会影响答疑或开发判断的维度，也可以判为 `core`，但必须写清原因；其他判为 `other`。
+
+Dimension 还必须写 `dimension_maintenance_type` tag，且只能三选一：`public_large` 适用于分区字段、时间字段、技术过滤字段或大量表 / 数据集中的超通用维度，重点维护统一口径、时区、格式和过滤方式，只链接 1-2 个最核心 dataset / table 作为代表；`shared_core` 适用于常用业务切分维度或被多个核心资产复用的维度，重点维护业务含义、枚举或映射来源、适用范围和近似字段差异，链接权威来源和少量核心消费资产；`local` 适用于单表、单数据集、单场景使用的低频维度、实验维度、debug 维度和临时标签，重点维护上下文、来源资产和使用限制，并链接所有已知相关 dataset / table wiki 页面。
+
+同业务下同名 metric / dimension 使用同一页维护，不因出现在多个 dataset / table 中而拆页；必须在 `相关页面` 链接相关资产，并在 `同名 / 近似字段差异` 中写清表达式、聚合方式、枚举、默认过滤或适用范围差异。近似但非同名字段优先分别建页并互链，只有用户或证据明确它们是同一 canonical 字段时才合并。
+
 ### `lint`（TBD）
 
 周期性仓库检查指令（维护使用）
@@ -211,4 +225,3 @@ python3 scripts/inite_business.py app
 | `local` | 2379 |
 | `shared_core` | 174 |
 | `public_large` | 8 |
-

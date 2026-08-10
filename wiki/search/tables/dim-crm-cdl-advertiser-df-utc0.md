@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_crm_cdl_advertiser_df_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-07"
 description: "CRM广告主公共维度层表，包含广告主基础信息、业务单元关系、销售团队信息、业绩分配、代理层级结构和团队标签等维度数据。基于ad_dim.dim_crm_advertiser_extend_utc0表扩展，整合了权限团队、业绩分配、代理层级、员工扩展等多维数据，形成广告主级的完整维度视图。表粒度为广告主级别，按天分区存储。"
 owner: "xuewenyan.v"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - dim
 ---
 
@@ -80,6 +81,7 @@ CRM广告主公共维度层表，包含广告主基础信息、业务单元关�
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dim.dim_crm_cdl_advertiser_df_utc0` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

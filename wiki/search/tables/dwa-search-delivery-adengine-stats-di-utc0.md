@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_delivery_adengine_stats_di_utc0"
 created: "2026-07-29"
-updated: "2026-07-29"
+updated: "2026-08-07"
 description: "DWA 搜索广告投放统计表，是 DM search delivery stats 聚合的主要输入。"
 owner: "liuhaotian.leeyx"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - "dwa"
   - search
 ---
@@ -78,6 +79,7 @@ DWA 搜索广告投放统计表，是 DM search delivery stats 聚合的主要�
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dwa.dwa_search_delivery_adengine_stats_di_utc0` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 DES-HDFS outbound Global node、DECC data exact lookup、replica_sync local task 和 caveat。
 - [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](/raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md)：支撑本表作为 Search Ads Traffic Metrics upstream lineage 的来源、metadata 摘要和 SQL direct-read 关系。
 - [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑历史 pipeline spot check 中的 transitive lineage 摘要。

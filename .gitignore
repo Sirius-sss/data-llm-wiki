@@ -17,3 +17,15 @@ tables_datasets_v2.xml
 log/
 .local-change.log
 skills/workflows/
+
+# Keep raw evidence local-only; track only empty folder placeholders.
+raw/**
+!raw/
+!raw/code/
+!raw/code/.gitkeep
+!raw/onepagers/
+!raw/onepagers/.gitkeep
+!raw/prds/
+!raw/prds/.gitkeep
+!raw/references/
+!raw/references/.gitkeep

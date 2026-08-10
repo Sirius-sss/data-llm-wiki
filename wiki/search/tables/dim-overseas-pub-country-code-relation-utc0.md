@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dim.dim_overseas_pub_country_code_relation_utc0"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-07"
 description: "海外投放国家和投放大区映射关系维度表，基于ISO 3166标准的国家代码与广告投放区域、子区域的映射关系，包含国家代码、国家名称（中英文）、广告区域ID和名称（中英文）、广告子区域ID和名称（中英文）等字段"
 owner: "changjiahao.159"
 region: "sg"
@@ -14,6 +14,7 @@ dorado_task_url: "https://dataleap-oceanus.tiktok-row.net/dorado/development/nod
 status: "partial"
 tags:
   - table
+  - terminal
   - dim
 ---
 
@@ -79,6 +80,7 @@ tags:
 
 ## 证据
 
+- [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)：`ad_dim.dim_overseas_pub_country_code_relation_utc0` 命中 Terminal 平台表清单，本页 frontmatter tags 增加 `terminal`。
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。

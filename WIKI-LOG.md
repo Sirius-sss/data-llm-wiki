@@ -1,4 +1,540 @@
 # Change Log
+
+## 2026-08-10-143603-search-pipeline-log-etl-standard
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+| `search-adengine-stats-lineage-deepening-2026-08-06.md` | [search-adengine-stats-lineage-deepening-2026-08-06.md](</raw/references/search-adengine-stats-lineage-deepening-2026-08-06.md>) |
+| `search-overture-stats-lineage-ingest-2026-08-05.md` | [search-overture-stats-lineage-ingest-2026-08-05.md](</raw/references/search-overture-stats-lineage-ingest-2026-08-05.md>) |
+| `search-overture-creative-hour-lineage-correction-2026-08-06.md` | [search-overture-creative-hour-lineage-correction-2026-08-06.md](</raw/references/search-overture-creative-hour-lineage-correction-2026-08-06.md>) |
+| `search-overture-stats-sync-decc-followup-2026-08-06.md` | [search-overture-stats-sync-decc-followup-2026-08-06.md](</raw/references/search-overture-stats-sync-decc-followup-2026-08-06.md>) |
+| `search-adgap-template-demo-platform-check-2026-07-22.md` | [search-adgap-template-demo-platform-check-2026-07-22.md](</raw/references/search-adgap-template-demo-platform-check-2026-07-22.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md` | [pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md](</wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md>) | `移除非真实 pv_gap 节点；将 PV 分支和 country larksheet ODS 明确为未追到日志表 / ETL 链路，保持 partial。` |
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `保留主事实链路到 core ETL ODS / sensor 边界的结论；补充维表与 creative_info 分支未追到日志表 / ETL 链路的 partial 边界。` |
+| `pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md` | [pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md](</wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md>) | `移除非真实 health_gap 节点；将 model diff / ROI2 / 维表分支统一标记为未追到日志表 / ETL 链路。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `保留主 bid / brand 链路已到 ODS ad_stats_etl / billing 等日志或 ETL 输入的结论；补充 affiliate commission 分支未展开，因此仍 partial。` |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md>) | `将 DWD / DIM / doc summary / view 直接输入改写为未逐支线追到日志表 / ETL 链路的 partial 边界。` |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](</wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md>) | `将 DWD / DIM / doc summary / view 直接输入改写为未逐支线追到日志表 / ETL 链路的 partial 边界。` |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | `移除非真实 dm_gap 节点；明确 DM producer SQL 未核到，view 分支也未追到日志表 / ETL 链路。` |
+| `pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md` | [pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md>) | `删除空置 gap 样式；将 CRM DIM、query daily、delivery query ad stats 更上游标记为未追到日志表 / ETL 链路。` |
+| `pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md` | [pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md>) | `删除空置 gap 样式；将 search ad stats、query info 和广告维表分支标记为未逐支线追到日志表 / ETL 链路。` |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md>) | `将三条 source producer 直接读表分支改写为更上游日志表 / ETL / ODS / DR / ByteLake 未递归展开的 partial 边界。` |
+| `pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md` | [pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md>) | `移除非真实 l200d_gap / category_gap 节点；明确 L200D、brand_ads 分类和其他直接输入未追到日志表 / ETL 链路。` |
+| `pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md` | [pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md](</wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md>) | `删除空置 gap 样式；将 minute source 和 DIM 输入改写为未追到日志表 / ETL 链路的 partial 边界。` |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | `保留 ad log 主事实链路到 core ETL ODS / DWD 的结论；补充 session intent、query category 和 ad 维表分支未全量追到日志表 / ETL 链路，因此仍 partial。` |
+
+### 本次修改的原因
+
+`用户明确要求 ingest 修改 search 下所有 pipeline 血缘，使 pipeline 完成标准满足“必须追溯到日志表 / ETL 链路；其他情况均不行”。本次唯一业务方向为 search，触达范围限定为 wiki/search/pipelines 下 13 个 pipeline 页面，不扩散修改 table / dataset 页面。取证基于已有 raw lineage / producer SQL / Dorado / Aeolus / DataHub 摘要；本次没有执行线上写操作、回填、重跑、上线或审批。`
+
+### 本次修改的冲突点和解决方式
+
+`旧 pipeline 页面普遍把 DWD / ODS / DIM 或 dataset backing table 当作可接受上游深度，且部分图把“not yet traced”缺口画成了 Mermaid 实线节点。新模板要求只有追到日志表 / ETL 链路才算完整，因此本次删除非真实 gap 节点，把未核到关系全部移到 SQL caveat，并统一保持 partial。Overture 主 bid / brand 链路相对完整，保留其到 ODS ad_stats_etl / billing 等日志或 ETL 输入的结论，但 affiliate commission 分支未展开，仍不升级为 verified。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-143603-search wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-07-174747-search-datapi-terminal-shuttle-playbooks
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-datapi-2026-08-07.md` | [playbook-datapi-2026-08-07.md](</raw/references/playbook-datapi-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `datapi.md` | [datapi.md](</wiki/search/playbooks/datapi.md>) | `新增 DataPi / DataService 字段开发 playbook，把 P0 教程放在最前，沉淀 ad_log -> ETL -> Core Data -> DataService -> Crux 链路、四段分流依赖、工单 / DECC caveat、dimension_data / dimension_data_string / metrics_sata FAQ。` |
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `在原 Terminal 表清单基础上补入最新 DataTerminal / AIME 教程，新增 AIME 字段透传、表达式字段、View / Column / Template、Pipeline / Base / Extend、DECC AutoDeploy、Search union all 列顺序复盘和审查清单。` |
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `用最新 Shuttle 官方教程更新页面，删除“官方教程未授权读取”的旧 caveat，新增模板创建、即时查询、DECC / detection_uv 合规、Local / Global Table Query、routine dataset、Oncall debug 和常见问题。` |
+
+### 本次修改的原因
+
+`用户明确要求把 DataPi playbook ingest 到 wiki/playbooks 并命名为 datapi，同时要求对已有 terminal 和 shuttle 两个 playbook 上飞书搜索最新教程后 ingest 更新。当前相关页面都在 wiki/search/playbooks 下，因此本次唯一业务方向判定为 search。取证使用 bytedcli lark docs search / fetch、DataPi 平台教程、Terminal 官方教程、Shuttle 官方教程和本地 DataPi metadata query skill 说明；本次只读取证，没有执行线上写操作、审批、发布、重跑或回填。`
+
+### 本次修改的冲突点和解决方式
+
+`DataPi 资料中存在历史规则冲突：老 DataPi Metrics 手册说维度默认进入 dimension_data，新 DataService 全流程和维度指标变更 SOP 又提示维度不能加入 dimension_data。本次解决方式是把 dimension_data 结论降级为字段级核验问题，要求回到具体字段的 DataPi adlog、依赖检测、schema / octopus 工单、ETL 任务和下游 DataService / Crux 核验。DataPi SOP token FblOdkaUTo5GMIx1xWVlSz5Cgbb 当前无权限，已保留 caveat。Terminal 搜索中 case 文档仅作为二级证据，官方规则以 DataTerminal New Update 和 One-Page 为准。Shuttle 旧页面写官方教程正文未授权，本次已读取最新 User Guide、产品说明、合规培训、Oncall Help 和例行数据集教程，因此改为已读取教程。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/playbook-datapi-2026-08-07.md raw/references/playbook-terminal-tables-by-bp-2026-08-07.md raw/references/playbook-terminal-latest-tutorials-2026-08-07.md raw/references/playbook-shuttle-platform-development-2026-08-07.md raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md wiki/search/playbooks/datapi.md wiki/search/playbooks/terminal.md wiki/search/playbooks/shuttle.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-174747-search raw/references/playbook-datapi-2026-08-07.md raw/references/playbook-terminal-tables-by-bp-2026-08-07.md raw/references/playbook-terminal-latest-tutorials-2026-08-07.md raw/references/playbook-shuttle-platform-development-2026-08-07.md raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md wiki/search/playbooks/datapi.md wiki/search/playbooks/terminal.md wiki/search/playbooks/shuttle.md WIKI-LOG.md
+```
+
+## 2026-08-07-165624-search-playbook-final-version
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `新增 Dorado Hive Partition Sensor playbook。` |
+| `etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `新增 ETL 字段注册与取数 playbook。` |
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `重构 Shuttle 平台 playbook，清空 FAQ 并写入 adgap Shuttle to 数据集复盘。` |
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `作为 Terminal 平台功能沉淀页的最终文件名。` |
+
+### 本次修改的原因
+
+`用户要求 ingest sensor、etl，并将 Shuttle / Terminal 平台 playbook 收敛为短文件名。详细变更说明见下方同日 playbook ingest 记录。`
+
+### 本次修改的冲突点和解决方式
+
+`最终保存版本使用实际存在的 playbook 页面路径；rename 前路径不再作为 finish 路径。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-165624-search raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+```
+
+## 2026-08-07-165502-search-playbook-ingest-final-check
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `新增 Sensor playbook。` |
+| `etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `新增 ETL playbook。` |
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `重构 Shuttle 平台 playbook，并清空 FAQ、改写历史复盘。` |
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `作为 Terminal 平台 playbook 最终文件名。` |
+
+### 本次修改的原因
+
+`本条是最终 ingest checkpoint 记录；详细变更说明见下一条 2026-08-07-165502-search-playbook-ingest-sensor-etl-shuttle-terminal。`
+
+### 本次修改的冲突点和解决方式
+
+`rename 前文件未纳入 git-visible change，最终检查只使用实际存在的最终页面路径。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-165502-search raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+```
+
+## 2026-08-07-165502-search-playbook-ingest-sensor-etl-shuttle-terminal
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `新增 Dorado Hive Partition Sensor playbook，沉淀 sensor 等待任务识别、等待表 / 分区 / storageRegion 判断、调度地区与业务地区区分、失败或超时排查路径，并写入 task 307451139 案例。` |
+| `etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `新增 ETL 字段注册与取数 playbook，沉淀 xxx_etl 上游字段开发时的 DataPi adlog / dimension / metric / expression / lineage 核验流程，并写入 is_local_intent 样例边界。` |
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `由原 Shuttle 平台页重命名为 shuttle.md；清空常见问题内容；将开发套路拆成 Shuttle 产品使用、TTP 合规取数、Shuttle 中间表 / 输出到数据集、任务结果排查、多 Region 对账、查询库表权限 / 队列资源检查等方法；历史复盘改为本次 adgap Shuttle to 数据集案例流程和教程链接。` |
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `由原 Terminal 平台页重命名为 terminal.md；内容保持为 Terminal 字段开发入口，后续 Terminal 平台功能相关沉淀统一写入该页。` |
+
+### 本次修改的原因
+
+`用户明确要求 ingest 几个 playbook 页面，并要求 wiki/playbooks 下 Shuttle 和 Terminal 平台功能页使用短文件名 shuttle / terminal。当前仓库唯一相关业务目录为 wiki/search，因此本次唯一业务方向判定为 search。sensor 和 etl 均已有 raw reference，可直接编译为 search playbook；Shuttle 已有页面但需要按本次需求重构开发方法、清空 FAQ，并把 adgap Shuttle to 数据集案例写入历史复盘。`
+
+### 本次修改的冲突点和解决方式
+
+`此前 Shuttle / Terminal 的 wiki 文件名偏需求或字段开发场景，不适合作为长期平台功能入口。本次将文件名收敛为 shuttle.md 和 terminal.md，并同步替换 WIKI-LOG 中旧路径，避免后续检索分叉。Shuttle 官方教程链接当前账号未授权读取正文，本次不编造教程内容，只沉淀已核到的平台入口、截图目录、bytedcli Shuttle 能力和 adgap 案例证据，并在页面中保留教程链接作为人工补证入口。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-165502-search raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md raw/references/playbook-etl.md raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/sensor.md wiki/search/playbooks/etl.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+```
+
+## 2026-08-07-145359-terminal-scope-cleanup
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `删除“当前 search wiki 已有并已纳入 Terminal 判断的表页”列表、常见问题和历史复盘；保留全量 Terminal 表清单，并把 Terminal / AIME 入口表述调整为开发信息和流程约束，明确 agent 默认不主动打开平台、不提交字段变更、不执行线上写操作。` |
+
+### 本次修改的原因
+
+`用户要求收窄 Terminal playbook：既然全量 Terminal 表清单已经在 playbook 中保留，就不再单独维护当前 search wiki 命中表页列表；常见问题和历史复盘等到真实开发遇到案例后再增量 ingest。Terminal / AIME 是字段开发必须参考的入口信息和流程约束，不应写成 agent 自己主动打开平台或执行线上操作。`
+
+### 本次修改的冲突点和解决方式
+
+`上一版 playbook 同时包含全量清单和当前 search wiki 已命中表页列表，信息重复且容易造成后续维护分叉；本次删除局部命中列表，只保留全量清单和 tag 判断规则。上一版 FAQ / 复盘属于预置经验，本次按用户要求删除，待后续真实开发案例再补。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/terminal.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-145359-search wiki/search/playbooks/terminal.md WIKI-LOG.md
+```
+
+## 2026-08-07-145046-shuttle
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `开发文档-adgap-pv-mingap-intent-filters-codex.md` | [开发文档-adgap-pv-mingap-intent-filters-codex.md](</raw/references/开发文档-adgap-pv-mingap-intent-filters-codex.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `新增 Shuttle to Dataset 开发 playbook，沉淀 Shuttle 官网 / 教程入口、project/template/task/queue 判断路径、跨机房合规取数审查清单、FAQ 和 adgap PV mingap 案例。` |
+
+### 本次修改的原因
+
+`用户要求沉淀 Shuttle 相关平台知识，并明确当前 adgap PV mingap 与意图筛选需求实际涉及 Shuttle to dataset。当前仓库只有 wiki/search 业务目录，且案例、数据集和开发文档均属于 search，因此本次唯一业务方向判定为 search。取证中用 bytedcli aeolus shuttle 读取了 Shuttle project/template/task/queue 能力和模板 996571 / task 3769065 的状态，确认该需求除了普通 Aeolus dataset / 看板开发外，还涉及 Shuttle 模板、DECC schema、多 region 执行和合规审核。`
+
+### 本次修改的冲突点和解决方式
+
+`用户提供的 Arcosite 教程链接当前通过命令行和 arcosite kb API 只能拿到 SSO / unauthorized，不能直接读取正文；本次不编造教程内容，只记录教程线上链接和未授权 caveat。官网链接直接 GET 只能拿到 Aeolus 前端壳，但结合用户截图可确认 Shuttle 教程目录存在。本次可验证的核心结论来自 bytedcli shuttle help、project list、queue get、template get、task get 和 task result；SG 失败原因仅写成排查线索，不把 SG deccSchemaId 为空单独定为根因。dataset-template 仅增加 Shuttle 检查点，不改变既有 dataset 页面成品结构。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/shuttle.md WIKI-LOG.md template/dataset-template.md
+python3 scripts/ingest_check.py --finish-version 20260807-145046-search raw/references/playbook-shuttle-platform-development-2026-08-07.md wiki/search/playbooks/shuttle.md WIKI-LOG.md template/dataset-template.md
+```
+
+## 2026-08-07-144314-terminal
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `新增 Terminal 字段开发 playbook，沉淀老入口、AIME 入口、开发套路、审查清单、FAQ 和 98 张 Terminal 用户面向表清单。` |
+| `dim-adengine-creative-analytics-df-utc0.md` | [dim-adengine-creative-analytics-df-utc0.md](</wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-crm-cdl-advertiser-df-utc0.md` | [dim-crm-cdl-advertiser-df-utc0.md](</wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-ad.md` | [dim-overseas-ad.md](</wiki/search/tables/dim-overseas-ad.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-advertiser.md` | [dim-overseas-advertiser.md](</wiki/search/tables/dim-overseas-advertiser.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-creative-product-relation-utc0.md` | [dim-overseas-creative-product-relation-utc0.md](</wiki/search/tables/dim-overseas-creative-product-relation-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-creative.md` | [dim-overseas-creative.md](</wiki/search/tables/dim-overseas-creative.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-inventory-type.md` | [dim-overseas-inventory-type.md](</wiki/search/tables/dim-overseas-inventory-type.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-pub-app.md` | [dim-overseas-pub-app.md](</wiki/search/tables/dim-overseas-pub-app.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-pub-country-code-relation-utc0.md` | [dim-overseas-pub-country-code-relation-utc0.md](</wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dim-overseas-pub-exchange-rate.md` | [dim-overseas-pub-exchange-rate.md](</wiki/search/tables/dim-overseas-pub-exchange-rate.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md` | [dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md](</wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwa-overseas-overture-stats-creative-daily-split.md` | [dwa-overseas-overture-stats-creative-daily-split.md](</wiki/search/tables/dwa-overseas-overture-stats-creative-daily-split.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwa-search-delivery-adengine-stats-di-utc0.md` | [dwa-search-delivery-adengine-stats-di-utc0.md](</wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwd-adengine-ad-log-hi-utc0-view.md` | [dwd-adengine-ad-log-hi-utc0-view.md](</wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwd-overseas-log-ad-core-etl-pb-hourly.md` | [dwd-overseas-log-ad-core-etl-pb-hourly.md](</wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwd-overseas-search-stats-hourly.md` | [dwd-overseas-search-stats-hourly.md](</wiki/search/tables/dwd-overseas-search-stats-hourly.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md` | [dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md](</wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+| `ods-overseas-log-ad-core-etl-pb-amazon-hourly.md` | [ods-overseas-log-ad-core-etl-pb-amazon-hourly.md](</wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md>) | `命中 Terminal 清单，补 terminal tag、updated 日期和 raw 证据链接。` |
+
+### 本次修改的原因
+
+`用户要求将 Terminal 平台老入口、AIME 字段新增入口和 terminal_tables_by_bp.md 的 98 张用户面向表沉淀为后续字段 / 维度 / 指标开发 playbook，并要求当前 wiki 中已存在且命中 Terminal 清单的表页打上 terminal tag。当前仓库只有 wiki/search 一个业务方向，因此本次 ingest 唯一业务方向判定为 search；playbook 落在 wiki/search/playbooks，表页只更新 wiki/search/tables 中与 raw 清单完整 db.table 精确匹配的 18 张。template/table-template.md 也同步增加 Terminal tag 判定和 Terminal / AIME 优先开发入口规则。`
+
+### 本次修改的冲突点和解决方式
+
+`用户消息中 tag 写法出现拼写误写，本次按平台名称统一规范为 terminal，避免后续 tag 分裂。Terminal 清单覆盖多个 BP，但 AGENTS 要求一次 ingest 只修改一个业务方向；当前 wiki 仅有 search 业务目录，因此本次只更新 search wiki，其他未存在表页不创建 stub，只在 playbook 全量清单中保留。Dorado / Oceanus 仍可用于只读核 producer、同步和 lineage，但 Terminal 命中表的字段开发入口以 Terminal / AIME 为准。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/terminal.md wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md wiki/search/tables/dim-overseas-ad.md wiki/search/tables/dim-overseas-advertiser.md wiki/search/tables/dim-overseas-creative-product-relation-utc0.md wiki/search/tables/dim-overseas-creative.md wiki/search/tables/dim-overseas-inventory-type.md wiki/search/tables/dim-overseas-pub-app.md wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md wiki/search/tables/dim-overseas-pub-exchange-rate.md wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwa-overseas-overture-stats-creative-daily-split.md wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md wiki/search/tables/dwd-overseas-search-stats-hourly.md wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md WIKI-LOG.md template/table-template.md raw/references/terminal-tables-by-bp-2026-08-07.md
+python3 scripts/ingest_check.py --finish-version 20260807-144045-search wiki/search/playbooks/terminal.md wiki/search/tables/dim-adengine-creative-analytics-df-utc0.md wiki/search/tables/dim-crm-cdl-advertiser-df-utc0.md wiki/search/tables/dim-overseas-ad.md wiki/search/tables/dim-overseas-advertiser.md wiki/search/tables/dim-overseas-creative-product-relation-utc0.md wiki/search/tables/dim-overseas-creative.md wiki/search/tables/dim-overseas-inventory-type.md wiki/search/tables/dim-overseas-pub-app.md wiki/search/tables/dim-overseas-pub-country-code-relation-utc0.md wiki/search/tables/dim-overseas-pub-exchange-rate.md wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwa-overseas-overture-stats-creative-daily-split.md wiki/search/tables/dwa-search-delivery-adengine-stats-di-utc0.md wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md wiki/search/tables/dwd-overseas-search-stats-hourly.md wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md WIKI-LOG.md template/table-template.md raw/references/terminal-tables-by-bp-2026-08-07.md
+python3 - <<'PY'
+# coverage audit: Terminal raw exact-title matches in wiki/search/tables must have terminal tag and evidence link
+PY
+```
+
+## 2026-08-07-104708-is-local-intent-datapi-dimension
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `is-local-intent.md` | [is-local-intent.md](</wiki/search/dimensions/core/is-local-intent.md>) | `新增 is_local_intent 核心维度页，仅沉淀当前已核实的 DataPi adlog 字段、投后广告数据维度、ad_core_etl 绑定、ByteIO 分流和工单信息；不预写未来下游表或数据集。` |
+
+### 本次修改的原因
+
+`用户要求先 ingest is_local_intent 字段的当前真实信息，并明确后续下游表 / 数据集会随需求开发再补。本次业务方向唯一判定为 search；维度落在 dimensions/core，因为 is_local_intent 是 intent 类主要业务下钻维度，维护类型判定为 shared_core。本次从 raw/references/playbook-etl.md 编译 DataPi 查询结果到 wiki，只记录 DataPi 已登记 / 已上线 / 已绑定信息。`
+
+### 本次修改的冲突点和解决方式
+
+`此前开发文档和 dataset / pipeline 页面中曾把 is_local_intent 作为未来需求字段或待确认 source node 描述；本次不修改这些开发页面，也不把未来 Search Overture / Search Adengine 等消费资产写成已上线事实。字段页明确写成当前只核到 DataPi adlog、DataPi 维度、ad_core_etl 数据源绑定和分流 lineage；具体下游 Hive 表、Aeolus dataset、DataHub 看板待真实开发接入后再补。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/dimensions/core/is-local-intent.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260807-104820-search wiki/search/dimensions/core/is-local-intent.md WIKI-LOG.md
+```
+
+## 2026-08-06-211041-search-adengine-lineage-deepening
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-adengine-stats-lineage-deepening-2026-08-06.md` | [search-adengine-stats-lineage-deepening-2026-08-06.md](</raw/references/search-adengine-stats-lineage-deepening-2026-08-06.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `重写 Search Adengine Stats 主链路血缘，把 vertical_behavior 上游补到 dwd_adengine_ad_log_hi_utc0_view、core ETL pb DWD/DWI/ODS 和 sensor / 权限边界，并给新增表页加 Mermaid click 关联。` |
+| `dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md` | [dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md](</wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md>) | `新增 DWA vertical behavior 表页，记录 Global HSQL producer、GLOBAL DWI 上游、同步任务摘要和 DECC sourceRegionInfos caveat。` |
+| `dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md` | [dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md](</wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md>) | `新增 DWI vertical behavior 表页，记录直接读取 adengine ad log view 的 producer SQL 关系。` |
+| `dwd-adengine-ad-log-hi-utc0-view.md` | [dwd-adengine-ad-log-hi-utc0-view.md](</wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md>) | `新增 adengine ad log view 表页，记录 raw ad event 字段层、DWD core branch 与 Amazon branch。` |
+| `dwd-overseas-log-ad-core-etl-pb-hourly.md` | [dwd-overseas-log-ad-core-etl-pb-hourly.md](</wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md>) | `新增 DWD core ETL pb hourly 表页，记录 0-4 split upstream 和 ad log view downstream。` |
+| `dwi-overseas-log-ad-core-etl-pb-split-hi-utc0.md` | [dwi-overseas-log-ad-core-etl-pb-split-hi-utc0.md](</wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-split-hi-utc0.md>) | `新增 core ETL pb split 表页，记录 src split、dedup split、inventory/app 维表输入。` |
+| `dwi-overseas-log-ad-core-etl-pb-src-split-hi-utc0.md` | [dwi-overseas-log-ad-core-etl-pb-src-split-hi-utc0.md](</wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-src-split-hi-utc0.md>) | `新增 src split 表页，记录直接读取 SG BTS ODS 和 sensor / 权限边界。` |
+| `dwi-overseas-ad-core-etl-dup-unique-id-split-hi-utc0.md` | [dwi-overseas-ad-core-etl-dup-unique-id-split-hi-utc0.md](</wiki/search/tables/dwi-overseas-ad-core-etl-dup-unique-id-split-hi-utc0.md>) | `新增 dedup unique id split 表页，记录直接读取 SG BTS ODS 和进入 core split 的关系。` |
+| `ods-overseas-log-ad-core-etl-pb-sg-bts-hi-utc0.md` | [ods-overseas-log-ad-core-etl-pb-sg-bts-hi-utc0.md](</wiki/search/tables/ods-overseas-log-ad-core-etl-pb-sg-bts-hi-utc0.md>) | `新增 SG BTS ODS 边界表页，记录 HPSensor / FSSensor 和 304643184 权限边界。` |
+| `ods-overseas-log-ad-core-etl-pb-amazon-hourly.md` | [ods-overseas-log-ad-core-etl-pb-amazon-hourly.md](</wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md>) | `新增 Amazon ODS branch 表页，记录其作为 adengine ad log view UNION ALL 来源之一。` |
+
+### 本次修改的原因
+
+`用户要求把上一轮探查到的 Search Adengine Stats 深层血缘正式 ingest 到对应 pipeline wiki，并新增 / 关联链路上的表 wiki。业务方向唯一判定为 search；本次使用 Dorado task list/get/upstream 和 producer SQL 重新取证，确认主链路可从 ad_dwa.dwa_adengine_vertical_behavior_multi_dimension_1h_hi_utc0 上推到 ad_dwd.dwd_adengine_ad_log_hi_utc0_view，再到 ad_dwd/dwi/ad_ods core ETL pb 表和 sensor / 权限边界。`
+
+### 本次修改的冲突点和解决方式
+
+`旧 pipeline 只停在 vertical_behavior 层，导致 Search Adengine Stats 主链路和已存在的 adgap ad log ODS/DWD 链路割裂。本次不复用 adgap pipeline 页面承载 Search Adengine 结论，而是在 Search Adengine 自己的 pipeline 中补齐主事实上游，并为新增节点创建 table 页面。304643184 在 upstream 中可见但当前账号无项目权限，页面明确写成权限边界和下一步人工方向；泛广告维表与 creative_info 分支未继续上推，因此 pipeline 状态保持 partial。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-split-hi-utc0.md wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-src-split-hi-utc0.md wiki/search/tables/dwi-overseas-ad-core-etl-dup-unique-id-split-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-sg-bts-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260806-211041-search wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-split-hi-utc0.md wiki/search/tables/dwi-overseas-log-ad-core-etl-pb-src-split-hi-utc0.md wiki/search/tables/dwi-overseas-ad-core-etl-dup-unique-id-split-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-sg-bts-hi-utc0.md wiki/search/tables/ods-overseas-log-ad-core-etl-pb-amazon-hourly.md WIKI-LOG.md
+```
+
+## 2026-08-06-204831-search-overture-creative-hour-lineage-correction
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-overture-creative-hour-lineage-correction-2026-08-06.md` | [search-overture-creative-hour-lineage-correction-2026-08-06.md](</raw/references/search-overture-creative-hour-lineage-correction-2026-08-06.md>) |
+| `search-overture-stats-lineage-ingest-2026-08-05.md` | [search-overture-stats-lineage-ingest-2026-08-05.md](</raw/references/search-overture-stats-lineage-ingest-2026-08-05.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `重画 / 改写 Overture bid 分支局部血缘，明确 ad_dwd.dwd_overseas_overture_adjusted_bid_event_cost_utc0 与 ad_dwa.dwa_overseas_overture_creative_hour_stats_hourly 是进入 bid daily 的并行 sibling 输入，不是上下游关系。` |
+| `dwa-overseas-overture-creative-hour-stats-hourly.md` | [dwa-overseas-overture-creative-hour-stats-hourly.md](</wiki/search/tables/dwa-overseas-overture-creative-hour-stats-hourly.md>) | `补充 producer SQL / Dorado upstream 纠错 caveat：本表直接上游只有 event full views + dim_overseas_ad_hourly，不读取 adjusted bid cost。` |
+| `dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md` | [dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md](</wiki/search/tables/dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md>) | `补充本表同时读取 adjusted bid cost 与 creative hour stats 两个 sibling 分支的说明，避免误画成 adjusted bid cost -> creative hour stats。` |
+
+### 本次修改的原因
+
+`用户指出 wiki 中将 dwa_overseas_overture_creative_hour_stats_hourly 的上游理解为 dwd_overseas_overture_adjusted_bid_event_cost_utc0 是错误血缘，要求重新 ingest 修改。业务方向唯一判定为 search；本次用 Dorado task code 和 task upstream 复核 250018719 / 250023936，确认 creative hour stats 直接上游是 dwd_overseas_overture_event_log_hourly_full_view、dwd_overseas_overture_event_log_amazon_hourly_full_view、dim_overseas_ad_hourly，而 adjusted bid cost 与 creative hour stats 都是一跳进入 bid daily 的 sibling 输入。`
+
+### 本次修改的冲突点和解决方式
+
+`旧 pipeline 图没有显式画出 adjusted bid cost -> creative hour stats 的边，但节点位置和 SQL 文字容易让两条分支被读成上下游。本次不扩大重写整条 Search Overture 链路，只在 pipeline 图节点文案、SQL 血缘和两张直接相关表页中补充 negative evidence 和 sibling 关系说明；保留其他 DES-HDFS / Amazon caveat。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md wiki/search/tables/dwa-overseas-overture-creative-hour-stats-hourly.md wiki/search/tables/dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260806-204831-search wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md wiki/search/tables/dwa-overseas-overture-creative-hour-stats-hourly.md wiki/search/tables/dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md WIKI-LOG.md
+```
+
+## 2026-08-06-104727-search-overture-sync-decc-followup
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-overture-stats-lineage-ingest-2026-08-05.md` | [search-overture-stats-lineage-ingest-2026-08-05.md](</raw/references/search-overture-stats-lineage-ingest-2026-08-05.md>) |
+| `search-overture-stats-sync-decc-followup-2026-08-06.md` | [search-overture-stats-sync-decc-followup-2026-08-06.md](</raw/references/search-overture-stats-sync-decc-followup-2026-08-06.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `search-overture-stats-sg.md` | [search-overture-stats-sg.md](</wiki/search/datasets/search-overture-stats-sg.md>) | `补充主事实表 Oceanus Global node、distcp 304295327 检查结果和 DECC 不适用结论。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `补充四个 DES-HDFS sourceRegionInfos / DECC data link 结论，并删除 DECC 笼统待补证描述。` |
+| `wiki/search/tables/*.md` | [tables](</wiki/search/tables>) | `批量清理上次 Overture ingest 表页中的 DECC 模板化 caveat：DES-HDFS 表写入 sourceRegionInfos 和 DECC link；distcp 表写 DECC 不适用；普通 Global producer 表写已读 metadata 无 sourceRegionInfos；无 producer 页写明已尝试入口和下一步人工方向。` |
+
+### 本次修改的原因
+
+`用户指出上次 Search Overture Stats ingest 仍出现 DECC / sourceRegionInfos 模板化待补证表述，要求检查上一次 ingest 的所有页面并补全。业务方向仍为 search；本次使用 Oceanus Global、Dorado task、DECC datas 对上次版本路径集合做同步/DECC follow-up。`
+
+### 本次修改的冲突点和解决方式
+
+`两个 Amazon DES-HDFS Global node 的 sourceRegionInfos 返回非 amazon 表名/data id，而 node code、SQL FROM 和 dorado decc datas exact lookup 同时命中 amazon 表名/data id。按 table-template 规则，最终 DECC 口径必须以 sourceRegionInfos 为准；页面保留 sourceRegionInfos 结论，同时把 code/exact lookup 冲突写入 caveat，并保持 partial 状态，要求字段上线前人工打开 UI 源机房设置确认。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin $(cat /tmp/overture_decc_followup_paths.txt)
+python3 scripts/ingest_check.py --finish-version 20260806-104727-search $(cat /tmp/overture_decc_followup_paths.txt)
+```
+
+## 2026-08-05-142757
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `local-intent-relevance-budget-industry-M90XwNp6gi5nW5kR9oecFoh5nMg.md` | [local-intent-relevance-budget-industry-M90XwNp6gi5nW5kR9oecFoh5nMg.md](</raw/prds/local-intent-relevance-budget-industry-M90XwNp6gi5nW5kR9oecFoh5nMg.md>) |
+| `search-overture-stats-lineage-ingest-2026-08-05.md` | [search-overture-stats-lineage-ingest-2026-08-05.md](</raw/references/search-overture-stats-lineage-ingest-2026-08-05.md>) |
+| `开发文档-local-intent-relevance-budget-industry-codex.md` | [开发文档-local-intent-relevance-budget-industry-codex.md](</raw/references/开发文档-local-intent-relevance-budget-industry-codex.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `search-overture-stats-sg.md` | [search-overture-stats-sg.md](</wiki/search/datasets/search-overture-stats-sg.md>) | `新增 Search Overture / TTSA Overture dataset 页面，记录 Aeolus 1244805、source nodes、join keys、看板入口和 caveat。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `新增从 ODS/DWD/DWI/DWA/DM 到 Aeolus dataset 的 Overture 主血缘 pipeline，状态 partial 并注明 DECC/sourceRegionInfos 缺口。` |
+| `dim-creative-aigc-creative-df-utc0.md` | [dim-creative-aigc-creative-df-utc0.md](</wiki/search/tables/dim-creative-aigc-creative-df-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-crm-advertiser-extend-utc0.md` | [dim-crm-advertiser-extend-utc0.md](</wiki/search/tables/dim-crm-advertiser-extend-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-measurement-app-utc0.md` | [dim-measurement-app-utc0.md](</wiki/search/tables/dim-measurement-app-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-ad-hourly.md` | [dim-overseas-ad-hourly.md](</wiki/search/tables/dim-overseas-ad-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-advertiser-agent-relation-utc0.md` | [dim-overseas-advertiser-agent-relation-utc0.md](</wiki/search/tables/dim-overseas-advertiser-agent-relation-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-advertiser-hourly.md` | [dim-overseas-advertiser-hourly.md](</wiki/search/tables/dim-overseas-advertiser-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-advertiser.md` | [dim-overseas-advertiser.md](</wiki/search/tables/dim-overseas-advertiser.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-campaign-hourly.md` | [dim-overseas-campaign-hourly.md](</wiki/search/tables/dim-overseas-campaign-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-creative-hourly.md` | [dim-overseas-creative-hourly.md](</wiki/search/tables/dim-overseas-creative-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-crm-resource-plan-utc0.md` | [dim-overseas-crm-resource-plan-utc0.md](</wiki/search/tables/dim-overseas-crm-resource-plan-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-inventory-type-placement-relation-utc0.md` | [dim-overseas-inventory-type-placement-relation-utc0.md](</wiki/search/tables/dim-overseas-inventory-type-placement-relation-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-pub-exchange-rate.md` | [dim-overseas-pub-exchange-rate.md](</wiki/search/tables/dim-overseas-pub-exchange-rate.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-search-placement-rit-df-utc0.md` | [dim-overseas-search-placement-rit-df-utc0.md](</wiki/search/tables/dim-overseas-search-placement-rit-df-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-overseas-smb-label-advertiser-utc0.md` | [dim-overseas-smb-label-advertiser-utc0.md](</wiki/search/tables/dim-overseas-smb-label-advertiser-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-search-advertiser-profile-di-utc0.md` | [dim-search-advertiser-profile-di-utc0.md](</wiki/search/tables/dim-search-advertiser-profile-di-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dim-search-fa-account-di-utc0.md` | [dim-search-fa-account-di-utc0.md](</wiki/search/tables/dim-search-fa-account-di-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dm-creative-aigc-adlevel-delivery-stats-di-utc0.md` | [dm-creative-aigc-adlevel-delivery-stats-di-utc0.md](</wiki/search/tables/dm-creative-aigc-adlevel-delivery-stats-di-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dm-overseas-account-dim-table-for-aeolus-non-partition-df-utc0.md` | [dm-overseas-account-dim-table-for-aeolus-non-partition-df-utc0.md](</wiki/search/tables/dm-overseas-account-dim-table-for-aeolus-non-partition-df-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dm-search-overture-ads-stats-di-utc0.md` | [dm-search-overture-ads-stats-di-utc0.md](</wiki/search/tables/dm-search-overture-ads-stats-di-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwa-overseas-bill-charge-detail-hourly.md` | [dwa-overseas-bill-charge-detail-hourly.md](</wiki/search/tables/dwa-overseas-bill-charge-detail-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md` | [dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md](</wiki/search/tables/dwa-overseas-overture-bid-creative-hour-stats-daily-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwa-overseas-overture-brand-creative-stats-daily-utc0.md` | [dwa-overseas-overture-brand-creative-stats-daily-utc0.md](</wiki/search/tables/dwa-overseas-overture-brand-creative-stats-daily-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwa-overseas-overture-creative-hour-stats-hourly.md` | [dwa-overseas-overture-creative-hour-stats-hourly.md](</wiki/search/tables/dwa-overseas-overture-creative-hour-stats-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwa-overseas-overture-stats-creative-daily-split.md` | [dwa-overseas-overture-stats-creative-daily-split.md](</wiki/search/tables/dwa-overseas-overture-stats-creative-daily-split.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-adbilling-overture-brand-cost-adjust-record-hourly.md` | [dwd-overseas-adbilling-overture-brand-cost-adjust-record-hourly.md](</wiki/search/tables/dwd-overseas-adbilling-overture-brand-cost-adjust-record-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-creative-cost-adjust-record-hourly.md` | [dwd-overseas-creative-cost-adjust-record-hourly.md](</wiki/search/tables/dwd-overseas-creative-cost-adjust-record-hourly.md>) | `新增 Overture 链路表页，记录 billing charge detail view、producer task 303838437、上游 billing 表、下游 bid event cost / TTP cost 表和同步/DECC caveat。` |
+| `dwd-overseas-bill-charge-detail-hourly.md` | [dwd-overseas-bill-charge-detail-hourly.md](</wiki/search/tables/dwd-overseas-bill-charge-detail-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-adjusted-bid-event-cost-utc0.md` | [dwd-overseas-overture-adjusted-bid-event-cost-utc0.md](</wiki/search/tables/dwd-overseas-overture-adjusted-bid-event-cost-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-bid-event-cost-hourly.md` | [dwd-overseas-overture-bid-event-cost-hourly.md](</wiki/search/tables/dwd-overseas-overture-bid-event-cost-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-event-log-amazon-hourly-full-view.md` | [dwd-overseas-overture-event-log-amazon-hourly-full-view.md](</wiki/search/tables/dwd-overseas-overture-event-log-amazon-hourly-full-view.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-event-log-amazon-hourly.md` | [dwd-overseas-overture-event-log-amazon-hourly.md](</wiki/search/tables/dwd-overseas-overture-event-log-amazon-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-event-log-hourly-full-view.md` | [dwd-overseas-overture-event-log-hourly-full-view.md](</wiki/search/tables/dwd-overseas-overture-event-log-hourly-full-view.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwd-overseas-overture-event-log-hourly.md` | [dwd-overseas-overture-event-log-hourly.md](</wiki/search/tables/dwd-overseas-overture-event-log-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-ad-product-position-mapping-utc0.md` | [dwi-overseas-ad-product-position-mapping-utc0.md](</wiki/search/tables/dwi-overseas-ad-product-position-mapping-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-brand-split.md` | [dwi-overseas-brand-split.md](</wiki/search/tables/dwi-overseas-brand-split.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-event-log-dup-unique-id-hi-utc0.md` | [dwi-overseas-event-log-dup-unique-id-hi-utc0.md](</wiki/search/tables/dwi-overseas-event-log-dup-unique-id-hi-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-inventory-type-ad-product-position-mapping-utc0.md` | [dwi-overseas-inventory-type-ad-product-position-mapping-utc0.md](</wiki/search/tables/dwi-overseas-inventory-type-ad-product-position-mapping-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-bid-event-cost-hourly-ttp-eu.md` | [dwi-overseas-overture-bid-event-cost-hourly-ttp-eu.md](</wiki/search/tables/dwi-overseas-overture-bid-event-cost-hourly-ttp-eu.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-bid-event-cost-hourly-ttp.md` | [dwi-overseas-overture-bid-event-cost-hourly-ttp.md](</wiki/search/tables/dwi-overseas-overture-bid-event-cost-hourly-ttp.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-event-log-agg-hourly-ttp-eu.md` | [dwi-overseas-overture-event-log-agg-hourly-ttp-eu.md](</wiki/search/tables/dwi-overseas-overture-event-log-agg-hourly-ttp-eu.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-event-log-agg-hourly-ttp.md` | [dwi-overseas-overture-event-log-agg-hourly-ttp.md](</wiki/search/tables/dwi-overseas-overture-event-log-agg-hourly-ttp.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-event-log-amazon-agg-hourly-ttp-eu.md` | [dwi-overseas-overture-event-log-amazon-agg-hourly-ttp-eu.md](</wiki/search/tables/dwi-overseas-overture-event-log-amazon-agg-hourly-ttp-eu.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-overture-event-log-amazon-agg-hourly-ttp.md` | [dwi-overseas-overture-event-log-amazon-agg-hourly-ttp.md](</wiki/search/tables/dwi-overseas-overture-event-log-amazon-agg-hourly-ttp.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `dwi-overseas-smb-new-agency-population-v2-df-utc0.md` | [dwi-overseas-smb-new-agency-population-v2-df-utc0.md](</wiki/search/tables/dwi-overseas-smb-new-agency-population-v2-df-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `material-ref-dict-hourly.md` | [material-ref-dict-hourly.md](</wiki/search/tables/material-ref-dict-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-bmq-overseas-log-ad-stats-etl-amazon-paimon-hi-utc0.md` | [ods-bmq-overseas-log-ad-stats-etl-amazon-paimon-hi-utc0.md](</wiki/search/tables/ods-bmq-overseas-log-ad-stats-etl-amazon-paimon-hi-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-bmq-overseas-log-ad-stats-etl-paimon-hi-utc0.md` | [ods-bmq-overseas-log-ad-stats-etl-paimon-hi-utc0.md](</wiki/search/tables/ods-bmq-overseas-log-ad-stats-etl-paimon-hi-utc0.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-overseas-db-ad-data-advertiser-hourly.md` | [ods-overseas-db-ad-data-advertiser-hourly.md](</wiki/search/tables/ods-overseas-db-ad-data-advertiser-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-overseas-db-ad-galaxy-ad-material-hourly.md` | [ods-overseas-db-ad-galaxy-ad-material-hourly.md](</wiki/search/tables/ods-overseas-db-ad-galaxy-ad-material-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-overseas-db-ad-galaxy-campaign-hourly.md` | [ods-overseas-db-ad-galaxy-campaign-hourly.md](</wiki/search/tables/ods-overseas-db-ad-galaxy-campaign-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+| `ods-overseas-db-ad-galaxy-creative-hourly.md` | [ods-overseas-db-ad-galaxy-creative-hourly.md](</wiki/search/tables/ods-overseas-db-ad-galaxy-creative-hourly.md>) | `新增 Overture 链路表页，记录表描述、粒度、分区、producer task、一级上下游、同步/DECC caveat 和证据。` |
+
+### 本次修改的原因
+
+`用户明确要求 ingest Search Overture Stats 数据集相关信息，包括底表 table 页面、上游整个链路 pipeline，并一直上推到 DWD/ODS 层，同时把链路上的表页面都落入 wiki/search。业务方向唯一判定为 search；本次从 raw PRD、Aeolus dataset 1244805、Hive detail、Dorado task get / data-outputs / producer SQL 粗解析编译到 dataset、pipeline 和 table 页面。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点：用户称 Search Overture Stats，但 Aeolus canonical name 为 TTSA Overture ads stats (Including Feeds)；页面 title 同时保留用户名和平台名，文件名沿用用户此前点名的 search-overture-stats-sg.md。另一个冲突点是 PRD 的 ad_dm.ad_stats_hourly.is_local_intent 不在本次核到的 Overture dataset 血缘中，因此 dataset/table/pipeline 页面只沉淀生产链路，不把 ad_stats_hourly 写成上游事实。部分 Hive lineage lookup 超时、同步 sourceRegionInfos / DECC dataId 未核到，因此 pipeline 和新增表页均标 partial，并在同步 caveat 写明下一步人工核验方向。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --finish-version 20260805-142757-search <本次 dataset/pipeline/table paths...> WIKI-LOG.md
+```
+
+## 2026-08-04-1636-search-ads-adhoc-query-table-ingest
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwd-overseas-search-ads-stats-adhoc-query-hi-utc0-ingest-2026-08-04.md` | [dwd-overseas-search-ads-stats-adhoc-query-hi-utc0-ingest-2026-08-04.md](</raw/references/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0-ingest-2026-08-04.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwd-overseas-search-ads-stats-adhoc-query-hi-utc0.md` | [dwd-overseas-search-ads-stats-adhoc-query-hi-utc0.md](</wiki/search/tables/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0.md>) | 新增 `ad_dwd.dwd_overseas_search_ads_stats_adhoc_query_hi_utc0` 表页，补 DWD adhoc 宽表定位、DataPi 字段重合解释、producer SQL、Global / local task mapping、分区、查询 caveat、一跳上下游和 replica_sync 同步信息。 |
+
+### 本次修改的原因
+
+用户询问 `dwd_overseas_search_ads_stats_adhoc_query_hi_utc0` 是什么表、为什么 DataPi 上字段在该表中也存在、是否可以通过它查数，并明确要求 ingest 该数据表信息到 wiki。本次落在 `search` 业务的 `tables` 分类，因为该资产是 Search Ads 投放 DWD 小时表；当前证据显示它是 adhoc/debug 宽表而不是新的核心 pipeline，因此只新增 table 页面，不新增 pipeline 页面。取证使用 Coral / Hive / Dorado / Oceanus Global 只读命令，覆盖 metadata、DDL、producer SQL、一跳上下游、Global node 和 replica_sync。
+
+### 本次修改的冲突点和解决方式
+
+DataPi 字段与本表字段重合容易被误解为“DataPi 直接等于这张表”。本次根据 producer SQL 解释为：本表从通用 adengine stats 小时视图读取字段，并展开 `external_json` 中的 Search keys；DataPi / dataset 字段通常来自同一底层 schema 或这些已展开字段，但最终语义口径仍应优先参考 DataPi/Aeolus dataset 或 Search DM/DWA canonical 表。同步方面核到 `replica_sync` Global node `NjL0vv514`，未发现 DES-HDFS sourceRegionInfos，因此 DECC 工单按不适用处理。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0-ingest-2026-08-04.md wiki/search/tables/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260804-163447-search raw/references/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0-ingest-2026-08-04.md wiki/search/tables/dwd-overseas-search-ads-stats-adhoc-query-hi-utc0.md WIKI-LOG.md
+```
+
 ## 2026-07-29-1711-four-traffic-datasets-upstream-tables-ingest
 
 ### 本次 ingest 的来源文件

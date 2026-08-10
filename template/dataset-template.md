@@ -44,8 +44,9 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 4. 用 Aeolus `dataset-fields` / `dataset-model-info` 核字段、模型关系、required filters、source nodes、backing table、同步配置和 owner。
 5. 相关看板链接不做主动兜底发现；只有 PRD、文档、raw 证据或用户输入明确给出 dashboard / report / dataQuery / DataHub portal 链接，并且能对应到当前 dataset 时，才写入正文 `相关看板链接`；没有明确来源时该部分留空。
 6. 白皮书优先从风神 / Aeolus 数据集平台信息、DataHub 平台信息或飞书数据集白皮书中查找；如果平台侧暴露白皮书、说明文档、资产说明或飞书链接，写入正文 `白皮书`，不要放 frontmatter。
-7. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
-8. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+7. 如果 PRD、开发文档或平台链接出现 Shuttle / shuttle template / shuttle task / TTP 合规取数 / 跨机房合规取数 / `userAggregatedData`，必须先查 `wiki/<business>/playbooks/*shuttle*.md`；需要核 Shuttle template、task、DECC schema、region infos、输出 schema 和目标 dataset 字段是否一致，不能只按普通 Aeolus dataset 字段开发处理。
+8. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
+9. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -54,6 +55,7 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 推荐补证据入口：
 
 - Aeolus：dataset / query / viz-query 的主工具；风神数据集链接、字段、模型都优先从这里补证据。
+- Aeolus Shuttle：当数据集需求涉及跨机房合规取数、Shuttle to dataset 或 Shuttle template/task 时，核 project、template、task、queue、DECC schema 和 region 结果。
 - DataHub / 飞书数据集白皮书：业务场景、模型解释、资产白皮书补充证据；白皮书也可能直接出现在风神 / Aeolus 数据集平台信息里，需要优先检查；DataHub portal 链接不能冒充风神 dataset URL。
 - Coral / Hive / Dorado：backing table、producer SQL、lineage、同步任务。
 
@@ -64,6 +66,10 @@ bytedcli --json aeolus list-authorized -r {{aeolus_region}} --type data_set --ke
 # 核 dataset 字段和模型
 bytedcli --json aeolus dataset-fields -r {{aeolus_region}} {{aeolus_dataset_id}}
 bytedcli --json aeolus dataset-model-info -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}}
+
+# 如果是 Shuttle to dataset / 跨机房合规取数，先核 Shuttle 模板和任务状态
+bytedcli --json aeolus shuttle template get --template-id {{shuttle_template_id}}
+bytedcli --json aeolus shuttle task get --task-id {{shuttle_task_id}}
 ```
 
 ## CLI 调用规则
@@ -74,6 +80,7 @@ bytedcli --json aeolus dataset-model-info -r {{aeolus_region}} --app-id {{aeolus
 - 不为了补 `相关看板链接` 主动扫看板或解析 DataHub portal；相关看板链接只来自 PRD、文档、raw 证据或用户输入明确给出的 URL，没有明确来源时该部分留空。
 - 白皮书优先看风神 / Aeolus dataset 平台信息和 DataHub 平台信息；没有平台链接时再用 raw 材料或人工给出的飞书链接。
 - DataHub 没有独立顶层 `bytedcli datahub` 命令时，不要发明命令，也不要把 DataHub portal URL 当成 dataset 信息兜底解析。
+- Shuttle 不是 Dorado 生产任务；Shuttle template/task 出现时，单独记录模板、任务、DECC schema、region 状态和输出 schema，再回到 Aeolus dataset 验证字段暴露。
 
 # PAGE TEMPLATE（只复制本段到 wiki page）
 
