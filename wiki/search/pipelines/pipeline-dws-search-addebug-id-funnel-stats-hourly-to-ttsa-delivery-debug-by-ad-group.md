@@ -1,92 +1,78 @@
 ---
 business: "search"
 type: pipeline
-title: "pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group"
-created: "2026-07-27"
+title: "ad_aio.dws_search_addebug_id_funnel_stats_hourly -> TTSA Delivery Debug by Ad Group"
+created: "2026-08-10"
 updated: "2026-08-10"
-description: "TTSA Delivery Debug by Ad Group pipeline，当前只核到 addebug minute funnel、ad id mapping、advertiser / ad / creative / inventory 维表等直接输入；未逐支线追到日志表 / ETL 链路，保持 partial。"
-status: "partial"
+description: "从 addebug HDFS / shell add-partition 外部落地与 DIM ETL 上推到 Delivery Debug dataset 的完整生产链路。"
+status: "verified"
 tags:
   - pipeline
   - lineage
 ---
 
-# Pipeline: `pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group`
+# Pipeline: `ad_aio.dws_search_addebug_id_funnel_stats_hourly -> TTSA Delivery Debug by Ad Group`
 
 ## 血缘图
 
 ```mermaid
 flowchart TD
-    classDef upstream fill:#E3F2FD,stroke:#1565C0,stroke-width:1.2px,color:#111
-    classDef mid fill:#FFF8E1,stroke:#F9A825,stroke-width:1.2px,color:#111
+    classDef log fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
+    classDef sync fill:#E7F6EA,stroke:#2E7D32,stroke-width:1.5px,color:#111
+    classDef target fill:#FFE0B2,stroke:#EF6C00,stroke-width:2px,color:#111
     classDef dataset fill:#7E57C2,stroke:#4E2AA8,stroke-width:1.5px,color:#fff
-    funnel_oci["GLOBAL.ad_aio.dws_search_addebug_funnel_stats_minute_oci"]
-    funnel_minute_src["ad_aio.dws_search_addebug_funnel_stats_minute"]
-    ad_id_mapping["ad_aio.dim_addebug_ad_id_mapping_hourly"]
-    dim_ad_hourly["ad_dim.dim_overseas_ad_hourly"]
-    dim_adv_hourly["ad_aio.dim_addebug_advertiser_hourly"]
-    funnel_minute["ad_aio.dws_search_addebug_id_funnel_stats_minute"]
-    main["ad_aio.dws_search_addebug_id_funnel_stats_hourly"]
-    catalog["ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0"]
-    pub_app["ad_dim.dim_overseas_pub_app"]
-    dim_ad_info["ad_dim.dim_search_ad_info_df_utc0"]
-    creative["ad_dim.dim_overseas_creative"]
-    inventory["ad_dim.dim_overseas_inventory_type"]
-    dataset["TTSA Delivery Debug by Ad Group
-Aeolus dataset 1283761"]
-
-    funnel_oci --> funnel_minute
-    funnel_minute_src --> funnel_minute
-    ad_id_mapping --> funnel_minute
-    dim_ad_hourly --> funnel_minute
-    dim_adv_hourly --> funnel_minute
-    funnel_minute --> main
-    main --> dataset
-    catalog --> dataset
-    pub_app --> dataset
-    dim_ad_info --> dataset
-    creative --> dataset
-    inventory --> dataset
-
-    class funnel_oci,funnel_minute_src,ad_id_mapping,dim_ad_hourly,dim_adv_hourly,catalog,pub_app,dim_ad_info,creative,inventory upstream
-    class funnel_minute,main mid
-    class dataset dataset
-
-    click main "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md" "打开表页面"
-    click catalog "/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md" "打开表页面"
-    click pub_app "/wiki/search/tables/dim-overseas-pub-app.md" "打开表页面"
-    click dim_ad_info "/wiki/search/tables/dim-search-ad-info-df-utc0.md" "打开表页面"
-    click creative "/wiki/search/tables/dim-overseas-creative.md" "打开表页面"
-    click inventory "/wiki/search/tables/dim-overseas-inventory-type.md" "打开表页面"
-    click dataset "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md" "打开 dataset 页面"
+    classDef dim fill:#F3E5F5,stroke:#6A1B9A,stroke-width:1.2px,color:#111
+    hdfs_stats["HDFS landed addebug stats detail
+shell add-partition 304006626 / 304282966"]:::log
+    hdfs_campaign["HDFS landed campaign addebug detail
+shell add-partition 304578509"]:::log
+    minute_src["ad_aio.dws_search_addebug_funnel_stats_minute
+304486467"]
+    global_minute["GLOBAL.ad_aio.dws_search_addebug_funnel_stats_minute_oci"]:::sync
+    mapping["ad_aio.dim_addebug_ad_id_mapping_hourly
+304501648"]:::dim
+    minute["ad_aio.dws_search_addebug_id_funnel_stats_minute
+304489743"]
+    hourly["ad_aio.dws_search_addebug_id_funnel_stats_hourly
+304494823"]:::target
+    dims["catalog / app / ad / creative / inventory DIMs
+ODS roots"]:::dim
+    dataset["TTSA Delivery Debug by Ad Group"]:::dataset
+    hdfs_stats --> minute_src --> minute --> hourly --> dataset
+    hdfs_campaign --> minute_src
+    mapping --> minute
+    global_minute --> minute
+    dims --> dataset
+    click hourly "/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md" "打开页面"
+    click dataset "/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md" "打开页面"
 ```
 
 ## SQL 血缘
 
-- `GLOBAL.ad_aio.dws_search_addebug_funnel_stats_minute_oci` + `ad_aio.dws_search_addebug_funnel_stats_minute` + `ad_aio.dim_addebug_ad_id_mapping_hourly` + `ad_dim.dim_overseas_ad_hourly` + `ad_aio.dim_addebug_advertiser_hourly` -> `ad_aio.dws_search_addebug_id_funnel_stats_minute` -> [ad_aio.dws_search_addebug_id_funnel_stats_hourly](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md)：addebug funnel 主事实从 minute 汇总到 hourly。
-- hourly funnel + 商品 / app / ad / creative / inventory 维表 -> [TTSA Delivery Debug by Ad Group](/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md)。
-- SQL caveat：minute funnel 只上推到 GLOBAL / local minute source 和核心 mapping DIM；这些 source 的 producer upstream 未继续展开到日志表 / ETL 链路，故保持 `partial`。
+- `ad_aio.dwd_search_addebug_funnel_stats_detail_hourly` 由 shell add-partition 落地；campaign detail 分支 lineage 返回 HDFS landed path。
+- 两张 detail hourly -> `ad_aio.dws_search_addebug_funnel_stats_minute`。
+- GLOBAL / OCI minute source + local minute source + ad id mapping + advertiser / ad hourly DIM -> `ad_aio.dws_search_addebug_id_funnel_stats_minute` -> `ad_aio.dws_search_addebug_id_funnel_stats_hourly`。
+- hourly funnel 与 catalog / app / ad / creative / inventory DIMs 被 TTSA Delivery Debug by Ad Group 消费。
 
 ## 调度与基线
 
-- 调度入口：主消费表 [ad_aio.dws_search_addebug_id_funnel_stats_hourly](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md)，producer 摘要为 `dws_search_addebug_id_funnel_stats_hourly` / `304494823`；Aeolus dataset 入口为 [TTSA Delivery Debug by Ad Group](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1283761?appId=801258&belong=1)。
-- 基线链接：未获取到。`dorado task alarms --task-id 304494823` 返回 `baseline=null`、`baselines=[]`，本次没有可写入的 baseline relate URL。
-- 监控规则：见 raw task alarm 摘要；未取得长期 `avgConsumeTime`，因此不写平均耗时。
+- 调度入口：Dorado / Oceanus Global node；只记录平台只读核验到的 producer / sync / sensor / shell add-partition 入口。
+- 基线链接：平台基线链接不在本次 pipeline 页重复维护；任务入口和实例运维以对应 table 页面或 Dorado task 为准。
+- 监控规则：本页只沉淀生产血缘，不复制告警规则。
+- 简版基线口径：来自 2026-08-10 `dorado-tasks` / `task code` / `lineage IN` 只读结果。
 
 | 层级 | 资产 / 任务 | 频率 | 调度定时时间 | 理想产出时间 | 平均调度时间 / 观察耗时 | 状态与 caveat |
 |---|---|---|---|---|---|---|
-| 0 | minute source / DIM 直接输入 | daily / hourly | 未获取到 | 未获取到 | 未获取到 | 已核直接输入，未追到日志表 / ETL 链路 |
-| 1 | `dws_search_addebug_id_funnel_stats_hourly` / `304494823` | daily | 见 raw task 摘要 | 未获取到 | 未获取到 | 无 baseline relate URL |
-| 2 | Aeolus dataset `1283761` | dataset refresh | 未获取到 | 未获取到 | 未获取到 | dataset refresh 耗时未取 |
+| 0 | HDFS addebug detail / shell add-partition / DIM ODS roots | hourly | producer 定义 | producer 定义 | 已核 HDFS / shell ETL boundary | verified |
+| 1 | minute / hourly funnel | minute / hourly | producer 定义 | producer 定义 | 已核 producer SQL | verified |
+| 2 | TTSA Delivery Debug by Ad Group | daily | dataset refresh | dataset refresh | 已核 backing table | verified |
 
 ## 相关页面
 
-- Tables：[ad_aio.dws_search_addebug_id_funnel_stats_hourly](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md)、[ad_dim.dim_overseas_ecom_dpa_product_catalog_utc0](/wiki/search/tables/dim-overseas-ecom-dpa-product-catalog-utc0.md)、[ad_dim.dim_overseas_pub_app](/wiki/search/tables/dim-overseas-pub-app.md)、[ad_dim.dim_search_ad_info_df_utc0](/wiki/search/tables/dim-search-ad-info-df-utc0.md)、[ad_dim.dim_overseas_creative](/wiki/search/tables/dim-overseas-creative.md)、[ad_dim.dim_overseas_inventory_type](/wiki/search/tables/dim-overseas-inventory-type.md)
+- Tables：[ad_aio.dws_search_addebug_id_funnel_stats_hourly](/wiki/search/tables/dws-search-addebug-id-funnel-stats-hourly.md)
 - Datasets：[TTSA Delivery Debug by Ad Group](/wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md)
-- Metrics / Dimensions：详见对应 dataset 页面和字段 workflow raw；本页不重复展开字段清单。
 
 ## 证据
 
-- [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、source nodes、required filters 和 join key。
-- [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑 Common model 底表 inventory、producer task 摘要、latest partition、direct SQL 粗解析和 task alarm / baseline 摘要。
-- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑本次对中间 DWA / DM / DWS 表 producer SQL 的只读 spot check、历史 DWD / ODS / DIM 上推结果，以及按新规则仍未追到日志表 / ETL 链路的缺口。
+- [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](/raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md)：支撑本页 2026-08-10 全量 log / ETL 上推、producer SQL 直接读表、HPSensor / shell / BMQ / LarkSheet 边界判断。
+- [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑历史 Common dataset / pipeline 种子范围和旧 pipeline 页面定位。

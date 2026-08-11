@@ -7,11 +7,14 @@
 
 ## 硬规则
 
-1. Pipeline 必须沉淀从最下游 dataset / table 向上追到可核实日志表或 ETL 链路的完整生产链路；追到 DWD / ODS / DIM 层只能算中间状态，不能视为完整血缘。
-2. 不能只停在 Aeolus dataset model 的 backing tables、SQL node、view node、消费层 Join 关系、DWD / ODS / DIM 表，或“明确可解释但未核到日志 / ETL 的源头表”。这些情况页面 `status` 必须为 `partial`。
-3. 每个进入血缘图的事实表 / 维表 / view 节点，都必须继续追 producer task、SQL 直接读表、调度上游、日志表或 ETL 链路；只要某条关键支线未追到日志表 / ETL 链路，页面 `status` 必须为 `partial`，并在 `SQL 血缘` 和 `证据` 中写明缺口。
-4. `verified` pipeline 不允许存在“底表生产上游以 table 页为准”“未逐表深挖上游”“仅沉淀 dataset model 层血缘”“仅追到 ODS / DWD / DIM，未追到日志表 / ETL 链路”等 caveat；这些只能作为临时 partial 页，后续必须补证据和重写血缘。
+1. Pipeline ingest 的成品必须沉淀从最下游 dataset / table 向上追到可核实日志表或 ETL 链路的完整生产链路；追到 DWD / ODS / DIM 层只能算中间状态，不能视为完整血缘。
+2. 不能只停在 Aeolus dataset model 的 backing tables、SQL node、view node、消费层 Join 关系、DWD / ODS / DIM 表，或“明确可解释但未核到日志 / ETL 的源头表”。这些情况不允许作为 pipeline ingest 成品写入，只能继续补证或暂缓该 pipeline ingest。
+3. 每个进入血缘图的事实表 / 维表 / view 节点，都必须继续追 producer task、SQL 直接读表、调度上游、日志表或 ETL 链路；只要某条关键支线未追到日志表 / ETL 链路，本次 pipeline ingest 不得 finish，必须继续补证据或向用户明确说明阻塞原因。
+4. `verified` pipeline 不允许存在“底表生产上游以 table 页为准”“未逐表深挖上游”“仅沉淀 dataset model 层血缘”“仅追到 ODS / DWD / DIM，未追到日志表 / ETL 链路”等 caveat；历史 `partial` 页只能作为待补证草稿，不能作为完成状态交付。
 5. 文件名中的 `<血缘最上游>` 必须取已经核实到的日志表或 ETL 链路主链路上游，不得用 dataset backing table、DWD / ODS / DIM 表名冒充完整 pipeline 上游。
+6. HPSensor 只能证明分区到达，不能单独证明生产血缘；只有同时核到外部落地来源类型（如 BMQ/Kafka topic、HDFS shell add-partition、LarkSheet 同步、ODS DB/file/log source、跨区 DES-HDFS/replica 同步）时，才允许把该节点作为外部 ETL 边界写入。若只核到 HPSensor 且无法证明来源类型，必须在 ingest 前继续补证或明确向用户说明阻塞。
+7. 生成 `## 血缘图` 时必须引用 `skills/atomic/pipeline-painting/SKILL.md`；血缘图的取证、布局、Mermaid 格式、wiki click 链接、同步组表达和 QA 以该 skill 为准。
+8. 血缘图只允许表达真实资产之间已核实的 lineage；未确认关系不要画边，写入 SQL caveat 或正文说明。
 
 ## 落页判断
 
@@ -50,9 +53,9 @@ Pipeline page 沉淀从最上游日志表 / ETL 链路到最下游 dataset 的�
 2. 优先查已有 `wiki/<business>/pipelines/` 和相关 table / dataset / metric 页。
 3. 用 Coral / Hive 查表级 lineage、DDL、分区、producer task。
 4. 用 Dorado / Oceanus 查 task/node、草稿 SQL、上线版本、依赖、监控 / 基线和实例关系；不要默认执行刷新、回填或重跑。
-5. 机房同步只在血缘图中以同一个框 / subgraph 表达，并给框内真实表节点加链接；同步任务明细留在 table 页面，不在 pipeline 页单列 `同步链路`。
+5. 机房同步只在血缘图中以同一个框 / subgraph 表达，并给框内真实表节点加链接；同步任务明细留在 table 页面，不在 pipeline 页单列 `同步链路`。具体画法按 `skills/atomic/pipeline-painting/SKILL.md`。
 6. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
-7. 画血缘图时要从最下游 dataset / table 逐层向上追，必须推到可核实的日志表 / ETL 链路；直接 SQL 读表、目标表、机房同步表、dataset、ETL 任务要分层表达。
+7. 画血缘图时先调用 `pipeline-painting`：从最下游 dataset / table 逐层向上追，必须推到可核实的日志表 / ETL 链路；直接 SQL 读表、目标表、机房同步表、dataset、ETL 任务要分层表达。
 8. 聚合、透传、join、filter、分区写入等逻辑不要单独画节点；直接写进承载该逻辑的表或 dataset 节点文本，并在 `SQL 血缘` 中展开说明。
 9. 血缘图节点如果已有 wiki page，必须用 Mermaid `click <node_id> "<wiki path>" "打开页面"` 链接到对应页面；无页面时不要假造链接。
 10. 有机房同步的一组表使用 Mermaid `subgraph` 放在同一个框内，并用 `classDef` / `class` 改变框内节点颜色；图下或 SQL 血缘里说明同步任务明细见 table 页面。
@@ -92,9 +95,7 @@ bytedcli --json dorado instance record {{task_id}} --project-id {{project_id}} -
 - 简版基线的“平均调度时间”只有在平台返回 `avgConsumeTime` 或同口径多日样本时才能写“平均”；否则写“观察耗时”，并标明样本日期和不代表长期均值。
 - Coral lineage 输出很大或包含大量无关 downstream 时，不要把完整 JSON 复制进 raw；先提取 input/output count、直接相关表、producer task 和关键 caveat，完整命令只作为可复跑记录。
 - 对于能拿到 Dorado producer SQL 的链路，优先从 SQL 的 `FROM/JOIN/INSERT` 和 CTE 关系沉淀 SQL 直接血缘，再用 Coral lineage / Aeolus model 补充消费层或平台层关系。
-- 血缘图必须使用 Mermaid `flowchart TD`，方向固定为自上而下；节点 ID 只能用英文字母、数字和下划线，节点文案写业务可读资产名称。
-- 血缘图中已有 wiki page 的节点必须追加 `click` 语句，让 DAG 节点可点击跳转；外部平台链接不要塞进 DAG，放到正文的调度与基线或证据区块。
-- 血缘图节点只允许放真实资产，例如 Hive 表、ClickHouse 表、Doris 表、Aeolus dataset、DataPi metric asset 等；非持久化 CTE、临时聚合、透传逻辑、report portal、dashboard 页面不要单独画节点。
+- 血缘图必须按 `skills/atomic/pipeline-painting/SKILL.md` 生成：固定 Mermaid `flowchart TD`、真实资产节点、实线 `-->`、已有 wiki page 节点追加 `click`、外部平台链接放正文、同步组使用 `subgraph`。
 - 如果存在聚合、透传、join、filter、分区写入等逻辑，写在对应表 / dataset 节点的框内，或写到 `SQL 血缘` 的文字说明里。
 - `PAGE TEMPLATE` 中的 Mermaid 是合法示例图；创建真实页面时必须把示例节点、边和 click path 替换为真实资产和真实 wiki 链接，不能把 `source_table` / `target_table` / `downstream_dataset` 原样留在最终页。
 - 为保证 Obsidian / Mermaid 渲染稳定，默认不要写边标签；必须写边标签时只能使用简单英文单词或短语，不要在边标签里放 SQL 表达式、括号、加号、斜杠、`&` 或中文标点。复杂转换逻辑写到 `SQL 血缘` 的文字说明里。
@@ -109,8 +110,8 @@ type: pipeline
 title: "{{pipeline_title}}"
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"
-description: "{{中文一句话说明这条链路覆盖的完整 SQL 血缘、调度 / 基线和关键 caveat}}"
-status: "{{verified / partial / draft / deprecated}}"
+description: "{{中文一句话说明这条链路覆盖的完整 SQL 血缘、调度 / 基线和必要 caveat；不能写未追到日志表 / ETL 的缺口作为成品}}"
+status: "verified"
 tags:
   - pipeline
   - lineage

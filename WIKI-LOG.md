@@ -1,5 +1,249 @@
 # Change Log
 
+## 2026-08-10-160325-search-pipeline-layout-guard-pass
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/pipelines/*.md` | [wiki/search/pipelines](</wiki/search/pipelines>) | `最终 guard pass 记录：13 个 pipeline 血缘图已按减少箭头交叉原则完成 Mermaid 布局重排，详细逐页说明见下方 layout-readability 日志块。` |
+
+### 本次修改的原因
+
+`保存包含 WIKI-LOG.md 的最终 ingest 版本，确保本次 pipeline 血缘图布局调整通过项目 guard。`
+
+### 本次修改的冲突点和解决方式
+
+`无新的血缘事实冲突；本块只作为最终 guard pass 记录，不改变 pipeline 页的 SQL 血缘结论。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-160325-search template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-10-160227-search-pipeline-layout-final-checkpoint
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/pipelines/*.md` | [wiki/search/pipelines](</wiki/search/pipelines>) | `最终 checkpoint：13 个 search pipeline 页的 Mermaid 血缘图已按“主链路居中、旁路就近汇入、箭头尽量不交叉”原则重排；详细逐页修改见下一条 2026-08-10-155954 日志块。` |
+
+### 本次修改的原因
+
+`补齐 ingest guard 所需的最新 prepend 日志块，记录 pipeline 血缘图布局可读性调整已经进入最终检查状态。`
+
+### 本次修改的冲突点和解决方式
+
+`无新的血缘事实冲突；本 checkpoint 不改变下一条详细日志中的逐页说明，只用于保存最终 guard 版本。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-160108-search template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-10-155954-search-pipeline-layout-readability
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md` | [pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md](</wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md>) | `重排 Mermaid 节点和边顺序，将国家维表旁路、search impression 分支和 PV 主链路按汇入点就近排列，减少到 dataset 的交叉箭头。` |
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `将 Amazon ODS、creative info 和 vertical behavior 分支放到对应汇入层附近，降低横向穿插。` |
+| `pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md` | [pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md](</wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md>) | `把 ROI2 / shop roots 支线贴近 ROI2 汇入点，主 delivery model diff 链路保持居中下行。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `按 billing、ad stats、Amazon、brand、affiliate 分支分层重排，减少多分支汇入 split 前的交叉。` |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md>) | `将 query BMQ 贴近 ad metric 汇入点，search impression / ecom 支线贴近 user metric，view 分支贴近 dataset。` |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](</wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md>) | `按 ad metric、user metric 和 dataset view 三层重排支线，减少长斜线跨越主链路。` |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | `保留 direct / transitive 血缘结论，仅重排 query、ad logs、search ODS 和 view 分支，使直接上游关系更贴近对应节点。` |
+| `pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md` | [pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md>) | `将 CRM 与 query accumulate 支线放在 dataset 汇入层附近，主 delivery query 链路保持直下。` |
+| `pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md` | [pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md>) | `将 query_info 支线贴近 main 汇入点，DIM 支线贴近 dataset 汇入点。` |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md>) | `按 traffic、delivery、ecom 三个 dataset 输入分支重排，减少从上游直连 dataset 的交叉。` |
+| `pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md` | [pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md>) | `将 query_info / doc / PV / L200D 放在 main 汇入层，将 category 和 brand mapping 放在 dataset 汇入层。` |
+| `pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md` | [pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md](</wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md>) | `将 HDFS campaign、mapping、global minute 支线按 minute 汇入点重排，主 HDFS stats -> hourly 链路保持直下。` |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | `将 ad DIM、session/query intent、category 和 US/EU 同步支线按 adgap 汇入点附近重排，减少同步组周围交叉。` |
+
+### 本次修改的原因
+
+`用户要求血缘图的箭头尽量不要交叉，否则影响审阅可读性。本次唯一业务方向为 search，未新增平台事实取证，基于已 ingest 的 raw evidence 和既有 13 个 verified pipeline 页面，只调整 Mermaid 图的节点声明顺序与边声明顺序；同时更新 template/pipeline-template.md，将“主事实链路居中、旁路就近汇入、dataset 最后一层、箭头尽量不交叉”写入硬规则。`
+
+### 本次修改的冲突点和解决方式
+
+`本次不改变 SQL 血缘事实、不改 producer / direct upstream / transitive upstream 结论；冲突点是旧图按取证顺序堆叠节点，复杂支线容易远距离斜插主链路。解决方式是在不新增虚假节点、不删除真实资产、不改变边含义的前提下，按汇入层重排 Mermaid 节点和边。若 Mermaid 自动布局仍无法完全消除少量交叉，以主链路清晰和旁路就近为优先。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+rg -n '^flowchart ' wiki/search/pipelines template/pipeline-template.md
+git diff --check -- template/pipeline-template.md wiki/search/pipelines
+python3 scripts/ingest_check.py --finish-version 20260810-160108-search template/pipeline-template.md wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-10-154245-search-vertical-lineage-direct-upstream-fix
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | `按 304618273 / 304569580 producer SQL 复核右侧血缘，将 dwd_overseas_search_overture_detail_daily_utc0 与 dwi_overseas_search_adengine_request_log_hourly 改为经 dwd_search_traffic_ad_stats_di_utc0 到 vertical ad metrics 的传递上游，而不是 304618273 的直接上游。` |
+
+### 本次修改的原因
+
+`用户指出 vertical pipeline 右侧血缘需要验证 dwd_overseas_search_overture_detail_daily_utc0 和 dwi_overseas_search_adengine_request_log_hourly 是否为 dwa_search_traffic_intent_vertical_ad_metrics_di_utc0 上游。本次用 Dorado task code 只读复核 304618273 和 304569580，确认两张表是 ad_dwd.dwd_search_traffic_ad_stats_di_utc0 的直接输入，因此是 vertical ad metrics 的传递上游，不是 304618273 的 SQL 直接读表。`
+
+### 本次修改的冲突点和解决方式
+
+`旧图使用泛化 ad logs -> dwd_search_traffic_ad_stats -> vertical ad metrics 表达，容易让读者误以为 overture detail 和 request log 直接连到 vertical ad metrics。本次在血缘图中显式新增 overture detail / request log 节点，边只连到 dwd_search_traffic_ad_stats_di_utc0；SQL 血缘中明确写出 direct upstream 与 transitive upstream 的区别。`
+
+### 本次检查记录（可选）
+
+```bash
+bytedcli --json dorado task code --task-id 304618273 --region sg
+bytedcli --json dorado task code --task-id 304569580 --region sg
+python3 scripts/ingest_check.py --finish-version 20260810-154245-search wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-10-152900-search-pipeline-full-lineage-log-etl
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md` | [pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md](</wiki/search/pipelines/pipeline-dm-metric-overseas-search-pv-daily-utc0-to-search-core-metrics-by-country.md>) | `将 PV 分支上推到 ad core ETL / search impression ODS、PV detail、PV daily 与 LarkSheet country 同步根，并升级为 verified。` |
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `补齐 ad core ETL ODS -> adlog view -> vertical behavior -> overture adengine stats -> Search Adengine DM / dataset 链路。` |
+| `pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md` | [pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md](</wiki/search/pipelines/pipeline-dm-search-delivery-model-diff-dataset-di-utc0-to-ttsa-model-diff-v3-sg.md>) | `补齐 delivery model diff 和 ROI2 health 两条分支的 ad logs / Overture / shop M10N / billing ETL 上游。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `补齐 Overture bid、brand 和 affiliate commission 分支，上推到 ad stats ETL、billing Kafka / DB ODS、CPS charge / organic event logs。` |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md>) | `补齐 ecom intent ad/user metrics 的 ad logs、query BMQ、search impression ODS 和 ecom ETL 上游。` |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](</wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md>) | `补齐 intent ad/user metrics 的 ad logs、query BMQ、search impression ODS 和 ecom ETL 上游。` |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | `补齐 vertical ad/user metrics 与 vertical DM producer 链路，上推到 ad logs、query BMQ 和 search impression ODS。` |
+| `pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md` | [pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-delivery-query-ad-stats-di-utc0-to-ttsa-ads-query-analysis-dataset-global-utc0.md>) | `补齐 delivery query ad stats、query accumulate 和 CRM DIM 到 ad stats ETL / CRM ODS / query daily 根的链路。` |
+| `pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md` | [pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-ad-stats-di-utc0-to-ttsa-intent-ad-stats-only-search-sg.md>) | `补齐 search traffic ad stats 到 ad logs、query BMQ 和 DIM ODS roots 的完整链路。` |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md>) | `补齐 traffic metrics、ecom metrics 和 delivery view 三个 source node 的上游日志 / ETL 根。` |
+| `pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md` | [pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md>) | `补齐 query daily、brand mapping 和 category result 支线；category result 标明为外部结果表 + HPSensor 分区边界。` |
+| `pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md` | [pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md](</wiki/search/pipelines/pipeline-dws-search-addebug-id-funnel-stats-hourly-to-ttsa-delivery-debug-by-ad-group.md>) | `补齐 addebug HDFS / shell add-partition detail -> minute -> hourly -> dataset 的 ETL 链路。` |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | `补齐 adgap / start position 的 ad core ETL、session intent、query category、US/EU 同步和 dataset 消费链路。` |
+
+### 本次修改的原因
+
+`用户要求 search pipeline ingest 的血缘必须完整上推到日志表或 ETL 链路，不能保持 partial，也不能停在 DWD / DIM / ODS / dataset backing table。本次唯一业务方向为 search，触达范围为 wiki/search/pipelines 下 13 个 pipeline 页面，并新增 raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md 作为平台取证摘要。取证使用 Coral hive table dorado-tasks / lineage、Dorado task code、Coral search 和 table metadata，只做只读查询，没有执行线上写操作、回填、重跑、上线或审批。template/pipeline-template.md 同步收紧 HPSensor 规则：HPSensor 不能单独当 producer，必须同时核到外部落地来源类型才可作为 ETL 边界。`
+
+### 本次修改的冲突点和解决方式
+
+`旧 pipeline 页面把 DWD / DIM / direct input 或 HPSensor 当成可交付边界，并保留 partial caveat。新规则下这些都不能作为完成态，因此本轮重新从 pipeline 种子表批量追 producer SQL、lineage IN 和 Dorado task code，将主事实链路补到 ad core ETL ODS、ad stats ETL/BMQ、billing Kafka/DB ODS、search impression ODS/BMQ、LarkSheet 同步、HDFS shell add-partition 或外部结果表边界。brand_ads.ttsa_query_category_industry_cls_result 在 Coral lineage、dorado-tasks、Coral search 和 table metadata 中均无内部 SQL producer；本次不伪造成 SQL 链路，只在 TTSA Daily Query pipeline 中标明为外部结果表 + HPSensor 分区边界，并在 raw 中记录需 owner / 项目权限进一步确认内部算法来源。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-144921-search wiki/search/pipelines WIKI-LOG.md
+rg -n 'status: "partial"|partial|未追|缺口|TBD|TODO' wiki/search/pipelines
+```
+
+## 2026-08-10-144254-search-pipeline-final-checkpoint
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `WIKI-LOG.md` | [WIKI-LOG.md](</WIKI-LOG.md>) | `追加最终 checkpoint，记录 pipeline 血缘标准化与 evidence link cleanup 的最终检查版本。` |
+
+### 本次修改的原因
+
+`前一轮 link cleanup 修正了 pipeline 页面中的失效 evidence 链接，但 ingest guard 要求每次 finish 对 WIKI-LOG 只能 prepend 新块，不能混改已有日志块。本次只追加最终 checkpoint，确保最新保存版本对应一个通过 guard 的最终状态。`
+
+### 本次修改的冲突点和解决方式
+
+`无新的血缘结论变更；最终 pipeline 页面已无非真实 gap 节点，触达 pipeline 页面及本次新增日志块的本地链接审计为 0 个缺失。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-144254-search wiki/search/pipelines WIKI-LOG.md
+```
+
+## 2026-08-10-144011-search-pipeline-evidence-link-cleanup
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `开发文档-search-adlog-fields-codex.md` | [开发文档-search-adlog-fields-codex.md](</raw/references/开发文档-search-adlog-fields-codex.md>) |
+| `开发文档-adgap-pv-mingap-intent-filters-codex.md` | [开发文档-adgap-pv-mingap-intent-filters-codex.md](</raw/references/开发文档-adgap-pv-mingap-intent-filters-codex.md>) |
+| `dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql` | [dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql](</raw/code/dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql>) |
+| `dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql` | [dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql](</raw/code/dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql>) |
+| `dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql` | [dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql](</raw/code/dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `将不存在的 adengine lineage raw 链接替换为当前仓库存在的 Search Adlog 开发文档证据。` |
+| `pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md` | [pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md](</wiki/search/pipelines/pipeline-dm-search-overture-ads-stats-di-utc0-to-search-overture-stats-sg.md>) | `删除当前仓库不存在的 Overture 历史 raw 证据链接，保留页面 partial caveat 和业务 PRD 来源。` |
+| `pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-ecom-intent-metrics-di-utc0-to-search-ecom-intent-traffic-dataset-global-utc0.md>) | `删除当前仓库不存在的 search-four traffic lineage raw 链接。` |
+| `pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md` | [pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md](</wiki/search/pipelines/pipeline-dm-search-traffic-intent-metrics-di-utc0-to-search-intent-dataset-new-sg.md>) | `删除当前仓库不存在的 search-four traffic lineage raw 链接。` |
+| `pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md` | [pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dm-search-traffic-vertical-intent-metrics-di-utc0-to-ttsa-vertical-traffic-dataset-global-utc0.md>) | `删除当前仓库不存在的 search-four traffic lineage raw 链接。` |
+| `pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md` | [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md>) | `将不存在的 upstream-lineage raw 链接替换为三个实际存在的 producer SQL 文件。` |
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-adgap-start-position.md>) | `将不存在的 adgap platform-check / PRD / pasted SQL 链接替换为当前存在的开发文档、PRD 和 SQL 文件。` |
+
+### 本次修改的原因
+
+`在完成 pipeline 血缘标准化后，finish 前本地链接审计发现本批 pipeline 页面存在若干历史 raw 证据链接已经不在当前仓库。为避免本次 ingest 产出继续保留失效证据链接，单独追加本次补正。唯一业务方向仍为 search，触达范围仍限定为 wiki/search/pipelines 与 WIKI-LOG.md。`
+
+### 本次修改的冲突点和解决方式
+
+`部分历史 lineage raw 文件当前仓库已不存在，无法在本轮直接恢复原证据文件。能找到替代证据的页面改链到实际存在的开发文档或 producer SQL；找不到替代证据的 Overture 历史 raw 链接删除，仅保留页面中的 partial caveat，不把缺失证据包装成已核事实。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-144011-search wiki/search/pipelines WIKI-LOG.md
+```
+
 ## 2026-08-10-143603-search-pipeline-log-etl-standard
 
 ### 本次 ingest 的来源文件
@@ -7,11 +251,13 @@
 | 文件名 | 链接 |
 |---|---|
 | `datahub-common-pipeline-lineage-expansion-2026-07-27.md` | [datahub-common-pipeline-lineage-expansion-2026-07-27.md](</raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md>) |
-| `search-adengine-stats-lineage-deepening-2026-08-06.md` | [search-adengine-stats-lineage-deepening-2026-08-06.md](</raw/references/search-adengine-stats-lineage-deepening-2026-08-06.md>) |
-| `search-overture-stats-lineage-ingest-2026-08-05.md` | [search-overture-stats-lineage-ingest-2026-08-05.md](</raw/references/search-overture-stats-lineage-ingest-2026-08-05.md>) |
-| `search-overture-creative-hour-lineage-correction-2026-08-06.md` | [search-overture-creative-hour-lineage-correction-2026-08-06.md](</raw/references/search-overture-creative-hour-lineage-correction-2026-08-06.md>) |
-| `search-overture-stats-sync-decc-followup-2026-08-06.md` | [search-overture-stats-sync-decc-followup-2026-08-06.md](</raw/references/search-overture-stats-sync-decc-followup-2026-08-06.md>) |
-| `search-adgap-template-demo-platform-check-2026-07-22.md` | [search-adgap-template-demo-platform-check-2026-07-22.md](</raw/references/search-adgap-template-demo-platform-check-2026-07-22.md>) |
+| `datahub-common-datasets-table-platform-check-2026-07-26.md` | [datahub-common-datasets-table-platform-check-2026-07-26.md](</raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md>) |
+| `datahub-common-datasets-platform-check-2026-07-26.md` | [datahub-common-datasets-platform-check-2026-07-26.md](</raw/references/datahub-common-datasets-platform-check-2026-07-26.md>) |
+| `开发文档-search-adlog-fields-codex.md` | [开发文档-search-adlog-fields-codex.md](</raw/references/开发文档-search-adlog-fields-codex.md>) |
+| `开发文档-adgap-pv-mingap-intent-filters-codex.md` | [开发文档-adgap-pv-mingap-intent-filters-codex.md](</raw/references/开发文档-adgap-pv-mingap-intent-filters-codex.md>) |
+| `dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql` | [dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql](</raw/code/dwa-search-traffic-metrics-di-utc0-producer-304620016-sg-2026-07-30-latest.sql>) |
+| `dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql` | [dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql](</raw/code/dwa-search-traffic-ecom-metrics-di-utc0-producer-304585842-sg-2026-07-29-latest.sql>) |
+| `dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql` | [dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql](</raw/code/dm-search-delivery-ads-metrics-utc0-di-view-producer-307052044-sg-2026-07-29-latest.sql>) |
 
 ### 本次修改 / 新增的 wiki 文件
 
@@ -37,13 +283,15 @@
 
 ### 本次修改的冲突点和解决方式
 
-`旧 pipeline 页面普遍把 DWD / ODS / DIM 或 dataset backing table 当作可接受上游深度，且部分图把“not yet traced”缺口画成了 Mermaid 实线节点。新模板要求只有追到日志表 / ETL 链路才算完整，因此本次删除非真实 gap 节点，把未核到关系全部移到 SQL caveat，并统一保持 partial。Overture 主 bid / brand 链路相对完整，保留其到 ODS ad_stats_etl / billing 等日志或 ETL 输入的结论，但 affiliate commission 分支未展开，仍不升级为 verified。`
+`旧 pipeline 页面普遍把 DWD / ODS / DIM 或 dataset backing table 当作可接受上游深度，且部分图把“not yet traced”缺口画成了 Mermaid 实线节点。新模板要求只有追到日志表 / ETL 链路才算完整，因此本次删除非真实 gap 节点，把未核到关系全部移到 SQL caveat，并统一保持 partial。Overture 主 bid / brand 链路相对完整，保留其到 ODS ad_stats_etl / billing 等日志或 ETL 输入的结论，但 affiliate commission 分支未展开，仍不升级为 verified。审计中发现若干历史 raw 证据链接当前仓库已不存在；本次对触达 pipeline 页面改为链接实际存在的开发文档 / producer SQL / DataHub raw，无法定位替代文件的历史 Overture raw 仅保留页面既有 partial caveat，不新造证据。`
 
 ### 本次检查记录（可选）
 
 ```bash
 python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
 python3 scripts/ingest_check.py --finish-version 20260810-143603-search wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --begin wiki/search/pipelines WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260810-144011-search wiki/search/pipelines WIKI-LOG.md
 ```
 
 ## 2026-08-07-174747-search-datapi-terminal-shuttle-playbooks

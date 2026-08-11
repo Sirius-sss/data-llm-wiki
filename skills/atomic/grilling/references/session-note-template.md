@@ -8,9 +8,10 @@ Session notes are not transcripts, raw evidence, or canonical wiki knowledge. Do
 # <Topic> Grilling Durable Note
 
 - Date: YYYY-MM-DD
-- Task kind: query | import only | import + ingest | ingest | development advice | structure/rule change | unclear
+- Caller workflow: <workflow or direct use>
+- Task kind: <caller-defined kind>
 - Status: active | converged | superseded
-- Knowledge-base writes allowed: no by default; yes only if user explicitly requested the proper operation
+- Caller side effects allowed: no by default; yes only if the owning workflow explicitly permits them
 - Why this note exists: <the durable conclusion that will change future grilling behavior>
 
 ## Starting Intent
@@ -20,6 +21,14 @@ Session notes are not transcripts, raw evidence, or canonical wiki knowledge. Do
 ## Facts Discovered
 
 - <Facts read from files/docs/tools. Include source paths or commands when useful.>
+
+## P0 Boundary Status
+
+Record only the final compact status if it changes future grilling behavior.
+
+| Slot | Mode | Status | Source / Reason | Next action |
+| - | - | - | - | - |
+| <slot> | must_discover / must_ask / not_applicable | known / inferred_with_source / not_applicable / deferred | <source or reason> | <next action> |
 
 ## Assumptions
 
@@ -44,7 +53,7 @@ Record only questions that revealed a reusable gate or changed the final plan.
 
 ## Follow-Up Gates
 
-- <Import / ingest / agent change / implementation gate, if any.>
+- <Caller-owned follow-up gate, if any.>
 
 ## Expiry / Consolidation
 

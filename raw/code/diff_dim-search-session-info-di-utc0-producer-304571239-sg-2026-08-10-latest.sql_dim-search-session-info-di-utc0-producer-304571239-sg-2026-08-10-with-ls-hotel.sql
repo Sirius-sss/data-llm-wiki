@@ -41,6 +41,7 @@ select   session_tb.search_id
         ,get_json_object(query_category_list,'$.leaf_ctg_name')     as query_category_list_level3_name --对应三级类目
         ,nvl(is_textnet_travel, 0)                                  as is_textnet_travel
         ,device_id
+        ,nvl(is_ls_hotel_query, 0)                                  as is_ls_hotel_query
 from    (
             select   search_id
                     ,query
@@ -103,6 +104,7 @@ left join
             , max(is_local_service_poi_strong_intent) as is_local_service_poi_strong_intent -- 生服意图 
             , max(is_time_sensitive_intent)  as  is_time_sensitive_intent                   -- 热点意图
             , max(case when is_spam_user = 0 and is_realizable_search = 1 and local_service_intent = 'strong' and local_service_todo_model in ('Accommodation', 'Travel') then 1 else 0 end) as is_textnet_travel
+            , max(case when is_spam_user = 0 and is_realizable_search = 1 and local_service_intent = 'strong' and local_service_todo_model = 'Accommodation' then 1 else 0 end) as is_ls_hotel_query
             from dw_ies_search.dwm_log_cons_query_intents_di
             where date = '${date}'
             group by search_id 
