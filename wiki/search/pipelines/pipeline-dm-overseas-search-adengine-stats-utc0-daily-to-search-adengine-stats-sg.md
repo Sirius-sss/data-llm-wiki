@@ -3,14 +3,14 @@ business: "search"
 type: pipeline
 title: "dm_overseas_search_adengine_stats_utc0_daily -> search_adengine_stats_sg"
 created: "2026-08-10"
-updated: "2026-08-10"
+updated: "2026-08-11"
 description: "从 ad core ETL ODS 上推到 adengine vertical behavior、overture adengine stats、Search Adengine DM 和 dataset 的完整生产链路。"
 status: "verified"
 tags:
   - pipeline
   - lineage
 ---
-
+[[]]
 # Pipeline: `dm_overseas_search_adengine_stats_utc0_daily -> search_adengine_stats_sg`
 
 ## 血缘图
@@ -49,12 +49,12 @@ Aeolus dataset 1281437"]:::dataset
     adlog_view --> creative_info --> adengine_dwa
     adlog_view --> dwi_vertical --> dwa_vertical --> adengine_dwa
     adengine_dwa --> main --> dataset
-    click dwd_core "/wiki/search/tables/dwd-overseas-log-ad-core-etl-pb-hourly.md" "打开页面"
-    click adlog_view "/wiki/search/tables/dwd-adengine-ad-log-hi-utc0-view.md" "打开页面"
-    click dwi_vertical "/wiki/search/tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md" "打开页面"
-    click dwa_vertical "/wiki/search/tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md" "打开页面"
-    click main "/wiki/search/tables/dm-overseas-search-adengine-stats-utc0-daily.md" "打开页面"
-    click dataset "/wiki/search/datasets/search-adengine-stats-sg.md" "打开页面"
+    click dwd_core "../tables/dwd-overseas-log-ad-core-etl-pb-hourly.md" "打开页面"
+    click adlog_view "../tables/dwd-adengine-ad-log-hi-utc0-view.md" "打开页面"
+    click dwi_vertical "../tables/dwi-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md" "打开页面"
+    click dwa_vertical "../tables/dwa-adengine-vertical-behavior-multi-dimension-1h-hi-utc0.md" "打开页面"
+    click main "../tables/dm-overseas-search-adengine-stats-utc0-daily.md" "打开页面"
+    click dataset "../datasets/search-adengine-stats-sg.md" "打开页面"
 ```
 
 ## SQL 血缘

@@ -3,7 +3,7 @@ business: "search"
 type: playbook
 title: "Shuttle 平台开发入口"
 created: "2026-08-07"
-updated: "2026-08-07"
+updated: "2026-08-12"
 description: "记录 Shuttle 模板任务、TTP 合规取数、DECC schema、例行数据集和跨机房排查路径。"
 owner: "lizhuorui.7716"
 status: "partial"
@@ -17,22 +17,21 @@ tags:
 
 # Playbook: `Shuttle 平台开发入口`
 
+## 信息/教程文档
+
+| 文档 / 入口 | 链接 | 适用场景 | 状态 / 备注 |
+|---|---|---|---|
+| Shuttle User Guide | [Lark docx](https://bytedance.larkoffice.com/docx/NUpndmK7Bot1gbxjojYc1sTpnNc) | 需要理解 Shuttle 产品定位、模板创建、数据中心、DECC、风险等级和 Visual Query / routine dataset 时优先看。 | 已读取，revision `2366`。 |
+| Shuttle 产品使用说明 | [Lark docx](https://bytedance.larkoffice.com/docx/QqJyd3d6pobfvdxDajpcBvKhnab) | 需要中文步骤、即时查询模式、模板关联数据集后的更新方式时优先看。 | 已读取，revision `5987`。 |
+| Shuttle 合规培训 / Compliance Training | [Lark docx](https://bytedance.larkoffice.com/docx/RB93dZCK3oYf3Dx2WJFcTYgfnQt) | 涉及 TTP 合规、`detection_uv`、用户聚合数据阈值和违规规则时优先看。 | 已读取，revision `2044`。 |
+| Shuttle Oncall Help | [Lark docx](https://bytedance.sg.larkoffice.com/docx/NS1bdELtdoz5m5x8XIilkLIZgje) | 需要按 taskId / datasetId 排查失败、日志权限、常见错误和升级路径时优先看。 | 已读取，revision `4195`。 |
+
 ## 排障手册
 
 - 适用问题：Aeolus / DataHub 数据集或看板开发中出现 Shuttle 链接、Shuttle template、Shuttle task、跨机房合规取数、TTP 合规取数、`userAggregatedData`、DECC schema 绑定、`detection_uv` 阈值、例行数据集同步或任务分 region 成功 / 失败不一致。
 - 定位路径：先看 [Shuttle latest raw](/raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md) 和 [Shuttle 平台 raw](/raw/references/playbook-shuttle-platform-development-2026-08-07.md)，再按 template -> task -> region / child task -> DECC schema -> 输出 dataset / CK 表 -> 看板消费链路拆解。
 - 判断标准：Shuttle template / task 不是 Dorado 生产任务，也不是普通 Aeolus dataset 字段编辑入口。排查时先拆 region，看 US / SG / EU-TTP2 等 `infos`、task status、child task、YARN queue、diagnoseMessage、resultLine；不要把 overall failed 直接理解为所有 region 都失败。
 - 修复 / 升级：SQL / 字段 / filter 变更按 Shuttle template 审核流程；DECC 字段名、类型、tag 或 `detection_uv` 问题找 DECC / Shuttle owner；Hive / CK 执行失败按 tracking URL、applicationId、CK taskId 升级给对应 SRE。agent 默认只读核验，不提交审核、回填、重跑或审批。
-
-最新教程补证：
-
-| 文档 | 链接 | revision | 用途 |
-|---|---|---:|---|
-| Shuttle User Guide | [Lark docx](https://bytedance.larkoffice.com/docx/NUpndmK7Bot1gbxjojYc1sTpnNc) | `2366` | 产品定位、模板创建、数据中心、DECC、风险等级、Visual Query / routine dataset。 |
-| Shuttle 产品使用说明 | [Lark docx](https://bytedance.larkoffice.com/docx/QqJyd3d6pobfvdxDajpcBvKhnab) | `5987` | 中文使用说明、即时查询模式、模板关联数据集后的更新方式。 |
-| Shuttle 合规培训 / Compliance Training | [Lark docx](https://bytedance.larkoffice.com/docx/RB93dZCK3oYf3Dx2WJFcTYgfnQt) | `2044` | 角色职责、TTP 合规规则、`detection_uv`、违规处罚。 |
-| Shuttle Oncall Help | [Lark docx](https://bytedance.sg.larkoffice.com/docx/NS1bdELtdoz5m5x8XIilkLIZgje) | `4195` | Oncall 排查入口、taskId / datasetId API、常见错误、日志权限。 |
-| Shuttle 例行数据集看板 | [Lark docx](https://bytedance.sg.larkoffice.com/docx/ToK8dtdzhoafa2xDbH5lfuQEgqd) | `59` | Shuttle 结果保存到 Visual Query / Aeolus routine dataset，模板修改和队列切换。 |
 
 ## 开发套路
 
@@ -129,6 +128,13 @@ Hive 任务需要 YARN tracking URL / applicationId；ClickHouse 任务需要 CK
 ## 历史复盘
 
 - 历史案例：2026-08-07 adgap PV mingap 与意图筛选需求中，用户给出 Shuttle template `996571` / task `3769065` 的审核失败链接。该需求表面是 TTSA Adgap & Start Position 数据集和看板字段开发，但实际流程包含 Shuttle 模板、DECC 合规 schema、多 region 执行和结果接入数据集。
-- 根因：task `3769065` overall failed，但 region 级状态不一致；US succeed 且可预览 2240 行，SG failed，EU-TTP2 timeout。若只看 overall，会误判为“任务完全无数据”。
-- 修正动作：本页要求按 template -> infos -> task -> region / child task -> result -> dataset 字段链路排查，并把 `detection_uv` 合规门槛与业务指标日期口径拆开说明。
-- 遗留风险：SG `deccSchemaId` 为空是排查线索，但不能单独证明就是失败根因；后续要结合 Shuttle 页面审核提示、DECC schema 和 Oncall misc info API 继续核验。
+- 根因：task `3769065` overall failed，但 region 级状态不一致；US succeed 且可预览 2240 行，SG failed，EU-TTP2 timeout。若只看 overall，会误判为“任务完全无数据”。本次还暴露两个真实风险：DECC 工单不能走 HDFS 工单替代，必须走 Shuttle template 的工单 / schema 注册，否则三机房联动查询无法正常对齐；Shuttle to dataset 过程中也可能出现 routine dataset 依赖绑定报错或无数据。
+- 修正动作：本页要求按 template -> infos -> task -> region / child task -> result -> dataset 字段链路排查，并把 `detection_uv` 合规门槛与业务指标日期口径拆开说明。遇到 DECC 申请时先核 template 侧工单 / schema，不用 HDFS 工单绕过；输出到数据集时同步检查 Shuttle 输出、DECC schema、Aeolus dataset、CK 物理字段、队列、sync status 和上游依赖绑定 / custom dependency config。
+- 遗留风险：SG `deccSchemaId` 为空是排查线索，但不能单独证明就是失败根因；dataset 依赖绑定报错也不能只从 Shuttle task 状态判断，需要结合 Shuttle 页面、routine dataset sync status、dependency config、Oncall misc info API 和上游 task ready 状态继续核验。
+
+## 相关证据
+
+| 来源 | raw 证据 | 一级线上链接 | 支撑内容 | 状态 / 备注 |
+|---|---|---|---|---|
+| Shuttle 最新教程整合 | [playbook-shuttle-latest-tutorials-2026-08-07.md](/raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md) | [Shuttle User Guide](https://bytedance.larkoffice.com/docx/NUpndmK7Bot1gbxjojYc1sTpnNc)<br>[Shuttle 产品使用说明](https://bytedance.larkoffice.com/docx/QqJyd3d6pobfvdxDajpcBvKhnab)<br>[Shuttle 合规培训 / Compliance Training](https://bytedance.larkoffice.com/docx/RB93dZCK3oYf3Dx2WJFcTYgfnQt)<br>[Shuttle Oncall Help](https://bytedance.sg.larkoffice.com/docx/NS1bdELtdoz5m5x8XIilkLIZgje)<br>[Shuttle 例行数据集看板](https://bytedance.sg.larkoffice.com/docx/ToK8dtdzhoafa2xDbH5lfuQEgqd) | Shuttle 产品定位、模板创建、DECC schema、`detection_uv`、Local / Global Table Query、routine dataset 和 Oncall 排查路径。 | 已读取。 |
+| Shuttle 平台开发取证 | [playbook-shuttle-platform-development-2026-08-07.md](/raw/references/playbook-shuttle-platform-development-2026-08-07.md) | [Shuttle 教程入口](https://aeolus.arcosite.bytedance.net/2060/262599) | Shuttle 平台入口、CLI 能力、adgap PV mingap case 和 task / dataset 只读排查样例。 | 平台入口记录；Arcosite 教程读取权限受限，详见 raw。 |

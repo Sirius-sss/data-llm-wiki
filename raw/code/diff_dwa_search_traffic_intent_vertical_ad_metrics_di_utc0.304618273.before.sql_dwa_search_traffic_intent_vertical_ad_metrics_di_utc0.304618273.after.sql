@@ -292,6 +292,9 @@ SELECT   country_code
         ,sum(textnet_travel_bpm_dollar_cost)                                                                                                   AS textnet_travel_bpm_dollar_cost
         ,sum(textnet_travel_bpm_dollar_grant_cost)                                                                                             AS textnet_travel_bpm_dollar_grant_cost
         ,count(if(is_textnet_travel = 1 AND show_count > 0 AND is_valid_request = 1, search_id, NULL))                                         AS textnet_travel_show_valid_pv
+        ,sum(textnet_hotel_bpm_dollar_cost)                                                                                                    AS textnet_hotel_bpm_dollar_cost
+        ,sum(textnet_hotel_bpm_dollar_grant_cost)                                                                                              AS textnet_hotel_bpm_dollar_grant_cost
+        ,count(if(is_textnet_hotel = 1 AND show_count > 0 AND is_valid_request = 1, search_id, NULL))                                          AS textnet_hotel_show_valid_pv
 FROM    (
             SELECT   search_id
                     ,is_active_search
@@ -613,6 +616,9 @@ FROM    (
                     ,max(ad_stats.is_textnet_travel)   as       is_textnet_travel
                     ,sum(if(ad_stats.is_textnet_travel = 1, bpm_dollar_cost, 0))                                                                      AS textnet_travel_bpm_dollar_cost
                     ,sum(if(ad_stats.is_textnet_travel = 1, bpm_dollar_grant_cost, 0))                                                                AS textnet_travel_bpm_dollar_grant_cost
+                    ,max(ad_stats.is_textnet_hotel)                                                                                                  AS is_textnet_hotel
+                    ,sum(if(ad_stats.is_textnet_hotel = 1, bpm_dollar_cost, 0))                                                                       AS textnet_hotel_bpm_dollar_cost
+                    ,sum(if(ad_stats.is_textnet_hotel = 1, bpm_dollar_grant_cost, 0))                                                                 AS textnet_hotel_bpm_dollar_grant_cost
                     ,sum(if(coalesce(system_origin, 0) NOT IN (51, 70) AND industry_name_v4_level1 = 'Financial Services', bpm_dollar_cost, 0))                                                                  AS finserv_bpm_dollar_cost_without_promote
                     ,sum(if(coalesce(system_origin, 0) NOT IN (51, 70) AND reporting_tag_l3_historical = 'App & Gaming' AND industry_name_v4_level2 = 'Fintech', bpm_dollar_cost, 0))                            AS fintech_bpm_dollar_cost_without_promote
                     ,sum(if(coalesce(system_origin, 0) NOT IN (51, 70) AND industry_name_v4_level1 = 'Education', bpm_dollar_cost, 0))                                                                           AS edu_bpm_dollar_cost_without_promote
@@ -704,6 +710,7 @@ FROM    (
                                 ,industry_name_v4_level3
                                 ,industry_name_v4_level4
                                 ,is_textnet_travel
+                                ,is_textnet_hotel
                         FROM    ad_dwd.dwd_search_traffic_ad_stats_di_utc0
                         WHERE   p_date = '${date}'
                         AND     if('{{zone}}' = 'row', 1001, detection_uv) > 1000

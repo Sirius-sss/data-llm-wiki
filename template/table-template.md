@@ -74,17 +74,30 @@ tags:
 
 ## 同步 / DECC 规则
 
-- 先查表实际 region、`PRIMARY / SECONDARY`、producer task、global table / replica 信息；不要用平台通用枚举猜。
-- Dorado upstream / downstream 必须使用 local Dorado `projectId`，不要用 Oceanus Global project id 代替。
-- 重点识别 `replica_sync`、`global_hsql`、`des_hdfs_*`、`*_cross_region`、`distcp_*`、`common-dts-*`、`hive_to_*` 等同步 / 传输候选；task code / data outputs 只用于确认任务角色、输入输出和分区方向，不能用于获取或反推 DECC 工单。
-- DECC 获取按三步优先级执行，禁止把低优先级证据反写成主 DECC 入口：
-  1. 优先看主 Global producer task 的 `sourceRegionInfos`。字段 / schema 变更主 DECC 入口以这里的 `deccEndpointId`、`deccDataId`、`deccDataName` 为准；例如 `304648113.sourceRegionInfos` 中的 `738...`。如果主 task 没有 `sourceRegionInfos`、字段为空、或入口权限 / 平台返回不完整，才反过来从同步任务名、endpoint、`dorado decc datas`、目标 `des_adapt` 表补证。
-  2. 跨区同步、restore、`des_adapt` 物理同步验证再看 restore task / 同步表。这里可能出现 `732...` 这类 task-specific dataId；它们可以作为同步补证，但不能覆盖第 1 步的字段 / schema 变更主 DECC 入口。
-  3. 如果第 1 步确认主 task 没有 DECC，且第 2 步也确认没有同步表 / restore / DES-HDFS 配置，则直接写没有 DECC 工单；不要写 `未深挖`，也不要继续按表名相似度硬找。
-- 最终页的 `DECC 工单与链接` 必须给可点击链接：写成 `[DECC data <dataId>](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=<dataId>)`，同时写明 dataId 来源层级（主 Global `sourceRegionInfos` / restore task `sourceRegionInfos` / `dorado decc datas` 补证）和对应 endpoint / table；只有 data id 没有链接不算完成。
-- `DECC 工单与链接` 的状态：`未核到` 只用于已按三步法检查但入口不可用或信息不完整，并写明失败原因；`无 DECC 工单` 用于三步都确认没有；`未深挖` 只允许用于尚未执行三步法的旧页或草稿，正式 ingest 不能以此收尾。
-- 最终页只保留主 DECC data 链接、同步补证 data 链接和必要 caveat；Transfer Job ID、Channel ID、local URL 等细节默认放 raw，除非用户明确要求正文展示。
-- `replica_sync`、`des_hdfs_*`、`*_cross_region` 角色不同，分别写清；不要把副本同步、跨区汇聚和 DECC / DES-HDFS outbound 合并成一条链路。
+按下面流程取证和写页，禁止跳步或用低优先级证据覆盖高优先级结论：
+
+1. 判定是否存在跨机房 / 跨区链路。
+   - 先核表实际 region、`PRIMARY / SECONDARY`、producer task、global table、replica 信息，不用平台通用枚举猜。
+   - 识别 `replica_sync`、`global_hsql`、`des_hdfs_*`、`*_cross_region`、`distcp_*`、`common-dts-*`、`hive_to_*` 等候选；task code / data outputs 只用于确认任务角色、输入输出和分区方向，不能反推 DECC 工单。
+   - Dorado upstream / downstream 必须使用 local Dorado `projectId`，不要用 Oceanus Global project id 代替。
+2. 找主 DECC 入口。
+   - 优先看主 Global producer task 的 `sourceRegionInfos`；字段 / schema 变更主 DECC 入口以其中 `deccEndpointId`、`deccDataId`、`deccDataName` 为准。
+   - 如果主 task 没有 `sourceRegionInfos`、字段为空、权限失败或平台返回不完整，才进入第 3 步补证。
+3. 补同步链路证据。
+   - 查 restore task、同步表、`des_adapt`、同步任务名、endpoint、`dorado decc datas` 等来源。
+   - restore / 同步表里可能出现 task-specific dataId；它们只能作为物理同步补证，不能覆盖第 2 步的字段 / schema 变更主入口。
+   - 如果第 2 步和第 3 步都确认没有 DECC / restore / DES-HDFS 配置，写 `无 DECC 工单`；如果入口不可用或信息不完整，写 `无法获取` 并说明失败来源和下一步人工核验方向。
+4. 输出 DECC 链接。
+   - `DECC 工单与链接` 必须写可点击链接：`[DECC data <dataId>](https://decc.tiktok-row.net/v3/des-hdfs/data?dataId=<dataId>)`。
+   - 每个链接同时写明来源层级（主 Global `sourceRegionInfos` / restore task `sourceRegionInfos` / `dorado decc datas` 补证）、endpoint 和 table；只有 data id 没有链接不算完成。
+   - 正文只保留主 DECC data、同步补证 data 和必要 caveat；Transfer Job ID、Channel ID、local URL 默认放 raw，除非用户明确要求正文展示。
+5. 检查 DECC data 名称是否等于当前表名。
+   - 如果 `deccDataName` / DES-HDFS Hive Table 与当前表页 `{{table_name}}` / 实际开发表名一致，只写 DECC data 链接。
+   - 如果二者不一致，必须补查 DECC 同名 Hive 表的 Global 表结构 / 元信息开发链接，并写在 `DECC 工单与链接` 或 caveat 中。
+   - 该补充链接必须是 Oceanus 元数据 `catalog/edit/...` 链接，不是 Dorado / Oceanus task node 链接；优先用 Coral / Hive 精确 metadata 的 `globalTables[].cid=100` 或等价 Global qualified table 信息构造 / 获取 Global catalog edit 链接。
+   - 找不到时写 `无法获取`，并说明已尝试 Coral / Hive / Oceanus / DECC data 来源。
+6. 分开描述链路角色。
+   - `replica_sync`、`des_hdfs_*`、`*_cross_region`、restore、`des_adapt` 角色不同，分别写清；不要把副本同步、跨区汇聚和 DECC / DES-HDFS outbound 合并成一条链路。
 
 ## 工具与命令
 

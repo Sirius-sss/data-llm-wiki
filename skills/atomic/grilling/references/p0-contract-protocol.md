@@ -103,3 +103,9 @@ A flat shape is also valid for small direct grilling runs:
 4. Update status after every answer or discovery step.
 5. Run the script if a JSON status exists.
 6. Handoff only when no P0 issue remains.
+
+## Unresolved Boundary Stop
+
+If any active P0 slot is `missing` or `conflict`, the boundary is not satisfied. `grilling` and the caller may only update the P0 status, perform P0-required read-only discovery, ask the next single P0 question, or stop with the updated status.
+
+The caller must not plan, draft, implement, write, call downstream workflow skills, or describe downstream implementation steps until the boundary is closed. A composed handoff with unresolved P0 must explicitly say `boundary_satisfied: false` and name the single next P0 action.

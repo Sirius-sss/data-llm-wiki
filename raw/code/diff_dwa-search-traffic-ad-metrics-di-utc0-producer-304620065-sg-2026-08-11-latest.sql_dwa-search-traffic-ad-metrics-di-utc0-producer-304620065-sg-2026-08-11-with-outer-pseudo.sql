@@ -273,8 +273,10 @@ SELECT   country_code
         -- 外流pv
         ,count(if(outer_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                                                                       AS outer_show_valid_pv
         ,count(if(outer_show_count - outer_promote_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                                            AS outer_show_valid_pv_without_promote
+        ,count(if(outer_show_count - outer_pseudo_ads_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                                         AS outer_show_valid_pv_without_pseudo_ads
         ,count(if(g_pos_0_to_3_outer_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                                                          AS g_pos_0_to_3_outer_ad_show_valid_pv
         ,count(if(g_pos_0_to_3_outer_show_count - g_pos_0_to_3_outer_promote_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                  AS g_pos_0_to_3_outer_ad_show_valid_pv_without_promote
+        ,count(if(g_pos_0_to_3_outer_show_count - g_pos_0_to_3_outer_pseudo_ads_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                AS g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
         ,count(if(g_pos_0_outer_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                                                               AS g_pos_0_outer_ad_show_valid_pv
         ,count(if(g_pos_0_outer_show_count - g_pos_0_outer_promote_show_count > 0 AND is_valid_request = 1, search_id, NULL))                                            AS g_pos_0_outer_ad_show_valid_pv_without_promote
         -- 内流pv
@@ -999,6 +1001,8 @@ FROM    (
                     ,sum(if(g_pos >= 0 AND g_pos <= 3 AND product_level3 = 'Shop Monetization' AND  search_tab = 'inner_flow_video', show_count, 0))                          AS g_pos_0_to_3_inner_shop_ads_show_count
                     ,sum(if(g_pos = 0 AND product_level3 = 'Shop Monetization'  and search_tab IN ('musically_general', 'tiktok_general'), show_count, 0))    AS g_pos_0_outer_shop_ads_show_count
                     ,sum(if(g_pos = 0 AND product_level3 = 'Shop Monetization'  and search_tab = 'inner_flow_video', show_count, 0))                          AS g_pos_0_inner_shop_ads_show_count
+                    ,sum(if(roi2_ad_type = 2 and search_tab IN ('musically_general', 'tiktok_general'), show_count, 0))                                                               AS outer_pseudo_ads_show_count
+                    ,sum(if(g_pos >= 0 AND g_pos <= 3 AND roi2_ad_type = 2 and search_tab IN ('musically_general', 'tiktok_general'), show_count, 0))                                    AS g_pos_0_to_3_outer_pseudo_ads_show_count
                     ,sum(if(g_pos = 0 AND roi2_ad_type = 2 and search_tab IN ('musically_general', 'tiktok_general'), show_count, 0))                                                                        AS g_pos_0_outer_pseudo_ads_show_count
                     ,sum(if(g_pos = 0 AND roi2_ad_type = 2 and search_tab = 'inner_flow_video', show_count, 0))                                                                                              AS g_pos_0_inner_pseudo_ads_show_count
                     ,sum(if(g_pos >= 0 AND g_pos <= 5 AND product_level3 = 'Shop Monetization' AND (roi2_ad_type <> 2 OR roi2_ad_type IS NULL and search_tab IN ('musically_general', 'tiktok_general')), show_count, 0))                                       AS g_pos_0_to_5_outer_shop_ads_show_count_without_pseudo_ads

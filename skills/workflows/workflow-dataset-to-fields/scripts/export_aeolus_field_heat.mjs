@@ -25,15 +25,15 @@
 //   `bytedcli auth login` first if your local session is not ready.
 //
 // Typical usage:
-//   node scripts/export_aeolus_field_heat.mjs \
+//   node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs \
 //     --region sg --app-id 801258 --dataset-id 1291871 \
 //     --out /tmp/field_heat_1291871.csv
 //
-//   node scripts/export_aeolus_field_heat.mjs \
+//   node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs \
 //     --region sg --app-id 801258 --all-app-datasets --concurrency 3 \
 //     --out /tmp/search_app_801258_field_heat.csv
 //
-//   node scripts/export_aeolus_field_heat.mjs \
+//   node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs \
 //     --region sg --dataset-file /tmp/datahub_tree.json --concurrency 3 \
 //     --out /tmp/datahub_field_heat.csv
 
@@ -44,9 +44,9 @@ import { realpathSync, readFileSync, writeFileSync } from 'node:fs';
 
 function usage() {
   return `Usage:
-  node scripts/export_aeolus_field_heat.mjs --region sg --app-id 801258 --dataset-id 1291871 --out field_heat.csv
-  node scripts/export_aeolus_field_heat.mjs --region sg --app-id 801258 --all-app-datasets --out field_heat.csv
-  node scripts/export_aeolus_field_heat.mjs --region sg --dataset-file datasets.json --out field_heat.csv
+  node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs --region sg --app-id 801258 --dataset-id 1291871 --out field_heat.csv
+  node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs --region sg --app-id 801258 --all-app-datasets --out field_heat.csv
+  node skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs --region sg --dataset-file datasets.json --out field_heat.csv
 
 Options:
   --region <region>          Aeolus region, e.g. sg, va, cn. Default: sg

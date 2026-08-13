@@ -1,7 +1,0 @@
-interface:
-  display_name: "Repo Search MCP"
-  short_description: "连接并调用 bytedance.mcp.repo_search MCP tools"
-  default_prompt: "使用 $repo-search-mcp 列出 bytedance.mcp.repo_search 的工具，或调用指定 MCP tool。"
-
-policy:
-  allow_implicit_invocation: true

@@ -3,7 +3,7 @@ business: "search"
 type: playbook
 title: "ETL 字段注册与取数"
 created: "2026-08-07"
-updated: "2026-08-07"
+updated: "2026-08-11"
 description: "当链路上游出现 ad_core_etl、ad_stats_etl、ad_organic_etl 或 xxx_etl 时，核验 DataPi 字段注册、ETL 绑定和 SQL 取数字段形式。"
 owner: "lizhuorui.7716"
 status: "partial"
@@ -15,6 +15,13 @@ tags:
 ---
 
 # Playbook: `ETL 字段注册与取数`
+
+## 信息/教程文档
+
+| 文档 / 入口 | 链接 | 适用场景 | 状态 / 备注 |
+|---|---|---|---|
+| Data Service 新增&修改维度/指标全流程 | [Lark wiki](https://bytedance.larkoffice.com/wiki/B6XvwsYjHie5qtkHXQ3cYDb7nnh) | 需要判断 ETL 字段如何进入 Core Data / DataService / 下游服务时优先看。 | 已读取。 |
+| DataPi 需求管理（ETL 加字段）使用手册 | [Lark wiki](https://bytedance.larkoffice.com/wiki/D8eewnAHziYJ6ik5sjRciB3fnqc) | 需要核 DataPi 需求、字段拆解、依赖检测、测试和转正链路时优先看。 | 已读取。 |
 
 ## 排障手册
 
@@ -67,7 +74,7 @@ is_local_intent
 - [ ] DataPi 维度 / 指标 ID、项目、pipeline、状态、owner 已核。
 - [ ] `relatedDatasources` 和 `etlLineage` 已核，能说明字段绑定到哪个 ETL。
 - [ ] expression 已核，明确取数是物理列、`dimension_data[...]`、`metric_data_*[...]` 还是 `external_json`。
-- [ ] 如果字段要下游跨机房同步，另补 DECC / DES-HDFS / sourceRegionInfos / 工单链接。
+- [ ] 如果字段要下游跨机房同步，另补充说明 DECC / DES-HDFS / sourceRegionInfos / 工单链接。
 - [ ] 新增维度导致 group by 粒度变化时，已做回卷校验。
 
 ## 常见问题
@@ -84,3 +91,10 @@ is_local_intent
 `is_local_intent` 样例中，DataPi adlog 字段 `id=38188` 已登记，字段来源为服务端上报；ByteIO / 分流 lineage 存在；DataPi 维度 `id=12505` 已在“投后广告数据”项目上线，绑定数据源为 `ad_core_etl` / datasource id `2319`，expression 为 passthrough `is_local_intent`。因此当前只能写成“已绑定 `ad_core_etl`”，不能扩写成已绑定 `stats_etl`。
 
 来源 raw：[playbook-etl.md](/raw/references/playbook-etl.md)。
+
+## 相关证据
+
+| 来源 | raw 证据 | 一级线上链接 | 支撑内容 | 状态 / 备注 |
+|---|---|---|---|---|
+| ETL 字段注册样例 | [playbook-etl.md](/raw/references/playbook-etl.md) | [Data Service 新增&修改维度/指标全流程](https://bytedance.larkoffice.com/wiki/B6XvwsYjHie5qtkHXQ3cYDb7nnh) | `xxx_etl` 上游字段注册、DataPi 绑定、`is_local_intent` 样例、SQL 取数字段形式和回卷校验规则。 | 已读取；字段级样例来自 DataPi / 平台只读证据。 |
+| DataPi 上游补证路径 | [playbook-datapi-2026-08-07.md](/raw/references/playbook-datapi-2026-08-07.md) | [DataPi 需求管理（ETL 加字段）使用手册](https://bytedance.larkoffice.com/wiki/D8eewnAHziYJ6ik5sjRciB3fnqc)<br>[DataPi Ticket Center 使用手册](https://bytedance.larkoffice.com/wiki/SX9PwTOOHipl92kO4zmceSoYneg) | DataPi adlog / dimension / metric / requirement / ticket 的上游补证路径。 | 已读取；作为 ETL playbook 的二级补证。 |

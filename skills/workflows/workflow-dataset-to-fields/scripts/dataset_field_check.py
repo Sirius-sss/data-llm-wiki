@@ -2,7 +2,7 @@
 
 """Generate a dataset field check table and local explanation document.
 
-The script wraps scripts/export_aeolus_field_heat.mjs for read-only Aeolus field
+The script wraps the sibling export_aeolus_field_heat.mjs for read-only Aeolus field
 metadata plus the endpoint's field heat value. Aeolus dataManage frontend labels
 that value as recent-30-day field query count, but the API response does not
 return window metadata. It creates a local XLSX fallback unless a Feishu table
@@ -23,7 +23,8 @@ from datetime import datetime
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[4]
+SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_OUT_DIR = ROOT / "raw" / "references"
 NUMERIC_COLUMNS = {"appId", "datasetId", "fieldId", "mapType", "accessCount", "heat"}
 INVALID_FILENAME_CHARS_RE = re.compile(r"[\\/:*?\"<>|]+")
@@ -60,7 +61,7 @@ def safe_sheet_name(value: str) -> str:
 def run_export(args: argparse.Namespace, csv_path: Path) -> None:
     cmd = [
         "node",
-        "scripts/export_aeolus_field_heat.mjs",
+        str(SCRIPT_DIR / "export_aeolus_field_heat.mjs"),
         "--region",
         args.region,
         "--app-id",
@@ -224,7 +225,7 @@ def write_summary(path: Path, args: argparse.Namespace, rows: list[dict[str, str
 ## 说明
 
 - 字段信息来自 Aeolus dataFactory 字段预览接口。
-- 热度来自 `scripts/export_aeolus_field_heat.mjs` 调用的 `previewDimMetList` 返回值；按 Aeolus dataManage 前端文案语义理解为近 30 天字段查询次数。
+- 热度来自 `skills/workflows/workflow-dataset-to-fields/scripts/export_aeolus_field_heat.mjs` 调用的 `previewDimMetList` 返回值；按 Aeolus dataManage 前端文案语义理解为近 30 天字段查询次数。
 - 注意：接口响应本身只返回数值型 `heat`，不返回窗口元信息；真实前端请求也未携带天数参数，当前未发现可配置 50/60/90 天窗口的可用接口参数。
 - 本文档是字段检查说明，不代表已经 ingest 到 `wiki/`；需要沉淀核心指标或核心维度时，必须另走明确的 `ingest` 流程。
 """

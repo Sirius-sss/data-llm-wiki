@@ -3,7 +3,7 @@ business: "search"
 type: playbook
 title: "Dorado Hive Partition Sensor"
 created: "2026-08-07"
-updated: "2026-08-07"
+updated: "2026-08-11"
 description: "识别 Dorado Hive Partition Sensor 等待任务，判断其等待表、分区表达式、存储区和真实 producer 追查路径。"
 owner: "lizhuorui.7716"
 status: "partial"
@@ -16,6 +16,12 @@ tags:
 ---
 
 # Playbook: `Dorado Hive Partition Sensor`
+
+## 信息/教程文档
+
+| 文档 / 入口 | 链接 | 适用场景 | 状态 / 备注 |
+|---|---|---|---|
+| 暂无已核到核心教程文档 | 不适用 | 本 playbook 基于 Dorado task detail / sensor config 只读平台证据沉淀；支撑证据见页末。 | 待补证。 |
 
 ## 排障手册
 
@@ -75,3 +81,9 @@ Sensor 超时通常表示被等待分区没按时 ready。先核 `databaseName.t
 2026-07-31 排查 Dorado task `307451139` 时，任务名为 `HPSensor_dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d_#5`，任务类型为 `hive_partition-sensor`。该任务等待 `dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d` 的 `date=${date}` 分区，`storageRegion=cn`；页面和调度侧在 SG / `alisg`，但不能据此判断业务地区。该案例说明：遇到 sensor 节点时应把它作为等待闸门，而不是生产链路终点。
 
 来源 raw：[playbook-dorado-hive-partition-sensor-2026-07-31.md](/raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md)。
+
+## 相关证据
+
+| 来源 | raw 证据 | 一级线上链接 | 支撑内容 | 状态 / 备注 |
+|---|---|---|---|---|
+| Dorado Hive Partition Sensor 案例 | [playbook-dorado-hive-partition-sensor-2026-07-31.md](/raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md) | Dorado task detail / sensor config 只读平台证据 | Hive Partition Sensor 不是 producer、等待对象 / 分区 / storageRegion 判断和 Dorado task `307451139` 案例。 | 平台只读证据；无单一 Lark 教程链接。 |

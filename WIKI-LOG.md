@@ -1,5 +1,378 @@
 # Change Log
 
+## 2026-08-13-111850-search-traffic-transfer-truncation-playbook
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-traffic-transfer-truncation-2026-08-13.md` | [playbook-traffic-transfer-truncation-2026-08-13.md](</raw/references/playbook-traffic-transfer-truncation-2026-08-13.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/playbooks/traffic-transfer-truncation.md` | [traffic-transfer-truncation.md](</wiki/search/playbooks/traffic-transfer-truncation.md>) | `新增 Search 流量数据传输截断 playbook，沉淀传输 / 同步型截断、数据集生产型截断、4 大流量数据集截断信息、US 机房 Search PV 截断对比、排障路径、开发套路、审查清单和历史复盘。` |
+
+### 本次修改的原因
+
+`用户明确要求将 raw 中沉淀的流量数据截断 playbook ingest 到 wiki。该知识只落在 search 业务 playbooks 分类：主题是 Search 流量侧因机房同步、跨机房 Join、DTS / Abase 传输和数据集生产阈值导致的截断排障、开发和审查规则，不涉及新增 table / dataset / pipeline 页面。来源证据来自已 import 到 raw/references 的 10 个 Lark Wiki 读取结果。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是“截断”在材料中同时指传输 / 同步型截断和数据集生产型 UV / PV 截断。解决方式是新增“核心概念”先区分两类截断：传输型问题看 Adlog / Abase / DTS / RMQ / Joiner / ingestion_dc；生产型问题看数据集说明、Ground Truth 对比、UV 阈值和维度叉乘范围。另一个冲突点是容灾 / 多活讨论页只读取到大纲，keyword 导出失败，因此仅放入相关证据并标注未纳入正文结论。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/traffic-transfer-truncation.md WIKI-LOG.md
+rg -n '传输 / 同步型截断|4 大流量数据集|US 机房 Search PV|Global Join|TTP1 -> TTP2' wiki/search/playbooks/traffic-transfer-truncation.md WIKI-LOG.md
+git diff --check -- wiki/search/playbooks/traffic-transfer-truncation.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260813-111850-search wiki/search/playbooks/traffic-transfer-truncation.md WIKI-LOG.md
+```
+
+## 2026-08-12-193858-search-fabric-playbook-tutorial-reshape
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `fabric-data-fabric-traffic-remodel-import-2026-08-12.md` | [fabric-data-fabric-traffic-remodel-import-2026-08-12.md](</raw/references/fabric-data-fabric-traffic-remodel-import-2026-08-12.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/playbooks/fabric.md` | [fabric.md](</wiki/search/playbooks/fabric.md>) | `将 Fabric playbook 从“Search 流量改造主流程”调整为教程型知识沉淀：正文主干保留 Data Fabric 产品边界、建模方法、分析主题 / 指标 / 性能优化、字段指标新增和通用审查；Search 流量数据集改造收敛到历史复盘案例。` |
+
+### 本次修改的原因
+
+`用户指出上一版 Fabric playbook 写得更像某个数据集改造需求，而期望是 playbook 知识沉淀教程；Search 流量数据集改造应作为一个真实需求案例放在历史复盘中。因此本次只重塑 wiki/search/playbooks/fabric.md 的内容层级，不新增 dataset/table/pipeline 页面。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是 Fabric 是通用 Aeolus / Data Fabric 知识，但当前证据中最完整的落地案例是 Search 流量数据集改造。解决方式是：顶部核心教程只保留 Data Fabric 总览和可执行指标新增指南；Tech Design 继续作为证据，但其 Traffic / Intent / Ecom / Vertical 细节只放入历史复盘案例，不再作为开发套路主干。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/fabric.md WIKI-LOG.md
+rg -n 'Search 流量数据集改造|历史复盘|Data Fabric|分析主题|聚合物化|Tech Design' wiki/search/playbooks/fabric.md WIKI-LOG.md
+git diff --check -- wiki/search/playbooks/fabric.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260812-193858-search wiki/search/playbooks/fabric.md WIKI-LOG.md
+```
+
+## 2026-08-12-193432-search-fabric-playbook
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `fabric-data-fabric-traffic-remodel-import-2026-08-12.md` | [fabric-data-fabric-traffic-remodel-import-2026-08-12.md](</raw/references/fabric-data-fabric-traffic-remodel-import-2026-08-12.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/playbooks/fabric.md` | [fabric.md](</wiki/search/playbooks/fabric.md>) | `新增 Fabric playbook，沉淀 Aeolus Data Fabric 产品边界、Search 流量数据集 Fabric 改造、纯广告指标新增流程、多事实表 / 主键 / 视图节点 / 验数 diff / DECC 和 cross-region caveat。` |
+
+### 本次修改的原因
+
+`用户明确要求根据 ingest 规则沉淀一个 Fabric playbook。当前证据来自已 import 的 Fabric 总览、Search 流量数据改造 Tech Design、纯广告指标添加指南，以及已有 Search Ads Traffic Metrics Fabric view 表页 / pipeline 证据；唯一业务方向为 search，页面分类为 playbooks。`
+
+### 本次修改的冲突点和解决方式
+
+`Fabric 是通用 Aeolus 能力，但本次可落地证据和真实改造需求都属于 Search 流量数据集，因此页面落在 wiki/search/playbooks/fabric.md，而不是新建跨业务 common playbook。Data Fabric 总览中的 Fabric 模型配置、分析主题、指标、聚合物化、冷热查询部分有若干二级教程链接未逐篇读取，本次只把已读取总览和 Search 改造文档写成 canonical 结论，未读二级链接不放到顶部核心教程。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/fabric.md WIKI-LOG.md
+rg -n 'Fabric|Data Fabric|纯广告指标|cross-region|sourceRegionInfos' wiki/search/playbooks/fabric.md raw/references/fabric-data-fabric-traffic-remodel-import-2026-08-12.md
+git diff --check -- wiki/search/playbooks/fabric.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260812-193432-search wiki/search/playbooks/fabric.md WIKI-LOG.md
+```
+
+## 2026-08-12-191040-search-shuttle-mingap-dataset-retro
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `开发文档-adgap-pv-mingap-intent-filters-codex.md` | [开发文档-adgap-pv-mingap-intent-filters-codex.md](</raw/references/开发文档-adgap-pv-mingap-intent-filters-codex.md>) |
+| `adgap-pv-mingap-intent-filters-NUq4dwf23otcT6x06qMlFeBkgeU.md` | [adgap-pv-mingap-intent-filters-NUq4dwf23otcT6x06qMlFeBkgeU.md](</raw/prds/adgap-pv-mingap-intent-filters-NUq4dwf23otcT6x06qMlFeBkgeU.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/playbooks/shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `只在历史复盘中补充 adgap PV mingap 真实 Shuttle to dataset 踩坑：DECC 申请不能用 HDFS 工单替代，必须走 Shuttle template 的工单 / schema；routine dataset 依赖绑定报错或无数据时要核 sync status、dependency config 和上游 task ready。` |
+
+### 本次修改的原因
+
+`用户要求检查本地是否已有 mingap 开发文档，并把本次真实 Shuttle to 数据集需求中值得沉淀的增量内容 ingest 到 Shuttle playbook；用户明确要求新增内容只放在历史复盘部分。唯一业务方向为 search，最小触达页面为 wiki/search/playbooks/shuttle.md 和 WIKI-LOG.md。`
+
+### 本次修改的冲突点和解决方式
+
+`本地开发文档存在，但没有显式 Tech Design 线上链接；页面只列出 PRD、本地对话材料和 Dorado 节点只读链接。因此本次不伪造 Tech Design 来源，只把已核到的 mingap/Shuttle 案例证据和用户补充的真实踩坑写入历史复盘。Shuttle 主开发套路已包含 routine dataset 检查，本次不重复扩写主流程，避免页面变重。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/shuttle.md WIKI-LOG.md
+rg -n 'Tech Design|tech design|技术设计|设计文档|Design Doc|mingap|pv_min_gap|adgap' raw/references/开发文档-adgap-pv-mingap-intent-filters-codex.md raw/prds/adgap-pv-mingap-intent-filters-NUq4dwf23otcT6x06qMlFeBkgeU.md
+rg -n 'DECC 工单不能走 HDFS|routine dataset 依赖绑定|updated: "2026-08-12"' wiki/search/playbooks/shuttle.md
+python3 scripts/ingest_check.py --finish-version 20260812-191040-search wiki/search/playbooks/shuttle.md WIKI-LOG.md
+```
+
+## 2026-08-11-220026-search-playbook-docs-evidence-split
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-decc-source-integration-2026-08-11.md` | [playbook-decc-source-integration-2026-08-11.md](</raw/references/playbook-decc-source-integration-2026-08-11.md>) |
+| `playbook-search-table-decc-sync-source-setting-2026-07-27.md` | [playbook-search-table-decc-sync-source-setting-2026-07-27.md](</raw/references/playbook-search-table-decc-sync-source-setting-2026-07-27.md>) |
+| `playbook-datapi-2026-08-07.md` | [playbook-datapi-2026-08-07.md](</raw/references/playbook-datapi-2026-08-07.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `template/playbook-template.md` | [template/playbook-template.md](</template/playbook-template.md>) | `将页面顶部栏目从“相关文档链接（证据）”改为“信息/教程文档”，只放最核心的教程 / 手册 / 开发入口；在页面末尾新增“相关证据”栏目，集中放 raw、平台只读证据、案例复盘和二级补证。` |
+| `wiki/search/playbooks/datapi.md` | [datapi.md](</wiki/search/playbooks/datapi.md>) | `顶部只保留 Data Service、DataPi 需求管理、Ticket Center 三个核心教程；raw 整合、DataPi 平台入口和 SOP 权限缺口移到页末相关证据。` |
+| `wiki/search/playbooks/etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `顶部只保留 Data Service 和 DataPi 需求管理两个核心教程；ETL 字段注册样例和 DataPi 上游补证 raw 移到页末相关证据。` |
+| `wiki/search/playbooks/sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `顶部明确暂无已核到核心教程文档；Dorado task detail / sensor config 平台只读证据移到页末相关证据。` |
+| `wiki/search/playbooks/shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `顶部只保留 Shuttle User Guide、产品使用说明、合规培训、Oncall Help 等核心教程；平台开发取证和例行数据集补证收至页末相关证据。` |
+| `wiki/search/playbooks/terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `顶部只保留 DataTerminal New Update、One-Page 平台说明和 AIME 字段新增入口；Terminal 表清单、Search case 和 DECC raw 移到页末相关证据。` |
+| `wiki/search/playbooks/decc.md` | [decc.md](</wiki/search/playbooks/decc.md>) | `顶部只保留 DECC 是什么、Quick Start、DES-HDFS 手册三个核心教程；自动检测、TTP <> NonTT、Search 表同步链路和 Terminal/AIME 关联收至页末相关证据。` |
+
+### 本次修改的原因
+
+`用户纠正：页面顶部不应该把所有证据都列表格链接，只应该连接最相关的核心信息 / 教程文档；其他材料应放到模板新增的页末相关证据部分。本次按该结构重新整理 search 业务下所有 playbook。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是上一版“相关文档链接（证据）”把教程、raw、平台只读证据、案例复盘混在页面开头，虽然完整但过重。解决方式是拆成两层：顶部“信息/教程文档”服务快速执行，只保留 P0/P1 文档或入口；页末“相关证据”保留完整取证链路和二级补证，不丢信息。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/playbook-template.md wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+rg -n '^## (相关文档链接（证据）|信息/教程文档|相关证据)' wiki/search/playbooks template/playbook-template.md
+rg -n '^\| 文档 / 入口 \| 链接 \| 适用场景 \| 状态 / 备注 \|' wiki/search/playbooks template/playbook-template.md
+rg -n '^\| 来源 \| raw 证据 \| 一级线上链接 \| 支撑内容 \| 状态 / 备注 \|' wiki/search/playbooks template/playbook-template.md
+git diff --check -- template/playbook-template.md wiki/search/playbooks WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-220026-search template/playbook-template.md wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+```
+
+## 2026-08-11-214929-search-playbook-evidence-table
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-decc-source-integration-2026-08-11.md` | [playbook-decc-source-integration-2026-08-11.md](</raw/references/playbook-decc-source-integration-2026-08-11.md>) |
+| `playbook-search-table-decc-sync-source-setting-2026-07-27.md` | [playbook-search-table-decc-sync-source-setting-2026-07-27.md](</raw/references/playbook-search-table-decc-sync-source-setting-2026-07-27.md>) |
+| `playbook-datapi-2026-08-07.md` | [playbook-datapi-2026-08-07.md](</raw/references/playbook-datapi-2026-08-07.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `template/playbook-template.md` | [template/playbook-template.md](</template/playbook-template.md>) | `将 playbook 模板开头的“相关文档链接（证据）”从列表要求改为固定表格要求，列为：来源、raw 证据、一级线上链接、支撑内容、状态 / 备注。` |
+| `wiki/search/playbooks/datapi.md` | [datapi.md](</wiki/search/playbooks/datapi.md>) | `将相关文档链接（证据）改成表格，并保留 DataPi / DataService 教程的 raw 证据、一级线上链接、支撑内容和读取状态。` |
+| `wiki/search/playbooks/etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `将相关文档链接（证据）改成表格，并拆出 ETL 字段注册样例与 DataPi 上游补证路径两类来源。` |
+| `wiki/search/playbooks/sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `将相关文档链接（证据）改成表格，说明 Dorado Hive Partition Sensor 为平台只读证据且无单一 Lark 教程链接。` |
+| `wiki/search/playbooks/shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `将相关文档链接（证据）改成表格，拆分 Shuttle 最新教程整合与平台开发取证两类来源。` |
+| `wiki/search/playbooks/terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `将相关文档链接（证据）改成表格，拆分 Terminal 最新教程、Terminal 表清单和 DECC 教程整合三类来源。` |
+| `wiki/search/playbooks/decc.md` | [decc.md](</wiki/search/playbooks/decc.md>) | `将相关文档链接（证据）改成表格，拆分 DECC 教程整合、Search 表 DECC 同步链路取证和 Terminal / AIME DECC 关联三类来源。` |
+
+### 本次修改的原因
+
+`用户明确指出 playbook 开头的“相关文档链接（证据）”不应是 bullet list，而应像 raw/references/playbook-decc-source-integration-2026-08-11.md 的“参考来源与读取状态”一样用表格列出链接。本次业务方向为 search，修改范围为 playbook 模板和 wiki/search/playbooks 下全部 playbook。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是上一轮模板要求“列表给出所有参考链接”，导致所有 playbook 的证据区虽然信息完整但可读性不符合用户期望。解决方式是把模板改为固定五列表格，并将 datapi / etl / sensor / shuttle / terminal / decc 六个 playbook 的证据区统一转换为表格；不改动各 playbook 的业务结论、开发流程和审查清单。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/playbook-template.md wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+rg -n '^## 相关文档链接（证据）' wiki/search/playbooks
+rg -n '^\| 来源 \| raw 证据 \| 一级线上链接 \| 支撑内容 \| 状态 / 备注 \|' wiki/search/playbooks template/playbook-template.md
+git diff --check -- template/playbook-template.md wiki/search/playbooks WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-214929-search template/playbook-template.md wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+```
+
+## 2026-08-11-214758-search-pipeline-click-relative-path
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-pipeline-full-lineage-log-etl-completion-2026-08-10.md` | [search-pipeline-full-lineage-log-etl-completion-2026-08-10.md](</raw/references/search-pipeline-full-lineage-log-etl-completion-2026-08-10.md>) |
+| `skills/atomic/pipeline-painting/SKILL.md` | [skills/atomic/pipeline-painting/SKILL.md](</skills/atomic/pipeline-painting/SKILL.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md` | [pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md](</wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md>) | `将血缘图 Mermaid click 目标从 /wiki/search/... 站点根路径改为相对当前 pipeline 页的 ../tables/... 和 ../datasets/...，并将 updated 日期改为 2026-08-11；未改变任何血缘节点、边或业务结论。` |
+
+### 本次修改的原因
+
+`用户反馈 wiki pipeline 页面血缘图中的内部链接点不开。本次选择 search_adengine_stats_sg 对应的一个 pipeline 页面做最小试改：业务方向为 search，分类为 pipelines；依据 pipeline-painting 的 Mermaid click 链接规则保留节点 click，但将路径改成更适合本地 Markdown / Obsidian wiki 渲染的相对路径。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是现有模板示例和历史页面使用 /wiki/search/... 绝对根路径，满足“写了 click”的结构要求，但在部分本地 wiki 渲染环境中不能跳转。解决方式是本次只修正一个页面的 Mermaid click 目标为相对路径，作为可点击性试点；血缘取证、节点、边和证据链接均不变。若验证可用，再按同一规则批量修正其他 pipeline 页面和模板 / skill 生成规则。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md WIKI-LOG.md
+rg -n 'click .*"/(wiki|raw)' wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md
+rg -n 'click .*"\.\./(tables|datasets)' wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md
+git diff --check -- wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-214749-search wiki/search/pipelines/pipeline-dm-overseas-search-adengine-stats-utc0-daily-to-search-adengine-stats-sg.md WIKI-LOG.md
+```
+
+## 2026-08-11-214202-search-playbook-template-decc-final
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-decc-source-integration-2026-08-11.md` | [playbook-decc-source-integration-2026-08-11.md](</raw/references/playbook-decc-source-integration-2026-08-11.md>) |
+| `playbook-search-table-decc-sync-source-setting-2026-07-27.md` | [playbook-search-table-decc-sync-source-setting-2026-07-27.md](</raw/references/playbook-search-table-decc-sync-source-setting-2026-07-27.md>) |
+| `playbook-datapi-2026-08-07.md` | [playbook-datapi-2026-08-07.md](</raw/references/playbook-datapi-2026-08-07.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/playbooks/*.md` | [wiki/search/playbooks](</wiki/search/playbooks>) | `最终 checkpoint：DECC playbook 已新增，datapi / etl / sensor / shuttle / terminal / decc 六个 playbook 均已按新 playbook-template 在正文最前补齐“相关文档链接（证据）”，并复核核心栏目完整。` |
+
+### 本次修改的原因
+
+`保存包含新增 decc.md 的最终 ingest 版本。前一版 begin 时 decc.md 尚未存在，finish 路径集合不一致；本 checkpoint 使用最终路径集合重新 begin 并保存，确保本次“新增 DECC playbook + 更新所有 search playbook 模板结构”的结果可 rollback。`
+
+### 本次修改的冲突点和解决方式
+
+`无新的业务结论冲突。本块只作为最终 guard checkpoint，不改变下一条详细日志中的逐页说明。路径冲突的解决方式是重新以六个 playbook 页面和 WIKI-LOG.md 作为同一批路径 begin / finish。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+rg -n '^## 相关文档链接（证据）' wiki/search/playbooks
+rg -n '^updated: "2026-08-11"' wiki/search/playbooks
+git diff --check -- wiki/search/playbooks WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-214202-search wiki/search/playbooks/datapi.md wiki/search/playbooks/etl.md wiki/search/playbooks/sensor.md wiki/search/playbooks/shuttle.md wiki/search/playbooks/terminal.md wiki/search/playbooks/decc.md WIKI-LOG.md
+```
+
+## 2026-08-11-213956-search-playbook-template-decc
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-decc-source-integration-2026-08-11.md` | [playbook-decc-source-integration-2026-08-11.md](</raw/references/playbook-decc-source-integration-2026-08-11.md>) |
+| `playbook-search-table-decc-sync-source-setting-2026-07-27.md` | [playbook-search-table-decc-sync-source-setting-2026-07-27.md](</raw/references/playbook-search-table-decc-sync-source-setting-2026-07-27.md>) |
+| `playbook-datapi-2026-08-07.md` | [playbook-datapi-2026-08-07.md](</raw/references/playbook-datapi-2026-08-07.md>) |
+| `playbook-etl.md` | [playbook-etl.md](</raw/references/playbook-etl.md>) |
+| `playbook-dorado-hive-partition-sensor-2026-07-31.md` | [playbook-dorado-hive-partition-sensor-2026-07-31.md](</raw/references/playbook-dorado-hive-partition-sensor-2026-07-31.md>) |
+| `playbook-shuttle-latest-tutorials-2026-08-07.md` | [playbook-shuttle-latest-tutorials-2026-08-07.md](</raw/references/playbook-shuttle-latest-tutorials-2026-08-07.md>) |
+| `playbook-shuttle-platform-development-2026-08-07.md` | [playbook-shuttle-platform-development-2026-08-07.md](</raw/references/playbook-shuttle-platform-development-2026-08-07.md>) |
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `decc.md` | [decc.md](</wiki/search/playbooks/decc.md>) | `新增 DECC / DES-HDFS 表同步与合规工单 playbook，沉淀 DECC 平台概念、DES-HDFS 标准接入流程、表页取证流程、DECC data 名称不一致时的 Global catalog/edit 表结构链接规则、Terminal / AIME 边界、命令入口、审查清单和常见问题。` |
+| `datapi.md` | [datapi.md](</wiki/search/playbooks/datapi.md>) | `按新 playbook-template 在正文最前新增“相关文档链接（证据）”，列出 DataPi raw 和最重要线上教程；更新时间改为 2026-08-11。` |
+| `etl.md` | [etl.md](</wiki/search/playbooks/etl.md>) | `按新 playbook-template 在正文最前新增“相关文档链接（证据）”，列出 ETL / DataPi raw 和线上教程；更新时间改为 2026-08-11。` |
+| `sensor.md` | [sensor.md](</wiki/search/playbooks/sensor.md>) | `按新 playbook-template 在正文最前新增“相关文档链接（证据）”，列出 Hive Partition Sensor raw 和平台证据来源；更新时间改为 2026-08-11。` |
+| `shuttle.md` | [shuttle.md](</wiki/search/playbooks/shuttle.md>) | `按新 playbook-template 在正文最前新增“相关文档链接（证据）”，列出 Shuttle 教程 raw、平台开发 raw 和一级线上来源；更新时间改为 2026-08-11。` |
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `复核已符合新 playbook-template 的“相关文档链接（证据）”结构，本次随全量 playbook 模板对齐纳入检查范围。` |
+
+### 本次修改的原因
+
+`用户要求将 DECC playbook ingest 到 wiki，并根据新的 playbook-template 更新所有 wiki 中的 playbook。当前 wiki 只有 search 一个业务方向，触达范围为 wiki/search/playbooks 下 6 个 playbook 页面。本次从已落 raw 证据编译 DECC playbook，并为既有 datapi / etl / sensor / shuttle / terminal playbook 统一补齐或复核“相关文档链接（证据）”首段，保证每个 playbook 的 raw 证据和一级线上来源在页面开头可见。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是不同 playbook 的来源格式不一致：有些来自 Lark 教程，有些来自平台只读排查，有些来自本地案例 raw。解决方式按新的 playbook-template 执行：每页首段优先列本地 raw 证据，再列最重要的一级线上链接；没有单一 Lark 文档的 sensor / 平台证据类页面，明确写为 Dorado / 平台只读证据来源，不伪造线上文档链接。DECC playbook 中不把 DES-RPC / DES-MQ / DES-TOS 细节混入 Hive 表同步主流程，只保留网关选择边界。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks WIKI-LOG.md
+rg -n '^## 相关文档链接（证据）' wiki/search/playbooks
+rg -n '^updated: "2026-08-11"' wiki/search/playbooks
+git diff --check -- wiki/search/playbooks WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-213956-search wiki/search/playbooks WIKI-LOG.md
+```
+
+## 2026-08-11-213534-search-terminal-decc-aime
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `playbook-terminal-latest-tutorials-2026-08-07.md` | [playbook-terminal-latest-tutorials-2026-08-07.md](</raw/references/playbook-terminal-latest-tutorials-2026-08-07.md>) |
+| `playbook-terminal-tables-by-bp-2026-08-07.md` | [playbook-terminal-tables-by-bp-2026-08-07.md](</raw/references/playbook-terminal-tables-by-bp-2026-08-07.md>) |
+| `playbook-decc-source-integration-2026-08-11.md` | [playbook-decc-source-integration-2026-08-11.md](</raw/references/playbook-decc-source-integration-2026-08-11.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `terminal.md` | [terminal.md](</wiki/search/playbooks/terminal.md>) | `新增“相关文档链接（证据）”章节，列出 Terminal / AIME / DECC 相关 raw 证据和一级线上来源；更新 DECC / AutoDeploy 小节，明确 Terminal 表开发必须通过 AIME 注册或更新 DECC 工单，避免绕过 Terminal 导致合规信息不同步；同步更新审查清单。` |
+
+### 本次修改的原因
+
+`用户明确要求使用 ingest 修改 wiki/search/playbooks/terminal.md，并补充 Terminal / AIME 已具备 DECC 工单申请注册功能。唯一业务方向为 search，页面分类为 playbooks。本次从已落 raw 的 Terminal 最新教程、Terminal 表清单和 DECC 教程整合材料编译到 Terminal playbook，强调 Terminal 平台必须和线上开发平台同步，涉及 DECC channel / AutoDeploy 的 Terminal 表开发不能绕过 AIME。`
+
+### 本次修改的冲突点和解决方式
+
+`旧页只写“Terminal 导入 DECC channel 需要 AutoDeploy”，容易被理解为 DECC 仍可绕过 Terminal 单独处理；用户补充的最新口径要求通过 AIME 注册 DECC 工单。解决方式是在不改变 Terminal 表命中规则、AIME 字段新增规则和 union all 复盘结论的前提下，收紧 DECC / AutoDeploy 小节和审查清单，明确 Dorado / Oceanus 仅用于只读核 producer、同步、lineage，不作为 Terminal 表的 DECC 注册入口。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin template/table-template.md template/playbook-template.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+rg -n '相关文档链接（证据）|AIME 注册|DECC 工单|catalog/edit|sourceRegionInfos' template/table-template.md template/playbook-template.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+git diff --check -- template/table-template.md template/playbook-template.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260811-213534-search template/table-template.md template/playbook-template.md wiki/search/playbooks/terminal.md WIKI-LOG.md
+```
+
 ## 2026-08-10-160325-search-pipeline-layout-guard-pass
 
 ### 本次 ingest 的来源文件

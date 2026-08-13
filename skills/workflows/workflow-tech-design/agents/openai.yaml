@@ -1,0 +1,4 @@
+interface:
+  display_name: "workflow-tech-design"
+  short_description: "Draft and review KDB Tech Design docs with local skill discovery, wiki context, playbook triage, and review-loop validation."
+  default_prompt: "Use workflow-tech-design to draft or review a KDB Tech Design. First scan local project skills, resolve P0 boundaries through grilling, create or update the single local working doc under raw/references, build a wiki context pack, triage every relevant business playbook, and draft strictly from the local reference templates. Keep SOP evidence in the local working doc, run the review loop until checks pass, use local pipeline-painting for the required concise lineage diagram unless I explicitly say not to include one, and validate the working doc with tech_design_check.py before delivery."

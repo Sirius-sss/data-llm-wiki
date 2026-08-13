@@ -2,13 +2,10 @@
 
 **【最高优先级，不可绕过】只有当用户在当前消息中明确使用 `agent change：...` 时，才允许修改 `AGENTS.md`。该授权只对当前这一次修改生效；下一次若还要修改，必须重新声明。除 `agent change` 外，任何说法都不构成修改授权。获得授权时，只修改用户本次明确点名的范围；禁止顺手改动未被点名的内容。**
 
-- 默认开发环境和开发产物都落在 ROW 方向；禁止为临时设计、代码建议或开发输出新建根目录，后续生成内容优先放入已有 ROW 相关目录中。
-- 默认修改本地row中内容；在用户未明确授权具体写操作时，不允许执行线上动作。
-- 用户让修改某个 wiki 文件 / wiki page 时，只有当前请求明确包含 `ingest` 指令，才允许修改 `wiki/` 或 `WIKI-LOG.md`；没有 `ingest` 时只能 import 原始材料或询问澄清。用户说“沉淀某某知识”一律视为 import 到 ROW 的 `raw/`，按已有文件类型、格式和命名风格落原始证据，禁止直接编译进 `wiki/`。
+- 默认修改本地raw中内容；在用户未明确授权具体写操作时，不允许执行线上动作。
+- 默认开发环境和开发产物都落在项目raw/下相关文件夹中；禁止为临时设计、代码建议或开发输出新建根目录文件/文件夹，后续生成内容优先放入已有raw相关目录中。
+- 只有当前请求明确包含 `ingest` 指令，才允许修改 `wiki/` 以及 `WIKI-LOG.md`；没有 `ingest` 时只能 import 原始材料或询问澄清！
 - 任何项目改动后，须用 `scripts/log.py "<本次修改摘要>"` 写入本地日志；日志落在根目录 `log/YYYY-MM-DD.log`。
-- wiki ingest 宁可多花时间和 token，也不能省略可通过平台核到的关键链路信息；表页 / 数据集页 / pipeline 页中的 Dorado/Oceanus 开发任务、DECC 工单 / 同步表、表机房同步信息、producer task、上下游血缘、消费数据集属于关键字段，缺失前必须完成补证循环。
-- 关键字段只有在穷尽当前 scope 内合理工具和来源后才允许写 `未获取到` / `未核到`；同时必须写明已尝试的证据来源、关键命令或平台入口、失败原因、下一步人工核验方向，禁止因为时间、token 或批量页面数量多而直接留空。
-- 批量 ingest 表页时必须做覆盖率审计：finish 前用搜索 / 脚本检查本批页面是否存在空链接、错误 project、缺失 `表机房同步信息`、缺失 Dorado/Oceanus、缺失 DECC caveat 等问题；发现缺口要回到补证循环，不能直接通过。
 
 # 目录结构
 
@@ -29,7 +26,17 @@
 - `scripts/`：脚本
 - `skills/`：项目技能
 	- `/atomic/`：原子 skill，只处理单一、可复用能力。
-	- `workflows/`：流程化skill，包含对
+	- `workflows/`：流程化skill
+
+# Skill discovery
+
+当任务涉及 skill / workflow / playbook / tech design / code review / PRD 拆解 / 血缘图 / 表 / 数据集 / 指标 / 维度时，必须先扫描本项目技能清单：
+
+```bash
+find skills -maxdepth 3 -type f -name 'SKILL.md' | sort
+```
+
+如果用户点名某个 skill，或任务语义命中本地 `skills/atomic/` / `skills/workflows/` 中的 skill，必须优先读取对应 `SKILL.md` 并按其约束执行；本地项目 skill 与全局 / 系统 skill 名称或能力重叠时，本地项目 skill 优先。
 
 # import workflow
 
@@ -61,7 +68,7 @@ import 阶段禁止写 `wiki/`、禁止写 `WIKI-LOG.md`、禁止在业务方向
 	1. 提示用户可以通过`ingest roll back`指令进行本次ingest操作的回滚；不要在用户未明确发出 `ingest roll back` 时主动回滚
 	2. 向用户返回本次修改的全部页面链接及日志链接
 
-## pipeline ingest 判断
+## pipeline ingest 判定
 
 探索 `wiki/<business>/pipelines/` 中已有 pipeline；如果已有相关链路，不要新落页面，优先完善原页面，在用户直接要求及以下情况需要判断新增/更新pipeline page：
 1. 有数据集 ingest 时：需要从数据集向上追模型底表、producer task、上游来源和刷新 / 同步链路；如果链路复杂、复用高或涉及核心数据集，则需要 ingest 或完善 pipeline。

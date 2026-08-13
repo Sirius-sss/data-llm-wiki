@@ -3,7 +3,7 @@ business: "search"
 type: playbook
 title: "Terminal 字段开发入口"
 created: "2026-08-07"
-updated: "2026-08-07"
+updated: "2026-08-11"
 description: "记录 Terminal 平台表清单、字段新增入口信息和开发审查规则。"
 owner: "wangyuhan.linfin"
 status: "partial"
@@ -14,6 +14,14 @@ tags:
 ---
 
 # Playbook: `Terminal 字段开发入口`
+
+## 信息/教程文档
+
+| 文档 / 入口 | 链接 | 适用场景 | 状态 / 备注 |
+|---|---|---|---|
+| DataTerminal New Update (26Q3) | [Lark wiki](https://bytedance.larkoffice.com/wiki/PwjywidjiiMCCOkdlSocJsyCnfh) | 需要通过 AIME 新增字段、做 DataPi 字段透传、表达式字段、DECC channel access/update 时优先看。 | 已读取，revision `2376`。 |
+| [One-Page] Data Terminal Platform | [Lark docx](https://bytedance.sg.larkoffice.com/docx/OTScdazuLoFh92xXzpBlsvdxgzf) | 需要理解 Terminal 平台定位、View / Column / Template 模型和 pipeline/base/extend 字段规则时优先看。 | 已读取，revision `3360`。 |
+| AIME 字段新增入口 | [AIME](https://aime.tiktok-row.net/chat?source=3&order=3&listType=Template&spaceId=f8ec9fda-caae-4f4e-9dc3-4df44a96aa4b) | 命中 Terminal 表后，字段开发和 DECC 工单注册 / 更新的主入口。 | 已导入 raw 清单。 |
 
 ## 排障手册
 
@@ -29,14 +37,6 @@ tags:
 - 执行边界：Terminal / AIME 链接是字段开发入口信息，用于约束方案和提醒开发路径；agent 默认不主动打开平台、不提交字段变更、不执行线上写操作。
 - 必查资产：[terminal raw 清单](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md)、[table template](/template/table-template.md)；如目标表已有 wiki 表页，再复核表页 tags 和证据。
 - 常见 caveat：Terminal 表多为更上游的表或外部视图；后续如果是这里清单里的表开发，走 Terminal 平替，不直接通过 Dorado 链接改任务；Dorado / Oceanus 只用于只读核证 producer、同步、lineage 或历史任务信息。
-
-### 最新教程补证
-
-| 文档 | 链接 | revision | 用途 |
-|---|---|---:|---|
-| DataTerminal New Update (26Q3) | [Lark wiki](https://bytedance.larkoffice.com/wiki/PwjywidjiiMCCOkdlSocJsyCnfh) | `2376` | AIME 字段新增、DataPi 字段透传、表达式字段、DECC channel access/update。 |
-| [One-Page] Data Terminal Platform | [Lark docx](https://bytedance.sg.larkoffice.com/docx/OTScdazuLoFh92xXzpBlsvdxgzf) | `3360` | Terminal 平台定位、View / Column / Template 模型、pipeline/base/extend 字段开发规则。 |
-| Search 字段新增 case | [Lark wiki](https://bytedance.larkoffice.com/wiki/NOVFwUaJHi2tHQkvraec5kBSnCe) | `7206` | `dwd_overseas_search_stats_hourly` 加字段与 `union all` 列顺序异常复盘，作为二级证据。 |
 
 Terminal 是公共层数据资产的托管、运维、开放开发平台，不是普通 Dorado 编辑器。它在用户和 Dorado / Coral / DECC 之间承担缓存、协调与审核作用，适合多 region 代码一致、稳定、可复用的公共层任务；不稳定、复杂或强 app-layer 的任务不适合直接按 Terminal 入口开发。
 
@@ -60,7 +60,11 @@ Traffic / Base 典型表是 `ad_dwa.dwa_traffic_ads_detail_agg_stats_hi`，粒�
 
 ### DECC / AutoDeploy
 
-Terminal 导入 DECC channel 需要 AutoDeploy。平台不支持一张表同时绑定开发任务和合规 channel。EU / US 字段描述和 tag 已规范化，tag 优先使用 US。AutoDeploy 可能在 review 之外修改表结构，审查时要额外核表结构 diff、DECC 字段描述和 tag。
+Terminal / AIME 已具备 DECC 工单申请注册功能。命中 Terminal 清单的表如果涉及 DECC channel access/update、字段新增后同步、合规视图或跨区表结构变更，必须走 Terminal 表开发，并通过 AIME 进行 DECC 工单注册；不要绕到 Dorado / Oceanus 单独注册或修改 DECC 工单。
+
+这样做的原因是 Terminal 平台需要和线上开发平台保持同步。若不通过 AIME / Terminal 注册 DECC 工单，线上链路可能已经有 DECC 变更，但 Terminal 侧缺少同步后的合规信息，后续字段开发、review、AutoDeploy 和表结构 diff 审查都会失真。
+
+平台不支持一张表同时绑定开发任务和合规 channel。EU / US 字段描述和 tag 已规范化，tag 优先使用 US。AutoDeploy 可能在 review 之外修改表结构，审查时要额外核表结构 diff、DECC 字段描述、tag、DECC data 名称和 Terminal / AIME 侧注册记录。
 
 ### Search case caveat
 
@@ -178,7 +182,7 @@ Search case 中，`dwd_overseas_search_stats_hourly` 新增 `user_side_g_pos` �
 - [ ] 如果从 `ad_dwd.dwd_adengine_ad_log_hi_utc0_view` 或 DataPi map 取数，已确认 `dimension_data` / `metric_data_int` / `metric_data_double` 选择正确，并处理 map 字段类型和 cast。
 - [ ] 如果是表达式字段，已明确下游聚合节点的 aggregate function。
 - [ ] 如果涉及 `union all`，已检查所有分支列顺序、列数、类型和 alias 一致。
-- [ ] 如果涉及 DECC channel / AutoDeploy，已检查字段描述、tag、表结构 diff 和是否一表双绑。
+- [ ] 如果涉及 DECC channel / AutoDeploy，已通过 Terminal / AIME 注册或更新 DECC 工单，未绕到 Dorado / Oceanus 单独注册；已检查字段描述、tag、表结构 diff、DECC data 名称和是否一表双绑。
 - [ ] Terminal / AIME 入口只作为开发信息和流程约束记录；agent 未主动提交字段变更或执行线上写操作。
 - [ ] 需要只读核 producer、同步、lineage 时，相关命令和证据先落 `raw/`，再编译进 wiki。
 - [ ] 如果本次修改了 `wiki/`，已同步更新 `WIKI-LOG.md` 并运行 `scripts/ingest_check.py`。
@@ -200,3 +204,11 @@ Search case 中，`dwd_overseas_search_stats_hourly` 新增 `user_side_g_pos` �
 - 根因：内流 / 外流 `union all` 列位置不一致，新增字段造成列错位。
 - 修正动作：修复外流列顺序并重测；本页将 `union all` 列顺序检查加入 Terminal 审查清单。
 - 遗留风险：case 文档是二级证据；后续仍以官方 Terminal 教程和 AIME 实际生成 diff 为准。
+
+## 相关证据
+
+| 来源 | raw 证据 | 一级线上链接 | 支撑内容 | 状态 / 备注 |
+|---|---|---|---|---|
+| Terminal 最新教程整合 | [playbook-terminal-latest-tutorials-2026-08-07.md](/raw/references/playbook-terminal-latest-tutorials-2026-08-07.md) | [DataTerminal New Update (26Q3)](https://bytedance.larkoffice.com/wiki/PwjywidjiiMCCOkdlSocJsyCnfh)<br>[[One-Page] Data Terminal Platform](https://bytedance.sg.larkoffice.com/docx/OTScdazuLoFh92xXzpBlsvdxgzf)<br>[Search 字段新增 case](https://bytedance.larkoffice.com/wiki/NOVFwUaJHi2tHQkvraec5kBSnCe) | Terminal / AIME 字段新增、DataPi 透传、表达式字段、DECC channel access/update 和 Search 字段新增复盘。 | 已读取；Search case 作为二级复盘证据。 |
+| Terminal 表清单 | [playbook-terminal-tables-by-bp-2026-08-07.md](/raw/references/playbook-terminal-tables-by-bp-2026-08-07.md) | [Terminal 老入口](https://mis.tiktok-row.net/group/t6mfcyxoq/defaultGroup/view)<br>[AIME 字段新增入口](https://aime.tiktok-row.net/chat?source=3&order=3&listType=Template&spaceId=f8ec9fda-caae-4f4e-9dc3-4df44a96aa4b) | Terminal 表命中规则和全量用户面向表清单。 | 已导入 raw 清单。 |
+| DECC 教程整合 | [playbook-decc-source-integration-2026-08-11.md](/raw/references/playbook-decc-source-integration-2026-08-11.md) | [DECC Quick Start 2026](https://bytedance.larkoffice.com/wiki/M7kkwL1tOipLBzkXA0ucK6Jlnz0)<br>[DECC / DES-HDFS 网关用户手册 V3](https://bytedance.larkoffice.com/wiki/Fcv2wCDS7iug01kQSTQchGETnpc) | DECC / DES-HDFS 基本流程、DECC data 与表结构链接区分、Terminal / AIME 必须注册 DECC 工单的流程约束。 | 已读取核心页面；部分一级链接待补证见 raw。 |

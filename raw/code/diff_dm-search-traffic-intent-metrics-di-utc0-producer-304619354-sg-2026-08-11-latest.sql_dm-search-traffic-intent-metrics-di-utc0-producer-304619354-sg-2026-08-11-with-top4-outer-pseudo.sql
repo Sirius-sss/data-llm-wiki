@@ -287,8 +287,10 @@ select   nvl(ad_tb.country_code, user_tb.country_code)                          
         ,null                                                                                      as is_high_monetization_value
         ,nvl(outer_show_valid_pv, 0)                                                               as outer_show_valid_pv
         ,nvl(outer_show_valid_pv_without_promote, 0)                                               as outer_show_valid_pv_without_promote
+        ,nvl(outer_show_valid_pv_without_pseudo_ads, 0)                                            as outer_show_valid_pv_without_pseudo_ads
         ,nvl(g_pos_0_to_3_outer_ad_show_valid_pv, 0)                                               as g_pos_0_to_3_outer_ad_show_valid_pv
         ,nvl(g_pos_0_to_3_outer_ad_show_valid_pv_without_promote, 0)                               as g_pos_0_to_3_outer_ad_show_valid_pv_without_promote
+        ,nvl(g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads, 0)                            as g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
         ,nvl(g_pos_0_outer_ad_show_valid_pv, 0)                                                    as g_pos_0_outer_ad_show_valid_pv
         ,nvl(g_pos_0_outer_ad_show_valid_pv_without_promote, 0)                                    as g_pos_0_outer_ad_show_valid_pv_without_promote
         ,nvl(inner_show_valid_pv_without_promote, 0)                                               as inner_show_valid_pv_without_promote
@@ -870,8 +872,10 @@ from    (
                     ,2_2_double_goods_collect_ad_bpm_dollar_grant_cost_without_pseudo_ads
                     ,outer_show_valid_pv
                     ,outer_show_valid_pv_without_promote
+                    ,outer_show_valid_pv_without_pseudo_ads
                     ,g_pos_0_to_3_outer_ad_show_valid_pv
                     ,g_pos_0_to_3_outer_ad_show_valid_pv_without_promote
+                    ,g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
                     ,g_pos_0_outer_ad_show_valid_pv
                     ,g_pos_0_outer_ad_show_valid_pv_without_promote
                     ,inner_show_valid_pv_without_promote
@@ -1142,6 +1146,8 @@ from    (
                     ,g_pos_0_to_3_inner_shop_ads_show_valid_pv
                     ,g_pos_0_outer_shop_ads_show_valid_pv
                     ,g_pos_0_inner_shop_ads_show_valid_pv
+                    ,outer_show_valid_pv_without_pseudo_ads
+                    ,g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
                     ,g_pos_0_outer_ad_show_valid_pv_without_pseudo_ads
                     ,g_pos_0_inner_ad_show_valid_pv_without_pseudo_ads
                     ,g_pos_0_inner_ad_show_valid_pv_without_promote

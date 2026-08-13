@@ -3,7 +3,7 @@ business: "search"
 type: playbook
 title: "datapi"
 created: "2026-08-07"
-updated: "2026-08-07"
+updated: "2026-08-11"
 description: "沉淀 DataPi / DataService 字段开发、adlog 依赖、分流链路、工单和 dimension_data 相关答疑路径。"
 owner: "lizhuorui.7716"
 status: "partial"
@@ -17,22 +17,20 @@ tags:
 
 # Playbook: `datapi`
 
+## 信息/教程文档
+
+| 文档 / 入口 | 链接 | 适用场景 | 状态 / 备注 |
+|---|---|---|---|
+| Data Service 新增&修改维度/指标全流程 | [Lark wiki](https://bytedance.larkoffice.com/wiki/B6XvwsYjHie5qtkHXQ3cYDb7nnh) | 理解 `ad_log -> ETL -> Core Data -> DataService -> Crux` 主链路和字段新增全流程。 | 已读取，latest revision `6427`。 |
+| DataPi 需求管理（ETL 加字段）使用手册 | [Lark wiki](https://bytedance.larkoffice.com/wiki/D8eewnAHziYJ6ik5sjRciB3fnqc) | 需要新建需求、做字段拆解、依赖检测、测试、转正和绑定生产任务时优先看。 | 已读取。 |
+| DataPi Ticket Center 使用手册 | [Lark wiki](https://bytedance.larkoffice.com/wiki/SX9PwTOOHipl92kO4zmceSoYneg) | 需要理解预登记、上线、schema / octopus 工单、规则 ID 和审批窗口时优先看。 | 已读取。 |
+
 ## 排障手册
 
 - 适用问题：用户问 DataPi / DataService 新增或修改维度、指标、adlog 字段、ETL 字段、分流依赖、Core Data / DataService / Crux 下游链路，或问 `dimension_data` / `dimension_data_string` 字段是否一定来自 adlog。
 - 定位路径：先看 [DataPi raw 证据](/raw/references/playbook-datapi-2026-08-07.md)，再按字段追 DataPi adlog、dimension / metric 元数据、上游依赖检测、schema / octopus 工单、ETL 任务、Core Data / DataService / Crux 下游。
 - 判断标准：只有当具体字段在 DataPi adlog 记录、依赖检测、分流 / schema 工单、ETL 代码和下游表 / 数据源中能串起来，才写成确定血缘；仅凭字段在 `dimension_data` 或 `dimension_data_string` 中出现，不能判定它一定来自 adlog。
 - 修复 / 升级：缺少字段名、表名、需求 ID 或数据源时，先把 P0 教程给用户并要求补具体对象；需要提交工单、发布、重跑、审批时升级给 owner 或平台同学，agent 默认只读核验。
-
-优先教程：
-
-| 优先级 | 教程 / 入口 | 用途 | 当前证据状态 |
-|---|---|---|---|
-| P0 | [Data Service 新增&修改维度/指标全流程](https://bytedance.larkoffice.com/wiki/B6XvwsYjHie5qtkHXQ3cYDb7nnh) | 完整理解 `ad_log -> ETL -> Core Data -> DataService -> Crux`，字段新增、依赖检测、schema / octopus 工单、CoreData / Full View / DataService / DWD&DWS 处理。 | 已读取，latest revision `6427`。 |
-| P0 | DataPi 平台 `https://ttads-data-pi.tiktok-row.net/home` | 查 adlog、需求、工单、资产目录。 | 已纳入 raw。 |
-| P0 | Datapi 新增维度指标操作 SOP，token `FblOdkaUTo5GMIx1xWVlSz5Cgbb` | DataPi 新增维度 / 指标最新 SOP。 | 搜到但无权限，API 返回 `3380004`。 |
-| P1 | [DataPi 需求管理（ETL 加字段）使用手册](https://bytedance.larkoffice.com/wiki/D8eewnAHziYJ6ik5sjRciB3fnqc) | 新建需求、字段拆解、依赖检测、测试、转正、绑定生产任务。 | 已读取。 |
-| P1 | [DataPi Ticket Center 使用手册](https://bytedance.larkoffice.com/wiki/SX9PwTOOHipl92kO4zmceSoYneg) | 预登记工单、上线工单、schema / octopus 自动化审批、规则 ID、窗口和限制。 | 已读取。 |
 
 ## 开发套路
 
@@ -120,3 +118,9 @@ Full View：新增维度需要修改 full view 表，把新增维度加入 `dime
 - 根因：早期材料中既有“维度默认会添加到 `dimension_data`，类型为 string”的老手册，也有新 SOP / DataService 教程明确提示“维度不能加入到 `dimension_data` 中”；不同链路和时期规则存在冲突。
 - 修正动作：本页将 `dimension_data` 结论降级为字段级核验问题，把 P0 教程放在最前，并把 `dimension_data_string map<string,string>`、`metrics_sata` 原文 caveat、四段分流依赖检测和工单路径沉淀为审查规则。
 - 遗留风险：`Datapi 新增维度指标操作 SOP` 当前账号无权限；分流全量枚举入口未在已读 DataPi 教程中核到，需继续回 Octopus / ByteIO / 分流平台 source of truth。
+
+## 相关证据
+
+| 来源 | raw 证据 | 一级线上链接 | 支撑内容 | 状态 / 备注 |
+|---|---|---|---|---|
+| DataPi / DataService 教程整合 | [playbook-datapi-2026-08-07.md](/raw/references/playbook-datapi-2026-08-07.md) | [Data Service 新增&修改维度/指标全流程](https://bytedance.larkoffice.com/wiki/B6XvwsYjHie5qtkHXQ3cYDb7nnh)<br>[DataPi 需求管理（ETL 加字段）使用手册](https://bytedance.larkoffice.com/wiki/D8eewnAHziYJ6ik5sjRciB3fnqc)<br>[DataPi Ticket Center 使用手册](https://bytedance.larkoffice.com/wiki/SX9PwTOOHipl92kO4zmceSoYneg) | DataPi / DataService 字段新增、adlog -> ETL -> Core Data -> DataService -> Crux 主链路、依赖检测和工单路径。 | 已读取；DataPi 平台入口和 SOP 权限缺口记录在 raw。 |

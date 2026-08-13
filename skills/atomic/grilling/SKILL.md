@@ -49,6 +49,19 @@ If no caller contract exists, infer a minimal one from `AGENTS.md`, the user req
 
 Do not ask P1/P2 refinements while any P0 slot remains unresolved. Do not continue just because a likely default exists.
 
+## Unresolved P0 Hard Stop
+
+This hard stop applies to `grilling` and to every higher-level workflow that invokes it.
+
+While any P0 slot in the active boundary is `missing` or `conflict`, the only allowed actions are:
+
+- build or update the P0 Boundary Status;
+- perform read-only discovery required by a `must_discover` P0 slot;
+- ask exactly one earliest unresolved user-owned `must_ask` P0 question;
+- return the updated P0 Boundary Status and stop.
+
+Do not plan, draft, implement, write, edit target artifacts, call downstream workflow skills, or describe a downstream implementation plan while the P0 boundary is unresolved. In composed use, the caller must receive `boundary_satisfied: false` and no next action except the next P0 discovery or question.
+
 ## Closure Check
 
 When a machine-readable status file exists, validate it with the local script before treating the boundary as closed:
