@@ -1,5 +1,187 @@
 # Change Log
 
+## 2026-08-18-135344-search-datahub-ecom-all-pipelines
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md` | [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](</raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md>) |
+| `datahub-ecom-datasets-pipeline-readiness-2026-08-18.md` | [datahub-ecom-datasets-pipeline-readiness-2026-08-18.md](</raw/references/datahub-ecom-datasets-pipeline-readiness-2026-08-18.md>) |
+| `datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md` | [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](</raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-ad-core-etl-to-ads-one-dataset-prev-pso-dataset-pro.md` | [pipeline-ad-core-etl-to-ads-one-dataset-prev-pso-dataset-pro.md](</wiki/search/pipelines/pipeline-ad-core-etl-to-ads-one-dataset-prev-pso-dataset-pro.md>) | `新增 Ads One Dataset / PSO Dataset Pro 的上游 pipeline overview，从 ad core ETL、overture creative stats、measurement、exchange rate、CRM 维表和 shop M10n delivery side inputs 追到 consumer dataset。` |
+| `pipeline-ad-core-etl-to-search-campaign-ad-stats-ot3-advertiser-timezone.md` | [pipeline-ad-core-etl-to-search-campaign-ad-stats-ot3-advertiser-timezone.md](</wiki/search/pipelines/pipeline-ad-core-etl-to-search-campaign-ad-stats-ot3-advertiser-timezone.md>) | `新增 Search Campaign Ad Stats OT3 advertiser timezone pipeline overview，沉淀 campaign / advertiser / adengine / overture delivery / cumulative metrics / billing ratio 多个 producer output 到 dataset 的链路。` |
+| `pipeline-shop-ads-delivery-and-order-etl-to-search-shop-placement-datasets.md` | [pipeline-shop-ads-delivery-and-order-etl-to-search-shop-placement-datasets.md](</wiki/search/pipelines/pipeline-shop-ads-delivery-and-order-etl-to-search-shop-placement-datasets.md>) | `新增 shop ads delivery / order ETL 到 Search Shop Placement 相关数据集的 pipeline overview，覆盖 Shop X Placement、Placement Perspective、Shop M10n Shop Placement mirror 和 Shop M10n Overture mirror。` |
+| `pipeline-clickhouse-realtime-serving-to-ttsa-delivery-and-shop-tr-datasets.md` | [pipeline-clickhouse-realtime-serving-to-ttsa-delivery-and-shop-tr-datasets.md](</wiki/search/pipelines/pipeline-clickhouse-realtime-serving-to-ttsa-delivery-and-shop-tr-datasets.md>) | `新增 ClickHouse realtime serving 到 TTSA Delivery Realtime 与 Shop M10n TR/ROI2 mirror 的 pipeline overview，记录 realtime source table 与 source dataset 权限 caveat。` |
+| `pipeline-aeolus-source-dataset-mirrors-to-datahub-ecom-mirror-datasets.md` | [pipeline-aeolus-source-dataset-mirrors-to-datahub-ecom-mirror-datasets.md](</wiki/search/pipelines/pipeline-aeolus-source-dataset-mirrors-to-datahub-ecom-mirror-datasets.md>) | `新增 Aeolus source dataset mirror 边界 pipeline，覆盖 Ground Control、Shop M10n Shop Placement、Shop M10n Overture 和 Realtime Shop TR 四个 mirror 数据集。` |
+| `ads-one-dataset-prev-pso-dataset-pro.md` | [ads-one-dataset-prev-pso-dataset-pro.md](</wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md>) | `补充 Sync / refresh dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `search-campaign-ad-stats-ot3-advertiser-timezone.md` | [search-campaign-ad-stats-ot3-advertiser-timezone.md](</wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md>) | `补充 Sync / refresh dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `ground-control-revenue-dataset-1.md` | [ground-control-revenue-dataset-1.md](</wiki/search/datasets/ground-control-revenue-dataset-1.md>) | `补充 mirror source dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `search-shop-ads-shop-x-placement-global-utc0-sg.md` | [search-shop-ads-shop-x-placement-global-utc0-sg.md](</wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md>) | `补充 Sync / refresh dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `search-shop-ads-placement-perspective-dataset.md` | [search-shop-ads-placement-perspective-dataset.md](</wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md>) | `补充 Sync / refresh dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `ttsa-shop-spu-metrics-global-utc0.md` | [ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md>) | `保留既有 TTSA Shop Spu Metrics pipeline 关联，并补充本轮全量 DataHub ecom dataset pipeline overview 证据。` |
+| `shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md` | [shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md>) | `补充 mirror source dependency、同域 production overview、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md` | [shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md>) | `补充 mirror source dependency、同域 production overview、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `ttsa-delivery-realtime-dataset-new.md` | [ttsa-delivery-realtime-dataset-new.md](</wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md>) | `补充 realtime serving dependency、Pipelines 和本轮 pipeline overview raw 证据。` |
+| `realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md` | [realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md](</wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md>) | `补充 mirror source dependency、realtime serving overview、Pipelines 和本轮 pipeline overview raw 证据。` |
+
+### 本次修改的原因
+
+`用户澄清并非只需要 TTSA Shop Spu Metrics 单个 pipeline，而是需要新 ingest 的所有 DataHub 电商侧数据集都完成 pipeline ingest、更新 pipeline 页并和数据集页面关联。唯一业务方向为 search，页面分类为 pipelines / datasets；本次按数据集的生产形态分成 Ads One、Campaign、Shop Placement、Realtime、Mirror boundary 五组新增 pipeline overview，并保留既有 TTSA Shop Spu Metrics pipeline，使 10 个新 dataset 页面全部有 pipeline 关联。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：pipeline template 默认要求 verified pipeline 必须继续追到可核实日志表 / ETL 链路，但本轮存在 source dataset、producer SQL、ttmp_ecom 视图和 realtime producer 的 read_role / 平台权限缺口；用户明确要求权限不足时先把完整 overview pipeline 落下。因此新增 pipeline 页状态统一写为 partial，只画已核实真实资产和平台可见边，未核到的 SQL / source model / producer detail 写入 SQL caveat，不伪造 hidden SQL。冲突点二：10 个 dataset 不是 10 条完全独立链路，部分 mirror dataset 共享 source dataset mirror 边界或同域 production overview；解决方式是复用 5 条 pipeline overview 关联多个 dataset，并在 dataset 页同时写 mirror boundary 与生产 overview 的关系。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md wiki/search/pipelines/pipeline-ad-core-etl-to-ads-one-dataset-prev-pso-dataset-pro.md wiki/search/pipelines/pipeline-ad-core-etl-to-search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/pipelines/pipeline-shop-ads-delivery-and-order-etl-to-search-shop-placement-datasets.md wiki/search/pipelines/pipeline-clickhouse-realtime-serving-to-ttsa-delivery-and-shop-tr-datasets.md wiki/search/pipelines/pipeline-aeolus-source-dataset-mirrors-to-datahub-ecom-mirror-datasets.md wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/datasets/ground-control-revenue-dataset-1.md wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260818-135344-search raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md wiki/search/pipelines/pipeline-ad-core-etl-to-ads-one-dataset-prev-pso-dataset-pro.md wiki/search/pipelines/pipeline-ad-core-etl-to-search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/pipelines/pipeline-shop-ads-delivery-and-order-etl-to-search-shop-placement-datasets.md wiki/search/pipelines/pipeline-clickhouse-realtime-serving-to-ttsa-delivery-and-shop-tr-datasets.md wiki/search/pipelines/pipeline-aeolus-source-dataset-mirrors-to-datahub-ecom-mirror-datasets.md wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/datasets/ground-control-revenue-dataset-1.md wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md WIKI-LOG.md
+```
+
+## 2026-08-18-134816-search-tr-shop-ads-diff
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `aeolus-field-usage-log-2026-07-26.md` | [aeolus-field-usage-log-2026-07-26.md](</raw/references/aeolus-field-usage-log-2026-07-26.md>) |
+| `aeolus-field-usage-log-diff-2026-07-26.md` | [aeolus-field-usage-log-diff-2026-07-26.md](</raw/references/aeolus-field-usage-log-diff-2026-07-26.md>) |
+| `aeolus-dataset-1284482-field-check-2026-07-27.md` | [aeolus-dataset-1284482-field-check-2026-07-27.md](</raw/references/aeolus-dataset-1284482-field-check-2026-07-27.md>) |
+| `aeolus-dataset-1292417-field-check-2026-07-27.md` | [aeolus-dataset-1292417-field-check-2026-07-27.md](</raw/references/aeolus-dataset-1292417-field-check-2026-07-27.md>) |
+| `aeolus-dataset-1291871-field-check-2026-07-27.md` | [aeolus-dataset-1291871-field-check-2026-07-27.md](</raw/references/aeolus-dataset-1291871-field-check-2026-07-27.md>) |
+| `aeolus-dataset-1276137-field-check-2026-07-27.md` | [aeolus-dataset-1276137-field-check-2026-07-27.md](</raw/references/aeolus-dataset-1276137-field-check-2026-07-27.md>) |
+| `datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md` | [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](</raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `tr.md` | [tr.md](</wiki/search/metrics/core/tr.md>) | `补充 Search shop ads TR 的差异口径：明确当前 canonical TR 是 Shop Ads Dollar Revenue / normal_loose_gmv 的 revenue-based 消费层指标；Shop Card TR 是近似展示名；Search Core Metrics / Search Ads Traffic Metrics 的 revenue / cost 选择不能自动外推为 TR 的两套口径；Real time Shop TR mirror 因缺 read_role 不可用于判断字段口径。` |
+
+### 本次修改的原因
+
+`用户询问 shop_ads 是否同时支持核心和投放两边链路，并以 TR 为例确认是否有 revenue / cost 两种不同指标数据集；随后明确要求将该字段的差异口径 ingest 到对应指标页面。本次唯一业务方向为 search，字段已有指标页 wiki/search/metrics/core/tr.md，因此只更新既有指标页，不新增页面。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：Core Metrics 与 Traffic Metrics 在大盘指标上确实存在 revenue / cost 选择关系，但当前 TR 证据只落在 Search Intent / Search Ecom Intent，不能推导出 cost 版 TR。解决方式是在 TR 页中把 Core / Traffic 写为不适用差异项，而不是新建 cost TR。冲突点二：字段预览中出现 Shop Card TR，而日志和 canonical 指标页记录为 TR；解决方式是将 Shop Card TR 写作近似展示名，暂不拆新指标页。冲突点三：Real time Shop TR / ROI2 mirror 只有入口和 read_role caveat，没有字段表达式；解决方式是写入不可用于口径判断的限制。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/metrics/core/tr.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260818-134759-search wiki/search/metrics/core/tr.md WIKI-LOG.md
+```
+
+## 2026-08-18-134614-search-ttsa-shop-spu-pipeline
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-ecom-datasets-pipeline-readiness-2026-08-18.md` | [datahub-ecom-datasets-pipeline-readiness-2026-08-18.md](</raw/references/datahub-ecom-datasets-pipeline-readiness-2026-08-18.md>) |
+| `datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md` | [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](</raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-shop-spu-metrics-global-utc0.md` | [pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-shop-spu-metrics-global-utc0.md>) | `新增 TTSA Shop Spu Metrics 上游 pipeline overview，从 ad core ETL、ad_stats_etl、closed-loop Kafka dump、order_event ODS、Toko MySQL ODS 和 LarkSheet 边界追到 target DM 与 Aeolus dataset，并标注 ttmp_ecom / 实时数仓 producer SQL 权限 caveat。` |
+| `ttsa-shop-spu-metrics-global-utc0.md` | [ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md>) | `补充 Pipelines 关联和 pipeline readiness raw 证据链接，将 dataset 页与新增上游血缘页打通。` |
+
+### 本次修改的原因
+
+`用户要求在无部分项目权限的情况下先把 pipeline 落到 wiki，并要求完整上游追溯到 ETL。唯一业务方向为 search，页面分类为 pipelines / datasets；本次使用 Hive / Dorado / Aeolus 只读证据，将 TTSA Shop Spu Metrics 的 target DM、product scenarios、product profile、shop perspective、shop delivery、ROI2、Toko order、closed-loop SPU、shop tag 等主事实支线编译为 overview pipeline，并把已核到的 ETL / ODS / Kafka / MySQL / LarkSheet 边界画入血缘图。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：pipeline template 默认要求 verified pipeline 不应存在未核 producer SQL，但用户本次明确要求权限不足时先落完整链路。因此页面状态写为 partial，血缘图追到 ETL / ODS 边界，同时把 ttmp_ecom view、ad_stats_etl dump producer SQL、shop tag 大支线等剩余权限 / 复杂度问题写入 SQL caveat。冲突点二：该 dataset 上游分支超过单图细粒度承载能力；解决方式是画 overview 级真实资产链路，不把所有维表和 CTE 展开，具体表页和细支线后续再补。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/datahub-ecom-datasets-pipeline-readiness-2026-08-18.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260818-134614-search raw/references/datahub-ecom-datasets-pipeline-readiness-2026-08-18.md wiki/search/pipelines/pipeline-ods-overseas-log-ad-core-etl-pb-to-ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md WIKI-LOG.md
+```
+
+## 2026-08-18-110048-search-ecom-datahub-datasets
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md` | [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](</raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `ads-one-dataset-prev-pso-dataset-pro.md` | [ads-one-dataset-prev-pso-dataset-pro.md](</wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md>) | `新增 DataHub Open Loop / PSO Dataset Pro 对应的 Aeolus dataset 页面，沉淀 dataset id、字段统计、source nodes、sync mode 和白皮书。` |
+| `search-campaign-ad-stats-ot3-advertiser-timezone.md` | [search-campaign-ad-stats-ot3-advertiser-timezone.md](</wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md>) | `新增 DataHub Open Loop / Search Campaign Ad Stats 对应的 advertiser timezone dataset 页面，沉淀字段统计、SQL/table source set 和白皮书。` |
+| `ground-control-revenue-dataset-1.md` | [ground-control-revenue-dataset-1.md](</wiki/search/datasets/ground-control-revenue-dataset-1.md>) | `新增 Ground Control Revenue mirror dataset 的 partial 页面，记录 Search Ads mirror id、source dataset id 和 read_role 权限 caveat。` |
+| `search-shop-ads-shop-x-placement-global-utc0-sg.md` | [search-shop-ads-shop-x-placement-global-utc0-sg.md](</wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md>) | `新增 Closed Loop / Search Shop Ads Shop X Placement dataset 页面，沉淀字段统计、shop placement / shop tag / Toko / M10n source nodes 和白皮书。` |
+| `search-shop-ads-placement-perspective-dataset.md` | [search-shop-ads-placement-perspective-dataset.md](</wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md>) | `新增 Closed Loop / Search Shop Ads Placement Perspective dataset 页面，沉淀字段统计和 SQL lineage source table set。` |
+| `ttsa-shop-spu-metrics-global-utc0.md` | [ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md>) | `新增 Closed Loop / Search SPU Metrics 对应的 TTSA Shop Spu Metrics dataset 页面，沉淀字段统计和 SPU source table set。` |
+| `shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md` | [shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md>) | `新增 Shop M10n Shop Placement mirror dataset 的 partial 页面，记录 mirror / source dataset 和 read_role 权限 caveat。` |
+| `shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md` | [shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md>) | `新增 Shop M10n Overture mirror dataset 的 partial 页面，记录 mirror / source dataset 和 read_role 权限 caveat。` |
+| `ttsa-delivery-realtime-dataset-new.md` | [ttsa-delivery-realtime-dataset-new.md](</wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md>) | `新增 Real time / Search Ads Delivery Realtime 对应的 TTSA Delivery Realtime dataset 页面，沉淀字段统计、ClickHouse source table 和小时级分区。` |
+| `realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md` | [realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md](</wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md>) | `新增 Real time / Shop TR mirror dataset 的 partial 页面，记录 mirror / source dataset 和 read_role 权限 caveat。` |
+
+### 本次修改的原因
+
+`用户指出 DataHub Search Ads 左侧 Open Loop / Closed Loop / Real time 中电商侧 dataset 没有 wiki dataset 页面，而此前 WIKI-LOG 显示历史 ingest 只覆盖 Search Ads / Common dataset 及其模型底表。因此本次唯一业务方向仍为 search，分类为 datasets；使用 Aeolus resource search、dataset-model-info、dataset-fields 只读补证，将可唯一映射到 TTMP Search Ads (801258) 的缺失 DataHub dataset 入口沉淀到 wiki/search/datasets。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：截图 DataHub 展示名与 Aeolus canonical dataset name 不完全一致，例如 PSO Dataset Pro 对应 Ads One Dataset (prev PSO Dataset Pro)，Search SPU Metrics 对应 TTSA Shop Spu Metrics (Global,UTC0)。解决方式是 page title 使用 Aeolus canonical name，DataHub 分组和截图展示名写入 Caveat / 相关看板链接。冲突点二：多个 dataset 同名或近似名分布在 TTMP Search Ads、TTMP_Data、Non-China Monetization Data、SOMP 3M，本次按现有 search wiki 规则优先选择 TTMP Search Ads (801258) 下的 canonical / mirror dataset；mirror 源数据集无权限时页面标 partial / need access，不伪造模型和字段。冲突点三：Search Ads Model DIff(Hour,Gl...) 未通过 Aeolus search 唯一定位，本次只在 raw missing_evidence 记录，不新增页面；已有 Search Overture Stats 和 TTSA Model Diff V3_SG 不重复建页。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/datasets/ground-control-revenue-dataset-1.md wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260818-110048-search raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md wiki/search/datasets/ground-control-revenue-dataset-1.md wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md WIKI-LOG.md
+```
+
+## 2026-08-14-141246-search-dim-session-global-us-ttp
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dim-search-session-info-global-us-ttp-ingest-2026-08-14.md` | [dim-search-session-info-global-us-ttp-ingest-2026-08-14.md](</raw/references/dim-search-session-info-global-us-ttp-ingest-2026-08-14.md>) |
+| `search-local-service-requirement-table-lineage-reingest-2026-07-29.md` | [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](</raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md>) |
+| `search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md` | [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](</raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `wiki/search/tables/dim-search-session-info-di-utc0.md` | [dim-search-session-info-di-utc0.md](</wiki/search/tables/dim-search-session-info-di-utc0.md>) | `按照 table template 重新 ingest ad_dim.dim_search_session_info_di_utc0：补准 Oceanus Global node xe0CbL2C、三机房 local task mapping（SG 304571239 / US-TTP 102418830 / EU-TTP2 100003842）、US-TTP zone=us 运维入口、SG->VA replica_sync caveat、SQL 直接上游、调度上游和 Search traffic 代表性下游。` |
+
+### 本次修改的原因
+
+`用户指出该表存在 Global 任务和 US-TTP 运维入口，上一版 wiki 只写 SG producer 与 US 待确认不完整。本次唯一业务方向为 search，页面分类为 tables；使用 Oceanus Global、Hive metadata、Dorado SG task/downstream 等平台只读证据重新编译表页，按 table-template 的 Global first 规则写主开发入口，并将 local task / 运维入口作为 caveat 和 raw 证据沉淀。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点是旧表页写“未核到 US-TTP local task”，但 Oceanus Global node xe0CbL2C 实际返回 US-TTP local task 102418830，且参数 zone=us。解决方式是以 Oceanus Global mapping 作为 canonical 开发 / local mapping 证据，更新表页三机房信息；同时保留 caveat：本次 direct US-TTP Dorado task get / data-outputs 因站点认证返回 AUTH_REQUIRED，因此 US-TTP 任务详情来自 Oceanus Global node，而不是 direct Dorado API。另一个冲突点是 US Hive metadata 的 producerDoradoTasks 混有下游消费任务与 DR 任务，本页明确不把它们当作 canonical producer。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dim-search-session-info-di-utc0.md WIKI-LOG.md
+rg -n '102418830|xe0CbL2C|US-TTP|zone=us|AUTH_REQUIRED|304916917' wiki/search/tables/dim-search-session-info-di-utc0.md WIKI-LOG.md raw/references/dim-search-session-info-global-us-ttp-ingest-2026-08-14.md
+git diff --check -- wiki/search/tables/dim-search-session-info-di-utc0.md WIKI-LOG.md raw/references/dim-search-session-info-global-us-ttp-ingest-2026-08-14.md
+python3 scripts/ingest_check.py --finish-version 20260814-141246-search wiki/search/tables/dim-search-session-info-di-utc0.md WIKI-LOG.md
+```
+
 ## 2026-08-13-111850-search-traffic-transfer-truncation-playbook
 
 ### 本次 ingest 的来源文件

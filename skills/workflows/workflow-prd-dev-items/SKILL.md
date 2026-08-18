@@ -10,7 +10,7 @@ author: lizhuorui.7716
 
 For every field / metric / dimension row, decompose only the current PRD. Do not supplement, infer, expand, enrich, or add any PRD-only column value that is not present in the PRD. If the PRD does not contain a value for a target column, leave that cell blank. If the PRD contains an English name, fill the English-name column; if it contains a Chinese name, fill the Chinese-name column; if either is missing, leave the missing side blank. At least one field / metric / dimension that requires development must be identified from the PRD before drafting or writing; list a field only when the PRD itself supports that it needs development.
 
-Exception: `难易程度评估`, `模型能力测试`, and `备注` are skill-generated review fields. The skill may draft an initial `备注` value, but it must be shown to the user for review and can be changed or cleared by the user before writing.
+Exception: `方向`, `难易程度评估`, `模型能力测试`, and `备注` are skill-generated review fields. The skill may draft an initial `方向` and `备注` value, but they must be shown to the user for review and can be changed before writing.
 
 ## Fixed Target Sheet
 
@@ -28,7 +28,7 @@ If the user only wants to see the target sheet, target headers, or the row templ
 
 ## Two-Step Workflow
 
-Step 1 is draft-and-review. Inspect the fixed target sheet, decompose the PRD into the full appended table block, validate the draft rows locally, then answer in chat with the entire proposed appended table using the mandatory vertical review format. The skill may draft `难易程度评估`, `模型能力测试`, and `备注`; these fields are not PRD-only fields, so the user must review them. Ask whether anything needs to change, and allow the user to edit or clear `备注`.
+Step 1 is draft-and-review. Inspect the fixed target sheet, decompose the PRD into the full appended table block, validate the draft rows locally, then answer in chat with the entire proposed appended table using the mandatory vertical review format. The skill may draft `方向`, `难易程度评估`, `模型能力测试`, and `备注`; these fields are not PRD-only fields, so the user must review them. Ask whether anything needs to change, explicitly state the currently judged direction, and allow the user to edit the direction or edit / clear `备注`.
 
 Step 2 is approved online append. Only after the user explicitly says the draft is OK / approved / no changes, treat `write_permission` as satisfied, validate the final rows again, choose append position and light fill color, then append to the fixed target sheet.
 
@@ -120,20 +120,21 @@ lark-cli sheets +csv-get --url "https://bytedance.larkoffice.com/wiki/R5dxwdzX9i
 lark-cli sheets +cells-get --url "https://bytedance.larkoffice.com/wiki/R5dxwdzX9iG3mTkYQn0cR9IKnzc" --sheet-id {{sheet_id}} --range 'A1:Z80' --include value,style --format json
 ```
 
-Use the real header row and column order from the fixed target sheet. The validator assumes the fixed template headers below.
+Use the real header row and column order from the fixed target sheet. The validator assumes the fixed template headers below. The leftmost column must be `方向`.
 
 ## Fixed Row Template
 
 Every generated row must have exactly these headers, in this order:
 
 ```text
-PRD, 业务背景, 指标/维度, 中文名, 英文名, 指标含义, 目标数据集/底表, 加工逻辑, 涉及原子指标, 数据源, 难易程度评估, 模型能力测试, 备注
+方向, PRD, 业务背景, 指标/维度, 中文名, 英文名, 指标含义, 目标数据集/底表, 加工逻辑, 涉及原子指标, 数据源, 难易程度评估, 模型能力测试, 备注
 ```
 
 Fill rules:
 
 | Header | Fill rule |
 | - | - |
+| `方向` | Skill-generated review field. Default labels are only `Search` and `APP`. Judge the current PRD direction before review, show that judgment to the user, and ask the user to explicitly name any new direction label if neither existing label fits. |
 | `PRD` | Paste the raw PRD URL directly if the PRD is a URL. If pasted PRD text has no explicit PRD name, leave blank. |
 | `业务背景` | Fill only business background explicitly present in the PRD. |
 | `指标/维度` | Fill `指标`, `维度`, or the exact PRD category only when explicit. |
@@ -147,6 +148,29 @@ Fill rules:
 | `难易程度评估` | Skill-generated review field. Use only `简单`, `中等`, or `复杂`, then ask the user to review. |
 | `模型能力测试` | Skill-generated review field. Use only `检索能力` or `泛化能力`, then ask the user to review. |
 | `备注` | Skill-generated review field. The skill may draft a concise remark based on the PRD and row context, then ask the user to review. Write the reviewed value; if the user clears it or says no remark is needed, leave blank. |
+
+## Direction Label Rule
+
+`方向` is the leftmost column and is a skill-generated review field. It is not a PRD-only field, but it must still be reviewed by the user before writing.
+
+Default available direction labels:
+
+- `Search`
+- `APP`
+
+Drafting rules:
+
+- Use `Search` when the PRD is about Search Ads, search traffic, search intent, Search datasets / dashboards / adlog / adengine / overture / relevance / adload / PVR, or other Search Ads data-platform work.
+- Use `APP` when the PRD is about App Ads, Gaming, Mini Games, ROI2, post-delivery app datasets, app performance metrics, or other App / Gaming data-platform work.
+- If the PRD clearly belongs to neither `Search` nor `APP`, do not silently force it into one of the two labels. In the draft review, explicitly say `当前判断为新增方向：<label>` and ask the user to confirm the new direction label name.
+- If the PRD is ambiguous between existing labels, choose the best-supported label, then explicitly say `目前判断为 <label> 方向` and mention the uncertainty in `备注` for user review.
+- For multiple rows from the same PRD, use the same `方向` value across the whole requirement block unless the PRD explicitly contains multiple independent requirements with different directions.
+
+New direction registration rules:
+
+- If the user explicitly chooses a new direction label during review, add that label to the online dropdown / tag options for the appended `方向` cells, then write the reviewed direction value.
+- Do not create a new direction label based only on the agent's guess. A non-`Search` / non-`APP` label requires explicit user confirmation, such as `新增方向：Brand` or `方向改成 Brand`.
+- When final-validating rows that use a new direction, include the approved new label in the validation evidence under `direction_labels` or `approved_new_directions`.
 
 ## Difficulty Label Rule
 
@@ -179,7 +203,7 @@ Before showing the draft, create rows JSON and evidence JSON, then run:
 python3 skills/workflows/workflow-prd-dev-items/scripts/validate_field_rows.py --rows <rows.json> --evidence <evidence.json> --strict-header-order --phase draft
 ```
 
-For every non-empty PRD-only cell, the evidence JSON must contain either the full `prd_text` where the value appears, or `cell_evidence` with a PRD quote. For generated fields, the evidence JSON must mark them as reviewed only after user review; before review, validation is used to catch header, value, link, and PRD-evidence problems, and final validation must be run again after review. `备注` may be skill-drafted, but it is only writeable after the user reviews the full draft table.
+For every non-empty PRD-only cell, the evidence JSON must contain either the full `prd_text` where the value appears, or `cell_evidence` with a PRD quote. For generated fields, the evidence JSON must mark them as reviewed only after user review; before review, validation is used to catch header, value, link, direction-label, and PRD-evidence problems, and final validation must be run again after review. `方向` and `备注` may be skill-drafted, but they are only writeable after the user reviews the full draft table. If a reviewed row uses a new non-default direction, the evidence JSON must include that label in `direction_labels` or `approved_new_directions`.
 
 ## Draft Review Response
 
@@ -192,6 +216,7 @@ For one generated row, use exactly this Markdown shape:
 
 | 字段 | 内容 |
 | - | - |
+| 方向 | <value> |
 | PRD | <value> |
 | 业务背景 | <value> |
 | 指标/维度 | <value> |
@@ -209,10 +234,22 @@ For one generated row, use exactly this Markdown shape:
 
 For multiple generated rows, repeat the same vertical block as `待追加开发项 1`, `待追加开发项 2`, and so on. Keep the header order exactly the same as the Fixed Row Template. Never use a wide horizontal review table in chat.
 
+Before asking for approval, include one concise direction review line:
+
+```text
+方向判断：目前判断为 <Search|APP> 方向；如果需要新增方向，请明确回复“新增方向：<方向名>”。
+```
+
+If the draft cannot fit `Search` or `APP`, use this line instead and wait for confirmation before writing:
+
+```text
+方向判断：当前判断为新增方向：<方向名>；如果确认使用这个新增方向，请回复“新增方向：<方向名>，确认写入”。
+```
+
 After the vertical table block, ask exactly:
 
 ```text
-请审查这次准备追加的开发项表格，尤其是「难易程度评估」「模型能力测试」「备注」。备注是我先拟的一版，如果需要调整或删除请直接告诉我；如果没有问题，请回复“确认写入”。
+请审查这次准备追加的开发项表格，尤其是「方向」「难易程度评估」「模型能力测试」「备注」。方向是我目前判断的一版，如果需要新增方向，请明确回复“新增方向：<方向名>”；备注也是我先拟的一版，如果需要调整或删除请直接告诉我；如果没有问题，请回复“确认写入”。
 ```
 
 Do not write online until the user explicitly approves.
@@ -231,8 +268,9 @@ After user approval:
 4. Choose `append_start_row = last_non_empty_row + 1`, unless that row is inside an existing merged range; if so append after the merged range end.
 5. Select the new light fill color according to Row Color Rules.
 6. Write values with `--allow-overwrite=false` whenever possible.
-7. For multiple rows from the same PRD, merge repeated requirement-level columns over the new row span to match the target pattern.
-8. Preserve existing rows, merges, sheet names, and columns.
+7. Ensure the `方向` cells have a dropdown / tag validation whose options include `Search`, `APP`, and any explicitly approved new direction labels for this append. If a new direction was approved, register it in the dropdown options before or while writing the appended direction cells.
+8. For multiple rows from the same PRD, merge repeated requirement-level columns over the new row span to match the target pattern. `方向` is a requirement-level column: merge it over the same row span as the same PRD / requirement block.
+9. Preserve existing rows, merges, sheet names, and columns.
 
 Recommended value write:
 
@@ -249,7 +287,7 @@ Use `+batch-update` when performing several writes / merges / formatting operati
 
 ## Verification
 
-After writing, re-read the written range plus one row above and below. Confirm the new rows are appended after the original range, the fill color is light and different from the previous requirement color, the PRD-only values are supported by PRD evidence, `模型能力测试` is only `检索能力` or `泛化能力`, and `备注` matches the reviewed draft value or is blank if the user cleared it. If verification fails, stop and report exactly what failed; do not blindly retry.
+After writing, re-read the written range plus one row above and below. Confirm the new rows are appended after the original range, the fill color is light and different from the previous requirement color, the PRD-only values are supported by PRD evidence, `方向` is present in the dropdown / tag options, `模型能力测试` is only `检索能力` or `泛化能力`, and `备注` matches the reviewed draft value or is blank if the user cleared it. If verification fails, stop and report exactly what failed; do not blindly retry.
 
 ## Safety Rules
 

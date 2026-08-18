@@ -17,6 +17,80 @@ packageType: data-dev
 - 实例覆盖和数据可用性是两层结论：成功实例证明任务执行过，表分区查询才证明下游可以读取数据。
 - 用户提供具体反例时，立即按业务日期重查，并重新计算所有依赖该结论的汇总。
 - 默认只读。未获得明确授权，不执行 `backfill create`、`rerun`、`abort`、`set-success` 等写操作。
+- 获得执行授权后，先选择与目标匹配的回溯命令。对已经存在系统实例、需要用最新线上版本重算历史分区的场景，默认使用 `dorado task rerun` 的 deep backfill 形态，不把 `dorado backfill create` 作为默认执行路径。
+- 任何线上回溯写操作前，必须先按下方 `Grilling Invocation Contract` 关闭 P0 合同边界，并完成 `Final Backfill Plan Confirmation`；未闭合前不得调用 Dorado / Aeolus 的回溯、重跑、同步或终止接口。
+
+## Grilling Invocation Contract
+
+本 Skill 拥有 Dorado 回溯审计与执行边界；`grilling` 只负责关闭 P0 合同边界。调用方式参照 `workflow-tech-design`：发现 P0 缺失或冲突时，必须调用本地 `grilling`，把当前 P0 Boundary Status 交给它，只让它询问最早的用户拥有决策。
+
+执行任何线上写操作前，必须构造并关闭 `Backfill Execution P0 Contract`。如果某一项可以从当前用户消息、已有本地回溯文档、Dorado 任务定义、Tech Design 或平台证据中可靠推断，可以标记 `inferred_with_source`；否则标记 `missing` 并进入 `grilling`。
+
+用户说“拉起 / 执行 / 开始 / 直接跑 / 不用纠结”等，只能关闭 `execution_intent`，不能关闭 `final_plan_confirmation`。所有回溯启动前都必须先展示完整回溯计划并让用户确认；没有这个确认时，硬停止。
+
+允许一次性向用户展示完整默认合同并询问“是否确认按这个回溯计划执行，或需要修改哪一项”。这仍然只算一个 P0 确认问题；用户在看到该计划后明确确认，才能执行。用户没有确认时，硬停止。
+
+### Backfill Execution P0 Contract
+
+| Slot | Mode | Closure rule |
+|---|---|---|
+| `execution_intent` | must_ask | 用户必须明确表达想执行本次线上写操作；历史授权不能自动延续到新阶段或新日期。该项不等于最终计划确认。 |
+| `backfill_time_range` | must_ask if not explicit | 回溯业务日期。若已有日期，必须展示并确认，例如 `2026-08-14` 到 `2026-08-14`。 |
+| `target_task_or_asset` | must_discover | task ID / 表 / dataset / app id / project id / region 必须明确。 |
+| `input_params` | must_discover then must_ask if ambiguous | 任务参数必须明确；SQL 或任务定义出现 `{{zone}}` 时必须确认 `zone` 值。 |
+| `max_parallelism` | must_ask | 默认 `5`，但必须展示并让用户确认或修改。 |
+| `execution_checks` | must_ask | 回溯执行检查必须逐项展示并让用户确认：`表分区检查`、`上游实例状态检查`、`回溯不影响例行调度`、`回溯不影响例行数据`。默认勾选 `表分区检查` 和 `上游实例状态检查`，且这两项为必选检查，不允许关闭。 |
+| `dependency_check` | must_ask | 调度依赖检查默认 `遵循依赖设置，上游完成后再开始执行`；必须展示并确认。禁止默认使用 `--skip-check`。 |
+| `backfill_reason` | must_ask | 默认 `数据回刷`，但必须展示并确认或修改。 |
+| `command_capability` | must_discover | 必须确认当前 CLI/API 能设置或验证上述关键字段。若不能设置 `execution_checks` 或 `dependency_check`，不得声称已设置；必须报告限制并停止，除非用户明确授权用受限能力执行。 |
+| `duplicate_active_check` | must_discover | 同任务、同日期、同关键参数不得已有活跃 backfill/rerun；发现重复必须停止并报告。 |
+| `final_plan_confirmation` | must_ask_after_discovery | 必须在展示完整回溯计划、命令形态、受限能力、重复检查结论之后询问用户确认。只有用户在该计划之后明确回复确认，才允许执行。不得用用户最初的“拉起/执行”请求替代。 |
+
+推荐展示格式：
+
+```text
+请确认本次回溯配置：
+- 回溯时间：<start> 至 <end>
+- 目标：<region>/<project_id>/<task_id>/<table>
+- 参数：<inputParams>
+- 最大并行数：5
+- 回溯执行检查：
+  - 表分区检查：勾选（必选）
+  - 上游实例状态检查：勾选（必选）
+  - 回溯不影响例行调度：不勾选
+  - 回溯不影响例行数据：不勾选
+- 调度依赖检查：遵循依赖设置，上游完成后再开始执行
+- 回溯理由：数据回刷
+- 命令形态：<task rerun / backfill create / native api / dataset sync>
+- 能力限制：<如检查项无法设置，必须明确写出>
+- 重复检查：<同任务同日期同参数是否已有活跃回溯>
+
+是否确认按以上回溯计划执行？如需修改，请指出字段和值。
+```
+
+### Final Backfill Plan Confirmation
+
+所有线上写操作都必须经过最终计划确认，包括但不限于：`dorado task rerun`、`dorado backfill create`、Native backfill API、Aeolus dataset sync、终止回溯、set-success。
+
+确认规则：
+
+1. 先完成所有可发现事实：任务、project、region、日期、参数、队列、并发、命令能力、重复活跃回溯检查。
+2. 再向用户展示完整回溯计划和风险/限制。展示必须包含最终将执行的命令形态或 API 形态。
+3. 必须调用 `grilling` 询问一个最终确认问题：`是否确认按以上回溯计划执行？`
+4. 用户必须在该问题之后明确确认，例如 `确认`、`按这个执行`、`可以执行`。用户在计划展示前说过的 `拉起`、`开始`、`直接跑`、`不用纠结` 不能作为最终确认。
+5. 如果计划、参数、能力限制或重复检查结论发生变化，之前的最终确认失效，必须重新展示计划并再次确认。
+6. 若用户要求“以后都不用确认”，只能视为无效授权；本 Skill 仍必须逐次确认。
+
+### P0 Hard Stop
+
+只要 `Backfill Execution P0 Contract` 中任一 P0 slot 为 `missing`、`conflict`，或 `command_capability` / `final_plan_confirmation` 未确认，唯一允许的动作是：
+
+- 只读发现任务、实例、表分区、CLI/API 参数能力；
+- 构造或更新 P0 Boundary Status；
+- 调用 `grilling` 询问一个最早未闭合的用户决策；
+- 向用户报告阻塞项。
+
+不得执行 `dorado task rerun`、`dorado backfill create`、Aeolus dataset sync、终止回溯、set-success 或任何线上写操作。
 
 ## 输入标准化
 
@@ -49,6 +123,76 @@ bytedcli -j dorado task get <task_id> --region <region>
 - `lookbackNoteType` / 回溯策略
 - 直接依赖的 task ID
 - global task 的 remote view、跨机房引用和 SQL 依赖
+
+### 1.5 选择回溯执行命令（仅执行授权后）
+
+如果目标是“已有历史业务日期已经存在 system 实例，但因代码 / 口径 / 字段更新需要重算历史分区”，默认使用 `task rerun` 的 deep backfill 形态：
+
+```bash
+bytedcli -j dorado task rerun <task_id> \
+  --region <region> \
+  --project-id <project_id> \
+  --start-biz-date <YYYY-MM-DD> \
+  --end-biz-date <YYYY-MM-DD> \
+  --scope single_task_backfill \
+  --trigger-type backfill \
+  --max-parallelism <n> \
+  --queues <queue> \
+  --input-params '[{"name":"zone","paramValue":"us","type":"task_custom"}]'
+```
+
+命令选择规则：
+
+1. `single_task_backfill + trigger-type backfill` 是历史分区重算的默认选择。
+2. 需要传任务参数时，使用 `--input-params`，元素包含 `name`、`paramValue`、`type`；例如 `zone=us` 用 `[{"name":"zone","paramValue":"us","type":"task_custom"}]`。
+3. `--max-parallelism` 默认建议 `5`，但必须经用户确认；`--queues`、日期范围、回溯理由、执行检查和依赖策略也必须显式确认。
+4. `dorado backfill create` 不作为已有成功实例重算的默认路径；它可能不展开已存在 system 实例，导致空计划或误判。只有当用户明确要求创建回溯计划、补缺失实例，或已经验证该接口适合当前任务时才使用。
+5. `trigger-type rerun` / `single_task_rerun` 只在用户明确要求普通重跑，或确认不需要 deep backfill 语义时使用。
+6. 当前 `bytedcli dorado task rerun` CLI 不能暴露全部执行检查参数，且会把 `checkTypes` 写成空数组。若用户要求 `表分区检查` / `上游实例状态检查`，不得降级提交不带检查项的 CLI 命令。
+7. 当前命令或接口如果无法设置 `表分区检查` / `上游实例状态检查` / `回溯不影响例行调度` / `回溯不影响例行数据`，必须在执行前报告限制；其中 `表分区检查` 和 `上游实例状态检查` 为必选检查，无法设置或无法验证时不得按“完整默认配置”执行。
+
+### 1.6 执行检查参数能力状态
+
+在没有抓到 Dorado UI 的真实提交 payload 并完成单日验证前，不得声称已经能设置 `表分区检查` / `上游实例状态检查`。必须把该能力标记为 `UNVERIFIED`，并停止正式范围回溯。
+
+已知候选字段和验证状态：
+
+| UI 参数 | 候选字段 | 状态 |
+|---|---|---|
+| 表分区检查 | `checkTypes` 包含 `hive-table-partition` | `UNVERIFIED`：`/task/lookBack` 带该字段曾返回平台未知错误；`/backfill/v1/backfills` 带该字段可创建空计划但未展开实例，不能证明生效。 |
+| 上游实例状态检查 | `checkTypes` 包含 `upstream-instance-status` | `UNVERIFIED`：同上。 |
+| 回溯不影响例行调度 | `notAffectSysDownstreamSchedule` |
+| 回溯不影响例行数据 | `notAffectSysDownstreamData` |
+| 调度依赖检查：遵循依赖 | `skipCheck: false` |
+| 最大并行数 | `maxParallelism` |
+| 回溯理由 | `message` |
+
+已验证失败路径：
+
+1. `bytedcli dorado task rerun`：可成功发起 deep backfill，但 `checkTypes: []`，控制台显示 `表分区检查：不检查`、`上游实例状态检查：不检查`。
+2. `/task/lookBack` 直传 `checkTypes: ["hive-table-partition", "upstream-instance-status"]`：曾返回 Dorado 平台未知错误，未创建回溯。
+3. `/task/lookBack` 直传 `instanceChecks` / `tablePartitionCheckState`：OG 网关拒绝，提示这些字段未 schema tagging，未创建回溯。
+4. `/dorado-api/backfill/v1/backfills` 直传 `checkTypes`：可返回 backfill ID，但对已有 system 实例重算场景可能 `totalInstanceCount=0`，不能验证检查项生效。
+
+只有在抓取 UI HAR 或平台文档证明真实提交字段，并完成单日回溯后用 `backfill get` 验证 `instanceChecks` 不再是 `not_check`，才可把能力状态改为 `VERIFIED`。
+
+目标 verified 配置应至少满足：
+
+```json
+{
+  "backfillScope": "single_task_backfill",
+  "triggerType": "backfill",
+  "maxParallelism": 5,
+  "message": "数据回刷",
+  "skipCheck": false,
+  "checkTypes": ["hive-table-partition", "upstream-instance-status"],
+  "notAffectSysDownstreamSchedule": false,
+  "notAffectSysDownstreamData": false,
+  "enableInstanceStatusMonitor": true
+}
+```
+
+注意：`checkTypes` 不能为空；否则控制台会显示 `表分区检查：不检查`、`上游实例状态检查：不检查`，不能视为安全默认配置。但仅构造出 `checkTypes` 不等于平台已接受并生效，必须以计划详情中的 `instanceChecks` 为准。
 
 ### 2. 选择实例查询方式
 
@@ -193,6 +337,54 @@ bytedcli -j dorado backfill triggers \
 
 触发器进度只用于判断回溯计划推进情况，不能替代逐日实例和分区检查。
 
+### 9. 提交后的展开与重复检查
+
+仅当用户明确授权执行回溯后适用；未授权时仍保持只读审计。
+
+提交 `backfill create`、`task rerun` 或 Aeolus dataset sync 后，必须立刻记录本次提交的最小身份：
+
+- 提交命令和时间
+- 返回的 `backfillId` / `triggerId` / sync job id
+- `task_id`、`project_id`、`region`、业务日期范围
+- 回溯类型：`rerun`、`backfill`、`single_task_backfill`、`multi_task_backfill`、dataset sync 等
+- 关键参数：`inputParams`（例如 `zone=us`）、queue、max parallelism、skip-check / 依赖策略、检查项
+
+提交后必须执行一轮展开核验和重复核验，再判断是否继续下游：
+
+1. 用计划级接口查询本次回溯 ID：
+
+   ```bash
+   bytedcli -j dorado backfill get \
+     --region <region> \
+     --project-id <project_id> \
+     --backfill-id <backfill_id>
+   ```
+
+2. 对业务日期范围抽查首日、尾日和至少一个中间日期；范围较长或准备继续下游时，逐日查询：
+
+   ```bash
+   bytedcli -j dorado instance record <task_id> \
+     --region <region> \
+     --project-id <project_id> \
+     --schedule 'YYYY-MM-DD+00:00:00'
+   ```
+
+3. 对每个业务日期保留所有 `runTypeAlias in (rerun, backfill)` 的未完成实例，按 `triggerId` / `backfillId` 分组。
+4. 如果同一 `task_id + schedule + key inputParams` 同时存在多个未完成的 `rerun` / `backfill` 计划，标记为 `DUPLICATE_ACTIVE_BACKFILL`。
+5. 发现重复时，不得继续拉下游；必须报告重复的 ID、创建时间、执行状态、实例数和建议保留对象，并请求用户明确授权后才可 `abort` / 终止其中一个。
+
+若刚提交后的计划级接口暂时返回空、实例接口尚未展开，不得立刻判定“没有提交成功”。先等待短间隔重试；仍无实例时，必须同时说明“计划级证据”和“日期级证据”的不一致，并优先检查是否使用了正确的 deep backfill 命令形态。
+
+### 10. 阶段推进门禁
+
+每拉起一轮回溯后，进入下一阶段前必须完成以下门禁：
+
+1. 本阶段所有目标日期都存在本轮 `rerun` / `backfill` 实例，或明确说明哪些日期无需重跑。
+2. 本阶段没有 `DUPLICATE_ACTIVE_BACKFILL`。
+3. 本阶段没有 `FAILED`、`API_ERROR`、`QUERY_MISMATCH`、`NOT_VERIFIED`。
+4. 本阶段实例全部成功；如目标是数据可读，还要完成目标表分区核验。
+5. 下游阶段涉及写操作时，仍需用户明确授权；不得因为上一阶段授权而自动提交下一阶段。
+
 ## 结果报告模板
 
 报告至少包含：
@@ -210,6 +402,29 @@ bytedcli -j dorado backfill triggers \
 
 | 机房 | 任务/表 | Task ID | 业务日期 | 实例 ID | 状态 | run type | 结论 |
 |---|---|---:|---|---:|---|---|---|
+
+## 本地回溯文档报告
+
+当用户需要沉淀回溯计划、阶段执行状态、验收证据或后续推进方案时，在本地 `raw/references/` 下生成 Markdown 报告，命名形态建议为：
+
+```text
+raw/references/回溯计划_<YYYYMMDD>_<需求或链路简称>.md
+```
+
+文档至少包含：
+
+- 来源文档、截图或用户上下文。
+- 导入时间、导入原因、业务日期范围、上线日期。
+- 阶段顺序、任务 ID、表名、region、project id、资产 ID；能够同步执行的任务放在同一阶段，不能同步执行的任务拆成连续阶段，不使用 A/B 子阶段；一个阶段的回溯计划写在同一行中。
+- 已拉起回溯的 backfill ID、链接、命令形态和关键参数。
+- 阶段门禁：计划级成功、异常检查、重复检查、分区抽查、下游参数确认。
+- 下一阶段继续方式，以及是否需要用户再次授权。
+
+除非用户已经明确要求生成文档，否则在完成回溯计划说明、状态检查或最终验收报告后，收尾时询问：
+
+```text
+是否需要我把这次回溯计划/检查结果生成一份本地回溯文档报告，落到 raw/references/？
+```
 
 ## 本次误判的反模式
 

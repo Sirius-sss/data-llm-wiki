@@ -2,7 +2,8 @@
 """Validate workflow-prd-dev-items row drafts.
 
 This guard is intentionally small: it checks the fixed append schema,
-review-only enum values, and that PRD-backed cells have an evidence bundle.
+review-only enum values, direction labels, and that PRD-backed cells have an
+evidence bundle.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Any
 
 
 HEADERS = [
+    "方向",
     "PRD",
     "业务背景",
     "指标/维度",
@@ -30,7 +32,8 @@ HEADERS = [
     "备注",
 ]
 
-GENERATED_FIELDS = {"难易程度评估", "模型能力测试", "备注"}
+GENERATED_FIELDS = {"方向", "难易程度评估", "模型能力测试", "备注"}
+DIRECTION_LABELS = {"Search", "APP"}
 DIFFICULTIES = {"简单", "中等", "复杂"}
 MODEL_LABELS = {"检索能力", "泛化能力"}
 
@@ -74,8 +77,20 @@ def evidence_bundle_has_content(evidence: Any) -> bool:
     return isinstance(row_evidence, list) and bool(row_evidence)
 
 
+def approved_direction_labels(evidence: Any) -> set[str]:
+    labels = set(DIRECTION_LABELS)
+    if not isinstance(evidence, dict):
+        return labels
+    for key in ("direction_labels", "approved_new_directions"):
+        value = evidence.get(key)
+        if isinstance(value, list):
+            labels.update(str(label).strip() for label in value if non_empty(label))
+    return labels
+
+
 def validate(rows: list[dict[str, Any]], evidence: Any, phase: str) -> list[str]:
     errors: list[str] = []
+    allowed_directions = approved_direction_labels(evidence)
     if phase not in {"draft", "final"}:
         errors.append("phase must be draft or final")
 
@@ -83,6 +98,14 @@ def validate(rows: list[dict[str, Any]], evidence: Any, phase: str) -> list[str]
         errors.append("evidence JSON must contain prd_text or rows evidence")
 
     for index, row in enumerate(rows, start=1):
+        direction = str(row.get("方向", "")).strip()
+        if direction not in allowed_directions:
+            errors.append(
+                f"row {index}: 方向 must be one of {sorted(allowed_directions)}; "
+                "add an explicitly approved new label to evidence.direction_labels "
+                "or evidence.approved_new_directions"
+            )
+
         if not non_empty(row.get("指标/维度")):
             errors.append(f"row {index}: 指标/维度 is required")
         if not (non_empty(row.get("中文名")) or non_empty(row.get("英文名"))):

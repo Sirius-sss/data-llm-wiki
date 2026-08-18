@@ -61,15 +61,15 @@ sum([show_valid_pv])/sum([search_pv])
 
 ## 同名 / 近似字段差异
 
-| 字段 / 展示名 | 所在 dataset / table | 计算或聚合口径 | 差异说明 |
-| --- | --- | --- | --- |
-| `PVR` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | `sum([show_valid_pv])/sum([search_pv])` | log PV=9394；log UV=40；rank=21；Top20阈值=73。 |
-| `PVR` | [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md) | `sum(if([Search Tab]='inner_flow_video',[Inner Ad Show PV],[Outer Ad Show PV])) / sum(if([Search Tab]='inner_flow_video',[Inner Search PV],[Outer Search PV]))` | log PV=7171；log UV=170；rank=7；Top20阈值=122。 |
-| `PVR` | [Search Intent Dataset New SG](/wiki/search/datasets/search-intent-dataset-new-sg.md) | `sum([Ad Show PV]) / sum([Realizable PV])` | log PV=276；log UV=16；rank=30；Top20阈值=175。 |
-| `PVR` | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `sum([Ad Show PV]) / sum([Realizable PV])` | log PV=17；log UV=3；rank=93；Top20阈值=175。 |
-| `PVR` | [TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md) | `sum([show_valid_pv])/sum([search_pv])` | 来源字段：`search_pv, show_valid_pv`；heat=3240。 |
-| `pvr` | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md) | `sum(show_valid_pv)/sum([search_pv])` | 来源字段：`search_tab, show_valid_pv, user_pv`；heat=104。 |
-| `PVR` | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md) | `sum([Ad Show PV]) / sum([Realizable PV])` | 来源字段：`search_tab, show_valid_pv, user_pv`；heat=89。 |
+| 字段 / 展示名 | 所在 dataset / table                                                                                                         | 计算或聚合口径                                                                                                                                                         | 差异说明                                                |
+| -------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `PVR`    | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)         | `sum([show_valid_pv])/sum([search_pv])`                                                                                                                         | log PV=9394；log UV=40；rank=21；Top20阈值=73。           |
+| `PVR`    | [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md)                                          | `sum(if([Search Tab]='inner_flow_video',[Inner Ad Show PV],[Outer Ad Show PV])) / sum(if([Search Tab]='inner_flow_video',[Inner Search PV],[Outer Search PV]))` | log PV=7171；log UV=170；rank=7；Top20阈值=122。          |
+| `PVR`    | [Search Intent Dataset New SG](/wiki/search/datasets/search-intent-dataset-new-sg.md)                                      | `sum([Ad Show PV]) / sum([Realizable PV])`                                                                                                                      | log PV=276；log UV=16；rank=30；Top20阈值=175。           |
+| `PVR`    | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `sum([Ad Show PV]) / sum([Realizable PV])`                                                                                                                      | log PV=17；log UV=3；rank=93；Top20阈值=175。             |
+| `PVR`    | [TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md)                     | `sum([show_valid_pv])/sum([search_pv])`                                                                                                                         | 来源字段：`search_pv, show_valid_pv`；heat=3240。          |
+| `pvr`    | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md)                                 | `sum(show_valid_pv)/sum([search_pv])`                                                                                                                           | 来源字段：`search_tab, show_valid_pv, user_pv`；heat=104。 |
+| `PVR`    | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md)                                 | `sum([Ad Show PV]) / sum([Realizable PV])`                                                                                                                      | 来源字段：`search_tab, show_valid_pv, user_pv`；heat=89。  |
 
 ## 相关页面
 
