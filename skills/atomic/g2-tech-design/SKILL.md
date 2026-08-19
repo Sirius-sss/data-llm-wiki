@@ -1,11 +1,11 @@
 ---
-name: workflow-tech-design
-description: Draft, grill, review, and revise KDB Tech Design documents for Search Ads/data-platform work. Use when explicitly requested for Tech Design work, or when a Search Ads data-platform delivery needs a formal technical design. Requires local skill discovery, wiki context exploration, and playbook triage before drafting.
+name: g2-tech-design
+description: Draft, review, and revise KDB Tech Design documents for Search Ads/data-platform work after requirement analysis is confirmed. Use as an atomic skill called by workflow-development, or when explicitly requested for Tech Design work. Requires local skill discovery, wiki context exploration, and playbook triage before drafting.
 ---
 
-# workflow-tech-design
+# Tech Design
 
-Use this workflow when the user asks to write, update, review, grill, or improve a KDB / Search Ads data-platform Tech Design involving Hive tables, Aeolus/Fabric datasets, DataHub, Dorado/Oceanus, DataPi, DECC, lineage, metrics, dimensions, backfill, or rollout.
+Use this atomic skill when the user asks to write, update, review, or improve a KDB / Search Ads data-platform Tech Design involving Hive tables, Aeolus/Fabric datasets, DataHub, Dorado/Oceanus, DataPi, DECC, lineage, metrics, dimensions, backfill, or rollout.
 
 Do not use it for PRD writing, generic summaries, pure coding tasks, or wiki ingest unless the user explicitly asks to adapt the Tech Design workflow.
 
@@ -13,27 +13,27 @@ Do not use it for PRD writing, generic summaries, pure coding tasks, or wiki ing
 
 Produce a review-ready Tech Design with evidence-backed Research, a concise development lineage, concrete table/dataset changes, field or metric口径, validation, and backfill notes.
 
-The workflow is an SOP, not a loose writing prompt. A formal Tech Design draft may start only after the local skill inventory, wiki context pack, playbook triage, selected template, source set, and business scope are resolved.
+This skill is an SOP, not a loose writing prompt. A formal Tech Design draft may start only after the local skill inventory, wiki context pack, playbook triage, source set, and business scope are resolved.
 
 Strictly follow the local reference templates. Do not copy long template rules into this skill, and do not use online reference-template links.
 
 Local references:
 
-- Simple template: `references/simple-tech-design-template.md`
-- Complex template: `references/complex-tech-design-template.md`
+- Tech Design template: `references/simple-tech-design-template.md`（default and only supported Tech Design template）
 - DDL / DECC template: `references/decc-ddl-template.md`
 - Review checklist: `references/tech-design-checklist.md`
 
-## Atomic Skill Calls
+## Atomic Skill Boundary
 
-This workflow owns the Tech Design boundary and document shape. It calls atomic skills for narrow subtasks instead of expanding their internals here.
+This atomic skill owns only the Tech Design document shape and review loop. Requirement clarification should be completed before this skill by `g1-demand-analysis-and-clarification` or the outer `workflow-development` workflow.
 
-- Invoke local `grilling` when any P0 boundary item is missing or conflicting.
 - Invoke local `pipeline-painting` for every Tech Design lineage / bloodline diagram unless the user explicitly says not to include one. If local `pipeline-painting` is unavailable, fall back to global `painting-blood`.
 - Invoke local `datapi-metadata-query` when the design depends on DataPi adlog, dimension, metric, ETL binding, or分流 facts.
 - Invoke local `diff-show` only when the user asks to compare versions or review a native diff.
 
-Atomic skills do not replace this workflow. After an atomic skill returns, continue with `workflow-tech-design` and the local templates above.
+Do not invoke `grilling` from inside this skill. If a Draft Gate item is missing or conflicting and cannot be inferred from the approved demand-analysis checklist, target document, PRD, wiki, raw evidence, SQL, or platform evidence, return `NEEDS_CLARIFICATION` with the exact unresolved slot to the caller.
+
+Atomic helper skills do not replace this Tech Design skill. After an atomic helper returns, continue with `g2-tech-design` and the local templates above.
 
 ## SOP Overview
 
@@ -46,14 +46,15 @@ Run the phases in order, then review in a loop until the formal Tech Design is r
 | 2. Wiki Context Pack | Deeply explore the relevant wiki/raw/platform context. | `wiki_context_pack` |
 | 3. Playbook Triage | Read and classify every playbook under the selected business. | `playbook_triage` |
 | 4. Implementation Evidence | Resolve carriers, schema, source of truth, sync, validation, and rollout evidence. | Implementation Gate status |
-| 5. Draft | Draft in the selected local template, preserving section names and table columns. | Local working doc and optional online draft |
+| 5. Draft | Draft in the simple local template, preserving section names and required table shapes. | Local working doc and optional online draft |
 | 6. Review Loop / Verify | Checklist review, lineage QA, link preservation, local working doc validation, and write verification. | Review result, final links, caveats, and local log |
 
 ## Local Working Doc Contract
 
-Formal Tech Design runs must maintain exactly one local working document under `raw/references/` and use it as the single place for SOP process artifacts. Do not leave process artifacts only in chat, scratch notes, temporary files, or scattered raw files.
+Formal Tech Design runs must maintain exactly one local working document under the active workflow workspace and use it as the single place for SOP process artifacts. Do not leave process artifacts only in chat, scratch notes, temporary files, or scattered raw files.
 
-- Working doc path: `raw/references/开发文档-<topic-slug>-codex.md`
+- Working doc path when called by `workflow-development`: `.scratch/requirements/<requirement_id>/开发文档-<topic-slug>-codex.md`
+- Standalone Tech Design runs should first create or reuse a `.scratch/requirements/<requirement_id>/` workspace, then use the same working-doc path shape.
 - Code-like artifacts: `raw/code/tech-design-<topic-slug>-<suffix>.<ext>`
 - The final online Tech Design should contain reviewer-facing conclusions only; keep detailed SOP evidence in the local working doc.
 - Update the sections below in place. Do not append a fresh full copy of the same evidence on every loop; keep a compact `Change Log` only when history matters.
@@ -61,6 +62,13 @@ Formal Tech Design runs must maintain exactly one local working document under `
 Required local working doc sections:
 
 ```text
+---
+artifact_status: DRAFT
+artifact_type: tech_design_working_doc
+requirement_id: <requirement_id>
+topic_slug: <topic-slug>
+---
+
 # 开发文档-<topic>-codex
 
 ## Current Summary
@@ -78,8 +86,10 @@ Required local working doc sections:
 Before delivery, run the bundled checker:
 
 ```bash
-python3 skills/workflows/workflow-tech-design/scripts/tech_design_check.py raw/references/开发文档-<topic-slug>-codex.md
+python3 skills/atomic/g2-tech-design/scripts/tech_design_check.py .scratch/requirements/<requirement_id>/开发文档-<topic-slug>-codex.md
 ```
+
+Set `artifact_status: READY` only after `tech_design_check.py` passes and the review result is recorded. `workflow-development` uses this marker when recording G2.
 
 If the run writes or updates an online Tech Design, add `--require-online-link`.
 
@@ -89,11 +99,11 @@ Review is a loop, not a one-time last read. After drafting, classify every revie
 
 | Review finding | Return to phase | Required fix |
 | - | - | - |
-| Missing or conflicting P0 boundary, source set, business scope, author, target doc, or write permission | Phase 1 | Resolve through inference or `grilling`, then update `## 1. P0 Boundary Status`. |
+| Missing or conflicting P0 boundary, source set, business scope, author, target doc, or write permission | Phase 1 | Infer from approved demand-analysis / evidence, or return `NEEDS_CLARIFICATION` to the caller; then update `## 1. P0 Boundary Status`. |
 | Missing wiki page evidence, raw evidence, candidate assets, or assumptions | Phase 2 | Rebuild the relevant part of `wiki_context_pack`, then update `## 2. Wiki Context Pack`. |
 | Playbook was skipped, ambiguous, or changed by new evidence | Phase 3 | Re-triage every affected playbook and update `## 3. Playbook Triage`. |
 | Source of truth, carrier, schema, DECC, cross-region sync, validation, or backfill is incomplete | Phase 4 | Collect platform evidence or mark `TBD` with next verification action in `## 4. Implementation Gate Status`. |
-| Template shape, section names, table columns, or final Tech Design wording is wrong | Phase 5 | Redraft in the selected local template and update `## 5. Draft Notes`. |
+| Template shape, section names, required per-asset tables, or final Tech Design wording is wrong | Phase 5 | Redraft in the simple local template and update `## 5. Draft Notes`. |
 | Lineage diagram has unverified edges, fake links, wrong node types, or wrong development coloring | `pipeline-painting` | Regenerate or fix the diagram and record the result in `## 6. Review Checklist Result`. |
 | Local working doc is missing required sections or review results | Local Working Doc Contract | Fix the working doc and rerun `tech_design_check.py`. |
 
@@ -107,7 +117,7 @@ Before P0 questions or drafting, enumerate local skills:
 find skills -maxdepth 3 -type f -name 'SKILL.md' | sort
 ```
 
-Then read the relevant local `SKILL.md` files. At minimum, read this workflow plus any local skill directly named by the user or matched by the task: `grilling`, `pipeline-painting`, `datapi-metadata-query`, `diff-show`, code review, PRD dev item decomposition, dataset/field workflows, or table/field workflows.
+Then read the relevant local `SKILL.md` files. At minimum, read this skill plus any local skill directly named by the user or matched by the task: `pipeline-painting`, `datapi-metadata-query`, `diff-show`, code review, PRD dev item decomposition, dataset/field workflows, or table/field workflows.
 
 Materialize a compact `project_skill_inventory` before drafting:
 
@@ -117,23 +127,23 @@ Materialize a compact `project_skill_inventory` before drafting:
 
 Local project skills take precedence over global/system skills with similar names or overlapping abilities.
 
-## Grilling Invocation Contract
+## Clarification Boundary Contract
 
-Use `grilling` only for P0 blockers. If an item can be inferred from the current user message, target document, local dev doc, PRD, wiki, raw evidence, SQL, or platform evidence, infer it and do not ask. Ask exactly one P0 question at a time, keep it short, include a recommended answer, and wait when the answer is user-owned.
+Do not call `grilling` from this atomic skill. If an item can be inferred from the current user message, approved demand-analysis checklist, target document, local dev doc, PRD, wiki, raw evidence, SQL, or platform evidence, infer it and do not ask. If a user-owned P0 decision remains unresolved, stop and return the single earliest unresolved slot to the caller.
 
 ### Mandatory First Branch: Advice Vs Tech Design
 
-Before any other P0 discovery, resolve the requested output mode as the first branch. This first P0 item is a non-inferable user-owned decision: by default, invoke `grilling` first with exactly this decision: `你是只要开发建议，还是要生成 Tech Design？`
+Before any other P0 discovery, resolve the requested output mode as the first branch. This first P0 item is a user-owned decision that should usually be resolved by `g1-demand-analysis-and-clarification` or `workflow-development` before invoking this skill. If it is not resolved, return the question `你是只要开发建议，还是要生成 Tech Design？` as `NEEDS_CLARIFICATION`.
 
-The current user message is the only authority for closing this branch. Do not infer `action_mode` from context, prior turns, memory, source documents, local docs, platform evidence, apparent user need, or the fact that a Tech Design would be useful. Even if the answer seems already known, ask this first P0 question.
+The current user message is the only authority for closing this branch. Do not infer `action_mode` from context, prior turns, memory, source documents, local docs, platform evidence, apparent user need, or the fact that a Tech Design would be useful. Even if the answer seems already known, return this first P0 question to the caller instead of asking from inside this atomic skill.
 
-Only skip this first `grilling` question when the current user message is extremely explicit and imperative about the output mode, for example: `只要开发建议，不要 Tech Design`、`不要写 Tech Design`、`生成正式 Tech Design`、`写到这个 Tech Design 文档`、`更新这个 Tech Design`、`review 这个 Tech Design`。A conditional, mixed, or weakly implied phrase such as `如果要写 tech design`、`帮我看看怎么做，给开发建议`、`方案可行的话写个 design`、`给个草案`、`生成开发建议` is not enough to skip this branch; ask the first P0 question.
+Only treat this branch as closed when the current user message or approved demand-analysis checklist is explicit and imperative about the output mode, for example: `只要开发建议，不要 Tech Design`、`不要写 Tech Design`、`生成正式 Tech Design`、`写到这个 Tech Design 文档`、`更新这个 Tech Design`、`review 这个 Tech Design`。A conditional, mixed, or weakly implied phrase such as `如果要写 tech design`、`帮我看看怎么做，给开发建议`、`方案可行的话写个 design`、`给个草案`、`生成开发建议` is not enough to close this branch; return the first P0 question to the caller.
 
 Recommend `开发建议` when the user asks for analysis / suggestions without explicit write intent. Recommend `Tech Design` only when the current user message explicitly requests a Tech Design artifact or online Tech Design update.
 
 If the user chooses only development advice, keep output in chat as advice, mark unresolved implementation facts as `TBD` / `待确认`, and do not proceed into formal Tech Design Draft Gate questions unless the user later asks for a Tech Design.
 
-If the user chooses Tech Design, build a P0 Boundary Status table with the Draft Gate slots below. Mark each slot as `known`, `inferred_with_source`, `missing`, `conflict`, `not_applicable`, or `deferred`. Send only the earliest unresolved `must_ask` slot to `grilling`; do not ask free-form clarification outside `grilling` for these slots. If the status is materialized as JSON, validate closure with `skills/atomic/grilling/scripts/p0_contract_check.py` before treating the P0 boundary as closed.
+If the user chooses Tech Design, build a P0 Boundary Status table with the Draft Gate slots below. Mark each slot as `known`, `inferred_with_source`, `missing`, `conflict`, `not_applicable`, or `deferred`. Return only the earliest unresolved `must_ask` slot to the caller; do not ask broad free-form clarification from inside this skill. If the status is materialized as JSON, validate closure with `skills/atomic/grilling/scripts/p0_contract_check.py` before treating the P0 boundary as closed.
 
 ## Draft Gate P0 Contract
 
@@ -144,14 +154,13 @@ All Draft Gate slots must be resolved before drafting or writing a formal Tech D
 | `action_mode` | must_resolve_first | Resolved only by the Mandatory First Branch above: development advice only vs Tech Design artifact. If Tech Design is selected, continue resolving formal online write, formal online update, local scratch, or review. If formal write/update, write intent must be explicit. |
 | `project_skill_inventory` | must_discover | Must enumerate local `skills/**/SKILL.md`, read relevant local skills, and record which skills are used/skipped. |
 | `online_doc_target` | must_ask for formal docs | Required Feishu/Lark doc or wiki link for formal Tech Designs. Not applicable only for explicit local scratch / advice-only. |
-| `template_type` | must_ask if not explicit | Simple vs Complex. Infer only when the user explicitly says simple/complex or the target doc already has a template to preserve. |
 | `topic` | must_ask if unclear | Requirement name and topic slug. Infer from PRD / target doc title only when unambiguous. |
 | `business_scope` | must_ask if unclear | Exactly one business boundary, usually `search`; include in/out-of-scope assets when needed. |
 | `source_set` | must_discover then must_ask if conflicting | PRD, local dev doc, wiki pages, raw evidence, SQL, target doc, and platform links that are authoritative for this run. Ask only if sources conflict or user must choose the boundary. |
 | `wiki_context_pack` | must_discover | Must include candidate wiki pages from tables/datasets/metrics/dimensions/pipelines/topics/playbooks plus raw/platform evidence needed for the run. |
 | `playbook_triage` | must_discover | Must classify every `wiki/<business>/playbooks/*.md` as `relevant`, `not_relevant`, or `needs_evidence`, with reason and action. |
-| `local_working_doc` | must_discover | Resolve existing `raw/references/开发文档-<topic-slug>-codex.md` or create it once writing is allowed. Formal Tech Design runs must store all SOP process artifacts in this file. |
-| `author` | must_discover then must_ask if missing | Preserve existing Author, use explicit user-provided author, or grill once when no safe source exists. |
+| `local_working_doc` | must_discover | Resolve existing `.scratch/requirements/<requirement_id>/开发文档-<topic-slug>-codex.md` or create it once writing is allowed. Formal Tech Design runs must store all SOP process artifacts in this file. |
+| `author` | must_discover then must_ask if missing | Preserve existing Author, use explicit user-provided author, or return `NEEDS_CLARIFICATION` when no safe source exists. |
 | `write_permission` | must_ask for online writes | Required before writing Feishu/Lark or changing online artifacts. Reading is allowed when needed. |
 | `lineage_diagram_requirement` | must_ask only if user wants to omit | Default is required through `pipeline-painting`; only ask if the user requests omission or a nonstandard format. |
 
@@ -212,7 +221,7 @@ Implementation Gate slots must be resolved before presenting a final implementat
 | Slot | Type | Resolution rule |
 | - | - | - |
 | `touched_assets` | must_discover then must_ask if conflicting | Tables, views, sync targets, datasets, dashboards, and tickets that the design may touch. Ask only when the user must choose between viable carriers. |
-| `development_carriers` | must_discover | One row per concrete carrier for `Tables&Datasets`: source view, physical table, sync target, dataset, dashboard. Do not collapse carriers into vague dataset work. |
+| `development_carriers` | must_discover | One concrete carrier per asset block in `Tables&Datasets`: source view, physical table, sync target, dataset, dashboard. Do not collapse carriers into vague dataset work and do not combine multiple assets into one large table. |
 | `source_of_truth` | must_discover then must_ask if conflicting | Source table / DataPi / dataset formula / PRD口径 for each field or metric. Ask when sources disagree or the choice changes implementation. |
 | `physical_schema_change` | must_discover | Whether any Hive / view schema changes are required, and which fields / types / comments are involved. |
 | `decc_schema_ticket` | must_discover | Existing sync / DECC links and whether a new schema / field-change ticket is required. If not created, write `待创建，创建后回填真实工单链接`. |
@@ -225,12 +234,12 @@ Do not grill for P1/P2 refinements. Mark them as `TBD` / `待确认` in the Tech
 
 ## Phase 5: Draft SOP
 
-1. Read the selected local template and `references/tech-design-checklist.md`.
+1. Read `references/simple-tech-design-template.md` and `references/tech-design-checklist.md`; do not ask the user to choose a template.
 2. Read or create the local working doc, then read the PRD / target online doc / wiki / raw / SQL / platform evidence selected in the context pack.
-3. Draft or revise strictly in the selected local template shape. Keep section names and table columns from the template, follow the writing method embedded in the template, and do not add sections absent from that template.
+3. Draft or revise strictly in the simple local template shape. Keep section names and required per-asset table columns from the template, follow the writing method embedded in the template, and do not add sections absent from that template.
 4. Keep Research compact and evidence-backed. Use PRD as requirement source, not as a Research row.
 5. Build the lineage diagram through `pipeline-painting` and keep it implementation-facing: draw the complete known development chain, color every node that requires development with the same development color, use only solid arrows for verified lineage, never use dashed / dotted edges, and do not turn the Tech Design diagram into a full wiki pipeline graph.
-6. Put schema / DECC / sync decisions in the relevant `Tables&Datasets` row for simple Tech Designs. Do not create a standalone DECC table in simple docs unless the local template or user asks for it.
+6. Put schema / DECC / sync decisions in the relevant `Tables&Datasets` asset block. Each developed asset gets its own table; do not put all developed assets into one large combined table. Do not create a standalone DECC table unless the local template or user asks for it.
 7. Preserve existing DECC, outbound, cross-region, sync, and ticket links from the target document unless new evidence proves them wrong. If a field-change ticket is not created, write `待创建，创建后回填真实工单链接` in the relevant row.
 8. Respect actual data types and source-of-truth口径. Do not recast a DataPi boolean, metric, or dimension into another口径 unless the target layer explicitly requires a presentation mapping.
 9. Write validation SQL for the layers that add or consume the changed field/metric. Use placeholders only when the real test table or partition is unknown.
@@ -245,17 +254,18 @@ Before delivery, verify and loop back as needed:
 - Every formal Draft Gate slot is closed.
 - Every Implementation Gate slot is closed or explicitly marked `TBD` with next verification action.
 - The lineage diagram passes the `pipeline-painting` QA checklist.
-- The Tech Design follows the selected template and `references/tech-design-checklist.md`.
+- The Tech Design follows `references/simple-tech-design-template.md` and `references/tech-design-checklist.md`.
 - Existing Feishu/Lark links, DECC links, Dorado/Oceanus links, dataset links, and ticket links were preserved unless replaced with verified evidence.
-- `python3 skills/workflows/workflow-tech-design/scripts/tech_design_check.py <local_working_doc>` passes; use `--require-online-link` when writing or updating an online Tech Design.
+- `python3 skills/atomic/g2-tech-design/scripts/tech_design_check.py <local_working_doc>` passes; use `--require-online-link` when writing or updating an online Tech Design.
+- `artifact_status: READY` is set in the working-doc frontmatter before `workflow-development` records G2.
 - Online writes were explicitly authorized and verified after update.
 - Local project modifications were logged through `scripts/log.py`.
 
 ## Local Output Rule
 
-Formal Tech Design runs maintain a local working document under `raw/references/` and code-like artifacts under `raw/code/`.
+Formal Tech Design runs maintain a local working document under `.scratch/requirements/<requirement_id>/` and code-like artifacts under `raw/code/`.
 
-- Working doc: `raw/references/开发文档-<topic-slug>-codex.md`
+- Working doc: `.scratch/requirements/<requirement_id>/开发文档-<topic-slug>-codex.md`
 - SQL / DDL / validation artifacts: `raw/code/tech-design-<topic-slug>-<suffix>.<ext>`
 - Do not create repo-root Tech Design files or new top-level directories.
 - Store all SOP process artifacts in the working doc, not scattered temporary files.
@@ -274,8 +284,7 @@ When updating or creating an online Tech Design, return the Feishu/Lark link and
 ## Companion Files
 
 - `agents/openai.yaml`: display metadata and default prompt.
-- `references/simple-tech-design-template.md`: simple Tech Design template.
-- `references/complex-tech-design-template.md`: complex Tech Design template.
+- `references/simple-tech-design-template.md`: default and only supported Tech Design template.
 - `references/decc-ddl-template.md`: schema / DECC DDL template.
 - `references/tech-design-checklist.md`: reusable review checklist.
 - `scripts/tech_design_check.py`: validates required local working doc sections and review evidence before delivery.

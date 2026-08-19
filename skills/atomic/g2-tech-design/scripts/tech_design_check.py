@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate workflow-tech-design local working docs.
+"""Validate g2-tech-design local working docs.
 
 This is intentionally lightweight. It checks that the local working doc
 contains the mandatory SOP evidence sections and that each section has content.
@@ -27,7 +27,7 @@ REQUIRED_SECTIONS = [
 ]
 
 REQUIRED_TOKENS = {
-    "0. Project Skill Inventory": ["workflow-tech-design"],
+    "0. Project Skill Inventory": ["g2-tech-design"],
     "1. P0 Boundary Status": ["action_mode", "business_scope", "source_set"],
     "2. Wiki Context Pack": ["source_set", "touched_assets", "candidate_wiki_pages"],
     "3. Playbook Triage": ["relevant", "not_relevant", "needs_evidence"],
@@ -102,7 +102,7 @@ def validate(path: Path, require_online_link: bool) -> tuple[list[str], list[str
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate workflow-tech-design local working doc")
+    parser = argparse.ArgumentParser(description="Validate g2-tech-design local working doc")
     parser.add_argument("path", help="local working doc path")
     parser.add_argument("--require-online-link", action="store_true", help="require final online Tech Design URL")
     parser.add_argument("--json", action="store_true", help="emit JSON")

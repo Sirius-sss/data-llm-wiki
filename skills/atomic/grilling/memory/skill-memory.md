@@ -32,13 +32,13 @@ Do not capture ordinary conversation flow. This memory is for future behavior ch
 - Default behavior is no file write after a grilling conversation.
 - Skill-local session notes may live under `skills/atomic/grilling/memory/sessions/`, but only for durable reusable conclusions.
 - Ordinary grilling must not perform the caller's domain action. It returns updated P0 status to the owning workflow.
-- Ask one blocking question at a time and include the recommended answer.
+- Ask all currently ready blocking P0 questions in one checklist-style round and include recommended answers. If a later question depends on an earlier answer, defer it to the next round and state why.
 - Discover facts from existing files, docs, SQL, templates, scripts, and platform tools before asking the user.
 - When a higher-level skill invokes grilling, the caller must send only P0 boundary questions into grilling. P1 / P2 refinements should be recorded as `TBD` / `待确认` by the caller instead of extending the grilling loop.
 - Higher-level skills must not mix grilling with ordinary free-form clarification for the same boundary. If a question decides whether the caller may proceed past its P0 boundary, it belongs to grilling.
-- Higher-level workflows should define an explicit P0 contract and maintain a P0 Boundary Status table. Grilling executes that contract one unresolved `must_ask` slot at a time; discoverable slots must be resolved from the caller's allowed evidence sources before asking the user.
+- Higher-level workflows should define an explicit P0 contract and maintain a P0 Boundary Status table. Grilling executes that contract in checklist-style rounds over all ready unresolved `must_ask` slots; discoverable slots must be resolved from the caller's allowed evidence sources before asking the user.
 - P0 contracts should distinguish non-deferrable gates from gates that may proceed only as visible `TBD` / `待确认` with next verification. Permission, target, and write-boundary slots are never silently deferred.
-- If any active P0 slot is `missing` or `conflict`, neither `grilling` nor the invoking workflow may plan, draft, implement, write, call downstream workflow skills, or describe downstream implementation steps. Only P0 status updates, P0-required read-only discovery, the next single P0 question, and handoff/stop are allowed.
+- If any active P0 slot is `missing` or `conflict`, neither `grilling` nor the invoking workflow may plan, draft, implement, write, call downstream workflow skills, or describe downstream implementation steps. Only P0 status updates, P0-required read-only discovery, the next checklist-style P0 question round, and handoff/stop are allowed.
 - When a machine-readable P0 status exists, use `skills/atomic/grilling/scripts/p0_contract_check.py` as the closure guard before handoff; the script checks status completeness, not domain truth.
 - Do not create a session note unless at least two write-threshold conditions from `SKILL.md` are true.
 - Prefer updating or consolidating existing notes over creating new ones.
@@ -53,3 +53,4 @@ Do not capture ordinary conversation flow. This memory is for future behavior ch
 - 2026-08-10: User clarified that previous workflow use sometimes missed P0 questions. Added the durable rule that workflows must provide explicit P0 contracts and status tables, with grilling asking only the next unresolved user-owned P0 slot; closure should be script-checked when a JSON status exists.
 - 2026-08-10: User clarified that `grilling` must stay contract-agnostic. Operation-specific gates belong in the calling workflow, not in `grilling` references.
 - 2026-08-11: User clarified that unresolved P0 hard-stop behavior belongs in `grilling`: while any P0 is `missing` or `conflict`, invoking workflows must not plan, draft, execute, write, or call downstream workflow skills.
+- 2026-08-19: User clarified that `grilling` should no longer ask one P0 slot at a time by default. When invoked, it should ask all ready unresolved contract slots in one checklist-style round, then stop and wait; if answers reveal new uncertainty, continue with another round.

@@ -23,20 +23,10 @@
 	- `/ pipelines` 
 	- `/ playbooks`
 - `template/`：页面成形和最低取证要求；写 wiki 时按对应模板
-- `scripts/`：脚本
+- `scripts/`：全局脚本
 - `skills/`：项目技能
 	- `/atomic/`：原子 skill，只处理单一、可复用能力。
 	- `workflows/`：流程化skill
-
-# Skill discovery
-
-当任务涉及 skill / workflow / playbook / tech design / code review / PRD 拆解 / 血缘图 / 表 / 数据集 / 指标 / 维度时，必须先扫描本项目技能清单：
-
-```bash
-find skills -maxdepth 3 -type f -name 'SKILL.md' | sort
-```
-
-如果用户点名某个 skill，或任务语义命中本地 `skills/atomic/` / `skills/workflows/` 中的 skill，必须优先读取对应 `SKILL.md` 并按其约束执行；本地项目 skill 与全局 / 系统 skill 名称或能力重叠时，本地项目 skill 优先。
 
 # import workflow
 

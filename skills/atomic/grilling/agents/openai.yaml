@@ -1,4 +1,4 @@
 interface:
   display_name: "grilling"
-  short_description: "Atomic P0 contract executor: discover facts first, then ask one blocking decision at a time."
-  default_prompt: "Use grilling to execute the caller's P0 contract. Read AGENTS.md and skill memory, resolve must_discover slots from the caller's allowed evidence first, then ask only the earliest unresolved must_ask question with a recommended answer. Do not perform the caller's domain action; return the updated P0 Boundary Status when closed or blocked."
+  short_description: "Atomic P0 contract executor: discover facts first, then ask unresolved blocking decisions in one checklist round."
+  default_prompt: "Use grilling to execute the caller's P0 contract. Read AGENTS.md and skill memory, resolve must_discover slots from the caller's allowed evidence first, then ask all ready unresolved must_ask slots in one checklist-style question round with recommended answers. Stop after asking and do not perform the caller's domain action; return the updated P0 Boundary Status when closed or blocked."

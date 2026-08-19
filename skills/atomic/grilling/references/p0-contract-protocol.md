@@ -5,7 +5,7 @@ Use this reference when building, executing, checking, or handing off a `grillin
 ## Contract Ownership
 
 - Workflow skills define the P0 contract for their domain.
-- `grilling` executes the contract one unresolved `must_ask` slot at a time.
+- `grilling` executes the contract in checklist-style question rounds: every ready unresolved `must_ask` slot is asked in one batch, while dependency-blocked slots wait for the next round.
 - `skills/atomic/grilling/scripts/p0_contract_check.py` checks whether a machine-readable status is closed.
 
 This split is intentional: workflows know what is blocking; `grilling` enforces question discipline; the script catches missing closure evidence.
@@ -25,7 +25,7 @@ Each P0 slot needs:
 Mode rules:
 
 - `must_discover`: first search the evidence sources allowed by the calling workflow. Ask the user only if sources conflict or the user must choose.
-- `must_ask`: user-owned decision, permission boundary, or choice that changes the artifact/implementation. Ask one slot at a time.
+- `must_ask`: user-owned decision, permission boundary, or choice that changes the artifact/implementation. Ask all ready unresolved slots in the current checklist round.
 - `not_applicable`: explicitly outside this run; keep a reason if the caller might expect it.
 
 Status rules:
@@ -99,13 +99,14 @@ A flat shape is also valid for small direct grilling runs:
 
 1. Build or receive the contract.
 2. Resolve all `must_discover` slots before asking factual questions.
-3. Ask only the earliest unresolved `must_ask` slot.
-4. Update status after every answer or discovery step.
-5. Run the script if a JSON status exists.
-6. Handoff only when no P0 issue remains.
+3. Ask all ready unresolved `must_ask` slots in one checklist-style round. Preserve dependency order and defer slots whose question depends on an earlier answer.
+4. Stop after asking the checklist round and wait for the user.
+5. Update status after every answer or discovery step.
+6. Run the script if a JSON status exists.
+7. Handoff only when no P0 issue remains.
 
 ## Unresolved Boundary Stop
 
-If any active P0 slot is `missing` or `conflict`, the boundary is not satisfied. `grilling` and the caller may only update the P0 status, perform P0-required read-only discovery, ask the next single P0 question, or stop with the updated status.
+If any active P0 slot is `missing` or `conflict`, the boundary is not satisfied. `grilling` and the caller may only update the P0 status, perform P0-required read-only discovery, ask the next checklist round of ready P0 questions, or stop with the updated status.
 
-The caller must not plan, draft, implement, write, call downstream workflow skills, or describe downstream implementation steps until the boundary is closed. A composed handoff with unresolved P0 must explicitly say `boundary_satisfied: false` and name the single next P0 action.
+The caller must not plan, draft, implement, write, call downstream workflow skills, or describe downstream implementation steps until the boundary is closed. A composed handoff with unresolved P0 must explicitly say `boundary_satisfied: false` and include the current unresolved slot checklist.

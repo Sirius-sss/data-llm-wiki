@@ -22,7 +22,7 @@ packageType: data-dev
 
 ## Grilling Invocation Contract
 
-本 Skill 拥有 Dorado 回溯审计与执行边界；`grilling` 只负责关闭 P0 合同边界。调用方式参照 `workflow-tech-design`：发现 P0 缺失或冲突时，必须调用本地 `grilling`，把当前 P0 Boundary Status 交给它，只让它询问最早的用户拥有决策。
+本 Skill 拥有 Dorado 回溯审计与执行边界；`grilling` 只负责关闭 P0 合同边界。调用方式参照 `g2-tech-design` 的 P0 合同写法：发现 P0 缺失或冲突时，必须调用本地 `grilling`，把当前 P0 Boundary Status 交给它，让它用一轮 checklist 询问当前可问的用户拥有决策。
 
 执行任何线上写操作前，必须构造并关闭 `Backfill Execution P0 Contract`。如果某一项可以从当前用户消息、已有本地回溯文档、Dorado 任务定义、Tech Design 或平台证据中可靠推断，可以标记 `inferred_with_source`；否则标记 `missing` 并进入 `grilling`。
 
@@ -87,7 +87,7 @@ packageType: data-dev
 
 - 只读发现任务、实例、表分区、CLI/API 参数能力；
 - 构造或更新 P0 Boundary Status；
-- 调用 `grilling` 询问一个最早未闭合的用户决策；
+- 调用 `grilling` 以一轮 checklist 询问当前可问的未闭合用户决策；
 - 向用户报告阻塞项。
 
 不得执行 `dorado task rerun`、`dorado backfill create`、Aeolus dataset sync、终止回溯、set-success 或任何线上写操作。
