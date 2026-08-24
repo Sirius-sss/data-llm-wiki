@@ -16,10 +16,12 @@ requirement_id: ""
 | Codebase repo / repo id |  |  |
 | 默认分支 |  |  |
 | 开发分支 |  |  |
+| 分支命名依据 |  | `<english_requirement_slug>-<attempt_number>`；同需求小改复用分支追加 commit，重做 / 并行才递增数字 |
 | 当前用户权限 |  |  |
 | MR / CR |  |  |
 | Source / target / base commit |  |  |
 | Pipeline 入口 |  |  |
+| 发布平台模式 |  | `nexde_gitops` / `codebase_only_pending_nexde_binding` / `local_only` / `not_applicable` |
 
 ## 3. 变更文件
 
@@ -41,6 +43,7 @@ requirement_id: ""
 | 检查项 | 状态 | 证据 |
 |---|---|---|
 | 已读取本地 diff 或 MR diff | IN_PROGRESS | |
+| 有发布平台时已提供线上 MR diff / Codebase diff | IN_PROGRESS | |
 | 已处理 TooLarge / Truncated 文件 | IN_PROGRESS | |
 | 已核对 MR status / checks | IN_PROGRESS | |
 

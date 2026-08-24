@@ -17,7 +17,7 @@ packageType: data-dev
 3. `G2`：调用 `g2-tech-design` 写入或更新线上 Tech Design。
 4. `G3`：调用 `g3-simple-development` 承接开发实现，核对实际 diff 与 Tech Design 的一致性；对 NexDE GitOps 项目，识别项目 / 仓库 / MR / pipeline，检视线上 diff，并产出 `code-diff.md`。
 5. `G4`：调用 `g4-test-report` 做必要测试；可以在 G3 前做基线 / 可行性测试，也可以在 G3 后做发布前测试，还可以在发布后做线上验证，持续更新 `test-report.md`。
-6. `G6`：调用 `g6-release-readiness` 找用户做 CR / 发布准备确认；可以在 G3 后做实现范围 check，也可以在 G4 发布前测试后做发布 check，只记录用户 check 和发布交接计划，不执行发布。
+6. `G6`：调用 `g6-release-readiness` 找用户做 CR / 发布准备确认；可以在 G3 后做实现范围 check，也可以在 G4 发布前测试后做发布 check。默认停在用户 check；只有用户在当前消息明确确认后，才允许执行受控的 MR merge / merge queue / Codebase pipeline run，并回读结果。
 7. `G5`：在发布确认后或需要回溯 / 发布后验证时调用 `g5-dorado-backfill-audit` 审计 Dorado 回溯条件。
 8. `grilling`：仅在任一阶段存在阻塞 P0 时调用，一次性问用户。
 
@@ -34,6 +34,8 @@ requirement/<需求名>/
 - `<需求名>` 优先使用 G1 产出的中文需求名；不能确定时先用 `grilling` 问，不要用 PRD token、随机 ID 或英文 slug 作为目录名。
 - 不再使用隐藏路径 `.scratch/requirements/<requirement_id>/`。
 - 一个需求一个目录；目录内直接放 `state.json`、`demand-analysis-checklist.md`、`开发文档-<topic-slug>-codex.md` 等文件，不再额外嵌套需求 ID 子目录。
+- G3/G4/G6 过程中生成的新开发产物、候选 SQL/DDL、diff、测试 SQL、发布计划、截图说明、临时审查记录等，默认都放在当前 `requirement/<需求名>/` 目录内；只有用户当前消息明确要求 `import` 时，才把外部材料导入 `raw/`，不要为了开发过程材料主动写 `raw/`。
+- 没有 `ingest` 指令时，不得把这些开发产物写入 `wiki/` 或 `WIKI-LOG.md`；需要沉淀知识时先停下问用户是否执行 `import` / `ingest`。
 - 继续使用 CLI 管理状态，不手改 `state.json`。
 - `state.json` 必须保持紧凑态：一个大 JSON 管 `gates` 汇总和 `plan.steps` 动态节点；每个对象只保留当前状态、最近检查时间、负责人 / 产物 / 下一步 / 一句话摘要等必要信息。
 - 更新某个 gate 或 plan step 时必须覆盖当前对象，不要为同一个节点新增多条状态记录。
@@ -293,8 +295,8 @@ workflow-development-agent 必须控制 G3/G4/G6 的动态依赖，不能让 ato
 3. 如果 G3 之前就需要确认现状数据、上游分区、样例可用性、基线指标或测试方法，workflow 可以先生成并执行 `G4/baseline_before_dev`，该节点通常不推进 `current_state`。
 4. 如果 G3 的实现计划包含发布 / 合入 / 上线 / 启用配置 / Schema 生效等动作，且存在必要的发布前验证，workflow 必须在执行或建议发布前停下，提示用户需要先调用 `G4/pre_release_tests` 做发布前测试。
 5. G4 发布前测试完成并记录 `PASS` 或用户接受的 `WARN` 后，workflow 才能进入 `G6/release_check`。
-6. G6 可以在 G3 后或 G4 后出现多次，职责是找用户 check：确认实现范围、CR / 发布准备、残余风险、发布窗口、owner、回滚和监控是否可以接受。G6 不执行发布。
-7. 用户通过 G6 check 后，真实发布 / merge / 上线仍必须由用户或受控平台动作显式执行；workflow 不能暗中执行生产发布。
+6. G6 可以在 G3 后或 G4 后出现多次，职责是找用户 check：确认实现范围、CR / 发布准备、残余风险、发布窗口、owner、回滚和监控是否可以接受。G6 默认不执行发布。
+7. 用户通过 G6 check 后，真实发布 / merge / 上线必须由用户或受控平台动作显式授权；workflow 不能暗中执行生产发布。若用户在当前消息明确说出“确认发布 / 确认执行 pipeline / 确认 merge”，G6 可执行已经记录并重新核验的受控动作。
 8. 发布发生后，如果存在需要上线后验证的字段、指标、分区、任务、看板或数据集，workflow 必须再次调度 `G4/post_release_tests` 更新同一个 `test-report.md` 的发布后测试部分。
 9. 需要 Dorado 回溯、补数、实例覆盖或跨机房依赖判断时，再调度 G5；G5 可以发生在 G6 发布确认之后，也可以在用户要求审计回溯计划时单独进入。
 
@@ -319,7 +321,7 @@ P0 清单字段：
 
 ## G0 预检
 
-目标：创建或读取 `requirement/<需求名>/`，确认 PRD / 用户输入可读，确认 registry 和本地技能存在。
+目标：创建或读取 `requirement/<需求名>/`，确认 PRD / 用户输入可读，确认 registry 和本地技能存在，并在可能进入 G3/G6 时提前确认开发 / 发布载体。
 
 G0 可在需求名暂未最终确认时用临时中文名初始化；G1 一旦确认真实需求名，必须迁移到真实中文目录。
 
@@ -328,6 +330,16 @@ G0 记录：
 - `PASS`：工作区和来源可读。
 - `NEEDS_HUMAN`：需求名、来源或权限缺失，无法进入 G1。
 - `BLOCK`：来源不可读且无法恢复。
+
+G0 对开发 / 发布载体的强制预检：
+
+- 如果用户目标包含“开发、上线、发布、CR/MR、diff、NexDE、Codebase、线上 git、一键发布”，或需求明显会进入 G3/G6，必须判断是否存在受控发布平台。
+- 如果目标资产有 NexDE / Codebase / Dorado / Oceanus 等发布平台，G0 必须把线上 Git / NexDE / Codebase 项目作为 P0 前置项记录；缺少时必须询问用户提供项目链接，或明确授权创建新项目 / 仓库。
+- Search Ads / NCMD 数仓开发的默认 NexDE GitOps 项目是 `ad/nexde_dw`，对应 NexDE project `9 / NCMD - Data Warehouse Global`、repoId `932970`、tenant `Bytedance`、namespace `NCMD - Data Warehouse Global`、Global project `1156`，且 `allowedReleaseBranches=[main]`。G0/G3 必须先只读核验当前用户权限；`canPush=false` 时把 Developer 权限作为 P0 阻塞项，不得尝试创建分支 / MR / 发布。
+- 如果用户明确期望“像 NexDE 一样看线上 diff + 一键发布”，本地-only 代码不满足 G3/G6；必须有可访问的线上 Codebase 仓库、目标默认分支、开发分支、reviewer / owner、风险等级、region / tenant / namespace / project mapping，以及 pipeline / MR 入口。
+- 如果只是本地草稿或没有发布平台，允许 G3 只做本地 diff，但必须在 G0/G3 写清楚 `release_platform=not_applicable`，不能暗示后续可以一键发布。
+- 对新建 GitOps 项目，G0 必须先让用户确认 namespace、repo name、owner、reviewer、risk level、region mapping、tenant、namespace 和是否允许创建仓库；能从平台只读查询到的先查证，查不到再问，不得使用示例项目映射代替真实映射。
+- 分支命名必须在 G0 或 G3 明确：默认使用需求英文 slug 加数字后缀，例如 `<english-requirement-slug>-1`；同一需求多次修改优先在同一分支追加 commit，只有并行方案、推倒重来或用户明确要求时才新建 `<english-requirement-slug>-2`、`<english-requirement-slug>-3`。
 
 ## G1 需求分析
 
@@ -454,6 +466,7 @@ G3 必须记录：
 - 开发输入：G1 checklist、G2 工作文档、线上 Tech Design 链接和用户授权边界。
 - 仓库、分支、commit、CR/MR 草稿、本地 diff 或线上 MR diff 来源。
 - 对 NexDE GitOps 项目，记录项目映射、Codebase 仓库、默认分支、当前权限、MR 状态、CI / pipeline 入口。
+- 对有发布平台的项目，不能只给本地 diff；必须推送可审查分支或读取已有 MR，并给出 Codebase 线上 diff / MR 链接供用户 check。
 - 变更文件和对应 Tech Design 章节。
 - SQL / DDL / Task / Schema / Sync 一致性。
 - 是否存在超出 G2 的实现范围；若有，必须返回 G2 或 G1。
@@ -525,7 +538,7 @@ G6 固定产物：
 requirement/<需求名>/release-readiness.md
 ```
 
-G6 必须明确：`CR_READY` 不等于已经生产发布。workflow 到 G6 只判断 CR / 发布包准备是否闭合，并向用户发起明确 check。生产发布、merge、上线、生产回溯、破坏性 DDL 和权限变更都必须由人或对应受控平台动作显式执行；G6 只记录用户确认、残余风险接受情况和发布交接计划。
+G6 必须明确：`CR_READY` 不等于已经生产发布。workflow 到 G6 先判断 CR / 发布包准备是否闭合，并向用户发起明确 check。生产发布、merge、上线、生产回溯、破坏性 DDL 和权限变更都必须由人或对应受控平台动作显式授权；若用户在当前消息明确确认，G6 可以执行已核验的受控 MR merge / merge queue / Codebase pipeline run，并记录用户确认、执行命令、结果回读和残余风险。
 
 G6 不是整个 workflow 的最后一步。用户通过 G6 check 后，如果发生真实发布，workflow 还应根据风险继续调度 G4 发布后测试，并在需要时调度 G5 Dorado 回溯审计。
 
@@ -539,7 +552,7 @@ G6 状态：
 ## 边界
 
 - 不修改 `wiki/` 或 `WIKI-LOG.md`，除非当前用户消息明确包含 `ingest` 并切换到 ingest workflow。
-- 不执行生产变更、回溯、发布或线上写入，除非当前 gate 明确承担该动作、P0 已闭合且用户明确授权；G6 永远只做发布 check 和交接记录。
+- 不执行生产变更、回溯、发布或线上写入，除非当前 gate 明确承担该动作、P0 已闭合、线上 diff / CI / reviewer / 回滚条件已重新核验，且用户在当前消息明确授权；未满足这些条件时 G6 只做发布 check 和交接记录。
 - 不手改 `state.json`；状态只能通过 CLI 更新。旧 state 需要瘦身时使用 `compact` 命令迁移。
 - 不调用未注册 atomic skill；用户显式点名的例外只属于当前请求，不自动进入 workflow registry。
 - 不让 atomic skill 互调；所有跨 skill 调度都由 `workflow-development-agent` 统一执行。

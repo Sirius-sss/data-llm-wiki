@@ -52,4 +52,4 @@ requirement_id: ""
 
 ## 11. G6 结论
 
-G6 只记录发布准备检查、用户 check 和发布交接计划；不执行生产发布、MR merge、merge queue 或 Codebase pipeline run。真实发布发生后，由 workflow 回到 G4 做发布后测试，并在需要时进入 G5 做 Dorado 回溯审计。
+G6 默认只记录发布准备检查、用户 check 和发布交接计划；在用户当前明确确认前，不执行生产发布、MR merge、merge queue 或 Codebase pipeline run。用户明确确认后，只能执行已记录且重新核验通过的受控动作，并必须回读结果。真实发布发生后，由 workflow 回到 G4 做发布后测试，并在需要时进入 G5 做 Dorado 回溯审计。

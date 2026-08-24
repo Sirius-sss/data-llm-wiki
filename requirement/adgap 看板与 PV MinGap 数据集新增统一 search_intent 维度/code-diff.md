@@ -126,3 +126,19 @@ G3 建议状态：`WARN`。
 5. Git 侧如果该任务有仓库管理代码：新建 `codex/<topic>` 分支，把候选 SQL/DDL 放进目标 repo 对应文件，提交 commit，发 CR/MR。当前这个 wiki 仓库只保存 G3 证据，不是生产 SQL repo。
 6. 发布顺序：schema / DECC ticket apply -> Dorado/Oceanus/Nexde producer 发布 -> Aeolus dataset `1292403` 字段暴露 -> Shuttle template `987430` 保存并同步 dataset `1760305` -> DataHub portal `2419` 添加筛选器。
 7. 发布后用 G4 做分区验证；如果要历史可用，再按确认的日期范围进入 G5 回溯审计。
+
+## 10. NexDE 测试表演练记录
+
+| 项 | 值 |
+|---|---|
+| Repo | `ad/search_nexde` |
+| 测试表 | `added_test.search_nexde_smoke_test_df` |
+| 分支 | `added-test-smoke-table-1` |
+| MR | `https://code.byted.org/ad/search_nexde/merge_requests/2` |
+| Source commit | `0a8ee82c0473405f0171da035cadd93c20f4d7a3` |
+| Target branch | `search-nexde-bootstrap-2` |
+| 线上 diff | 已通过 Codebase MR #2 回读，包含 specs、DDL、SQL、table config、task config、test SQL 共 9 个新增文件 |
+| 发布状态 | `PENDING_USER_REVIEW`；未 merge、未发布 |
+| 阻塞项 | NexDE mapping 仍是 `pending_confirmation`；MR #2 依赖 MR #1；需要用户明确确认后才能 merge / publish |
+
+详细记录见 `nexde-added-test-smoke-table.md`。

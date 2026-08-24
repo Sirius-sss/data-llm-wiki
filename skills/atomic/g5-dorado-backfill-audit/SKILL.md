@@ -39,7 +39,7 @@ packageType: data-dev
 | `backfill_time_range` | must_ask if not explicit | 回溯业务日期。若已有日期，必须展示并确认，例如 `2026-08-14` 到 `2026-08-14`。 |
 | `target_task_or_asset` | must_discover | task ID / 表 / dataset / app id / project id / region 必须明确。 |
 | `dataset_sync_node_scope` | must_ask if target is dataset | 如果目标是 Aeolus/Fabric 数据集或 dataset sync，必须先发现并展示可同步节点，再询问用户本次要回溯/同步哪些节点。不得默认全量同步所有节点；用户确认节点范围前不得提交 dataset sync。 |
-| `dataset_partition_format_check` | must_discover if target is dataset | 如果目标是 Aeolus/Fabric 数据集或 dataset sync，必须抽查目标节点源表的真实分区格式和分区层级，例如 `p_date=20260624` 或 `p_date=2026-06-24`、是否还有 `zone` 等二级分区。dataset sync 的日期入参和分区检查说明必须与真实源分区格式对齐；不得机械套用 `YYYY-MM-DD`。若目标节点存在多级动态分区，必须确认同步接口能表达全部必需分区或平台会按日期覆盖所有二级分区；不能确认时标记为能力限制并停止。 |
+| `dataset_partition_format_check` | must_discover if target is dataset | 如果目标是 Aeolus/Fabric 数据集或 dataset sync，必须抽查目标节点源表的真实分区格式和分区层级，例如 `p_date=20260624` 或 `p_date=2026-06-24`、是否还有 `zone` 等二级分区。dataset sync 的日期入参和分区检查说明必须与真实源分区格式对齐；不得机械套用 `YYYY-MM-DD`。若目标节点存在多级动态分区，必须同时检查 `partitionConfList`、`syncConf.upstreamSettings.partitionConfList` 和 `lineageInfo.tableDependencies.partitions` 是否仍残留二级动态分区；必须确认同步接口能表达全部必需分区或平台会按日期覆盖所有二级分区。不能确认时标记为能力限制并停止。 |
 | `input_params` | must_discover then must_ask if ambiguous | 任务参数必须明确；SQL 或任务定义出现 `{{zone}}` 时必须确认 `zone` 值。 |
 | `max_parallelism` | must_ask | 默认 `5`，但必须展示并让用户确认或修改。 |
 | `execution_checks` | must_ask | 回溯执行检查必须逐项展示并让用户确认：`表分区检查`、`上游实例状态检查`、`回溯不影响例行调度`、`回溯不影响例行数据`。默认勾选 `表分区检查` 和 `上游实例状态检查`，且这两项为必选检查，不允许关闭。 |
@@ -92,6 +92,7 @@ packageType: data-dev
    - dataset sync 接口是否能显式传入或覆盖这些二级分区；
    - 托管任务写入配置是否只写 `p_date`，还是同时写入 `p_date` 和二级分区。
    如果 CLI/API 只能传日期，且平台分区检查无法确认会自动覆盖二级分区，必须把 `command_capability` 标记为 `conflict`，停止提交并要求用户先修数据集同步配置、抓 UI payload 或明确授权绕过分区检查风险；不得把“源表有 p_date 数据”当作 dataset sync 一定可执行的依据。
+   如果已经从 `partitionConfList` / `upstreamSettings.partitionConfList` 移除了二级分区，但 `lineageInfo.tableDependencies.partitions` 仍残留类似 `p_date=/zone=${dynamic}` 的表达式，不得认为配置已完全修复；必须先确认血缘缓存或数据集模型已刷新到一致状态，再重新提交 dataset sync。
 4. 对 dataset sync，必须让用户明确选择本次同步节点。命令必须使用 `--node-id <nodeId>` 显式限定用户确认的节点；只有用户明确要求“全量节点/所有节点”时，才允许不传 `--node-id` 或传入全部节点。
 5. 对阶段化回溯，先确认本阶段依赖的上游和同阶段日期覆盖是否来自本轮计划。历史成功 rerun/backfill 不得默认视为本轮完成范围；若想复用，必须把历史 triggerId、创建时间、任务版本、上游一致性和复用风险展示给用户并获得明确确认。
 6. 再向用户展示完整回溯计划和风险/限制。展示必须包含最终将执行的命令形态或 API 形态。

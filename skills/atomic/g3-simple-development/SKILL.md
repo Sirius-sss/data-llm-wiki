@@ -10,6 +10,8 @@ packageType: data-dev
 
 G3 可以协助用户整理、检查、修改本地候选代码或 SQL，并可在用户明确授权后创建分支、提交、推送或创建 MR。G3 默认不 merge、不触发生产发布 pipeline、不执行生产回溯、破坏性 DDL、权限变更或线上配置写入；这些动作必须进入 G6 或对应受控 gate，在 P0 闭合且用户明确说出“确认发布 / 确认执行 pipeline / 确认 merge”后才能执行。
 
+如果目标资产有受控发布平台，G3 不能只停留在本地代码和本地 diff：必须把变更落到可访问的线上 Codebase 分支或已有 MR，并记录线上 diff / MR 链接供用户 check。只有用户明确声明本次是本地草稿或该资产没有发布平台时，才允许 `release_platform=not_applicable`。
+
 ## 触发条件
 
 - 用户明确调用 `g3-simple-development`。
@@ -34,6 +36,7 @@ requirement/<需求名>/code-diff.md
 如果文件不存在，使用 workflow 模板 `skills/workflows/workflow-development-agent/templates/code-diff.md` 初始化。G3 完成前必须在该文件记录：
 
 - 输入范围：G1 checklist、G2 工作文档、线上 Tech Design、用户开发授权。
+- 本次生成的候选 SQL/DDL、diff、测试 SQL、审查备注、发布计划等开发过程产物；默认都放在当前 `requirement/<需求名>/` 目录内。只有用户当前消息明确要求 `import` 时，才把外部材料导入 `raw/`；没有 `ingest` 时不得写 `wiki/` 或 `WIKI-LOG.md`。
 - 仓库、分支、commit、CR/MR 草稿或本地 diff 来源。
 - NexDE 项目、Codebase 仓库、默认分支、目标开发分支、MR、CI / pipeline 入口和权限结论。
 - 变更文件列表和每个文件对应的 Tech Design 章节。
@@ -61,6 +64,36 @@ requirement/<需求名>/code-diff.md
 
 当用户提供 NexDE 项目链接、Codebase 仓库链接，或说“用 NexDE / 线上 git / 看 diff / 发布”时，按以下顺序处理。
 
+### 0. Search / NCMD 默认 NexDE 项目
+
+当用户的需求属于 Search Ads / NCMD 数仓开发，且用户没有另行指定 NexDE 项目时，默认优先核验并使用以下线上 GitOps 项目；不得再回退到临时 demo 仓库：
+
+```yaml
+codebase_repo: ad/nexde_dw
+repository_url: https://code.byted.org/ad/nexde_dw
+repo_id: 932970
+default_branch: main
+risk_level: L2
+nexde_project_id: 9
+nexde_project_name: NCMD - Data Warehouse Global
+nexde_owner: branky.shao
+tenant: Bytedance
+namespace: NCMD - Data Warehouse Global
+project_mappings:
+  - region: Global
+    project_id: 1156
+    project_name: NCMD - Data Warehouse Global
+allowed_release_branches:
+  - main
+```
+
+使用该项目时必须额外记录：
+
+- 当前账号在 `ad/nexde_dw` 的 `accessLevel` 和 `canPush`；`canPush=false` 时不得创建分支 / MR，必须让用户或 repo owner 先授予 Developer 权限。
+- 仓库启用了小写 ref 检查；分支名必须全小写。
+- 该 NexDE 项目 `allowedReleaseBranches` 只包含 `main`。因此 G3 只能创建开发分支和 MR；发布候选动作默认应写成“MR 合入 main 后从 main / 合入结果发布”。除非 NexDE 平台对当前 MR 明确返回可发布，否则不得把未合入开发分支当作生产发布分支。
+- 本地 `nexde deploy` 需要 `NEXDE_TOKEN` 或等价发布凭证；缺失时发布交接必须标为 `NEEDS_HUMAN`。
+
 ### 1. 识别项目和仓库
 
 优先使用只读命令确认项目，而不是依赖截图或聊天记忆：
@@ -80,6 +113,8 @@ bytedcli codebase repo branch list -R <namespace>/<repo> --page-size 20
 - 当前用户权限，尤其是 `canPush`。
 
 若只能从 `nexde project list` 找到仓库，记录匹配依据；若找不到唯一项目或仓库，返回 `NEEDS_HUMAN`。
+
+如果用户要求“新建 NexDE / GitOps 项目”但 CLI 只能创建 Codebase 仓库，G3 必须区分两件事：Codebase 仓库创建成功不等于 NexDE 项目绑定完成。仓库可以先初始化并推送 `main`，但 NexDE project creation / repository binding / region mapping 若没有可用 CLI 或 API 证据，必须在 `code-diff.md` 里标成 `NEEDS_HUMAN`，并给出需要用户在平台 UI 补齐的入口和字段。
 
 ### 2. 读取项目结构
 
@@ -150,20 +185,22 @@ bytedcli codebase repo file <path> -R <namespace>/<repo> --revision <source_comm
 
 只有用户明确要求“创建分支 / 提交 / 推送 / 建 MR”时，G3 才能执行写操作。执行前必须输出即将运行的目标仓库、分支名、文件列表和命令摘要；若用户授权已经在当前消息中清楚给出，可以直接执行。
 
-建议分支：
+分支规则：
 
 ```text
-codex/<requirement_slug>
+<english_requirement_slug>-<attempt_number>
 ```
+
+示例：`search-intent-dimension-1`。`english_requirement_slug` 来自当前需求英文名，必须小写、用 `-` 分隔、只保留字母数字和短横线；`attempt_number` 从 `1` 开始。同一需求后续小改优先复用当前分支追加 commit；只有并行方案、推倒重来、目标分支不同或用户明确要求时，才创建 `-2`、`-3` 等新分支。
 
 可用命令：
 
 ```bash
-git checkout -b codex/<requirement_slug> origin/<default_branch>
+git checkout -b <english_requirement_slug>-<attempt_number> origin/<default_branch>
 git add <changed_files>
 git commit -m "[codex/<model>] <short description>"
-git push origin codex/<requirement_slug>
-bytedcli codebase mr create -R <namespace>/<repo> --head codex/<requirement_slug> --base <default_branch> --title "<title>" --body "<summary>" --push
+git push origin <english_requirement_slug>-<attempt_number>
+bytedcli codebase mr create -R <namespace>/<repo> --head <english_requirement_slug>-<attempt_number> --base <default_branch> --title "<title>" --body "<summary>" --push
 ```
 
 如果仓库要求 Meego / Work Item，创建 MR 时必须带 `--meego <url_or_id>` 或在 `code-diff.md` 标为 `BLOCK` / `NEEDS_HUMAN`。

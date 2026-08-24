@@ -1,6 +1,6 @@
 ---
 name: g6-release-readiness
-description: "G6 CR Ready / 用户 Check 阶段 Skill：用于 workflow-development-agent 按动态计划在 G3 后、G4 后或发布后找用户 check，核对 CR/MR、Work Item、CI、Schema 动作、发布资源身份、发布包闭包、监控和回滚，产出或更新 release-readiness.md；不执行生产发布、MR merge 或发布 pipeline。"
+description: "G6 CR Ready / 用户 Check 阶段 Skill：用于 workflow-development-agent 按动态计划在 G3 后、G4 后或发布后找用户 check，核对 CR/MR、Work Item、CI、Schema 动作、发布资源身份、发布包闭包、监控和回滚，产出或更新 release-readiness.md；默认不执行发布，用户当前明确确认后才可执行受控 MR merge / merge queue / Codebase pipeline run。"
 packageType: data-dev
 ---
 
@@ -8,7 +8,7 @@ packageType: data-dev
 
 `g6-release-readiness` 是 `workflow-development-agent` 的 G6 用户确认 / CR Ready atomic skill。它按 `plan.steps[].phase` 运行：可以在 G3 后确认实现范围和残余风险，也可以在必要 G4 发布前测试完成后判断当前需求是否达到 `CR_READY`，还可以在发布后需要人工确认时更新交接结论。发布 check 的目标是确认代码、测试、Schema、资源身份、发布包、监控、回滚和人工残余风险都已闭环，可以交给用户进入 CR review、人工发布或受控平台发布动作。
 
-`CR_READY` 不等于已经生产发布。本 skill 不执行生产发布、不 merge、不上线、不触发生产回溯、不做破坏性 DDL、不修改权限。真实发布、MR merge 或发布 pipeline 必须由用户或受控平台动作显式完成；发布发生后，由 `workflow-development-agent` 再根据风险调度 G4 发布后测试和必要的 G5 回溯审计。
+`CR_READY` 不等于已经生产发布。本 skill 默认不执行生产发布、不 merge、不上线、不触发生产回溯、不做破坏性 DDL、不修改权限。真实发布、MR merge 或发布 pipeline 必须由用户或受控平台动作显式授权；只有当用户在当前消息明确说出“确认发布 / 确认执行 pipeline / 确认 merge”，且本 skill 已重新核验线上 diff、CI、reviewer、发布对象、回滚和监控后，才允许执行受控 MR merge / merge queue / Codebase pipeline run。发布发生后，由 `workflow-development-agent` 再根据风险调度 G4 发布后测试和必要的 G5 回溯审计。
 
 ## 触发条件
 
@@ -60,7 +60,7 @@ requirement/<需求名>/release-readiness.md
 | `release_package_closure` | 发布包或 dry-run 能解析所有预期资源，数量和名称与 Tech Design / code diff 一致。 |
 | `mr_commit_state` | source commit、target branch commit 和当前 MR 状态已在 push / 合入前重新读取。 |
 | `release_authorization` | 已明确需要用户 check 的发布窗口、owner、残余风险和禁止自动发布边界。 |
-| `release_execution` | G6 不执行发布；若发布已由用户或受控平台完成，只记录回读状态和后续 G4/G5 触发条件。 |
+| `release_execution` | 默认停在用户 check；若用户当前明确确认执行，G6 只运行已核验的受控 MR merge / merge queue / Codebase pipeline run，并记录回读状态和后续 G4/G5 触发条件。 |
 | `monitoring_and_rollback` | 监控指标、回滚触发条件、回滚步骤和 owner 明确。 |
 | `backfill_status` | 若发布前必须回溯审计，G5 结论已纳入；若可发布后处理，说明后续 G5 触发条件、owner 和风险。 |
 
@@ -72,8 +72,9 @@ requirement/<需求名>/release-readiness.md
 4. 核对 Task/Table/Package 资源身份和发布包闭包；若只能静态检查，明确写出 dry-run 或平台验证缺口。
 5. 汇总已完成的 G5 回溯审计结果，或记录发布后触发 G5 的条件、owner 和风险。
 6. 生成发布交接计划，停在 `PENDING_USER_CONFIRMATION`，等待用户 check。
-7. 用户确认后只记录确认结论、残余风险接受情况和后续 G4/G5 触发条件；不执行发布动作。
-8. 更新 `release-readiness.md`，给出 G6 状态建议。
+7. 用户未在当前消息明确确认时，只记录确认结论、残余风险接受情况和后续 G4/G5 触发条件，不执行发布动作。
+8. 用户在当前消息明确确认后，重新读取 MR / pipeline / branch / commit / CI 状态；若仍闭合，执行已记录的受控 MR merge / merge queue / Codebase pipeline run，并写入执行命令、入口、操作者、时间和回读结果。
+9. 更新 `release-readiness.md`，给出 G6 状态建议。
 
 ## 发布交接
 
@@ -84,6 +85,29 @@ bytedcli codebase mr status -R <namespace>/<repo> --mr-id <mr_id>
 bytedcli codebase checks mr -R <namespace>/<repo> --mr-id <mr_id>
 bytedcli codebase pipeline list -R <namespace>/<repo> --branch <branch>
 ```
+
+Search / NCMD 默认 NexDE 项目发布规则：
+
+```yaml
+codebase_repo: ad/nexde_dw
+repo_id: 932970
+nexde_project_id: 9
+tenant: Bytedance
+namespace: NCMD - Data Warehouse Global
+project_mappings:
+  - region: Global
+    project_id: 1156
+    project_name: NCMD - Data Warehouse Global
+allowed_release_branches:
+  - main
+```
+
+对 `ad/nexde_dw`，G6 必须先核验：
+
+- 当前 MR 已指向 `main`，source branch 是全小写，且仓库 `canPush` / reviewer / Work Item / 必需 CI 满足要求。
+- `oceanus-drift-gate`、`path-allowlist`、`agent-provenance` 等必需检查没有失败；任何 drift gate 失败都不得发布。
+- 因 NexDE 配置只允许 `main` 发布，默认不得直接发布未合入的开发分支。只有平台对当前 MR 明确返回可发布时才允许 `nexde deploy -r 932970 --mr-id <mr_id>`；否则发布候选应是 MR 合入 main 后基于 main 合入结果发布。
+- 执行 `nexde deploy` 前必须确认 `NEXDE_TOKEN` 或等价发布凭证可用；缺失时输出需要用户补凭证，不要反复重试。
 
 交接规则：
 
@@ -104,7 +128,8 @@ bytedcli codebase pipeline list -R <namespace>/<repo> --branch <branch>
 
 ## 边界
 
-- 不执行生产发布、merge、上线、生产回溯、破坏性 DDL 或权限变更；G6 只负责准备检查、用户 check 和发布交接记录。
+- 不在用户确认前执行生产发布、merge、上线、生产回溯、破坏性 DDL 或权限变更；G6 默认只负责准备检查、用户 check 和发布交接记录。
+- 不执行未在 `code-diff.md` / `release-readiness.md` 中记录且未重新核验的发布动作；不把“继续”“下一步”“看起来可以”解释为发布授权。
 - 不把 Draft CR 当作 `CR_READY`。
 - 不把“用户说继续”当作残余风险接受；需要具体风险、影响和确认。
 - 不把 G6 当作发布后验证完成；发布后测试和回溯审计仍由 workflow 继续调度 G4/G5。
