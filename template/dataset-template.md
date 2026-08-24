@@ -34,6 +34,18 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 - `topic` 必须从当前业务已有 topic 页面中选择：先扫描 `wiki/<business>/topics/*.md`，取 topic 文件名 stem 或页面 frontmatter 中的稳定 topic slug；只允许写已存在的 topic 分类。没有匹配 topic、topic 目录为空或尚未完成 topic ingest 时写 `未获取到`，不要在模板或页面中临时发明 topic。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
+## 核心粒度规则
+
+- `核心粒度` 只输出一个合法 JSON 代码块，不写 bullet、表格或额外解释。
+- JSON 顶层固定为对象，且只包含 `core_grains` 一个字段；`core_grains` 是数组。
+- 如果数据集只有一种主要观察粒度，`core_grains` 只写一个对象；如果同一个数据集明显有多种核心观察方式，例如同时支持 adgap 分桶和 start_position 分桶，按业务观察组合写多个对象。
+- 每个对象必须包含：`name`、`grain_keys`、`primary_observation_axis`、`observed_metrics`、`reason`、`caveat`。
+- `grain_keys` 只列决定该观察组合统计边界的字段，不机械罗列全部可筛选字段；筛选 / 下钻字段只有会改变聚合边界时才放入。
+- `primary_observation_axis` 回答“主要 by 什么粒度观察”，例如 `adgap 分桶`、`start_position 分桶`、`country + product_type`。
+- `observed_metrics` 只列该粒度下主要观察的指标，不写字段全集。
+- `reason` 用一句中文说明为什么这是核心粒度；`caveat` 写粒度风险、去重风险、join 放大风险或“不适合回答什么”，无明显风险写 `无`。
+- JSON 必须可被解析；字符串使用双引号，不写注释，不写尾逗号。
+
 ## 页面命名规则
 
 - 文件名优先使用 dataset 原始展示名的 kebab-case，例如 `TTSA Adgap&Start Position` -> `ttsa-adgap-start-position.md`。
@@ -50,9 +62,10 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 6. 白皮书优先从风神 / Aeolus 数据集平台信息、DataHub 平台信息或飞书数据集白皮书中查找；如果平台侧暴露白皮书、说明文档、资产说明或飞书链接，写入正文 `白皮书`，不要放 frontmatter。
 7. 如果 PRD、开发文档或平台链接出现 Shuttle / shuttle template / shuttle task / TTP 合规取数 / 跨机房合规取数 / `userAggregatedData`，必须先查 `wiki/<business>/playbooks/*shuttle*.md`；需要核 Shuttle template、task、DECC schema、region infos、输出 schema 和目标 dataset 字段是否一致，不能只按普通 Aeolus dataset 字段开发处理。
 8. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
-9. `模型关系` 必须优先用 Mermaid 图表达 source nodes / backing tables / dataset model 的关系；图中边的 label 简写关联方式，详细 join type、join keys、过滤条件和主从关系写在图后的文字或表格里。
-10. 更新 SLA 时，优先用 `bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{最近可覆盖范围}}" --end-date "{{当前小时或日期}}"` 读取同步实例；只根据最新成功实例计算，不用 schedule 配置或表名后缀单独推断 SLA。
-11. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+9. `核心粒度` 必须从 dataset model、字段角色、required filters、source SQL / backing table group by 和典型看板使用方式综合判断；重点回答“用户主要 by 什么粒度观察哪些指标”，不要把所有维度字段机械堆成核心粒度。
+10. `模型关系` 必须优先用 Mermaid 图表达 source nodes / backing tables / dataset model 的关系；图中边的 label 简写关联方式，详细 join type、join keys、过滤条件和主从关系写在图后的文字或表格里。
+11. 更新 SLA 时，优先用 `bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{最近可覆盖范围}}" --end-date "{{当前小时或日期}}"` 读取同步实例；只根据最新成功实例计算，不用 schedule 配置或表名后缀单独推断 SLA。
+12. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -128,9 +141,27 @@ tags:
 
 ## 核心粒度
 
-- 核心粒度：{{一行数据或一次聚合对应的核心业务粒度，例如 date + country + campaign_id；未核到写未获取到}}
-- 粒度说明：{{哪些维度决定统计边界，哪些只是可选下钻；未核到写未获取到}}
-- 粒度 caveat：{{扩展粒度、去重、join 放大或口径变化风险；无则写无}}
+```json
+{
+  "core_grains": [
+    {
+      "name": "{{核心观察粒度名称，例如 adgap 分布观察粒度}}",
+      "grain_keys": [
+        "{{决定统计边界的字段 1，例如 p_date}}",
+        "{{决定统计边界的字段 2，例如 country_code}}",
+        "{{决定统计边界的字段 3，例如 adgap}}"
+      ],
+      "primary_observation_axis": "{{主要 by 什么粒度观察，例如按 adgap 分桶观察搜索广告流量表现}}",
+      "observed_metrics": [
+        "{{该粒度下主要观察的指标 1，例如 search_pv}}",
+        "{{该粒度下主要观察的指标 2，例如 show_count}}"
+      ],
+      "reason": "{{为什么这是核心粒度：结合 dataset 定位、required filters、model/source SQL group by 或典型看板使用方式说明}}",
+      "caveat": "{{粒度风险、去重风险、join 放大风险或不适合回答的问题；无明显风险写 无}}"
+    }
+  ]
+}
+```
 
 ## 模型关系
 
