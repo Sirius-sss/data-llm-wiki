@@ -1,0 +1,124 @@
+{
+  "requirement_id": "adgap 看板与 PV MinGap 数据集新增统一 search_intent 维度",
+  "execution_mode": "STANDARD",
+  "mode_reason": "workflow-development-agent dynamic plan: G0/G1/G2 foundation, then plan.steps schedule G3 development, G4 tests, G6 user checks, and G5 backfill audit as needed",
+  "desired_terminal_state": "CR_READY",
+  "current_state": "DEVELOPED",
+  "run_status": "ACTIVE",
+  "created_at": "2026-08-20T05:26:51.719916+00:00",
+  "updated_at": "2026-08-24T06:57:02.390178+00:00",
+  "full_triggers": [],
+  "quick_conditions": {},
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "name": "预检",
+      "status": "PASS",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T00:18:28.487439+00:00",
+      "artifact": null,
+      "summary": "预检通过：工作区和来源可读",
+      "next_action": null
+    },
+    "G1": {
+      "gate": "G1",
+      "name": "G1 需求分析与澄清",
+      "status": "PASS",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T01:03:28.378475+00:00",
+      "artifact": "demand-analysis-checklist.md",
+      "summary": "用户明确确认当前 checklist 已 OK，并要求按该方案生成 Tech Design。",
+      "next_action": null
+    },
+    "G2": {
+      "gate": "G2",
+      "name": "G2 Tech Design",
+      "status": "WARN",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T01:59:22.854773+00:00",
+      "artifact": "开发文档-adgap-pv-mingap-independent-intents-codex.md",
+      "summary": "New DECC DataVersion/schema ticket links and the exact historical backfill range do not exist yet; both are explicitly …",
+      "next_action": null
+    },
+    "G3": {
+      "gate": "G3",
+      "name": "G3 开发实现",
+      "status": "WARN",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T06:06:10.495868+00:00",
+      "artifact": "code-diff.md",
+      "summary": "本地候选开发产物已闭合，但未执行线上 Dorado/Nexde/Aeolus/DataHub 写入；DECC/schema ticket 与历史回溯范围仍待确认。",
+      "next_action": null
+    },
+    "G4": {
+      "gate": "G4",
+      "name": "G4 测试报告",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "测试结论可支持进入回溯审计或交付前检查",
+      "next_action": null
+    },
+    "G6": {
+      "gate": "G6",
+      "name": "G6 用户发布 Check",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "动态计划中的 CR / 发布准备、回滚和残余风险已由用户确认",
+      "next_action": null
+    },
+    "G5": {
+      "gate": "G5",
+      "name": "G5 Dorado 回溯审计",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "Dorado 回溯条件、实例覆盖、依赖顺序和分区可读性已审计",
+      "next_action": null
+    }
+  },
+  "plan": {
+    "status": "ACTIVE",
+    "summary": "当前已完成 G3 候选开发，后续动态计划先做 G4 发布前测试，再做 G6 用户发布 check；G5 回溯审计等发布确认后按需新增",
+    "updated_at": "2026-08-24T06:57:02.390166+00:00",
+    "next_step_id": "P01",
+    "steps": [
+      {
+        "id": "P01",
+        "stage": "G4",
+        "skill": "g4-test-report",
+        "phase": "pre_release_tests",
+        "name": "发布前测试",
+        "status": "PENDING",
+        "depends_on": [],
+        "artifact": "test-report.md",
+        "summary": "基于 code-diff.md 验证 SQL/DDL、字段传播、粒度、核心指标回归、区域覆盖和残余风险",
+        "next_action": null,
+        "state_effect": "TESTED",
+        "updated_at": null
+      },
+      {
+        "id": "P02",
+        "stage": "G6",
+        "skill": "g6-release-readiness",
+        "phase": "release_check",
+        "name": "用户发布 Check",
+        "status": "PENDING",
+        "depends_on": [
+          "P01"
+        ],
+        "artifact": "release-readiness.md",
+        "summary": "确认 CR/MR、Work Item、CI、Schema/DECC、发布资源、发布窗口、owner、回滚和残余风险；不执行发布",
+        "next_action": null,
+        "state_effect": "CR_READY",
+        "updated_at": null
+      }
+    ]
+  },
+  "mode_history": [],
+  "events": []
+}

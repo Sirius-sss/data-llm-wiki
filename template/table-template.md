@@ -17,6 +17,8 @@
 - `region` 只写实际核到的机房 / CLI region key，多个用英文逗号分隔；不要照抄平台枚举。
 - `dorado_task_url` 遵循 Global first：优先 Oceanus Global URL；Global 确实找不到时按 `sg -> us-ttp -> eu-ttp2 -> 其他已核到机房` 写最可靠 local fallback；仍未获取到则写 `未获取到`。
 - 表相关开发链接都遵循 Global first。主生产表、同步表、传输表、DES-HDFS / DECC outbound、replica 任务只要能定位 Global node，最终页链接就写 Global URL；local task id / regional URL / Dorado Transfer Link 只放 raw 或 caveat 摘要。
+- `sla` 是表页硬要求，必须保留。常规生产表必须优先按 producer 最新成功实例与表最新可读分区判断，写成消费方可理解的时效，例如 `T-1`、`T-1 12:00 前`、`T+0 hourly`、`SG=T-1, US=T-2`、`最近成功实例距当前约 3h`。不能只根据表名后缀、schedule 配置、经验或下游 dataset SLA 推断。查不到 producer / 实例 / 分区、权限不足或接口不支持时写 `未获取到`，并在正文 SLA 说明写清原因；只有确认是静态维表、手工表、无独立调度 view 或该资产无 SLA 语义时才写 `不适用`，并说明依据。
+- `topic` 必须从当前业务已有 topic 页面中选择：先扫描 `wiki/<business>/topics/*.md`，取 topic 文件名 stem 或页面 frontmatter 中的稳定 topic slug；只允许写已存在的 topic 分类。没有匹配 topic、topic 目录为空或尚未完成 topic ingest 时写 `未获取到`，不要在模板或页面中临时发明 topic。
 - `tags` 只保留少量稳定召回词，例如 `table`、数据层、主题或角色；不要写 owner、日期、task id、region、字段全集或长句。
 - Terminal 平台表必须在 `tags` 中追加 `terminal`。判断方式：用 frontmatter `title` 或待写物理表的完整 `db.table` 精确匹配 `raw/references/terminal-tables-by-bp-2026-08-07.md` 的 `库.表名` 清单；命中即加，不命中不要猜测。
 
@@ -41,10 +43,11 @@
 2. 先查已有 `wiki/<business>/tables/`；页面已存在时在原页更新，保留有效内容。
 3. 用 Coral / Hive / DataLeap Catalog 查 metadata、DDL、分区、owner、producer task、一级 lineage。
 4. 用 Dorado / Oceanus 查开发任务、Global node、regional local task ids、代码 / SQL、scheduler dependency、task outputs。
-5. 已有 local task id 时，先用 `oceanus node global-node-uid get --local-task-id ... --region <平台展示 region>` 反查 Global；`region` 用 `Singapore` 这类平台展示值，不要直接用 `sg`。短 region 返回空不能判定无 Global。
-6. local 反查为空时，继续用表名 / 任务名 `tree-node search`；拿到候选 Global 后，用 `node get` 和 `local-task-id get --global-node-uid ...` 核 node 信息和 local mapping。
-7. 多机房、副本、同步表或传输表必须补查同步链路；最终页写清已核到的同步方向、Global 任务链接、local mapping、目标表、DECC / 工单信息。没核到的字段写 `未核到`，不要省略。
-8. 只写有 `raw/` 或平台证据支撑的结论；证据不足写 `未核到 / 待验证`。
+5. 核 SLA：优先用 producer task 的最近成功实例、表最新可读分区、task outputs 分区配置共同判断。先查最近一段业务时间范围内的实例，找到最新成功实例，确认该实例对应的业务日期 / 小时和目标表分区已经落盘可读；再比较该业务时间与当前时间，写成 `T` / `T-1` / `T-N` 或 hourly 口径。多机房表按机房分别核，frontmatter 可写最保守 SLA，正文写分机房明细。没有 producer 的 view，应追到主 backing table / producer 后判断；追不到写 `未获取到`。不要只根据 schedule、表名后缀或下游 dataset SLA 猜测。
+6. 已有 local task id 时，先用 `oceanus node global-node-uid get --local-task-id ... --region <平台展示 region>` 反查 Global；`region` 用 `Singapore` 这类平台展示值，不要直接用 `sg`。短 region 返回空不能判定无 Global。
+7. local 反查为空时，继续用表名 / 任务名 `tree-node search`；拿到候选 Global 后，用 `node get` 和 `local-task-id get --global-node-uid ...` 核 node 信息和 local mapping。
+8. 多机房、副本、同步表或传输表必须补查同步链路；最终页写清已核到的同步方向、Global 任务链接、local mapping、目标表、DECC / 工单信息。没核到的字段写 `未核到`，不要省略。
+9. 只写有 `raw/` 或平台证据支撑的结论；证据不足写 `未核到 / 待验证`。
 
 ## 链接与 stub
 
@@ -61,6 +64,7 @@ type: table
 title: "{{db_name}}.{{table_name}}"
 created: "YYYY-MM-DD"
 description: "待补充：该表页由链接占位自动创建，尚未完成取证。"
+sla: "未获取到"
 status: "stub"
 tags:
   - table
@@ -122,6 +126,13 @@ bytedcli --json dorado task code --task-id {{local_task_id}} --region {{actual_r
 bytedcli --json dorado task data-outputs --task-id {{local_task_id}} --region {{actual_region}}
 bytedcli --json dorado task upstream --task-id {{local_task_id}} --project-id {{local_project_id}} --depth 1 --region {{actual_region}}
 bytedcli --json dorado task downstream --task-id {{local_task_id}} --project-id {{local_project_id}} --depth 1 --region {{actual_region}}
+
+# Dorado 实例 / SLA：精确查业务日期实例，再结合目标表分区可读性判断 SLA
+bytedcli --json dorado instance record {{local_task_id}} --project-id {{local_project_id}} --schedule "{{YYYY-MM-DD}}+{{HH:mm}}:00" --region {{actual_region}}
+bytedcli --json dorado instance list --region {{actual_region}} --project-id {{local_project_id}} --task-id {{local_task_id}}
+
+# Hive 分区：用于确认最新成功实例是否已经产出可读分区；具体命令按 bytedance-hive skill / 当前 CLI 能力选择
+bytedcli --json hive detail {{db_name}} {{table_name}} --region {{actual_region}}
 ```
 
 ## CLI 调用规则
@@ -148,6 +159,8 @@ data_layer: "{{ODS / DWD / DWM / DWA / ADS / DIM / other；未获取到则写 �
 dorado_task_id: "{{global_node_uid_or_local_task_id_or_未获取到}}"
 dorado_project_id: "{{project_id_or_未获取到}}"
 dorado_task_url: "{{优先 Oceanus Global URL；没有 global 时写 fallback local URL；仍未获取到则写 未获取到}}"
+sla: "{{例如 T-1 / T-1 12:00 前 / T+0 hourly / SG=T-1, US=T-2 / 未获取到 / 不适用}}"
+topic: "{{topic_slug_from_wiki_business_topics_or_未获取到}}"
 status: "{{verified / partial / draft / deprecated}}"
 tags:
   - table
@@ -184,6 +197,8 @@ tags:
 
 - 优先入口：{{Oceanus Global / legacy Dorado / Hive metadata / unknown}}
 - Regional local task ids：{{只在已核到时填写，例如 Singapore=304571239, US-TTP=102418830, EU-TTP2=100003842；未核到则写未核到}}
+- SLA：{{例如 T-1 / T-1 12:00 前 / T+0 hourly / SG=T-1, US=T-2；未获取到或不适用时写清原因}}
+- SLA 证据：{{最新成功实例业务时间、完成时间、目标分区、查询时间、失败 / pending caveat；未核到时写已尝试的证据来源}}
 - 任务 caveat：{{global/local id 是否容易混淆、是否未核到代码版本等}}
 
 ## 表机房同步信息

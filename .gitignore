@@ -17,8 +17,8 @@ tables_datasets_v2.xml
 log/
 .local-change.log
 skills/workflows/*
-!skills/workflows/workflow-development/
-!skills/workflows/workflow-development/**
+!skills/workflows/workflow-development-agent/
+!skills/workflows/workflow-development-agent/**
 
 # Keep raw evidence local-only; track only empty folder placeholders.
 raw/**

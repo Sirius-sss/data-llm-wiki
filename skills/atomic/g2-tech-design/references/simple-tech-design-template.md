@@ -30,7 +30,16 @@ PRD: <prd_link>
 
 ## 血缘图
 
-<Feishu whiteboard lineage diagram generated through painting-blood. Draw the complete known chain from source facts / labels to producer, target table, dataset, and downstream dashboard/report. Nodes that require development, SQL/schema change, sync/schema approval, dataset configuration, or dashboard configuration must all use the same development color; context-only nodes use gray. Use only solid arrows (`-->`) for verified lineage. Do not use dashed / dotted edges such as `-.->`; uncertain or proposed relationships go in the text, not in the diagram.>
+<Feishu whiteboard lineage diagram generated through `pipeline-painting` / painting-blood. Draw the complete known chain from source facts / labels to producer, target table, dataset, and downstream dashboard/report.
+
+Lineage diagram hard rules:
+- Layout: keep the main development chain centered and top-to-bottom; place side inputs next to the node they feed; order nodes and edges by layer to minimize crossing lines. If the first render has obvious crossing lines, rearrange nodes / subgraphs or split the diagram before publishing. The final diagram must be easy to read, not just technically correct.
+- Node text: every node label must end with SLA text. Existing assets use `（SLA:<T/T-1/T-N/未知>）`; new assets use `（预计SLA:<T/T-1/T-N/未知>）`. Do not omit SLA on any node.
+- SLA source: for existing assets, first read SLA from the asset's local wiki page properties / page content. If the wiki page is missing or has no SLA, check online operation / producer evidence such as Dorado/DataLeap latest output, schedule, partition freshness, or dataset refresh status, and infer the closest `T` / `T-1` / `T-N` form from latest output time vs current time. If still unresolved, write `未知`.
+- Node color: existing assets that require development modification, SQL/schema change, sync/schema approval, dataset configuration, or dashboard configuration use orange; newly created data assets use light blue even though they are part of development; other context/source assets use gray.
+- Edge style: use only solid arrows (`-->`) for verified lineage. Do not use dashed / dotted edges such as `-.->`; uncertain or proposed relationships go in the text, not in the diagram.
+- Asset coverage: include the complete known development chain, but do not turn the diagram into a full wiki pipeline graph. Keep only assets needed to understand this Tech Design.
+- Wiki hygiene: if a new asset appears in the Tech Design and no corresponding wiki page exists, explicitly recommend adding / ingesting that asset into the wiki in the local working doc and final note. Do not silently invent a wiki link.>
 
 ## Tables&Datasets
 

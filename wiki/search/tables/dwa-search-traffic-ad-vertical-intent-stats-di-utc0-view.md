@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view"
 created: "2026-07-24"
-updated: "2026-07-26"
+updated: "2026-08-21"
 description: "Search traffic ad vertical intent UTC0 日级统计视图，聚合广告 stats 并补充广告与 app 维度，是 TTSA vertical traffic dataset 的 joined view node。"
 owner: "xiangfeng.2025"
 region: "sg"
@@ -75,11 +75,13 @@ tags:
 - [DataHub Common table inventory](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：本表出现在 Common dataset model 底表清单中。
 - [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)：消费层 dataset 通过 table node 读取本 view。
 - [ad_dm.dm_search_traffic_vertical_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-vertical-intent-metrics-di-utc0.md)：同一 dataset 的 SQL node 来源表。
+- [traffic-dataset-fabric-model](/wiki/search/playbooks/traffic-dataset-fabric-model.md)：沉淀本 view 作为 TTSA Vertical Traffic Analysis Fabric 广告节点时，vertical intent 字段、cross-region 和纯广告指标分类规则。
 
 ## 证据
 
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表在 DataHub Common dataset model 中的消费关系。
+- [traffic-dataset-fabric-model-tech-design-2026-08-21.md](/raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md)：支撑本表作为 Vertical Intent ad-side Fabric view、view 任务 `Njfekj09B`、vertical intent/tag 字段和 cross-region / DECC caveat。
 - [ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md](/raw/references/ttsa-vertical-traffic-dataset-platform-check-2026-07-24.md)：支撑 owner、字段数、view 类型、row filter、view task 和上游摘要。
 - [dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view-producer-307052059-sg-2026-07-24.sql](/raw/code/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view-producer-307052059-sg-2026-07-24.sql)：支撑 view SQL、聚合字段、上游表和指标缩放逻辑。
 - [aeolus-dataset-1274164-field-heat-2026-07-24.csv](/raw/references/aeolus-dataset-1274164-field-heat-2026-07-24.csv)：支撑字段在 Aeolus dataset 中的暴露和热度分类。

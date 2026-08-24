@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "TTSA Delivery Realtime Dataset New"
 created: "2026-08-18"
-updated: "2026-08-18"
+updated: "2026-08-21"
 description: "DataHub Real time 节点 Search Ads Delivery Realtime 对应的小时级实时投放 dataset，基于 ClickHouse 表 ad_vertical_rtdw.dws_search_delivery_overture_creative_stats_hour_utc0。"
 owner: "xiangfeng.2025"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1265222"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1265222?appId=801258&belong=1"
+time_grain: "realtime"
+sla: "未获取到（接口返回空同步实例结果）"
 status: "partial"
 tags:
   - dataset
@@ -27,12 +29,27 @@ tags:
 - Owner：`xiangfeng.2025`
 - 风神数据集链接：[TTSA Delivery Realtime Dataset New](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1265222?appId=801258&belong=1)
 - 数据集状态 / 权限：authorized；本页记录只读平台元数据。
+- 时间粒度：realtime
+- SLA：未获取到（2026-08-21 17:42:42 CST 查询 Aeolus dataset-sync status：接口返回空同步实例结果）
+
+## 核心粒度
+
+- 核心粒度：未获取到
+- 粒度说明：未获取到
+- 粒度 caveat：未重新查询平台。
 
 ## 模型关系
 
 - 模型类型：single ClickHouse table。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_vertical_rtdw.dws_search_delivery_overture_creative_stats_..."] --> dataset["Dataset<br/>TTSA Delivery Realtime Dataset New"]
+```
+
 - Source nodes：`ad_vertical_rtdw.dws_search_delivery_overture_creative_stats_hour_utc0`。
-- Join keys：不适用。
+- 关联方式与关联键：不适用。
 - Computed fields：字段清单中维度 95 个、指标 42 个；示例维度 `utc0_hour_time`、`data_center`、`user_tracking_status`、`unique_id`、`creative_id`、`ad_id`、`campaign_id`；示例指标 `send_cnt`、`show_cnt`、`click_cnt`、`convert_cnt`、`epvr`、`stats_convert_cnt`、`skan_convert_cnt`。
 
 ## 底表以及相关依赖项
@@ -73,3 +90,4 @@ tags:
 
 - [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](/raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md)：支撑 DataHub 截图映射、Aeolus dataset id、字段统计、source table、partition field、sync mode 和白皮书链接。
 - [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](/raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md)：支撑本 realtime dataset 的 ClickHouse source boundary 和 producer caveat。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

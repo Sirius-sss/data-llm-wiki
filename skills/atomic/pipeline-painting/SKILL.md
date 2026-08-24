@@ -25,6 +25,7 @@ packageType: data-dev
 | 已核实节点 | Hive/ClickHouse/Doris 表、Aeolus dataset、DataPi asset、BMQ/Kafka topic、LarkSheet、HDFS landed path、明确 ETL/sync task 等真实资产。 |
 | 已核实边 | SQL direct read、producer output、scheduler direct upstream、跨机房同步、dataset model source 等证据支持的关系。 |
 | 链路深度 | overview 还是某个分支 detail；超过 18 个节点应拆图。 |
+| SLA | 每个资产节点的 SLA：已有资产优先从 wiki 页面属性 / 正文读取；没有 wiki 或 wiki 未写 SLA 时，从 Dorado/DataLeap 最新产出、调度、分区新鲜度或 dataset 刷新状态推断 `T` / `T-1` / `T-N`；仍无法判断写 `未知`。新增资产写预计 SLA。 |
 
 如果缺少目标资产或无法区分已核实 / 推测关系，先追问或输出 caveat，不要把推测边画进图。
 
@@ -57,44 +58,45 @@ rg -n "<asset_name>|<dataset_name>" wiki/<business>/tables wiki/<business>/datas
 
 - 固定使用 `flowchart TD`，方向自上而下。
 - 节点 ID 只能使用英文字母、数字和下划线，例如 `dwd_search_stats`。
-- 节点文案写业务可读资产名；需要说明关键转换时，可以放一行短说明，例如 `filter / join / aggregate`。
+- 节点文案写业务可读资产名，并且每个节点必须带 SLA：已有资产写 `资产名（SLA:T-1）` / `资产名（SLA:未知）`，新增资产写 `（新）资产名（预计SLA:T-1）` / `（新）资产名（预计SLA:未知）`。需要说明关键转换时，可以放一行短说明，例如 `filter / join / aggregate`。
 - 只画真实资产节点：表、view、dataset、DataPi asset、topic、HDFS landed path、LarkSheet、明确 ETL/sync task。
 - 不画非持久化 CTE、临时聚合、透传步骤、report portal、dashboard 页面。
 - 只允许实线 `-->` 表示已核实 lineage；禁止 `-.->`、虚线、dotted、dashed 边。
 - 未核到或仅推测的关系写进 caveat，不进入图。
 - 默认不要写边标签；必须写时只用简单英文短语，不写 SQL 表达式、括号、加号、斜杠、`&` 或中文标点。
 - 聚合、透传、join、filter、分区写入等逻辑写在承载该逻辑的表 / dataset 节点文本或图下说明里。
+- 颜色只分三类：存量且本需求需要开发修改的资产用橙色 `develop`；本需求新增的数据资产用淡蓝色 `newAsset`；其他来源、上下文或只读资产用灰色 `context`。新增资产即使也需要开发，也优先使用淡蓝色。
+- 如果图中出现本次新增资产但本地 wiki 还没有对应页面，在图下 caveat / final note 中建议用户后续执行 wiki ingest；不要假造 click 链接或擅自创建 wiki 页面。
 
 ## 布局规则
 
 1. 主事实链路居中，自上而下排列。
 2. side input 按“谁汇入谁旁边”就近放置，避免远距离斜插。
 3. dataset / 消费资产单独放在最后层。
-4. 有机房同步的一组表使用 `subgraph` 放在同一个框内，并对框内节点加 `sync` class。
+4. 有机房同步的一组表使用 `subgraph` 放在同一个框内；框内节点仍按三色规则选择 `develop` / `newAsset` / `context`，不要引入第四种同步颜色。
 5. 节点声明顺序和边声明顺序都是布局约束：先写主链路节点，再按汇入层级写旁路节点；边按层级成组书写。
-6. Mermaid 渲染后如果明显交叉，先调整节点顺序、边顺序、subgraph 分组或拆分旁路；仍不可避免时，在图下说明主链路阅读顺序。
+6. Mermaid 渲染后如果明显交叉，先调整节点顺序、边顺序、subgraph 分组或拆分旁路；目标是尽量没有交叉线。仍不可避免时，必须在图下说明主链路阅读顺序和交叉原因。
 7. overview 图建议 6-18 个节点；超过 18 个节点拆为 overview + detail。
 
 ## 标准样式
 
 ```mermaid
 flowchart TD
-    classDef sync fill:#E7F6EA,stroke:#2E7D32,stroke-width:1.5px,color:#111
-    classDef dataset fill:#7E57C2,stroke:#4E2AA8,stroke-width:1.5px,color:#fff
-    classDef etl fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
-    classDef caveat fill:#FFF4E5,stroke:#EF6C00,stroke-width:1.2px,color:#111
+    classDef develop fill:#FFF4E5,stroke:#EF6C00,stroke-width:1.5px,color:#111
+    classDef newAsset fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
+    classDef context fill:#F5F5F5,stroke:#9E9E9E,stroke-width:1.2px,color:#111
 
-    log_table["log_db.log_table"]
-    etl_task["ETL task / stream pipeline"]
-    dwd_table["dwd_db.dwd_table\nfilter / normalize"]
+    log_table["log_db.log_table（SLA:T）"]
+    etl_task["ETL task / stream pipeline（SLA:T）"]
+    dwd_table["dwd_db.dwd_table（SLA:T-1）\nfilter / normalize"]
 
     subgraph synced_target["target_db.target_table 机房同步组"]
-        target_table["target_db.target_table\njoin / aggregate"]
-        us_table["US.target_db.target_table"]
-        eu_table["EU.target_db.target_table"]
+        target_table["target_db.target_table（SLA:T-1）\njoin / aggregate"]
+        us_table["US.target_db.target_table（SLA:T-1）"]
+        eu_table["EU.target_db.target_table（SLA:T-1）"]
     end
 
-    downstream_dataset["downstream dataset name"]
+    downstream_dataset["（新）downstream dataset name（预计SLA:T-1）"]
 
     log_table --> etl_task
     etl_task --> dwd_table
@@ -103,9 +105,9 @@ flowchart TD
     eu_table --> target_table
     target_table --> downstream_dataset
 
-    class etl_task etl
-    class target_table,us_table,eu_table sync
-    class downstream_dataset dataset
+    class target_table,us_table,eu_table develop
+    class downstream_dataset newAsset
+    class log_table,etl_task,dwd_table context
 
     click log_table "/wiki/search/tables/log-table.md" "打开日志表页面"
     click dwd_table "/wiki/search/tables/dwd-table.md" "打开 DWD 表页面"
@@ -130,6 +132,10 @@ flowchart TD
 - [ ] 主链路自上而下，目标 / dataset 在最后层。
 - [ ] 每个节点都是真实资产，不包含 CTE、临时步骤、看板或 report portal。
 - [ ] 每条边都有证据，且全部使用 `-->` 实线。
+- [ ] 线段已经通过节点顺序、边顺序、subgraph 分组或拆图尽量减少交叉。
+- [ ] 颜色只使用三类：存量开发修改资产橙色、新增数据资产淡蓝色、其他资产灰色。
+- [ ] 每个节点都带 `（SLA:...）` 或 `（预计SLA:...）`，且 SLA 已按 wiki 优先、线上运维 / 产出证据次之、无法判断再写未知的顺序核过。
+- [ ] 新增但尚未进入 wiki 的资产已在图下说明建议后续 ingest，没有伪造 wiki click。
 - [ ] 未核到的关系没有画边，已写 caveat。
 - [ ] 已有 wiki page 的节点有 `click`，没有 wiki page 的节点没有假链接。
 - [ ] 外部平台链接在图下文字区，不在 DAG click 里。

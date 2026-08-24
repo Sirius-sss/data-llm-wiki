@@ -3,13 +3,15 @@ business: search
 type: dataset
 title: "TTSA Ads Query Analysis Dataset(Global ,UTC0)"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-21"
 description: "DataHub Common 节点「TTSA Ads Query  Analysis」对应的 Aeolus dataset，字段覆盖 106 个维度和 14 个指标。"
 owner: "gezhipeng"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1227772"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1227772?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 03:09）"
 status: "verified"
 tags:
   - dataset
@@ -27,12 +29,30 @@ tags:
 - Owner：`gezhipeng` / `Search Ads DE`
 - 风神数据集链接：[TTSA Ads Query Analysis Dataset(Global ,UTC0)](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1227772?appId=801258&belong=1)
 - 数据集状态 / 权限：当前只读核验中，DataHub 节点安全等级为 `L3`；本页只记录读取到的消费层元数据，不代表授权执行写入。
+- 时间粒度：daily
+- SLA：T-1（最新成功业务时间 2026-08-20 00:00:00，完成于 2026-08-21 03:09:28；查询时间 2026-08-21 17:42:42 CST；较当前日期差 1 天，完成距当前约 14.6h；存在 3 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：lower_query, advertiser_id
+- 粒度说明：基于现有模型关系中的关联键归纳；完整粒度仍以 Aeolus model info / raw 证据为准。
+- 粒度 caveat：如 join 后粒度放大或字段表达式变化，需要回到模型关系和 raw 证据复核。
 
 ## 模型关系
 
 - 模型类型：joined sources / hybrid model。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0"]
+    source_2["Hive | FACT<br/>ad_dwa.dwa_search_traffic_query_accumulate_df_utc0"] -->|"join / model"| source_1
+    source_3["Hive | DIM<br/>ad_dim.dim_crm_cdl_advertiser_df_utc0"] -.->|"join / model"| source_1
+    source_1 --> dataset["Dataset<br/>TTSA Ads Query Analysis Dataset(Global ,UTC0)"]
+```
+
 - Source nodes：node1(sql): `ad_dwa.dwa_search_delivery_query_ad_stats_di_utc0`；node2(sql): `ad_dwa.dwa_search_traffic_query_accumulate_df_utc0`；node3(table): `ad_dim.dim_crm_cdl_advertiser_df_utc0`。
-- Join keys：`lower_query = dim_query`、`advertiser_id = advertiser_id`。
+- 关联方式与关联键：`lower_query = dim_query`、`advertiser_id = advertiser_id`。
 - Computed fields：字段清单中维度 106 个、指标 14 个；示例维度 `p_date[dim_crm_cdl_advertiser_df_utc0]`、`ad_id`、`campaign_id`、`advertiser_id`、`query`、`country_code`、`app_code`、`rit`、`search_tab`、`search_new_source`；示例指标 `send_count`、`show_count`、`click_count`、`convert_count`、`bpm_dollar_cost`、`bpm_dollar_grant_cost`、`Bpm Dollar Cost`、`Bpm Dollar Grant Cost`、`Dollar Revenue`、`gcrm_account_id[dim_crm_cdl_advertiser_df_utc0]`。全量字段以 raw 证据和 Aeolus dataset fields 为准。
 
 ## 底表以及相关依赖项
@@ -73,3 +93,4 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本 dataset model 中所有底表 / 维表的 wiki 页面链接和表级摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、字段统计、模型摘要、底表和白皮书入口。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：结构化保存 11 个 Common dataset 的只读平台检查摘要。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

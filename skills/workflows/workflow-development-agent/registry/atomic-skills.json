@@ -1,0 +1,71 @@
+{
+  "workflow": "workflow-development-agent",
+  "atomic_skills": [
+    {
+      "name": "g1-demand-analysis-and-clarification",
+      "stage": "G1",
+      "required": true,
+      "description": "Analyze the requirement and produce required confirmation items plus a grilling contract when needed."
+    },
+    {
+      "name": "grilling",
+      "stage": "conditional",
+      "required": false,
+      "description": "Ask the current checklist round for unresolved user-owned P0 / required-confirmation slots."
+    },
+    {
+      "name": "pipeline-painting",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-development-agent when a Tech Design needs a lineage diagram or diagram QA."
+    },
+    {
+      "name": "datapi-metadata-query",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-development-agent when a Tech Design needs DataPi field, metric, dimension, alias, or adlog evidence."
+    },
+    {
+      "name": "diff-show",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-development-agent when a user asks to compare versions or inspect a diff."
+    },
+    {
+      "name": "ncmd-dw-code-review",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-development-agent when a Tech Design needs SQL, DDL, Dorado, backfill, or data-warehouse code review."
+    },
+    {
+      "name": "g2-tech-design",
+      "stage": "G2",
+      "required": true,
+      "description": "Write or update the online Tech Design after G1 is confirmed and all design P0 questions are resolved."
+    },
+    {
+      "name": "g3-simple-development",
+      "stage": "G3",
+      "required": true,
+      "description": "Implement or verify approved development changes, keep scope aligned with G2 Tech Design, inspect NexDE/Codebase online diff when present, and produce code-diff.md for G4/G6."
+    },
+    {
+      "name": "g4-test-report",
+      "stage": "G4",
+      "required": true,
+      "description": "Summarize dynamic-plan test nodes including baseline-before-development, pre-release, and post-release validation; update test-report.md. Pre-release checks must complete before a release_check G6 when release is planned."
+    },
+    {
+      "name": "g6-release-readiness",
+      "stage": "G6",
+      "required": true,
+      "description": "Collect user checks for dynamic-plan nodes such as after-G3 scope check, release_check, or post-release confirmation by checking CR/MR, Work Item, CI, Schema actions, resources, release package closure, monitoring, rollback, and release risks. It records the check and handoff plan, but does not execute production release, MR merge, merge queue, or pipeline run."
+    },
+    {
+      "name": "g5-dorado-backfill-audit",
+      "stage": "G5",
+      "required": true,
+      "description": "Audit Dorado/DataLeap backfill readiness, instance coverage, upstream dependencies, cross-region order, and partition readability after release confirmation or when backfill/post-release verification is required."
+    }
+  ]
+}

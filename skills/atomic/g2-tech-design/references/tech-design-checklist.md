@@ -37,6 +37,10 @@ Use this checklist when drafting or reviewing a technical design.
 - List upstream tables/jobs and downstream dashboards/datasets.
 - Include validation SQL or reconciliation plan.
 - Include backfill scope, cost, SLA, and rollback.
+- In the lineage diagram, minimize crossing lines by arranging main chain top-to-bottom and placing side inputs next to the node they feed; rerender / rearrange / split the graph if the draft is visually tangled.
+- In the lineage diagram, color existing assets requiring development changes orange, newly created data assets light blue, and context-only assets gray.
+- In the lineage diagram, append `（SLA:<T/T-1/T-N/未知>）` to every existing asset node and `（预计SLA:<T/T-1/T-N/未知>）` to every new asset node. Existing asset SLA must come from wiki page properties/content first; if missing, check online operation or latest output evidence before falling back to `未知`.
+- If the design introduces a new asset that is not yet in the wiki, mention the recommended follow-up wiki ingest / asset page creation; do not create wiki pages unless the user explicitly requested ingest.
 - In `Tables&Datasets`, use one subsection and one table per concrete development carrier: source view, physical table, sync target, dataset, and dashboard. Do not combine multiple assets into one large table.
 - Inside each asset table, use one row per concrete development item. The `开发项目` and `开发说明` cells must say exactly which fields, metrics, dimensions, configs, or release items are developed for that asset.
 - For every table/view row, check DECC / schema / sync: preserve existing DECC/outbound/cross-region links, state whether field新增 needs a separate schema/DECC ticket, and write the verified no-DECC conclusion when applicable.

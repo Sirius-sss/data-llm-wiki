@@ -3,20 +3,21 @@
 本文件分两部分：
 
 - 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/datasets/*.md`。
-- 下方 `PAGE TEMPLATE` 才是最终 dataset wiki page 的结构。最终页面只保留数据集信息、模型关系、底表以及相关依赖项、业务场景以及举例、白皮书、相关看板链接、相关页面、证据，不写取证命令、编译前检查、Query Editor 坑位或过程说明。
+- 下方 `PAGE TEMPLATE` 才是最终 dataset wiki page 的结构。最终页面只保留数据集信息、核心粒度、模型关系、底表以及相关依赖项、业务场景以及举例、白皮书、相关看板链接、相关页面、证据，不写取证命令、编译前检查、Query Editor 坑位或过程说明。
 
 ## 页面成品边界
 
 最终 dataset page 只保留这些正文栏目：
 
 1. `数据集信息`
-2. `模型关系`
-3. `底表以及相关依赖项`
-4. `业务场景以及举例`
-5. `白皮书`
-6. `相关看板链接`
-7. `相关页面`
-8. `证据`
+2. `核心粒度`
+3. `模型关系`
+4. `底表以及相关依赖项`
+5. `业务场景以及举例`
+6. `白皮书`
+7. `相关看板链接`
+8. `相关页面`
+9. `证据`
 
 Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不替代表、指标、维度或链路的 canonical 结论。
 
@@ -28,6 +29,9 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 - Frontmatter 是页面抬头信息，所有模板中列出的抬头字段都必须保留；没有获取到时直接写 `未获取到`，不要删除字段、留空或只在正文解释。只有确认该字段对当前资产不适用时，才写 `不适用`。
 - `aeolus_dataset_id`、`aeolus_app_id`、`aeolus_region` 已核到就写；未核到时写 `未获取到`。
 - `aeolus_dataset_url` 必须是风神 / Aeolus 数据集自身链接，不能写 DataHub portal、dashboard、report、dataQuery 或看板链接；未核到数据集链接时写 `未获取到`，并在正文证据说明未核到。
+- `time_grain` 写 dataset 的实际时间粒度，例如 `daily / hourly / realtime / snapshot`。未核到时写 `未获取到`，不要猜。
+- `sla` 必须优先按最新成功同步实例相对当前时间计算：查询最近一段业务时间范围内的 Aeolus dataset sync instances，找到最新 `success` / `successful` / `finished` 实例，比较该实例业务时间或完成时间与当前时间，写成消费方可理解的时效，例如 `T-1`、`T-1 12:00 前`、`T+0 hourly`、`最近成功实例距当前约 3h`。查不到成功实例、权限不足或接口不支持时写 `未获取到`，并在正文 SLA 说明中写清原因。
+- `topic` 必须从当前业务已有 topic 页面中选择：先扫描 `wiki/<business>/topics/*.md`，取 topic 文件名 stem 或页面 frontmatter 中的稳定 topic slug；只允许写已存在的 topic 分类。没有匹配 topic、topic 目录为空或尚未完成 topic ingest 时写 `未获取到`，不要在模板或页面中临时发明 topic。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
 
 ## 页面命名规则
@@ -46,7 +50,9 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 6. 白皮书优先从风神 / Aeolus 数据集平台信息、DataHub 平台信息或飞书数据集白皮书中查找；如果平台侧暴露白皮书、说明文档、资产说明或飞书链接，写入正文 `白皮书`，不要放 frontmatter。
 7. 如果 PRD、开发文档或平台链接出现 Shuttle / shuttle template / shuttle task / TTP 合规取数 / 跨机房合规取数 / `userAggregatedData`，必须先查 `wiki/<business>/playbooks/*shuttle*.md`；需要核 Shuttle template、task、DECC schema、region infos、输出 schema 和目标 dataset 字段是否一致，不能只按普通 Aeolus dataset 字段开发处理。
 8. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
-9. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+9. `模型关系` 必须优先用 Mermaid 图表达 source nodes / backing tables / dataset model 的关系；图中边的 label 简写关联方式，详细 join type、join keys、过滤条件和主从关系写在图后的文字或表格里。
+10. 更新 SLA 时，优先用 `bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{最近可覆盖范围}}" --end-date "{{当前小时或日期}}"` 读取同步实例；只根据最新成功实例计算，不用 schedule 配置或表名后缀单独推断 SLA。
+11. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -66,6 +72,9 @@ bytedcli --json aeolus list-authorized -r {{aeolus_region}} --type data_set --ke
 # 核 dataset 字段和模型
 bytedcli --json aeolus dataset-fields -r {{aeolus_region}} {{aeolus_dataset_id}}
 bytedcli --json aeolus dataset-model-info -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}}
+
+# 核 SLA：只用最近成功同步实例相对当前时间计算，不用 schedule 或表名后缀猜测
+bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{YYYY-MM-DD HH}}" --end-date "{{YYYY-MM-DD HH}}"
 
 # 如果是 Shuttle to dataset / 跨机房合规取数，先核 Shuttle 模板和任务状态
 bytedcli --json aeolus shuttle template get --template-id {{shuttle_template_id}}
@@ -96,6 +105,9 @@ aeolus_region: "{{aeolus_region_or_未获取到}}"
 aeolus_app_id: "{{aeolus_app_id_or_未获取到}}"
 aeolus_dataset_id: "{{aeolus_dataset_id_or_未获取到}}"
 aeolus_dataset_url: "{{aeolus_dataset_url_or_未获取到}}"
+time_grain: "{{daily / hourly / realtime / snapshot / 未获取到}}"
+sla: "{{例如 T-1 12:00 前 / T+0 hourly / 未获取到}}"
+topic: "{{topic_slug_from_wiki_business_topics_or_未获取到}}"
 status: "{{verified / partial / draft / deprecated}}"
 tags:
   - dataset
@@ -111,12 +123,31 @@ tags:
 - Owner：{{owner_or_team}}
 - 风神数据集链接：{{用 Markdown 链接格式写，例如 [{{dataset_title}}]({{aeolus_dataset_url}})；未获取到写 未获取到}}
 - 数据集状态 / 权限：{{authorized / need access / 未获取到；如需权限写清申请入口}}
+- 时间粒度：{{daily / hourly / realtime / snapshot / 未获取到}}
+- SLA：{{例如 T-1 12:00 前 / T+0 hourly / 未获取到}}
+
+## 核心粒度
+
+- 核心粒度：{{一行数据或一次聚合对应的核心业务粒度，例如 date + country + campaign_id；未核到写未获取到}}
+- 粒度说明：{{哪些维度决定统计边界，哪些只是可选下钻；未核到写未获取到}}
+- 粒度 caveat：{{扩展粒度、去重、join 放大或口径变化风险；无则写无}}
 
 ## 模型关系
 
 - 模型类型：{{single table / SQL node / hybrid model / joined sources / 未获取到}}
+- 模型图：
+
+```mermaid
+flowchart LR
+    main_fact["Hive | FACT\n{{primary_fact_table}}"] -- "{{join_type_or_relation}} on {{join_keys}}" --> dim_table["Hive | DIM\n{{dimension_table}}"]
+    main_fact -. "{{optional_relation}} on {{join_keys_or_filters}}" .-> aux_fact["Hive | FACT\n{{auxiliary_fact_or_view}}"]
+    main_fact --> dataset["Dataset\n{{dataset_title}}"]
+    dim_table --> dataset
+    aux_fact -.-> dataset
+```
+
 - Source nodes：{{source nodes / model nodes}}
-- Join keys：{{join keys；未核到写未核到}}
+- 关联方式与关联键：{{用文字写清每条边的 join type、join keys、过滤条件、主从关系；未核到写未核到}}
 - Computed fields：{{关键派生字段；未核到写未核到}}
 
 ## 底表以及相关依赖项

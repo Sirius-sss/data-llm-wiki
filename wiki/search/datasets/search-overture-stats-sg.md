@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "Search Overture Stats / TTSA Overture ads stats (Including Feeds)"
 created: "2026-08-05"
-updated: "2026-08-06"
+updated: "2026-08-21"
 description: "TTSA Overture cost/show 消费数据集，基于 dm_search_overture_ads_stats_di_utc0 和广告主/account/AIGC 维表，为 DataHub Overture 分预算行业分析提供日级查询。"
 owner: "gezhipeng"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1244805"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1244805?appId=801258&belong=1"
+time_grain: "hourly"
+sla: "T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 09:08）"
 status: "partial"
 tags:
   - dataset
@@ -27,12 +29,33 @@ tags:
 - Owner：`gezhipeng` / `Search Ads DE`
 - 风神数据集链接：[TTSA Overture ads stats (Including Feeds)](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1244805?appId=801258&belong=1)
 - 数据集状态 / 权限：已通过 `aeolus list-authorized` 核到 view/write/read roles；本页只记录只读平台元数据，不代表已执行线上写入。
+- 时间粒度：hourly
+- SLA：T-1（最新成功业务时间 2026-08-20 00:00:00，完成于 2026-08-21 09:08:43；查询时间 2026-08-21 17:42:42 CST；较当前日期差 1 天，完成距当前约 8.6h；存在 4 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：advertiser_id, p_date, gcrm_account_id, creative_id
+- 粒度说明：基于现有模型关系中的关联键归纳；完整粒度仍以 Aeolus model info / raw 证据为准。
+- 粒度 caveat：如 join 后粒度放大或字段表达式变化，需要回到模型关系和 raw 证据复核。
 
 ## 模型关系
 
 - 模型类型：joined sources / hybrid model。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dm.dm_search_overture_ads_stats_di_utc0"]
+    source_2["Hive | FACT<br/>ad_dm.dm_creative_aigc_adlevel_delivery_stats_di_utc0"] -->|"join / model"| source_1
+    source_3["Hive | FACT<br/>creative_media_tag"] -->|"join / model"| source_1
+    source_4["Hive | DIM<br/>ad_dim.dim_overseas_smb_label_advertiser_utc0"] -.->|"join / model"| source_1
+    source_5["Hive | DIM<br/>ad_dm.dm_overseas_account_dim_table_for_aeolus_non_partition_..."] -.->|"join / model"| source_1
+    source_6["Hive | DIM<br/>ad_dim.dim_search_advertiser_profile_di_utc0"] -.->|"join / model"| source_1
+    source_1 --> dataset["Dataset<br/>Search Overture Stats / TTSA Overture ads stats (Including Feeds)"]
+```
+
 - Source nodes：[ad_dm.dm_search_overture_ads_stats_di_utc0](/wiki/search/tables/dm-search-overture-ads-stats-di-utc0.md), [ad_dim.dim_overseas_smb_label_advertiser_utc0](/wiki/search/tables/dim-overseas-smb-label-advertiser-utc0.md), [ad_dm.dm_overseas_account_dim_table_for_aeolus_non_partition_df_utc0](/wiki/search/tables/dm-overseas-account-dim-table-for-aeolus-non-partition-df-utc0.md), [ad_dim.dim_search_advertiser_profile_di_utc0](/wiki/search/tables/dim-search-advertiser-profile-di-utc0.md), [ad_dm.dm_creative_aigc_adlevel_delivery_stats_di_utc0](/wiki/search/tables/dm-creative-aigc-adlevel-delivery-stats-di-utc0.md)，另有 Aeolus SQL node 从 `ad_dm.dm_creative_aigc_adlevel_delivery_stats_di_utc0` 取 `creative_media_tag`。
-- Join keys：主事实表与 `dim_overseas_smb_label_advertiser_utc0` 按 `advertiser_id,p_date` left join；logical group 与 account 维表按 `gcrm_account_id=account_id`；与 advertiser profile 按 `advertiser_id,p_date`；与 AIGC SQL node 按 `creative_id,p_date`。
+- 关联方式与关联键：主事实表与 `dim_overseas_smb_label_advertiser_utc0` 按 `advertiser_id,p_date` left join；logical group 与 account 维表按 `gcrm_account_id=account_id`；与 advertiser profile 按 `advertiser_id,p_date`；与 AIGC SQL node 按 `creative_id,p_date`。
 - Computed fields：`L3 Reporting Tag(Latest)`、`Search Dollar Revenue`、`Search Campaign Revenue`、`show_count`、`bpm_dollar_cost` 等字段以 Aeolus dataset fields 为准；本页不展开全量 416 个字段。
 
 ## 底表以及相关依赖项
@@ -74,3 +97,4 @@ tags:
 - [search-overture-stats-sync-decc-followup-2026-08-06.md](/raw/references/search-overture-stats-sync-decc-followup-2026-08-06.md)：补证 dataset 主事实表 Global node、distcp 同步和 DECC 不适用结论。
 - [search-overture-stats-lineage-ingest-2026-08-05.md](/raw/references/search-overture-stats-lineage-ingest-2026-08-05.md)：支撑 dataset id、model source nodes、join keys、主事实表和上游链路。
 - [local-intent-relevance-budget-industry-M90XwNp6gi5nW5kR9oecFoh5nMg.md](/raw/prds/local-intent-relevance-budget-industry-M90XwNp6gi5nW5kR9oecFoh5nMg.md)：支撑 DataHub Overture 看板入口和新增生服意图维度需求。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

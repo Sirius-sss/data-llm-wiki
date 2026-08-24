@@ -31,6 +31,7 @@ Ingest metric page 前，必须先判断 `metric_maintenance_type`，并作为�
 
 Metric page 沉淀核心指标和其他指标的复用口径。若只有 PRD、没有生产 SQL / DataPi / Coral / Dorado / dataset 证据，必须明确写成 PRD 口径，不要写成已上线事实。
 Metric page 必须链接相关 dataset wiki page 和 table wiki page；如果暂时缺少对应页面，先补齐最小 stub 或明确阻塞，不能产出没有数据集 / 表链接的孤立指标页。
+DataPi 指标清单中的 `metric_id`、`metric_name_cn/en`、`field_name`、`business_definition`、`calculation_logic`、`unit`、`source_tables` 可作为 metric page 的取证来源；`metric_layer`、`primary_category_id`、`classification_confidence`、`classification_evidence`、`classification_status`、`metadata_updated_at` 属于外部清单 / 分类流水线元信息，不作为 wiki metric 页必填正文栏目。
 
 ## Frontmatter 规则
 
@@ -61,7 +62,8 @@ Metric page 必须链接相关 dataset wiki page 和 table wiki page；如果暂
 4. 用 Coral / Hive 查来源表、字段、DDL、分区、producer task 和 lineage。
 5. 用 Dorado / Oceanus 查生产任务、草稿 SQL、上线版本、diff 和调度依赖。
 6. 用 Aeolus / DataHub 只验证消费层是否已暴露指标、默认过滤和看板使用方式；不能替代表/任务层 SQL 口径。
-7. 写 dataset / table 链接前先扫描 `wiki/<business>/datasets/` 和 `wiki/<business>/tables/`；目标页不存在时，按对应模板的 stub 规则先创建同目录 stub。
+7. 如果 raw 来自 DataPi / 公共层 / 数据集指标清单，先区分“DataPi 平台字段”和“清单加工字段”：平台字段可回 DataPi skill 复核，分类置信度、分类证据和清单更新时间只保留在 raw 证据说明，不写入最终 metric 正文。
+8. 写 dataset / table 链接前先扫描 `wiki/<business>/datasets/` 和 `wiki/<business>/tables/`；目标页不存在时，按对应模板的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -69,7 +71,7 @@ Metric page 必须链接相关 dataset wiki page 和 table wiki page；如果暂
 
 推荐补证据入口：
 
-- DataPi：指标定义、口径、owner、适用维度。
+- DataPi：指标 ID、名称、描述 / 定义、指标类型、单位、owner、状态、链路、关联数据源、真实口径 `origin` / `flat` / `subQuery` / `usageAliasList`。
 - Coral / Hive：来源表、字段、DDL、分区、producer task、lineage。
 - Dorado / Oceanus：生产 SQL、草稿 SQL、上线版本、依赖。
 - Aeolus / DataHub：消费层暴露、看板过滤、dataset 字段名。
@@ -88,6 +90,7 @@ bytedcli --json {{domain}} {{subdomain}} --help
 - `bytedcli --site` 不是表机房 `region`；跨站点时先确认 `--site` / `BYTEDCLI_CLOUD_SITE`，再传 domain 自己的 `--region`。
 - 平台工具只用于补证据；不得把未核实的平台结果直接包装成 wiki 中已有的 canonical 结论。
 - 默认只读线上信息；没有用户在当前消息里的明确授权，不执行测试运行、回填、重跑、上线、提交审批、发布或修改草稿等写操作。
+- DataPi metadata query skill 只能查询 `metric`、`dimension`、`alias`、`adlog` 四类只读元数据；不能用它替代 Hive / Dorado / Aeolus 去证明所有上游表、实时链路、看板消费或回填能力。
 - 指标口径涉及生产 SQL、DataPi、dataset 或 PRD 冲突时，保留冲突来源和证据强度，不要把弱证据改写成已上线事实。
 - 如果指标在 Aeolus dataset 中只是同名字段透出，必须区分“消费层字段表达式”和“生产表/SQL 计算口径”；dataset 表达式不能单独替代生产 SQL 证据。
 - `count(DISTINCT search_id)`、`sum(field)` 这类 SQL 聚合要写清统计粒度、过滤条件、分区和 group by 维度；如果最终表已经预聚合，页面要说明 metric 是读取预聚合字段还是现场重算。

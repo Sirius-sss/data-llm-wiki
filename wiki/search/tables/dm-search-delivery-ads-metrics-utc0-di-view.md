@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dm.dm_search_delivery_ads_metrics_utc0_di_view"
 created: "2026-07-29"
-updated: "2026-07-29"
+updated: "2026-08-21"
 description: "Search delivery ad-side Fabric 聚合视图，是 Search Ads Traffic Metrics dataset 的广告投放 source node。"
 owner: "lizhuorui.7716"
 region: "sg"
@@ -75,9 +75,11 @@ Search delivery ad-side Fabric 聚合视图，是 Search Ads Traffic Metrics dat
 
 - [Search Ads Traffic Metrics](/wiki/search/datasets/search-ads-traffic-metrics.md)：本表属于该 dataset 的上游血缘范围。
 - [pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics](/wiki/search/pipelines/pipeline-dwa-search-traffic-metrics-di-utc0-to-search-ads-traffic-metrics.md)：本次血缘图补充本表节点。
+- [traffic-dataset-fabric-model](/wiki/search/playbooks/traffic-dataset-fabric-model.md)：沉淀本 view 作为 Search Ads Traffic Metrics Fabric 广告节点时，纯广告指标和流量指标的分类规则。
 
 ## 证据
 
 - [search-local-service-requirement-table-lineage-reingest-2026-07-29.md](/raw/references/search-local-service-requirement-table-lineage-reingest-2026-07-29.md)：支撑本表 Hive exact metadata、Global node、local task outputs/code 已读且未发现同步 / DECC 候选。
 - [search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md](/raw/references/search-ads-traffic-metrics-upstream-lineage-ingest-2026-07-29.md)：支撑本表作为 Search Ads Traffic Metrics upstream lineage 的来源、metadata 摘要和 SQL direct-read 关系。
+- [traffic-dataset-fabric-model-tech-design-2026-08-21.md](/raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md)：支撑本表作为 Traffic Metrics ad-side Fabric view、view 任务 `NtLv1kxdk` 和 `0.04%` diff caveat。
 - [datahub-common-pipeline-lineage-expansion-2026-07-27.md](/raw/references/datahub-common-pipeline-lineage-expansion-2026-07-27.md)：支撑历史 pipeline spot check 中的 transitive lineage 摘要。

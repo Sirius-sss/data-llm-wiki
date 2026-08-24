@@ -3,13 +3,15 @@ business: search
 type: dataset
 title: "TTSA Adgap&Start Position"
 created: "2026-07-22"
-updated: "2026-07-24"
+updated: "2026-08-21"
 description: "Aeolus dataset 1292403，用于消费 search adgap 和 start position DWA 日粒度汇总表，默认按 p_date 过滤并暴露 adgap、意图维度、search_pv 等消费层字段。"
 owner: "liuhaotian.leeyx"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1292403"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 08:50）"
 status: "verified"
 tags:
   - dataset
@@ -27,12 +29,29 @@ tags:
 - Owner：`liuhaotian.leeyx`
 - 风神数据集链接：[TTSA Adgap&Start Position](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1292403?appId=801258&belong=1)
 - 数据集状态 / 权限：当前只读核验中 `list-authorized` 返回 `view_only_role`、`write_role`、`read_role`；本页只记录读取到的消费层元数据，不代表授权执行写入。
+- 时间粒度：daily
+- SLA：T-2（最新成功业务时间 2026-08-19 00:00:00，完成于 2026-08-20 08:50:57；查询时间 2026-08-21 17:42:42 CST；较当前日期差 2 天，完成距当前约 32.9h；存在 2 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：p_date + dataset 暴露维度
+- 粒度说明：当前页面只明确核到分区过滤；更细业务粒度未展开。
+- 粒度 caveat：未重新查询平台，未获取到的业务主键保持待验证。
 
 ## 模型关系
 
 - 模型类型：single table / Aeolus table node。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dwa.dwa_search_traffic_adgap_di_utc0"]
+    source_2["Hive | FACT<br/>maliva//ad_dwa//dwa_search_traffic_adgap_di_utc0"] -->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>TTSA Adgap&Start Position"]
+```
+
 - Source nodes：`maliva//ad_dwa//dwa_search_traffic_adgap_di_utc0`。
-- Join keys：未使用 join；model info 中 `joinType=0`，`linkConf=[]`。
+- 关联方式与关联键：未使用 join；model info 中 `joinType=0`，`linkConf=[]`。
 - Computed fields：`Region = if(country_code = 'US', 'US', 'ROW')`、`Search Tab = if([If Monetize] = 1, [search_tab], 'Other')`、`adgap = coalesce(adgap-1 , -2)`、`Adgap Or Start Position(必选)` 根据 `g_pos` 是否为空区分 `Adgap` / `Start Position`、`avgstartpos = sum((1+[start_position])*[search_pv])/sum([search_pv])`。
 
 ## 底表以及相关依赖项
@@ -75,3 +94,4 @@ tags:
 - [adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md](/raw/prds/adgap-pv-mingap-intent-filters-prd-NUq4dwf23otcT6x06qMlFeBkgeU.md)：支撑业务场景、目标看板、PV 粒度 mingap 分析、是否电商意图和是否生服意图筛选诉求。
 - [pasted_file1_search_gap.sql](/raw/code/pasted_file1_search_gap.sql)：支撑 intent join、adgap 聚合和意图字段来源。
 - [pasted_file2_search_gap.sql](/raw/code/pasted_file2_search_gap.sql)：支撑 PV min gap 展示型查询和 `search_pv` / `detection_uv` 聚合使用方式。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

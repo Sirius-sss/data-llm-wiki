@@ -62,18 +62,18 @@ bpm_dollar_cost/100000
 
 ## 同名 / 近似字段差异
 
-| 字段 / 展示名 | 所在 dataset / table | 计算或聚合口径 | 差异说明 |
-| --- | --- | --- | --- |
-| `bpm_dollar_cost` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | `bpm_dollar_cost/100000` | log PV=31030；log UV=68；rank=2；Top20阈值=73。 |
-| `bpm_dollar_cost[stats]` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md) | `` `bpm_dollar_cost[dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view]` `` | log PV=30；log UV=2；rank=123；Top20阈值=73。 |
-| `bpm_dollar_cost[stats]` | [Search Intent Dataset New SG](/wiki/search/datasets/search-intent-dataset-new-sg.md) | `` `bpm_dollar_cost[dwa_search_traffic_ad_intent_stats_di_utc0_view]` `` | log PV=0；log UV=0；rank=835；Top20阈值=175。 |
-| `bpm_dollar_cost` | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `bpm_dollar_cost` | log PV=968；log UV=27；rank=2；Top20阈值=175。 |
-| `bpm_dollar_cost[stats]` | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `` `bpm_dollar_cost[dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view]` `` | log PV=2；log UV=1；rank=171；Top20阈值=175。 |
-| `bpm_dollar_cost` | [TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md) | `bpm_dollar_cost/100000` | heat=3381；data_type=`float`。 |
-| `Bpm Dollar Cost` | [TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md) | `sum([bpm_dollar_cost])/100000` | 来源字段：`bpm_dollar_cost`；heat=2318。 |
-| `bpm_dollar_cost` | [TTSA Intent Ad Stats (Only Search)_SG](/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md) | `bpm_dollar_cost` | heat=27；data_type=`float`。 |
-| `bpm_dollar_cost` | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md) | `bpm_dollar_cost` | heat=22；data_type=`float`。 |
-| `bpm_dollar_cost` | [TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md) | `bpm_dollar_cost` | heat=11；data_type=`float`。 |
+| 字段 / 展示名                 | 所在 dataset / table                                                                                                         | 计算或聚合口径                                                                           | 差异说明                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------- |
+| `bpm_dollar_cost`        | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)         | `bpm_dollar_cost/100000`                                                          | log PV=31030；log UV=68；rank=2；Top20阈值=73。 |
+| `bpm_dollar_cost[stats]` | [TTSA Vertical Traffic Dataset( Global ,UTC0)](/wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md)         | `` `bpm_dollar_cost[dwa_search_traffic_ad_vertical_intent_stats_di_utc0_view]` `` | log PV=30；log UV=2；rank=123；Top20阈值=73。   |
+| `bpm_dollar_cost[stats]` | [Search Intent Dataset New SG](/wiki/search/datasets/search-intent-dataset-new-sg.md)                                      | `` `bpm_dollar_cost[dwa_search_traffic_ad_intent_stats_di_utc0_view]` ``          | log PV=0；log UV=0；rank=835；Top20阈值=175。   |
+| `bpm_dollar_cost`        | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `bpm_dollar_cost`                                                                 | log PV=968；log UV=27；rank=2；Top20阈值=175。  |
+| `bpm_dollar_cost[stats]` | [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md) | `` `bpm_dollar_cost[dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view]` ``     | log PV=2；log UV=1；rank=171；Top20阈值=175。   |
+| `bpm_dollar_cost`        | [TTSA Daily Query Dataset(Global,UTC0)](/wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md)                     | `bpm_dollar_cost/100000`                                                          | heat=3381；data_type=`float`。              |
+| `Bpm Dollar Cost`        | [TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md)      | `sum([bpm_dollar_cost])/100000`                                                   | 来源字段：`bpm_dollar_cost`；heat=2318。         |
+| `bpm_dollar_cost`        | [TTSA Intent Ad Stats (Only Search)_SG](/wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md)                      | `bpm_dollar_cost`                                                                 | heat=27；data_type=`float`。                |
+| `bpm_dollar_cost`        | [Search Core Metrics(by country)](/wiki/search/datasets/search-core-metrics-by-country.md)                                 | `bpm_dollar_cost`                                                                 | heat=22；data_type=`float`。                |
+| `bpm_dollar_cost`        | [TTSA Ads Query Analysis Dataset(Global ,UTC0)](/wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md)      | `bpm_dollar_cost`                                                                 | heat=11；data_type=`float`。                |
 
 ## 相关页面
 

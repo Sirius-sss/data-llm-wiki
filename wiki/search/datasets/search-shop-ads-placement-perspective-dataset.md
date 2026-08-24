@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "Search Shop Ads Placement Perspective Dataset"
 created: "2026-08-18"
-updated: "2026-08-18"
+updated: "2026-08-21"
 description: "DataHub Closed Loop 节点 Search Shop Ads Placement Perspective Dataset 对应的 placement 视角 dataset，SQL 模型读取 shop order、M10n overture、ecom metrics 和 shop scenario 依赖。"
 owner: "gongchengkai.gck"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1274147"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1274147?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 22:01）"
 status: "partial"
 tags:
   - dataset
@@ -28,12 +30,32 @@ tags:
 - Owner：`gongchengkai.gck`
 - 风神数据集链接：[Search Shop Ads Placement Perspective Dataset](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1274147?appId=801258&belong=1)
 - 数据集状态 / 权限：authorized；本页记录只读平台元数据。
+- 时间粒度：daily
+- SLA：T-2（最新成功业务时间 2026-08-19 00:00:00，完成于 2026-08-20 22:01:06；查询时间 2026-08-21 17:42:42 CST；较当前日期差 2 天，完成距当前约 19.7h；存在 2 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：p_date + dataset 暴露维度
+- 粒度说明：当前页面只明确核到分区过滤；更细业务粒度未展开。
+- 粒度 caveat：未重新查询平台，未获取到的业务主键保持待验证。
 
 ## 模型关系
 
 - 模型类型：SQL node。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0"]
+    source_2["Hive | FACT<br/>ad_dwd.dwd_search_toko_order_info_di_utc0"] -->|"model relation 未展开"| source_1
+    source_3["Hive | FACT<br/>ad_dm.dm_overseas_shop_m10n_overture_dataset_di_utc0"] -->|"model relation 未展开"| source_1
+    source_4["Hive | FACT<br/>ttmp_ecom.app_shop_scenario_order_stats_di_global_view"] -->|"model relation 未展开"| source_1
+    source_5["Hive | DIM<br/>ttmp_ecom.dim_overseas_shop_m10n_shop_utc0"] -.->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>Search Shop Ads Placement Perspective Dataset"]
+```
+
 - Source nodes：SQL node 读取 `ad_dwd.dwd_search_toko_order_info_di_utc0`、`ad_dm.dm_overseas_shop_m10n_overture_dataset_di_utc0`、`ad_dwa.dwa_search_traffic_ecom_metrics_di_utc0`、`ttmp_ecom.app_shop_scenario_order_stats_di_global_view`、`ttmp_ecom.dim_overseas_shop_m10n_shop_utc0`。
-- Join keys：未展开；本次只核到 SQL lineage source tables。
+- 关联方式与关联键：未展开；本次只核到 SQL lineage source tables。
 - Computed fields：字段清单中维度 59 个、指标 207 个；示例维度 `p_date`、`is_delivery_psa_1d`、`operation_region`、`operation_country`；示例指标 `direct_GPM(Total show)`、`direct GPM Ratio(Total Show)`、`show_count(exclude no_lift)`、`ecom adload(exclude no_lift)`、`revenue/cost`。
 
 ## 底表以及相关依赖项
@@ -74,3 +96,4 @@ tags:
 
 - [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](/raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md)：支撑 DataHub 截图映射、Aeolus dataset id、字段统计、source tables 和 sync mode。
 - [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](/raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md)：支撑本 dataset 上游 pipeline、producer task、SQL direct reads 和 ETL boundary caveat。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

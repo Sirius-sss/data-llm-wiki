@@ -1,5 +1,147 @@
 # Change Log
 
+## 2026-08-21-174137-search-dataset-sla-refresh
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dataset-template.md` | [dataset-template.md](</template/dataset-template.md>) |
+| `search-dataset-sla-aeolus-sync-status-2026-08-21.md` | [search-dataset-sla-aeolus-sync-status-2026-08-21.md](</raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `ads-one-dataset-prev-pso-dataset-pro.md` | [ads-one-dataset-prev-pso-dataset-pro.md](</wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 01:51），并在证据区补充本次 SLA 取证文件。` |
+| `ground-control-revenue-dataset-1.md` | [ground-control-revenue-dataset-1.md](</wiki/search/datasets/ground-control-revenue-dataset-1.md>) | `按 Aeolus dataset-sync status 实测结果保留 SLA 未获取到，并补充原因：用户无权限。` |
+| `realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md` | [realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md](</wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md>) | `按 Aeolus dataset-sync status 实测结果保留 SLA 未获取到，并补充原因：用户无权限。` |
+| `search-adengine-stats-sg.md` | [search-adengine-stats-sg.md](</wiki/search/datasets/search-adengine-stats-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-21 01:08），并在证据区补充本次 SLA 取证文件。` |
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](</wiki/search/datasets/search-ads-traffic-metrics.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 21:58），并在证据区补充本次 SLA 取证文件。` |
+| `search-campaign-ad-stats-ot3-advertiser-timezone.md` | [search-campaign-ad-stats-ot3-advertiser-timezone.md](</wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 07:55），并在证据区补充本次 SLA 取证文件。` |
+| `search-core-metrics-by-country.md` | [search-core-metrics-by-country.md](</wiki/search/datasets/search-core-metrics-by-country.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 10:46），并在证据区补充本次 SLA 取证文件。` |
+| `search-ecom-intent-traffic-dataset-global-utc0.md` | [search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 23:13），并在证据区补充本次 SLA 取证文件。` |
+| `search-intent-dataset-new-sg.md` | [search-intent-dataset-new-sg.md](</wiki/search/datasets/search-intent-dataset-new-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 22:01），并在证据区补充本次 SLA 取证文件。` |
+| `search-overture-stats-sg.md` | [search-overture-stats-sg.md](</wiki/search/datasets/search-overture-stats-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 09:08），并在证据区补充本次 SLA 取证文件。` |
+| `search-shop-ads-placement-perspective-dataset.md` | [search-shop-ads-placement-perspective-dataset.md](</wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 22:01），并在证据区补充本次 SLA 取证文件。` |
+| `search-shop-ads-shop-x-placement-global-utc0-sg.md` | [search-shop-ads-shop-x-placement-global-utc0-sg.md](</wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 04:26），并在证据区补充本次 SLA 取证文件。` |
+| `shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md` | [shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md>) | `按 Aeolus dataset-sync status 实测结果保留 SLA 未获取到，并补充原因：用户无权限。` |
+| `shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md` | [shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md>) | `按 Aeolus dataset-sync status 实测结果保留 SLA 未获取到，并补充原因：用户无权限。` |
+| `ttsa-adgap-start-position.md` | [ttsa-adgap-start-position.md](</wiki/search/datasets/ttsa-adgap-start-position.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 08:50），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-ads-query-analysis-dataset-global-utc0.md` | [ttsa-ads-query-analysis-dataset-global-utc0.md](</wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 03:09），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-daily-query-dataset-global-utc0.md` | [ttsa-daily-query-dataset-global-utc0.md](</wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-21 06:28），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-delivery-debug-by-ad-group.md` | [ttsa-delivery-debug-by-ad-group.md](</wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 07:40），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-delivery-realtime-dataset-new.md` | [ttsa-delivery-realtime-dataset-new.md](</wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md>) | `按 Aeolus dataset-sync status 实测结果保留 SLA 未获取到，并补充原因：接口返回空同步实例结果。` |
+| `ttsa-intent-ad-stats-only-search-sg.md` | [ttsa-intent-ad-stats-only-search-sg.md](</wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 13:20），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-model-diff-v3-sg.md` | [ttsa-model-diff-v3-sg.md](</wiki/search/datasets/ttsa-model-diff-v3-sg.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 08:19），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-shop-spu-metrics-global-utc0.md` | [ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-3（最新成功业务时间 2026-08-18 00:00，完成于 2026-08-19 20:49），并在证据区补充本次 SLA 取证文件。` |
+| `ttsa-vertical-traffic-dataset-global-utc0.md` | [ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md>) | `按 Aeolus dataset-sync status 最新成功实例更新 SLA 为 T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-20 13:18），并在证据区补充本次 SLA 取证文件。` |
+
+### 本次修改的原因
+
+`用户明确要求把 SLA 计算规则改为查看最新成功实例并与当前时间对比，同时更新 ingest 后所有 search 数据集页面的 SLA 信息。本次唯一业务方向为 search，页面分类为 datasets。`
+
+### 本次修改的冲突点和解决方式
+
+`18 个 dataset 通过 Aeolus dataset-sync status 获取到最新成功实例并写入 T-N；5 个 dataset 因权限不足或接口返回空同步实例结果无法计算，本次不猜测 SLA，只在页面与 raw 证据中记录失败原因。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md template/dataset-template.md $(find wiki/search/datasets -maxdepth 1 -type f -name '*.md' | sort) WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260821-174137-search raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md template/dataset-template.md $(find wiki/search/datasets -maxdepth 1 -type f -name '*.md' | sort) WIKI-LOG.md
+```
+
+## 2026-08-21-170918-search-dataset-template-refresh
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dataset-template.md` | [dataset-template.md](</template/dataset-template.md>) |
+| `wiki/search/datasets/*.md` | [wiki/search/datasets](</wiki/search/datasets>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `ads-one-dataset-prev-pso-dataset-pro.md` | [ads-one-dataset-prev-pso-dataset-pro.md](</wiki/search/datasets/ads-one-dataset-prev-pso-dataset-pro.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ground-control-revenue-dataset-1.md` | [ground-control-revenue-dataset-1.md](</wiki/search/datasets/ground-control-revenue-dataset-1.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md` | [realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md](</wiki/search/datasets/realtime-shop-m10n-tr-roi2-data-utc0-global-tiktok-toko.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-adengine-stats-sg.md` | [search-adengine-stats-sg.md](</wiki/search/datasets/search-adengine-stats-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](</wiki/search/datasets/search-ads-traffic-metrics.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-campaign-ad-stats-ot3-advertiser-timezone.md` | [search-campaign-ad-stats-ot3-advertiser-timezone.md](</wiki/search/datasets/search-campaign-ad-stats-ot3-advertiser-timezone.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-core-metrics-by-country.md` | [search-core-metrics-by-country.md](</wiki/search/datasets/search-core-metrics-by-country.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-ecom-intent-traffic-dataset-global-utc0.md` | [search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-intent-dataset-new-sg.md` | [search-intent-dataset-new-sg.md](</wiki/search/datasets/search-intent-dataset-new-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-overture-stats-sg.md` | [search-overture-stats-sg.md](</wiki/search/datasets/search-overture-stats-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-shop-ads-placement-perspective-dataset.md` | [search-shop-ads-placement-perspective-dataset.md](</wiki/search/datasets/search-shop-ads-placement-perspective-dataset.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `search-shop-ads-shop-x-placement-global-utc0-sg.md` | [search-shop-ads-shop-x-placement-global-utc0-sg.md](</wiki/search/datasets/search-shop-ads-shop-x-placement-global-utc0-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md` | [shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-overture-utc0-global-tiktok-pangle-toko-1.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md` | [shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md](</wiki/search/datasets/shop-m10n-shop-placement-perspective-utc0-global-tt-pangle-toko-1.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-adgap-start-position.md` | [ttsa-adgap-start-position.md](</wiki/search/datasets/ttsa-adgap-start-position.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-ads-query-analysis-dataset-global-utc0.md` | [ttsa-ads-query-analysis-dataset-global-utc0.md](</wiki/search/datasets/ttsa-ads-query-analysis-dataset-global-utc0.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-daily-query-dataset-global-utc0.md` | [ttsa-daily-query-dataset-global-utc0.md](</wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-delivery-debug-by-ad-group.md` | [ttsa-delivery-debug-by-ad-group.md](</wiki/search/datasets/ttsa-delivery-debug-by-ad-group.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-delivery-realtime-dataset-new.md` | [ttsa-delivery-realtime-dataset-new.md](</wiki/search/datasets/ttsa-delivery-realtime-dataset-new.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-intent-ad-stats-only-search-sg.md` | [ttsa-intent-ad-stats-only-search-sg.md](</wiki/search/datasets/ttsa-intent-ad-stats-only-search-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-model-diff-v3-sg.md` | [ttsa-model-diff-v3-sg.md](</wiki/search/datasets/ttsa-model-diff-v3-sg.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-shop-spu-metrics-global-utc0.md` | [ttsa-shop-spu-metrics-global-utc0.md](</wiki/search/datasets/ttsa-shop-spu-metrics-global-utc0.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+| `ttsa-vertical-traffic-dataset-global-utc0.md` | [ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md>) | `按最新 dataset 模板增量补齐 time_grain / sla、核心粒度、模型关系 Mermaid 图，并将 Join keys 调整为关联方式与关联键说明；未重新查证据，缺失信息保留未获取到。` |
+
+### 本次修改的原因
+
+`用户明确要求基于最新 dataset 模板 ingest 更新所有 wiki 中的数据集页面，且已有信息不用重新查询，因此本次唯一业务方向为 search，页面分类为 datasets；本次只使用现有 wiki 页面内容和最新 template/dataset-template.md 做结构增量更新，没有调用 Aeolus / DataHub / Coral / Dorado 等平台重新取证。`
+
+### 本次修改的冲突点和解决方式
+
+`本次主要冲突是模板新增的 time_grain、sla、核心粒度和模型图字段，并非所有既有 dataset 页面都有完整证据。解决方式：能从标题、tag、描述、Required row filters、已有 Join keys / 关联方式推断的，只写已有证据能支撑的 daily / hourly / realtime 和核心关联键；SLA 以及权限不足、未展开模型、未核到 join key 的页面统一保留 未获取到 / 未核到，不补猜测。模型图只使用既有 Source nodes、Backing tables 或 Backing datasets，不重新发现新资产。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin $(find wiki/search/datasets -maxdepth 1 -type f -name '*.md' | sort) WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260821-170918-search $(find wiki/search/datasets -maxdepth 1 -type f -name '*.md' | sort) WIKI-LOG.md
+```
+
+## 2026-08-21-151226-search-traffic-dataset-fabric-model
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `traffic-dataset-fabric-model-tech-design-2026-08-21.md` | [traffic-dataset-fabric-model-tech-design-2026-08-21.md](</raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md>) |
+| `traffic-dataset-fabric-ad-metric-guide-2026-08-21.md` | [traffic-dataset-fabric-ad-metric-guide-2026-08-21.md](</raw/references/traffic-dataset-fabric-ad-metric-guide-2026-08-21.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `traffic-dataset-fabric-model.md` | [traffic-dataset-fabric-model.md](</wiki/search/playbooks/traffic-dataset-fabric-model.md>) | `新增四个 Search 流量数据集的 Fabric 广告节点建模 playbook，重点沉淀纯广告指标、流量指标、混合派生指标的分类规则，四个 dataset 与 ad-side view 映射、开发步骤、验数 diff 和 Vertical Intent 字段 / cross-region caveat。` |
+| `search-ads-traffic-metrics.md` | [search-ads-traffic-metrics.md](</wiki/search/datasets/search-ads-traffic-metrics.md>) | `补充 traffic-dataset-fabric-model playbook 关联和两份 raw 证据，说明该 dataset 的广告 view、纯广告指标新增和 0.04% diff caveat。` |
+| `search-intent-dataset-new-sg.md` | [search-intent-dataset-new-sg.md](</wiki/search/datasets/search-intent-dataset-new-sg.md>) | `补充 traffic-dataset-fabric-model playbook 关联和两份 raw 证据，说明 Intent ad-side view、纯广告指标新增和 search_tab / is_active 加工差异。` |
+| `search-ecom-intent-traffic-dataset-global-utc0.md` | [search-ecom-intent-traffic-dataset-global-utc0.md](</wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md>) | `补充 traffic-dataset-fabric-model playbook 关联和两份 raw 证据，说明 Ecom Intent ad-side view、纯广告指标新增流程和 First Position VSA Click 示例。` |
+| `ttsa-vertical-traffic-dataset-global-utc0.md` | [ttsa-vertical-traffic-dataset-global-utc0.md](</wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md>) | `补充 traffic-dataset-fabric-model playbook 关联和两份 raw 证据，说明 Vertical Intent 广告节点、vertical intent/tag 字段补齐和 cross-region caveat。` |
+| `dm-search-delivery-ads-metrics-utc0-di-view.md` | [dm-search-delivery-ads-metrics-utc0-di-view.md](</wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md>) | `补充 traffic-dataset-fabric-model playbook 关联和 Tech Design raw 证据，说明本 view 是 Search Ads Traffic Metrics 的 Fabric 广告节点。` |
+| `dwa-search-traffic-ad-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-intent-stats-di-utc0-view.md](</wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md>) | `补充 traffic-dataset-fabric-model playbook 关联和 Tech Design raw 证据，说明本 view 是 Search Intent Analysis 的 Fabric 广告节点。` |
+| `dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md](</wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md>) | `补充 traffic-dataset-fabric-model playbook 关联和 Tech Design raw 证据，说明本 view 是 Search Ecom Intent Analysis 的 Fabric 广告节点。` |
+| `dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md` | [dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md](</wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md>) | `补充 traffic-dataset-fabric-model playbook 关联和 Tech Design raw 证据，说明本 view 是 TTSA Vertical Traffic Analysis 的 Fabric 广告节点，并保留 vertical intent/tag 与 cross-region caveat。` |
+
+### 本次修改的原因
+
+`用户要求直接 ingest 四个流量数据集的 Fabric 建模信息到 playbook，并特别要求把纯广告和流量的分类说清楚，同时确认四个数据集的 view 是否已有表页、记录当前视图和模型并关联必要 wiki 页面。唯一业务方向为 search，页面分类为 playbooks / datasets / tables；本次从两份 Lark wiki 文档 import raw 后，新增专项 playbook，并给四个既有 dataset 页和四个既有 view 表页补关联。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：四个目标资产叫“流量数据集”，但其中已通过 Fabric 接入纯广告 ad-side view，不能按数据集名称把所有指标都归为流量链路。解决方式是在 playbook 中按事实来源拆成纯广告指标、流量指标和混合派生指标：show / cost / click 等纯广告指标从广告 view 出，Search PV / 内外流 PV 仍走原流量链路，PVR / 覆盖率等先拆分子分母再按 dataset join 粒度验数。冲突点二：广告侧独有维度能支持广告指标打平，但不能直接作为全局维度切流量 PV；解决方式是写清只看广告指标时按现有命名风格打平，若要切流量指标必须先补流量侧同口径维度或确认关联链路。冲突点三：四个 view 表页已经存在，因此本次不新建表页，只补 playbook 和 raw 证据回链。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md raw/references/traffic-dataset-fabric-ad-metric-guide-2026-08-21.md wiki/search/playbooks/traffic-dataset-fabric-model.md wiki/search/datasets/search-ads-traffic-metrics.md wiki/search/datasets/search-intent-dataset-new-sg.md wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260821-151002-search raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md raw/references/traffic-dataset-fabric-ad-metric-guide-2026-08-21.md wiki/search/playbooks/traffic-dataset-fabric-model.md wiki/search/datasets/search-ads-traffic-metrics.md wiki/search/datasets/search-intent-dataset-new-sg.md wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md wiki/search/datasets/ttsa-vertical-traffic-dataset-global-utc0.md wiki/search/tables/dm-search-delivery-ads-metrics-utc0-di-view.md wiki/search/tables/dwa-search-traffic-ad-intent-stats-di-utc0-view.md wiki/search/tables/dwa-search-traffic-ad-ecom-intent-stats-di-utc0-view.md wiki/search/tables/dwa-search-traffic-ad-vertical-intent-stats-di-utc0-view.md WIKI-LOG.md
+```
+
 ## 2026-08-18-135344-search-datahub-ecom-all-pipelines
 
 ### 本次 ingest 的来源文件

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow-development-agent/state.schema.json",
+  "title": "Workflow Development Agent State",
+  "type": "object",
+  "required": [
+    "requirement_id",
+    "execution_mode",
+    "mode_reason",
+    "desired_terminal_state",
+    "current_state",
+    "run_status",
+    "created_at",
+    "updated_at",
+    "gates",
+    "plan",
+    "events"
+  ],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_mode": {
+      "enum": ["UNCLASSIFIED", "QUICK", "STANDARD", "FULL"]
+    },
+    "mode_reason": {
+      "type": "string"
+    },
+    "desired_terminal_state": {
+      "enum": ["AUTO", "DEMAND_ANALYSIS_READY", "TECH_DESIGN_READY", "DEVELOPED", "TESTED", "CR_READY", "BACKFILL_READY"]
+    },
+    "current_state": {
+      "enum": [
+        "RECEIVED",
+        "PREFLIGHT_READY",
+        "DEMAND_ANALYSIS_READY",
+        "TECH_DESIGN_READY",
+        "DEVELOPED",
+        "TESTED",
+        "CR_READY",
+        "BACKFILL_READY"
+      ]
+    },
+    "run_status": {
+      "enum": ["ACTIVE", "WAITING_HUMAN", "BLOCKED", "COMPLETE"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "full_triggers": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "quick_conditions": {
+      "type": "object",
+      "additionalProperties": {"type": "boolean"}
+    },
+    "gates": {
+      "type": "object",
+      "required": ["G0", "G1", "G2", "G3", "G4", "G5", "G6"],
+      "additionalProperties": false,
+      "properties": {
+        "G0": {"$ref": "#/$defs/gate"},
+        "G1": {"$ref": "#/$defs/gate"},
+        "G2": {"$ref": "#/$defs/gate"},
+        "G3": {"$ref": "#/$defs/gate"},
+        "G4": {"$ref": "#/$defs/gate"},
+        "G5": {"$ref": "#/$defs/gate"},
+        "G6": {"$ref": "#/$defs/gate"}
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": ["status", "summary", "updated_at", "next_step_id", "steps"],
+      "properties": {
+        "status": {
+          "enum": ["DRAFT", "ACTIVE", "WAITING_HUMAN", "BLOCKED", "COMPLETE"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "next_step_id": {
+          "type": ["string", "null"]
+        },
+        "steps": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/plan_step"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "mode_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "required": ["gate", "name", "status", "reviewer", "checked_at", "artifact", "summary", "next_action"],
+      "properties": {
+        "gate": {
+          "enum": ["G0", "G1", "G2", "G3", "G4", "G5", "G6"]
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": ["PENDING", "ACTIVE", "PASS", "WARN", "NEEDS_HUMAN", "BLOCK", "SKIPPED"]
+        },
+        "reviewer": {
+          "type": ["string", "null"]
+        },
+        "checked_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "artifact": {
+          "type": ["string", "null"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "next_action": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "plan_step": {
+      "type": "object",
+      "required": [
+        "id",
+        "stage",
+        "skill",
+        "phase",
+        "name",
+        "status",
+        "depends_on",
+        "artifact",
+        "summary",
+        "next_action",
+        "state_effect",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "enum": ["G0", "G1", "G2", "G3", "G4", "G5", "G6"]
+        },
+        "skill": {
+          "type": ["string", "null"]
+        },
+        "phase": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": ["PENDING", "ACTIVE", "PASS", "WARN", "NEEDS_HUMAN", "BLOCK", "SKIPPED"]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "artifact": {
+          "type": ["string", "null"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "next_action": {
+          "type": ["string", "null"]
+        },
+        "state_effect": {
+          "type": ["string", "null"],
+          "enum": [null, "PREFLIGHT_READY", "DEMAND_ANALYSIS_READY", "TECH_DESIGN_READY", "DEVELOPED", "TESTED", "CR_READY", "BACKFILL_READY"]
+        },
+        "updated_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -208,19 +208,16 @@ python3 scripts/install_skills.py --target ~/.agents/skills --force
 
 ## Atomic Skills清单
 
-| Skill | Trigger | File | 描述 |
-| --- | --- | --- | --- |
-| `grilling` | The user explicitly asks to grill/stress-test a data-llm-wiki task, or a higher-level project skill needs a reusable clarification subroutine. | [skills/atomic/grilling/SKILL.md](skills/atomic/grilling/SKILL.md) | 用来做 P0 / 必要确认合同执行；当任务有阻塞决策、写入范围或证据边界不清时，先补可发现事实，再把当前可问的阻塞项组成一轮 checklist 式问题。 |
-| `diff-show` | The user explicitly asks for `diff-show`, or asks to see the diff between two text/code/document files or pasted text/code blocks. | [skills/atomic/diff-show/SKILL.md](skills/atomic/diff-show/SKILL.md) | 用来展示两个文本、代码或文档片段的 Codex 原生 diff；当用户明确要比较两个文件或两段粘贴内容时使用。 |
-| `datapi-metadata-query` | The user explicitly invokes it, a higher-level project skill calls it, or the user clearly asks to query or verify DataPi fields, metrics, dimensions, aliases, adlog metadata, lineage, or real expressions; ordinary DataPi mentions without query intent do not trigger it. | [skills/atomic/datapi-metadata-query/SKILL.md](skills/atomic/datapi-metadata-query/SKILL.md) | 用来只读查询 DataPi 指标、维度、别名、adlog 和真实表达式；当用户要核对 DataPi 字段、口径、ID、血缘或生成逻辑时使用。 |
-| `ncmd-dw-code-review` | The user explicitly invokes `ncmd-dw-code-review`, asks for NCMD/data-warehouse code review, or asks to check Hive SQL, DDL, Dorado task changes, field/metric naming, metadata, SLA, baseline, monitoring, backfill, or layered modeling risks. | [skills/atomic/ncmd-dw-code-review/SKILL.md](skills/atomic/ncmd-dw-code-review/SKILL.md) | 用来按 NCMD 数仓研发规范做上线前审查；当用户要 review Hive SQL、DDL、Dorado 任务、字段命名、SLA、监控、回刷或分层建模风险时使用。 |
-| `dorado-backfill-audit` | The user explicitly invokes `dorado-backfill-audit`, asks whether Dorado/DataLeap backfill can run, why instances are missing or blocked, whether upstream tasks/partitions are ready, or whether cross-region and multi-DC backfill order is satisfied. | [skills/atomic/dorado-backfill-audit/SKILL.md](skills/atomic/dorado-backfill-audit/SKILL.md) | 用来只读审计 Dorado 回溯条件、实例覆盖、上游依赖、跨机房顺序和目标分区可读性；当用户要判断补数/回刷能否执行或定位阻断日期时使用。 |
-| `pipeline-painting` | The user explicitly invokes `pipeline-painting`, asks to draw a pipeline/data lineage graph, or a project template needs a reusable bloodline diagram method for Mermaid `flowchart TD`. | [skills/atomic/pipeline-painting/SKILL.md](skills/atomic/pipeline-painting/SKILL.md) | 用来绘制数据生产血缘图；当用户要单独画 pipeline lineage，或 pipeline template 需要生成 `## 血缘图` 时使用。 |
-| `g1-demand-analysis-and-clarification` | The user explicitly invokes it, or `workflow-development` needs the pre-Tech-Design demand analysis and required confirmation items from PRD/wiki/raw/platform evidence. | [skills/atomic/g1-demand-analysis-and-clarification/SKILL.md](skills/atomic/g1-demand-analysis-and-clarification/SKILL.md) | 用来在 Tech Design 前基于 wiki 和证据分析需求类型、目标资产、指标维度路径、链路覆盖、数据来源和业务方向，并输出必要确认项与 grilling 合同清单。 |
-| `g2-tech-design` | The user explicitly asks for Tech Design work, or `workflow-development` needs the atomic Tech Design drafting/review step after demand analysis is confirmed. | [skills/atomic/g2-tech-design/SKILL.md](skills/atomic/g2-tech-design/SKILL.md) | 用来撰写、更新、审查或改进 Search Ads 数据平台 Tech Design；作为 atomic skill 不再内部调用 grilling，未确认项返回给外层 workflow。 |
-| `dw-requirement-contract` | The user explicitly invokes `dw-requirement-contract`, or a future development workflow needs the legacy G1 requirement contract skill. | [skills/atomic/dw-requirement-contract/SKILL.md](skills/atomic/dw-requirement-contract/SKILL.md) | 原项目 G1 需求契约 skill，原文迁移；随 skill 携带 requirement / quick spec 模板。 |
-| `dw-evidence-pack-builder` | The user explicitly invokes `dw-evidence-pack-builder`, or a future development workflow needs the legacy G2 evidence pack skill. | [skills/atomic/dw-evidence-pack-builder/SKILL.md](skills/atomic/dw-evidence-pack-builder/SKILL.md) | 原项目 G2 证据包 skill，原文迁移；随 skill 携带 evidence / quick spec 模板。 |
-| `dw-solution-review-gate` | The user explicitly invokes `dw-solution-review-gate`, or a future development workflow needs the legacy G3 solution review skill. | [skills/atomic/dw-solution-review-gate/SKILL.md](skills/atomic/dw-solution-review-gate/SKILL.md) | 原项目 G3 方案审查 skill，原文迁移；随 skill 携带 solution spec / solution review 模板。 |
+| Skill                                  | Trigger                                                                                                                                                                                                                                                                        | File                                                                                                                       | 描述                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `grilling`                             | A higher-level project skill has unresolved blocking P0 decisions and needs one concise user question round.                                                                                                                                                                   | [skills/atomic/grilling/SKILL.md](skills/atomic/grilling/SKILL.md)                                                         | 轻量 P0 提问器；只负责区分已知事实和用户必须回答的问题，把当前阻塞项组成一轮 checklist 式问题后停止。                                        |
+| `diff-show`                            | The user explicitly asks for `diff-show`, or asks to see the diff between two text/code/document files or pasted text/code blocks.                                                                                                                                             | [skills/atomic/diff-show/SKILL.md](skills/atomic/diff-show/SKILL.md)                                                       | 用来展示两个文本、代码或文档片段的 Codex 原生 diff；当用户明确要比较两个文件或两段粘贴内容时使用。                                           |
+| `datapi-metadata-query`                | The user explicitly invokes it, a higher-level project skill calls it, or the user clearly asks to query or verify DataPi fields, metrics, dimensions, aliases, adlog metadata, lineage, or real expressions; ordinary DataPi mentions without query intent do not trigger it. | [skills/atomic/datapi-metadata-query/SKILL.md](skills/atomic/datapi-metadata-query/SKILL.md)                               | 用来只读查询 DataPi 指标、维度、别名、adlog 和真实表达式；当用户要核对 DataPi 字段、口径、ID、血缘或生成逻辑时使用。                            |
+| `ncmd-dw-code-review`                  | The user explicitly invokes `ncmd-dw-code-review`, asks for NCMD/data-warehouse code review, or asks to check Hive SQL, DDL, Dorado task changes, field/metric naming, metadata, SLA, baseline, monitoring, backfill, or layered modeling risks.                               | [skills/atomic/ncmd-dw-code-review/SKILL.md](skills/atomic/ncmd-dw-code-review/SKILL.md)                                   | 用来按 NCMD 数仓研发规范做上线前审查；当用户要 review Hive SQL、DDL、Dorado 任务、字段命名、SLA、监控、回刷或分层建模风险时使用。                |
+| `dorado-backfill-audit`                | The user explicitly invokes `dorado-backfill-audit`, asks whether Dorado/DataLeap backfill can run, why instances are missing or blocked, whether upstream tasks/partitions are ready, or whether cross-region and multi-DC backfill order is satisfied.                       | [skills/atomic/dorado-backfill-audit/SKILL.md](skills/atomic/dorado-backfill-audit/SKILL.md)                               | 用来只读审计 Dorado 回溯条件、实例覆盖、上游依赖、跨机房顺序和目标分区可读性；当用户要判断补数/回刷能否执行或定位阻断日期时使用。                             |
+| `pipeline-painting`                    | The user explicitly invokes `pipeline-painting`, asks to draw a pipeline/data lineage graph, or a project template needs a reusable bloodline diagram method for Mermaid `flowchart TD`.                                                                                       | [skills/atomic/pipeline-painting/SKILL.md](skills/atomic/pipeline-painting/SKILL.md)                                       | 用来绘制数据生产血缘图；当用户要单独画 pipeline lineage，或 pipeline template 需要生成 `## 血缘图` 时使用。                       |
+| `g1-demand-analysis-and-clarification` | The user explicitly invokes it, or `workflow-development-agent` needs the pre-Tech-Design demand analysis and required confirmation items from PRD/wiki/raw/platform evidence.                                                                                                 | [skills/atomic/g1-demand-analysis-and-clarification/SKILL.md](skills/atomic/g1-demand-analysis-and-clarification/SKILL.md) | 用来在 Tech Design 前基于 wiki 和证据分析需求类型、目标资产、指标维度路径、链路覆盖、数据来源和业务方向，并输出必要确认项与 grilling 合同清单。            |
+| `g2-tech-design`                       | The user explicitly asks for online Tech Design work, or `workflow-development-agent` needs the online Tech Design drafting/review step after demand analysis is confirmed.                                                                                                    | [skills/atomic/g2-tech-design/SKILL.md](skills/atomic/g2-tech-design/SKILL.md)                                             | 用来撰写、更新、审查或改进线上 Search Ads 数据平台 Tech Design；作为 atomic skill 不内部调用 grilling，未确认 P0 返回给外层 workflow。 |
 
 ## Workflow Skills清单
 
@@ -230,45 +227,44 @@ python3 scripts/install_skills.py --target ~/.agents/skills --force
 | `workflow-dataset-to-fields-from-log` | The user explicitly asks for `workflow-dataset-to-fields-from-log`, log-based dataset field PV/UV, or field ingest/classification for the four Search traffic datasets from the Aeolus usage log sheet.      | [skills/workflows/workflow-dataset-to-fields-from-log/SKILL.md](skills/workflows/workflow-dataset-to-fields-from-log/SKILL.md) | 用来基于 Aeolus 使用日志里的字段 PV/UV 做字段分类和差异报告；当用户要处理四个 Search traffic 数据集的日志版字段热度或 ingest 前分类时使用。                                                                       |
 | `workflow-prd-dev-items`              | The user explicitly asks for `workflow-prd-dev-items`, gives a PRD and asks to 拆解开发项, fill 需求开发项, or write field-level development rows into a Lark/Feishu spreadsheet.                                      | [skills/workflows/workflow-prd-dev-items/SKILL.md](skills/workflows/workflow-prd-dev-items/SKILL.md)                           | 用来从 PRD 中抽取需要开发的指标、维度或字段，并按目标需求开发项表格的现有表头、样式和合并格式追加字段级开发项。                                                                                                      |
 | `workflow-table-to-fields`            | The user explicitly asks for `workflow-table-to-fields`, Coral/Hive table field heat, schema inventory, or table field usage signals.                                                                        | [skills/workflows/workflow-table-to-fields/SKILL.md](skills/workflows/workflow-table-to-fields/SKILL.md)                       | 用来导出单个 Coral/Hive 表的字段清单、分区字段、注释、AI 描述和字段热度；当用户要看表 schema、字段使用热度或表字段盘点时使用。                                                                                      |
-| `workflow-development`                | The user explicitly invokes `workflow-development`, or wants the development workflow that runs registered atomic skills for demand analysis, conditional grilling, and Tech Design while maintaining state. | [skills/workflows/workflow-development/SKILL.md](skills/workflows/workflow-development/SKILL.md)                               | 当前开发 workflow 编排器；当前 registry会执行 `g1-demand-analysis-and-clarification` `g2-tech-design`，必要时执行 `grilling`，并通过本地 CLI 维护 `.scratch/requirements/<id>/state.json`。 |
+| `workflow-development-agent`                | The user explicitly invokes `workflow-development-agent`, or wants the development workflow that runs registered atomic skills for demand analysis, conditional grilling, and online Tech Design while maintaining state. | [skills/workflows/workflow-development-agent/SKILL.md](skills/workflows/workflow-development-agent/SKILL.md)                               | 当前开发 workflow 编排器；当前 registry 会执行 `g1-demand-analysis-and-clarification`，必要时执行 `grilling` 问阻塞 P0，再执行线上 `g2-tech-design`，并通过本地 CLI 维护 `requirement/<需求名>/state.json`。 |
 
-## `workflow-development` 重点说明
+## `workflow-development-agent` 重点说明
 
-`workflow-development` 是开发需求的主入口，当前只跑到 g2-Tech Design。它会负责维护开发目录 `.scratch/requirements/<requirement_id>/state.json`。直接唤起适用/workflow-development进行开发即可。
+`workflow-development-agent` 是开发需求的主入口，当前只跑到 g2-Tech Design。它会负责维护开发目录 `requirement/<需求名>/state.json`。直接唤起适用/workflow-development-agent进行开发即可。G2 阶段只用于线上 Tech Design 写入 / 更新；目标文档、写入授权、作者、reviewer / owner 等 P0 未闭合时，必须先通过 `grilling` 统一询问并暂停。
 
 | Gate                                   | 做什么                                                                  | 主要产物                                                                        |
 | -------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `g0-workspace-init`                    | 初始化需求工作区，读取当前状态。                                                     | `.scratch/requirements/<requirement_id>/state.json`（后续更新）                   |
-| `g1-demand-analysis-and-clarification` | 基于 PRD / wiki / raw / 平台证据做需求分析，先给用户一个简单 checklist；详细证据和过程确认项放在文档后面。 | `.scratch/requirements/<requirement_id>/demand-analysis-checklist.md`       |
-| `g2-tech-design`                       | G1 通过或用户确认后，按 simple 模板生成 Tech Design 工作文档。                          | `.scratch/requirements/<requirement_id>/开发文档-<topic-slug>-codex.md`以及线上开发文档 |
+| `g0-workspace-init`                    | 初始化需求工作区，读取当前状态。                                                     | `requirement/<需求名>/state.json`（后续更新）                   |
+| `g1-demand-analysis-and-clarification` | 基于 PRD / wiki / raw / 平台证据做需求分析，先给用户一个简单 checklist；详细证据和过程确认项放在文档后面。 | `requirement/<需求名>/demand-analysis-checklist.md`       |
+| `g2-tech-design`                       | G1 通过或用户确认后，先闭合线上 Tech Design P0，再按 simple 模板写入线上 Tech Design。                          | `requirement/<需求名>/开发文档-<topic-slug>-codex.md`以及线上 Tech Design 链接 |
 
 ### 新增注册原子 skill 
 
-如果后续要把新的原子 skill 加到开发流程里，先创建 `skills/atomic/<skill-name>/SKILL.md`，再用 `register-skill` 写入 `workflow-development` registry：
+如果后续要把新的原子 skill 加到开发流程里，先创建 `skills/atomic/<skill-name>/SKILL.md`，再用 `register-skill` 写入 `workflow-development-agent` registry：
 
 ```bash
-python3 skills/workflows/workflow-development/scripts/workflow_development.py register-skill \
+python3 skills/workflows/workflow-development-agent/scripts/workflow_development.py register-skill \
   --name g3-implementation-plan \
   --stage G3 \
   --after g2-tech-design \
   --description 'Create an implementation plan after Tech Design is ready'
 ```
 
-注册后再在 `workflow-development` 的流程说明里补充这个 gate 的进入条件、主要动作和产物。
+注册后再在 `workflow-development-agent` 的流程说明里补充这个 gate 的进入条件、主要动作和产物。
 
-# 当前目录结构
+# 当前目录结构及简单说明
 
 ```text
 .
 ├── AGENTS.md --wiki agent，使用指令更新和维护wiki
 ├── README.md
 ├── WIKI-LOG.md --wiki修改日志
-├── .scratch/ --workflow-development自动生成
-│   └── requirements/
-│       └── <requirement_id>/
-│           ├── state.json
-│           ├── demand-analysis-checklist.md
-│           └── 开发文档-<topic-slug>-codex.md
+├── requirement/ --workflow-development-agent自动生成
+│   └── <需求名>/
+│       ├── state.json
+│       ├── demand-analysis-checklist.md
+│       └── 开发文档-<topic-slug>-codex.md
 ├── raw/ --wiki原始证据
 ├── scripts/ --项目全局脚本
 ├── skills/ --项目工具（详情见上表，与wiki强相关的进行标注）
@@ -277,9 +273,6 @@ python3 skills/workflows/workflow-development/scripts/workflow_development.py re
 │   │   ├── datapi-metadata-query/
 │   │   ├── diff-show/
 │   │   ├── dorado-backfill-audit/
-│   │   ├── dw-evidence-pack-builder/
-│   │   ├── dw-requirement-contract/
-│   │   ├── dw-solution-review-gate/
 │   │   ├── g1-demand-analysis-and-clarification/
 │   │   ├── g2-tech-design/ --（如有wiki会探索wiki+扫描/playbook，否则生成效果不佳）
 │   │   ├── grilling/
@@ -289,7 +282,7 @@ python3 skills/workflows/workflow-development/scripts/workflow_development.py re
 │       ├── workflow-agent-dev-eval/
 │       ├── workflow-dataset-to-fields/
 │       ├── workflow-dataset-to-fields-from-log/
-│       ├── workflow-development/
+│       ├── workflow-development-agent/
 │       ├── workflow-prd-dev-items/
 │       └── workflow-table-to-fields/
 ├── template/ --wiki页面模板和生成规则

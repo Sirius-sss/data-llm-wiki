@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "Ground Control Revenue Dataset_1"
 created: "2026-08-18"
-updated: "2026-08-18"
+updated: "2026-08-21"
 description: "DataHub Open Loop 节点 Ground Control Revenue Dataset 的 TTMP Search Ads mirror dataset；当前账号无源 dataset read_role，本页仅沉淀 dataset identity、mirror 关系和权限 caveat。"
 owner: "liuzhongbin"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1363606"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1363606?appId=801258&belong=1"
+time_grain: "未获取到"
+sla: "未获取到（用户无权限）"
 status: "partial"
 tags:
   - dataset
@@ -27,12 +29,29 @@ tags:
 - Owner：`liuzhongbin`
 - 风神数据集链接：[Ground Control Revenue Dataset_1](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1363606?appId=801258&belong=1)
 - 数据集状态 / 权限：need access；`dataset-model-info` / `dataset-fields` 返回 403，源 dataset `1259901` 需要 `read_role`。
+- 时间粒度：未获取到
+- SLA：未获取到（2026-08-21 17:42:42 CST 查询 Aeolus dataset-sync status：用户无权限）
+
+## 核心粒度
+
+- 核心粒度：未获取到
+- 粒度说明：未获取到
+- 粒度 caveat：未重新查询平台。
 
 ## 模型关系
 
 - 模型类型：未获取到；当前只核到 mirror dataset identity。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Dataset | DATASET<br/>1259901"]
+    source_2["Dataset | DATASET<br/>800414"] -->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>Ground Control Revenue Dataset_1"]
+```
+
 - Source nodes：未获取到；无源 dataset read_role。
-- Join keys：未获取到。
+- 关联方式与关联键：未获取到。
 - Computed fields：未获取到。
 
 ## 底表以及相关依赖项
@@ -73,3 +92,4 @@ tags:
 
 - [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](/raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md)：支撑 DataHub 截图映射、Aeolus mirror dataset id、source dataset id 和 403 权限 caveat。
 - [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](/raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md)：支撑本 mirror dataset 的 source dataset 权限边界 pipeline。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

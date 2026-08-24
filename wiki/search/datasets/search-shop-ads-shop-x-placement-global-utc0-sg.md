@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "Search Shop Ads Shop X Placement(Global,UTC0) SG"
 created: "2026-08-18"
-updated: "2026-08-18"
+updated: "2026-08-21"
 description: "DataHub Closed Loop 节点 Search Shop Ads Shop X Placement 对应的店铺 x placement 视角 dataset，整合 shop placement、shop tag、Toko shop、M10n shop stats 和 key strategic shop 维表。"
 owner: "gongchengkai.gck"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1283139"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1283139?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 04:26）"
 status: "partial"
 tags:
   - dataset
@@ -28,12 +30,32 @@ tags:
 - Owner：`gongchengkai.gck`
 - 风神数据集链接：[Search Shop Ads Shop X Placement(Global,UTC0) SG](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1283139?appId=801258&belong=1)
 - 数据集状态 / 权限：authorized；本页记录只读平台元数据。
+- 时间粒度：daily
+- SLA：T-1（最新成功业务时间 2026-08-20 00:00:00，完成于 2026-08-21 04:26:25；查询时间 2026-08-21 17:42:42 CST；较当前日期差 1 天，完成距当前约 13.3h；存在 6 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：p_date + dataset 暴露维度
+- 粒度说明：当前页面只明确核到分区过滤；更细业务粒度未展开。
+- 粒度 caveat：未重新查询平台，未获取到的业务主键保持待验证。
 
 ## 模型关系
 
 - 模型类型：logical table + SQL/table nodes。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dm.dm_search_shop_placement_perspective_simple_di_utc0"]
+    source_2["Hive | FACT<br/>ad_dm.dm_search_shop_tag_df_utc0"] -->|"model relation 未展开"| source_1
+    source_3["Hive | FACT<br/>ad_dm.dm_shop_m10n_shop_stats_label_global_df_utc0"] -->|"model relation 未展开"| source_1
+    source_4["Hive | DIM<br/>ad_toko.dim_toko_shop_base_df_utc0"] -.->|"model relation 未展开"| source_1
+    source_5["Hive | DIM<br/>ecom.dim_slr_shop_key_strategic_df_global"] -.->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>Search Shop Ads Shop X Placement(Global,UTC0) SG"]
+```
+
 - Source nodes：logical table；SQL node 读取 `ad_dm.dm_search_shop_placement_perspective_simple_di_utc0`；table nodes `ad_dm.dm_search_shop_tag_df_utc0`、`ad_dm.dm_shop_m10n_shop_stats_label_global_df_utc0`、`ecom.dim_slr_shop_key_strategic_df_global`；另有 SQL node 读取 `ad_toko.dim_toko_shop_base_df_utc0`。
-- Join keys：未展开；模型含 shop / Toko shop / strategic shop 相关节点。
+- 关联方式与关联键：未展开；模型含 shop / Toko shop / strategic shop 相关节点。
 - Computed fields：字段清单中维度 300 个、指标 242 个；示例维度 `p_date`、`shop_payment_30d`、`revenue`、`shop_search_tts_gmv_1d`；示例指标 `roi2_dollar_cost`、`pseudo_ads_direct_gmv`、`monetization_rate`。
 
 ## 底表以及相关依赖项
@@ -74,3 +96,4 @@ tags:
 
 - [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](/raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md)：支撑 DataHub 截图映射、Aeolus dataset id、字段统计、source tables、sync mode 和白皮书链接。
 - [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](/raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md)：支撑本 dataset 上游 pipeline、producer task、SQL direct reads 和 ETL boundary caveat。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

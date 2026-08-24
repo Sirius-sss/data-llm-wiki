@@ -3,13 +3,15 @@ business: search
 type: dataset
 title: "search_adengine_stats_sg"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-21"
 description: "搜索投放分析数据集"
 owner: "gezhipeng"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1281437"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1281437?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-2（最新成功业务时间 2026-08-19 00:00，完成于 2026-08-21 01:08）"
 status: "verified"
 tags:
   - dataset
@@ -27,12 +29,33 @@ tags:
 - Owner：`gezhipeng` / `Search Ads DE`
 - 风神数据集链接：[search_adengine_stats_sg](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1281437?appId=801258&belong=1)
 - 数据集状态 / 权限：当前只读核验中，DataHub 节点安全等级为 `L3`；本页只记录读取到的消费层元数据，不代表授权执行写入。
+- 时间粒度：daily
+- SLA：T-2（最新成功业务时间 2026-08-19 00:00:00，完成于 2026-08-21 01:08:33；查询时间 2026-08-21 17:42:42 CST；较当前日期差 2 天，完成距当前约 16.6h；存在 2 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：p_date + dataset 暴露维度
+- 粒度说明：当前页面只明确核到分区过滤；更细业务粒度未展开。
+- 粒度 caveat：未重新查询平台，未获取到的业务主键保持待验证。
 
 ## 模型关系
 
 - 模型类型：single SQL / table node。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dm.dm_overseas_search_adengine_stats_utc0_daily"]
+    source_2["Hive | FACT<br/>ad_dm.dm_overseas_advertiser_department_salesman_utc0"] -->|"model relation 未展开"| source_1
+    source_3["Hive | DIM<br/>ad_dim.dim_overseas_ad"] -.->|"model relation 未展开"| source_1
+    source_4["Hive | DIM<br/>ad_dim.dim_overseas_campaign"] -.->|"model relation 未展开"| source_1
+    source_5["Hive | DIM<br/>ad_dim.dim_overseas_creative"] -.->|"model relation 未展开"| source_1
+    source_6["Hive | DIM<br/>ad_dim.dim_overseas_creative_product_relation_utc0"] -.->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>search_adengine_stats_sg"]
+```
+
 - Source nodes：node1(sql): `ad_dm.dm_overseas_search_adengine_stats_utc0_daily`、`ad_dim.dim_overseas_ad`、`ad_dim.dim_overseas_campaign`、`ad_dim.dim_overseas_creative`、`ad_dim.dim_overseas_creative_product_relation_utc0`、`ad_dm.dm_overseas_advertiser_department_salesman_utc0`。
-- Join keys：未核到。
+- 关联方式与关联键：未核到。
 - Computed fields：字段清单中维度 209 个、指标 193 个；示例维度 `p_date`、`is_toggle`、`vertical_group`、`vertical_name`、`sub_vertical_name`、`advertiser_timezone_stat_time`、`creative_id`、`ad_id`、`ad_name`、`ad_create_time`；示例指标 `【废弃】advertiser_value`、`convert_bid`、`convert_rank_bid`、`roas_bid`、`1h_delay_convert_count`、`4h_delay_convert_count`、`24h_delay_convert_count`、`72h_delay_convert_count`、`send_count`、`show_count`。全量字段以 raw 证据和 Aeolus dataset fields 为准。
 
 ## 底表以及相关依赖项
@@ -73,3 +96,4 @@ tags:
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本 dataset model 中所有底表 / 维表的 wiki 页面链接和表级摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-platform-check-2026-07-26.md)：支撑 DataHub Common 节点、Aeolus dataset 映射、字段统计、模型摘要、底表和白皮书入口。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：结构化保存 11 个 Common dataset 的只读平台检查摘要。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。

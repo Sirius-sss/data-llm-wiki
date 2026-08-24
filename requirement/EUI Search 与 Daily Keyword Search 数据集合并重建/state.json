@@ -1,0 +1,86 @@
+{
+  "requirement_id": "EUI Search 与 Daily Keyword Search 数据集合并重建",
+  "execution_mode": "STANDARD",
+  "mode_reason": "workflow-development-agent default: G0 preflight, G1 demand analysis, G2 Tech Design; G3-G5 reserved for development, test, and Dorado backfill audit",
+  "desired_terminal_state": "AUTO",
+  "current_state": "PREFLIGHT_READY",
+  "run_status": "WAITING_HUMAN",
+  "created_at": "2026-08-24T05:40:23.734298+00:00",
+  "updated_at": "2026-08-24T05:41:21.094879+00:00",
+  "full_triggers": [],
+  "quick_conditions": {},
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "name": "预检",
+      "status": "PASS",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T05:40:23.788823+00:00",
+      "artifact": null,
+      "summary": "预检通过：工作区和来源可读",
+      "next_action": "执行 G1 需求分析并生成用户确认 checklist"
+    },
+    "G1": {
+      "gate": "G1",
+      "name": "G1 需求分析与澄清",
+      "status": "NEEDS_HUMAN",
+      "reviewer": "codex",
+      "checked_at": "2026-08-24T05:41:21.050326+00:00",
+      "artifact": "demand-analysis-checklist.md",
+      "summary": "用户回答 P0 后更新同一 checklist，并等待用户明确批准 G1",
+      "next_action": "用户回答 P0 后更新同一 checklist，并等待用户明确批准 G1"
+    },
+    "G2": {
+      "gate": "G2",
+      "name": "G2 Tech Design",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "线上 Tech Design 已写入 / 更新且可评审",
+      "next_action": null
+    },
+    "G3": {
+      "gate": "G3",
+      "name": "G3 简单开发",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "开发改动按 Tech Design 完成，且没有阻塞下一步测试的问题",
+      "next_action": null
+    },
+    "G4": {
+      "gate": "G4",
+      "name": "G4 测试报告",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "测试结论可支持进入回溯审计或交付前检查",
+      "next_action": null
+    },
+    "G5": {
+      "gate": "G5",
+      "name": "G5 Dorado 回溯审计",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "Dorado 回溯条件、实例覆盖、依赖顺序和分区可读性已审计",
+      "next_action": null
+    },
+    "G6": {
+      "gate": "G6",
+      "name": "CR Ready",
+      "status": "PENDING",
+      "reviewer": null,
+      "checked_at": null,
+      "artifact": null,
+      "summary": "交付 / 发布前置 gate、回滚和依赖顺序完整",
+      "next_action": null
+    }
+  },
+  "mode_history": [],
+  "events": []
+}

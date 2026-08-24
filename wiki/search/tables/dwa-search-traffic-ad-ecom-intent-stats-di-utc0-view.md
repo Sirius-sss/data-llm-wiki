@@ -3,7 +3,7 @@ business: search
 type: table
 title: "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view"
 created: "2026-07-26"
-updated: "2026-07-26"
+updated: "2026-08-21"
 description: "ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view 是 DWA 层表，作为 Search Ecom Intent Traffic Dataset(Global,UTC0) 的模型来源表；本页仅沉淀平台 metadata、分区和 dataset 消费关系。"
 owner: "lizhuorui.7716"
 region: "sg"
@@ -77,10 +77,12 @@ ad_dwa.dwa_search_traffic_ad_ecom_intent_stats_di_utc0_view 是 DWA 层表，作
 
 - [Search Ecom Intent Traffic Dataset(Global,UTC0)](/wiki/search/datasets/search-ecom-intent-traffic-dataset-global-utc0.md)：消费本表作为 dataset model 来源。
 - [ad_dm.dm_search_traffic_ecom_intent_metrics_di_utc0](/wiki/search/tables/dm-search-traffic-ecom-intent-metrics-di-utc0.md)
+- [traffic-dataset-fabric-model](/wiki/search/playbooks/traffic-dataset-fabric-model.md)：沉淀本 view 作为 Search Ecom Intent Analysis Fabric 广告节点时，纯广告指标和流量指标的分类规则。
 
 ## 证据
 
 - [datahub-common-datasets-table-global-links-2026-07-26.md](/raw/references/datahub-common-datasets-table-global-links-2026-07-26.md)：支撑本表 Oceanus Global 主开发节点、同步 / 传输节点和未命中结论。
 - [datahub-common-datasets-table-platform-check-2026-07-26.md](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.md)：支撑本表 metadata、分区、producer task 摘要、Common dataset 下游和同模型关联表。
+- [traffic-dataset-fabric-model-tech-design-2026-08-21.md](/raw/references/traffic-dataset-fabric-model-tech-design-2026-08-21.md)：支撑本表作为 Ecom Intent ad-side Fabric view、view 任务 `Nmd73d5wz` 和同 Intent New 的建模方式。
 - [datahub-common-datasets-table-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-table-platform-check-2026-07-26.json)：结构化保存本次 31 张模型底表的 Coral / dataset model 取证摘要。
 - [datahub-common-datasets-platform-check-2026-07-26.json](/raw/references/datahub-common-datasets-platform-check-2026-07-26.json)：支撑本表来自 DataHub Common dataset model。

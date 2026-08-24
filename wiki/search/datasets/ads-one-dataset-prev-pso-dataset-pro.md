@@ -3,13 +3,15 @@ business: "search"
 type: dataset
 title: "Ads One Dataset (prev PSO Dataset Pro)"
 created: "2026-08-18"
-updated: "2026-08-18"
+updated: "2026-08-21"
 description: "DataHub Open Loop 节点 PSO Dataset Pro 对应的 Aeolus dataset，面向 Ads One / PSO 收入、成本、曝光点击等经营分析，模型读取 Overture creative analytics、account、salesman 和汇率依赖。"
 owner: "mafangyuan.rd"
 aeolus_region: "sg"
 aeolus_app_id: "801258"
 aeolus_dataset_id: "1277239"
 aeolus_dataset_url: "https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1277239?appId=801258&belong=1"
+time_grain: "daily"
+sla: "T-1（最新成功业务时间 2026-08-20 00:00，完成于 2026-08-21 01:51）"
 status: "partial"
 tags:
   - dataset
@@ -27,12 +29,32 @@ tags:
 - Owner：`mafangyuan.rd`
 - 风神数据集链接：[Ads One Dataset (prev PSO Dataset Pro)](https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1277239?appId=801258&belong=1)
 - 数据集状态 / 权限：authorized；本页记录只读平台元数据。
+- 时间粒度：daily
+- SLA：T-1（最新成功业务时间 2026-08-20 00:00:00，完成于 2026-08-21 01:51:11；查询时间 2026-08-21 17:42:42 CST；较当前日期差 1 天，完成距当前约 15.9h；存在 5 个更新业务时间实例未成功）
+
+## 核心粒度
+
+- 核心粒度：p_date + dataset 暴露维度
+- 粒度说明：当前页面只明确核到分区过滤；更细业务粒度未展开。
+- 粒度 caveat：未重新查询平台，未获取到的业务主键保持待验证。
 
 ## 模型关系
 
 - 模型类型：joined sources / hybrid model。
+- 模型图：
+
+```mermaid
+flowchart LR
+    source_1["Hive | FACT<br/>ad_dm.dm_overseas_overture_creative_analytics_xdataset_di_utc0"]
+    source_2["Hive | FACT<br/>ad_dm.dm_overseas_advertiser_department_salesman_non_promote_..."] -->|"model relation 未展开"| source_1
+    source_3["Hive | FACT<br/>ad_ods.ods_exchange_rate_exchange_rate_df_uct0"] -->|"model relation 未展开"| source_1
+    source_4["Hive | DIM<br/>ad_dm.dm_overseas_account_dim_table_for_aeolus_non_partition_..."] -.->|"model relation 未展开"| source_1
+    source_5["Hive | DIM<br/>ad_dm.dm_overseas_ref_app_dim_table_for_aeolus_non_partition_..."] -.->|"model relation 未展开"| source_1
+    source_1 --> dataset["Dataset<br/>Ads One Dataset (prev PSO Dataset Pro)"]
+```
+
 - Source nodes：`ad_dm.dm_overseas_overture_creative_analytics_xdataset_di_utc0`、`ad_dm.dm_overseas_advertiser_department_salesman_non_promote_v2_df_utc0`、`ad_dm.dm_overseas_account_dim_table_for_aeolus_non_partition_df_utc0`、`ad_dm.dm_overseas_ref_app_dim_table_for_aeolus_non_partition_df_utc0`，以及读取 `ad_ods.ods_exchange_rate_exchange_rate_df_uct0` 的 SQL node。
-- Join keys：未展开；本次只核到 dataset model source nodes。
+- 关联方式与关联键：未展开；本次只核到 dataset model source nodes。
 - Computed fields：字段清单中维度 543 个、指标 263 个；示例维度 `p_date`、`Data Date`、`Advertiser Creation Time`、`Campaign Creation Time`、`Ad Group Creation Date`；示例指标 `Standard Ads Revenue`、`Brand Auction Ads Revenue`、`Cost (USD)`、`Impressions`、`Clicks (Destination)`。
 
 ## 底表以及相关依赖项
@@ -73,3 +95,4 @@ tags:
 
 - [datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md](/raw/references/datahub-ecom-open-closed-realtime-datasets-platform-check-2026-08-18.md)：支撑 DataHub 截图映射、Aeolus dataset id、字段统计、source nodes、sync mode 和白皮书链接。
 - [datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md](/raw/references/datahub-ecom-all-datasets-pipeline-overview-2026-08-18.md)：支撑本 dataset 上游 pipeline、producer task、SQL direct reads 和 ETL boundary caveat。
+- [search-dataset-sla-aeolus-sync-status-2026-08-21.md](/raw/references/search-dataset-sla-aeolus-sync-status-2026-08-21.md)：支撑本页 SLA，取值来自 Aeolus dataset-sync status 最新成功同步实例与查询时间的差值。
