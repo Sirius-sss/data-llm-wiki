@@ -18,7 +18,7 @@ Before substantive `diff-show` work, read this file and `memory/generic-case.md`
 - Do not create local `diff_<file1-name>_<file2-name>` review anchors in the caller repo.
 - Do not create local baseline commits in the caller repo. The online Codebase MR is the review surface.
 - Do not write pasted-content intake files to the caller repo's `raw/code/` by default. Store comparison artifacts in the online diff repo.
-- The default online diff workspace is `search_diff_show`; its current physical Codebase repo is `ad/search_nexde` at `git@code.byted.org:ad/search_nexde.git` until repository rename is completed.
+- The default online diff workspace is `search_nexde`; its Codebase repo is `ad/search_nexde` at `git@code.byted.org:ad/search_nexde.git`.
 - For each diff run, create two dedicated branches from latest `origin/main`: `diff-show/<topic>-<yyyymmddhhmmss>-base` for before content and `diff-show/<topic>-<yyyymmddhhmmss>-review` for after content.
 - Store artifacts under `code/` in the online diff repo: Python under `code/python/<topic>/`, SQL under `code/sql/<table-or-topic>/`, and other languages under `code/<language>/<topic>/`.
 - The primary diff surface must modify the same artifact path between base and review branches. Side-by-side `before` / `after` snapshots may be added only as supporting files.
@@ -30,10 +30,10 @@ Before substantive `diff-show` work, read this file and `memory/generic-case.md`
 - Verify the MR contains no unrelated files before returning it.
 - The success response should include the online MR diff link and the online artifact paths.
 - If the user approves the diff, return the online MR or Codebase merge/ready page link as the next-step code link. Do not merge, release, or publish without explicit user confirmation in that turn.
-- Do not claim that `search_diff_show` / `ad/search_nexde` performs real NexDE publishing. It is a diff review workspace, not a production release project.
+- Do not claim that `search_nexde` / `ad/search_nexde` performs real NexDE publishing. It is a diff review workspace, not a production release project.
 - Do not create `.diff`, HTML viewers, screenshots, `new_` files, version archive files, per-run case files, `wiki/`, or `WIKI-LOG.md` from this skill.
 
 ## Update Log
 
-- 2026-08-25: Replaced the local baseline-commit/native-Codex-review workflow with an online Codebase Draft MR workflow in logical workspace `search_diff_show` (currently `ad/search_nexde`), storing artifacts under `code/`, forbidding caller-repo baseline commits, and using base/review branch pairs so MR diff shows a true before -> after change.
+- 2026-08-25: Replaced the local baseline-commit/native-Codex-review workflow with an online Codebase Draft MR workflow in `search_nexde` (`ad/search_nexde`), storing artifacts under `code/`, forbidding caller-repo baseline commits, and using base/review branch pairs so MR diff shows a true before -> after change.
 - 2026-07-21 to 2026-07-22: Retired the earlier local native-review anchor workflow after it created noisy caller-repo commits and fragile review state.

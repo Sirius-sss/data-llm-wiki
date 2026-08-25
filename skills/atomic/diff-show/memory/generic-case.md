@@ -11,7 +11,7 @@ The reusable pattern is:
 1. confirm whether the request is `two_artifacts` or `single_file_revision`;
 2. receive two text inputs;
 3. infer language, extension, and a short topic slug;
-4. clone or refresh the `search_diff_show` online diff workspace outside the caller repo;
+4. clone or refresh the `search_nexde` online diff workspace outside the caller repo;
 5. create a base branch and a review branch from latest `origin/main`;
 6. write before artifacts under `code/<language>/<topic>/` on the base branch;
 7. modify the same artifact paths to after content on the review branch;
@@ -43,8 +43,8 @@ These are logical paths that exist on both the base branch and the review branch
    - Infer extensions when clear: `.sql`, `.py`, `.java`, `.md`, `.json`, `.yaml`, `.toml`, `.xml`, `.html`, `.css`, `.js`, `.ts`, `.sh`; use `.txt` when unclear.
 
 2. Prepare the online diff repo.
-   - Use `git@code.byted.org:ad/search_nexde.git` until Codebase rename to `ad/search_diff_show` is completed.
-   - Work outside the caller repo, for example under `/tmp/codex-diff-show/search_diff_show`.
+   - Use `git@code.byted.org:ad/search_nexde.git`.
+   - Work outside the caller repo, for example under `/tmp/codex-diff-show/search_nexde`.
    - Fetch latest `origin/main` and create base/review branches named `diff-show/<topic>-<yyyymmddhhmmss>-base` and `diff-show/<topic>-<yyyymmddhhmmss>-review`.
 
 3. Write before artifacts under `code/` on the base branch.

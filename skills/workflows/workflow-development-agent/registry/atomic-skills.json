@@ -29,7 +29,7 @@
       "name": "diff-show",
       "stage": "helper",
       "required": false,
-      "description": "Optional helper scheduled by the workflow-development-agent when a user asks to compare versions or inspect a diff. It creates online base/review branches and a Draft MR in the search_diff_show workspace (currently ad/search_nexde) for review only; it must not create local baseline commits, merge to main, or publish."
+      "description": "Optional helper scheduled by the workflow-development-agent when a user asks to compare versions or inspect a diff. It creates online base/review branches and a Draft MR in the search_nexde workspace (ad/search_nexde) for review only; it must not create local baseline commits, merge to main, or publish."
     },
     {
       "name": "ncmd-dw-code-review",

@@ -214,7 +214,7 @@ G3/G4/G6 已经进入 registry 和 state gate，可以由 workflow 自动调度�
 
 - `pipeline-painting`：血缘图和血缘图 QA。
 - `datapi-metadata-query`：DataPi 字段、指标、维度、alias、adlog 证据。
-- `diff-show`：用户要求版本对比或 diff 检视时使用；默认通过 `search_diff_show` 工作区（当前物理仓库 `ad/search_nexde`，待 Codebase 改名后切到 `ad/search_diff_show`）创建 base/review 两个临时分支和线上 Draft MR 作为 diff 审查载体，不在当前需求仓库创建 baseline commit，不合入 `main`，不做发布。
+- `diff-show`：用户要求版本对比或 diff 检视时使用；默认通过 `search_nexde` 工作区（仓库 `ad/search_nexde`）创建 base/review 两个临时分支和线上 Draft MR 作为 diff 审查载体，不在当前需求仓库创建 baseline commit，不合入 `main`，不做发布。
 - `ncmd-dw-code-review`：SQL / DDL / Dorado / 回溯 / 数仓规范审查。
 
 `test-recording` 不在本 workflow registry 中，不应被本 workflow 自动调用。

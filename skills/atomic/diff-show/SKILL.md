@@ -1,6 +1,6 @@
 ---
 name: diff-show
-description: Create an online Codebase diff review between two user-provided text artifacts through the search_diff_show workspace, without committing to the caller's local repository.
+description: Create an online Codebase diff review between two user-provided text artifacts through the search_nexde workspace, without committing to the caller's local repository.
 ---
 
 # Diff Show
@@ -12,14 +12,14 @@ The skill's job is to create an online Codebase review link for a two-artifact t
 Default online diff workspace:
 
 ```text
-logical_name: search_diff_show
+logical_name: search_nexde
 current_codebase_repo: ad/search_nexde
 current_url: https://code.byted.org/ad/search_nexde
 current_ssh: git@code.byted.org:ad/search_nexde.git
 ```
 
-Use `current_codebase_repo` until Codebase repository rename to
-`ad/search_diff_show` has been completed and verified.
+Use `ad/search_nexde` as both the logical workspace name and the physical
+Codebase repository. Do not mention or wait for a repository rename.
 
 ## Before Starting
 
@@ -43,8 +43,7 @@ If push or MR creation is unavailable, stop and tell the user the blocker. Do no
 ## Artifact Layout
 
 All persisted comparison code for this skill belongs in the online
-`search_diff_show` workspace under `code/`. Its current physical Codebase path
-is `ad/search_nexde`.
+`search_nexde` workspace under `code/`. Its Codebase path is `ad/search_nexde`.
 
 Recommended logical layout:
 
@@ -69,10 +68,10 @@ Rules:
 
 ## Branch And MR Workflow
 
-Use a temporary clone or existing clean checkout of the `search_diff_show`
+Use a temporary clone or existing clean checkout of the `search_nexde`
 workspace; never use the caller repo as the review surface.
 
-1. Clone or refresh the online diff repo outside the caller repo, for example under `/tmp/codex-diff-show/search_diff_show`.
+1. Clone or refresh the online diff repo outside the caller repo, for example under `/tmp/codex-diff-show/search_nexde`.
 2. Start from the latest `origin/main`.
 3. Create two dedicated branches for each diff request:
 
@@ -133,7 +132,7 @@ If the user later confirms the diff is acceptable:
 
 - Return the online MR link, review branch file link, or separately verified Codebase merge/release page link as the copyable next-step link.
 - If the repository has a real release pipeline configured and the user explicitly asks to publish, provide the corresponding online pipeline/release link or command for that repository.
-- Do not claim that `search_diff_show` / `ad/search_nexde` performs real NexDE publishing. It is a diff review workspace, not a production release project.
+- Do not claim that `search_nexde` / `ad/search_nexde` performs real NexDE publishing. It is a diff review workspace, not a production release project.
 - Do not auto-merge, auto-release, or auto-publish without an explicit user confirmation in that turn.
 
 ## User Interaction

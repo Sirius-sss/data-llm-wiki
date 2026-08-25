@@ -247,7 +247,7 @@ handoff_to_g6:
   - ask_user_for_explicit_publish_or_merge_confirmation
 ```
 
-不要把 diff-only 仓库或 Draft MR 当成生产发布动作。用于 diff 检视的 `search_diff_show` 工作区（当前物理仓库 `ad/search_nexde`）只提供线上 diff 审查，不代表 NexDE 生产发布。
+不要把 diff-only 仓库或 Draft MR 当成生产发布动作。用于 diff 检视的 `search_nexde` 工作区（仓库 `ad/search_nexde`）只提供线上 diff 审查，不代表 NexDE 生产发布。
 
 ## 最小检查集
 
