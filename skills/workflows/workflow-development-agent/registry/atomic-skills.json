@@ -29,7 +29,7 @@
       "name": "diff-show",
       "stage": "helper",
       "required": false,
-      "description": "Optional helper scheduled by the workflow-development-agent when a user asks to compare versions or inspect a diff."
+      "description": "Optional helper scheduled by the workflow-development-agent when a user asks to compare versions or inspect a diff. It creates online base/review branches and a Draft MR in the search_diff_show workspace (currently ad/search_nexde) for review only; it must not create local baseline commits, merge to main, or publish."
     },
     {
       "name": "ncmd-dw-code-review",
@@ -47,7 +47,7 @@
       "name": "g3-simple-development",
       "stage": "G3",
       "required": true,
-      "description": "Implement or verify approved development changes, keep scope aligned with G2 Tech Design, inspect NexDE/Codebase online diff when present, and produce code-diff.md for G4/G6."
+      "description": "Implement or verify approved development changes, keep scope aligned with G2 Tech Design, inspect or create NexDE/Codebase online MR diff when authorized, record current NexDE release gaps, and produce code-diff.md for G4/G6. It may prepare MR handoff but does not publish."
     },
     {
       "name": "g4-test-report",
@@ -59,7 +59,7 @@
       "name": "g6-release-readiness",
       "stage": "G6",
       "required": true,
-      "description": "Collect user checks for dynamic-plan nodes such as after-G3 scope check, release_check, or post-release confirmation by checking CR/MR, Work Item, CI, Schema actions, resources, release package closure, monitoring, rollback, and release risks. It records the check and handoff plan, but does not execute production release, MR merge, merge queue, or pipeline run."
+      "description": "Collect user checks for dynamic-plan nodes such as after-G3 scope check, release_check, or post-release confirmation by checking CR/MR, Work Item, CI, Schema actions, resources, release package closure, monitoring, rollback, and release risks. It records the check and handoff plan; it executes controlled MR merge, merge queue, or Codebase pipeline only after explicit user confirmation in the current turn and fresh revalidation."
     },
     {
       "name": "g5-dorado-backfill-audit",

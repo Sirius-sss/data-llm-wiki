@@ -12,6 +12,22 @@ G3 可以协助用户整理、检查、修改本地候选代码或 SQL，并可�
 
 如果目标资产有受控发布平台，G3 不能只停留在本地代码和本地 diff：必须把变更落到可访问的线上 Codebase 分支或已有 MR，并记录线上 diff / MR 链接供用户 check。只有用户明确声明本次是本地草稿或该资产没有发布平台时，才允许 `release_platform=not_applicable`。
 
+## 当前 NexDE 能力状态
+
+截至 2026-08-25，当前已验证能力边界如下，后续执行 G3 时必须如实写入 `code-diff.md`，不得把未闭合能力写成可发布：
+
+- `CAN_CREATE_ONLINE_MR`：当前账号可以在已授权 Codebase / NexDE GitOps 仓库创建分支、提交、推送和 MR；这只代表代码审查链路可用。
+- `CAN_INSPECT_ONLINE_DIFF`：可以通过 Codebase MR files / diff / status / checks 读取线上 diff，作为用户 check 和 G4/G6 输入。
+- `CANNOT_EXECUTE_NEXDE_RELEASE_YET`：当前不能由 agent 直接完成 NexDE 生产发布；G3 必须记录为 `release_execution_status=NEEDS_HUMAN` 或 `PENDING_G6_CONFIRMATION`，并停止在发布交接。
+- 已知缺口必须逐项记录：
+  - `NEXDE_TOKEN` 或等价发布凭证不可用，无法执行本地 `nexde deploy` 或需要 token 的发布接口。
+  - 目标仓库必须已绑定真实 NexDE project，并能读到 `tenant`、`namespace`、region `project_id/project_name`、`allowedReleaseBranches`；只创建 Codebase 仓库不等于 NexDE 可发布。
+  - 发布候选必须来自真实可读的 MR / pipeline / release 入口；找不到入口时不得编造“一键发布链接”。
+  - 若项目只允许从 `main` 发布，开发分支 MR 只能作为审查输入；发布候选必须是 MR 合入 `main` 后基于 `main` 或合入结果执行。
+  - Work Item / Meego、reviewer、必需 CI、Schema / external action、回滚和监控未闭合前不得进入发布执行。
+
+G3 的职责是把上述缺口变成 G6 可检查的发布交接清单，而不是绕过缺口发布。
+
 ## 触发条件
 
 - 用户明确调用 `g3-simple-development`。
@@ -216,6 +232,22 @@ G3 不直接发布，但必须给 G6 留下“一键发布”候选动作。候�
 - `PIPELINE_RUN`：`bytedcli codebase pipeline run -R <namespace>/<repo> --branch <branch> --pipeline <pipeline_name> --file <pipeline_yaml> [--inputs <json>]`
 
 写入 `code-diff.md` 时必须把这些动作标成 `PENDING_G6_CONFIRMATION`，并列出阻塞条件：G4 测试、MR review、CI、schema / external action、回滚和监控。只有 G6 通过并且用户在当前消息明确确认执行，才允许实际 merge 或触发发布 pipeline。
+
+如果用户要求“像 NexDE 一样一键发布”，但当前只具备 MR 能力，G3 必须输出：
+
+```yaml
+release_execution_status: NEEDS_HUMAN
+known_missing:
+  - NEXDE_TOKEN_or_equivalent_release_credential
+  - verified_nexde_project_binding_and_mapping
+  - verified_release_pipeline_or_platform_publish_entry
+handoff_to_g6:
+  - reread_mr_status_and_checks
+  - confirm_work_item_review_schema_monitoring_rollback
+  - ask_user_for_explicit_publish_or_merge_confirmation
+```
+
+不要把 diff-only 仓库或 Draft MR 当成生产发布动作。用于 diff 检视的 `search_diff_show` 工作区（当前物理仓库 `ad/search_nexde`）只提供线上 diff 审查，不代表 NexDE 生产发布。
 
 ## 最小检查集
 

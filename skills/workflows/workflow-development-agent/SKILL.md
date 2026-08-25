@@ -214,10 +214,26 @@ G3/G4/G6 已经进入 registry 和 state gate，可以由 workflow 自动调度�
 
 - `pipeline-painting`：血缘图和血缘图 QA。
 - `datapi-metadata-query`：DataPi 字段、指标、维度、alias、adlog 证据。
-- `diff-show`：用户要求版本对比或 diff 检视时使用。
+- `diff-show`：用户要求版本对比或 diff 检视时使用；默认通过 `search_diff_show` 工作区（当前物理仓库 `ad/search_nexde`，待 Codebase 改名后切到 `ad/search_diff_show`）创建 base/review 两个临时分支和线上 Draft MR 作为 diff 审查载体，不在当前需求仓库创建 baseline commit，不合入 `main`，不做发布。
 - `ncmd-dw-code-review`：SQL / DDL / Dorado / 回溯 / 数仓规范审查。
 
 `test-recording` 不在本 workflow registry 中，不应被本 workflow 自动调用。
+
+### G3-G6 智能调度用法
+
+`workflow-development-agent` 可以自动调度已注册的 G3/G4/G5/G6，但必须按动态计划选择最小必要阶段，不能固定死跑完整流水线：
+
+- `G3 / g3-simple-development`：当 G2 方案已通过且用户进入开发、已有候选 SQL/DDL/代码、或需要创建/检查线上 MR diff 时调用。G3 可以在当前明确授权下创建分支、提交、推送和 MR；如果目标资产有发布平台，必须记录线上 MR diff 和发布交接输入。当前 NexDE 发布能力不完整时，G3 只记录 `NEEDS_HUMAN` / `PENDING_G6_CONFIRMATION`，不执行发布。
+- `G4 / g4-test-report`：当需要开发前基线、发布前验证或发布后验证时调用。G4 只做只读测试和报告；任何 DDL/DML、回溯、重跑、发布、权限变更都必须停止并转交相应 gate。
+- `G6 / g6-release-readiness`：当需要用户 check 实现范围、MR/CI/Work Item/Schema/发布包、残余风险、发布窗口、回滚和监控时调用。G6 默认停在 check；只有用户当前消息明确说出“确认发布 / 确认执行 pipeline / 确认 merge”，且重新读取 MR、CI、pipeline、发布资源身份后闭合，才可执行受控 merge / merge queue / Codebase pipeline。
+- `G5 / g5-dorado-backfill-audit`：当涉及补数、回溯、实例覆盖、跨机房依赖、发布后分区可读性或 dataset sync 风险时调用。G5 默认只读；线上回溯执行必须按 G5 自身 P0 合同完成最终计划确认。
+
+常见组合：
+
+- 只想看代码差异：调度 helper `diff-show`，产出线上 Draft MR diff 链接；该 MR 对比的是 diff-show 的 base/review 临时分支，不是生产合入 MR；不进入 G3 状态推进，除非这是某个需求的正式开发证据。
+- 正式开发但先不发布：`G3/implementation` -> `G6/after_g3_scope_check`，必要时再 `G4/pre_release_tests`。
+- 准备上线：`G3/implementation` -> `G4/pre_release_tests` -> `G6/release_check`；G6 只在明确授权后执行受控 merge / pipeline。
+- 发布后验证或补数：真实发布后调度 `G4/post_release_tests`；涉及回溯或实例覆盖时再调度 `G5/backfill_audit`。
 
 新增阶段先创建 `skills/atomic/<skill-name>/SKILL.md`，再注册：
 
