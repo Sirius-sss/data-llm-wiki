@@ -15,17 +15,22 @@
 | `baseline_bp` | 空 | 当前业务方向，用于缩小多候选结果 |
 | `table_type` | 空 | 当前目标表类型，例如 `方向主题维表` |
 | `format` | `text` | `text` / `json` / `wiki` |
-| `api_key` | 环境变量 | Datapi workflow API key |
-| `base_url` | `http://datapulse-dify-inner.byteintl.net/v1` | Datapi workflow 基础地址 |
-| `user` | `codex_common_dimension_definition` | 发给 Datapi 的调用者标识 |
+| `api_key` | 环境变量 | Datapi / DataPulse Dify app API key |
+| `base_url` | `http://datapulse.tiktok-row.net/dify/v1` | Datapi / DataPulse Dify API 基础地址 |
+| `user` | `common_dimension_source_table` | 发给 Datapi 的调用者标识 |
 | `timeout` | `60` | 超时秒数 |
 | `top` | `5` | 返回的排序候选上限 |
+| `mode` | `auto` | Dify app 模式：`auto` / `workflow` / `chat` / `completion` |
+| `query_input_name` | 自动探测后默认 `query` | workflow 输入变量名 |
+| `send_context_inputs` | `false` | 是否把 `baseline_bp` / `table_type` 也发给 Dify app |
 
 ### 环境变量
 
 ```bash
-export DATAPI_WORKFLOW_API_KEY='<your_key>'
-export DATAPI_WORKFLOW_BASE_URL='http://datapulse-dify-inner.byteintl.net/v1'
+export SOURCE_TABLE_WORKFLOW_API_KEY='<your_key>'
+export SOURCE_TABLE_WORKFLOW_BASE_URL='http://datapulse.tiktok-row.net/dify/v1'
+export SOURCE_TABLE_WORKFLOW_USER='common_dimension_source_table'
+export DATAPI_DIFY_APP_MODE='auto'
 ```
 
 ### 本地免传参配置
@@ -33,22 +38,22 @@ export DATAPI_WORKFLOW_BASE_URL='http://datapulse-dify-inner.byteintl.net/v1'
 脚本会按以下顺序自动读取 `.env.local`：
 
 1. 当前工作目录
-2. `gezhipeng_skills/` 仓库根目录
-3. `skills/common-dimension-definition/` 目录
+2. 当前项目仓库根目录
+3. `skills/atomic/common-dimension-definition/` 目录
 
-可以从 [env.example](/Users/bytedance/Documents/ai_good_buddy/gezhipeng_skills/skills/common-dimension-definition/env.example) 复制一份成本地 `.env.local`：
+可以从 [env.example](env.example) 复制一份成本地 `.env.local`：
 
 ```bash
-cp skills/common-dimension-definition/env.example .env.local
+cp skills/atomic/common-dimension-definition/env.example .env.local
 ```
 
-然后把 `DATAPI_WORKFLOW_API_KEY` 填上去即可。`.env.local` 已被 gitignore，不会进仓库。
+然后把 `SOURCE_TABLE_WORKFLOW_API_KEY` 填上去即可。`.env.local` 已被 gitignore，不会进仓库。不要把真实 key 写进 `env.example`、README、wiki 或 commit。
 
 ## 2. 标准流程
 
 1. 标准化输入字段名和上下文。
-2. 调 Datapi workflow 查询通用维度候选。
-3. 解析 `data.outputs.result`，兼容：
+2. 调 Datapi / DataPulse Dify app 查询通用维度候选。
+3. 解析 workflow 的 `data.outputs.result` 或 chat/completion 的 `answer`，兼容：
    - `dict`
    - `list`
    - stringified `dict`
@@ -70,7 +75,7 @@ cp skills/common-dimension-definition/env.example .env.local
 ### 示例 1：单候选字段
 
 ```bash
-python3 skills/common-dimension-definition/scripts/query_common_dimension_definition.py \
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
   --query object_type \
   --format json
 ```
@@ -84,9 +89,28 @@ python3 skills/common-dimension-definition/scripts/query_common_dimension_defini
 ### 示例 2：多候选字段
 
 ```bash
-python3 skills/common-dimension-definition/scripts/query_common_dimension_definition.py \
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
   --query app_id \
   --baseline-bp "Web Ads&Open Loop" \
+  --format json
+```
+
+如果 Dify workflow 的输入变量不是 `query`：
+
+```bash
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
+  --query app_id \
+  --mode workflow \
+  --query-input-name '<input_variable>' \
+  --format json
+```
+
+如果 Dify app 是 chat 或 completion：
+
+```bash
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
+  --query app_id \
+  --mode chat \
   --format json
 ```
 
@@ -133,6 +157,7 @@ python3 skills/common-dimension-definition/scripts/query_common_dimension_defini
 - Datapi 返回原始文本但不可解析：保留 `raw_result`，标记弱证据。
 - 业务方向过滤后仍多条：输出 `ambiguous`，不自动选中。
 - HTTP 错误、超时、权限问题：保留错误，不转换成“无候选”。
+- 403 且页面提示“网络权限受限”：这是网络 ACL 或 endpoint 权限问题，不是 key 无效或无数据。
 
 ## 6. 常见错误
 

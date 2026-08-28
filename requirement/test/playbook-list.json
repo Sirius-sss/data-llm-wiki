@@ -1,0 +1,148 @@
+{
+  "requirement_name": "Search - EUI Search+Daily Keyword Search数据集合并重建",
+  "business_direction": "search",
+  "scan_paths": [
+    "wiki/search/playbooks/index.md",
+    "wiki/search/playbooks/"
+  ],
+  "query_terms": [
+    "EUI Search",
+    "Daily Keyword Search",
+    "TTSA Daily Query Dataset",
+    "Search Ads&Organic Query",
+    "ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+    "dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d",
+    "dw_ies_search.dwm_impr_mt_search_session_1d",
+    "ad_search.dwd_search_query_brand_di",
+    "search_uv",
+    "search_pv",
+    "new_source",
+    "is_search_after_feed",
+    "detection_uv",
+    "label_level"
+  ],
+  "playbooks": [
+    {
+      "path": "wiki/search/playbooks/fabric.md",
+      "title": "fabric",
+      "relevance": "high",
+      "matched_terms": [
+        "TTSA Daily Query Dataset",
+        "Search Ads&Organic Query",
+        "字段 / 指标新增"
+      ],
+      "why_relevant": "本需求目标消费面是 Aeolus / DataHub Dataset；playbook 要求新增字段表达式只能引用目标模型可见字段，缺字段应先补存量生产链路或模型节点。",
+      "route_decision_use": "add_metric",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/traffic-dataset-fabric-model.md",
+      "title": "traffic-dataset-fabric-model",
+      "relevance": "high",
+      "matched_terms": [
+        "Search PV",
+        "UV",
+        "流量指标",
+        "dataset join 粒度"
+      ],
+      "why_relevant": "本需求核心是 Search query/session/PV/UV 流量看数，playbook 明确流量类指标应保留在原 traffic/query 链路，不能因消费层改造误迁到无关数据源。",
+      "route_decision_use": "add_metric",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/traffic-transfer-truncation.md",
+      "title": "traffic-transfer-truncation",
+      "relevance": "high",
+      "matched_terms": [
+        "search_uv",
+        "detection_uv",
+        "Query 类数据集",
+        "跨机房"
+      ],
+      "why_relevant": "PRD 和现有链路都涉及 Query 粒度、UV 阈值和 US/EU/ROW 覆盖；该 playbook 提醒必须区分生产型截断、传输型截断和绝对值可信度。",
+      "route_decision_use": "risk_only",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/shuttle.md",
+      "title": "Shuttle 平台开发入口",
+      "relevance": "medium",
+      "matched_terms": [
+        "detection_uv",
+        "TTP",
+        "DECC schema",
+        "用户聚合数据"
+      ],
+      "why_relevant": "若后续输出涉及跨区用户聚合或例行数据集，必须遵守 detection_uv / userAggregatedData 阈值和 DECC schema 规则；G1 用它约束前置核验。",
+      "route_decision_use": "risk_only",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/decc.md",
+      "title": "DECC / DES-HDFS 表同步与合规工单",
+      "relevance": "medium",
+      "matched_terms": [
+        "跨 VGeo",
+        "字段变更",
+        "US/EU/ROW",
+        "DES-HDFS"
+      ],
+      "why_relevant": "存量主表补字段可能触发跨机房 schema / 同步 / 合规审查；G1 不执行审批，但需要把它列为 G2 前置核验。",
+      "route_decision_use": "source_or_sync",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/etl.md",
+      "title": "ETL 字段注册与取数",
+      "relevance": "medium",
+      "matched_terms": [
+        "字段注册",
+        "上游取数",
+        "回卷校验"
+      ],
+      "why_relevant": "缺口指标需要补进存量 Query Daily 生产链路时，应核字段来源、聚合方式和新增维度后的回卷，而不是直接在消费层拼外部字段。",
+      "route_decision_use": "source_or_sync",
+      "used_in_checklist": true
+    },
+    {
+      "path": "wiki/search/playbooks/sensor.md",
+      "title": "Dorado Hive Partition Sensor",
+      "relevance": "low",
+      "matched_terms": [
+        "dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d",
+        "partition",
+        "upstream"
+      ],
+      "why_relevant": "doc/session 上游若通过 sensor 等待分区，需要区分等待任务和真实 producer；这会影响回溯和实例 ready 排查，但不改变存量路线。",
+      "route_decision_use": "risk_only",
+      "used_in_checklist": false
+    },
+    {
+      "path": "wiki/search/playbooks/terminal.md",
+      "title": "Terminal 字段开发入口",
+      "relevance": "low",
+      "matched_terms": [
+        "字段开发",
+        "DECC",
+        "AIME"
+      ],
+      "why_relevant": "当前目标资产未命中 Terminal 主入口，但若 G2 发现上游字段由 Terminal/AIME 管理，需要改走对应字段开发入口。",
+      "route_decision_use": "risk_only",
+      "used_in_checklist": false
+    },
+    {
+      "path": "wiki/search/playbooks/datapi.md",
+      "title": "datapi",
+      "relevance": "low",
+      "matched_terms": [
+        "DataPi",
+        "DataService",
+        "字段元数据"
+      ],
+      "why_relevant": "本轮不新增 DataPi 数据源；仅当后续发现指标/维度必须注册到 DataPi 语义层时，作为只读补证入口。",
+      "route_decision_use": "risk_only",
+      "used_in_checklist": false
+    }
+  ],
+  "missing_or_unreadable": []
+}

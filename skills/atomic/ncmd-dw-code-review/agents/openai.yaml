@@ -1,5 +1,5 @@
 interface:
-  display_name: "NCMD DW Code Review"
+  display_name: "ncmd-dw-code-review"
   short_description: "按 NCMD 数仓研发规范审查 SQL、DDL、Dorado 任务、字段命名、元信息和上线风险。"
   default_prompt: "使用 ncmd-dw-code-review 审查 NCMD 数仓相关 SQL、DDL、Dorado 任务、表设计、字段/指标命名规范、元信息、监控、baseline、回溯和上下游影响。输出 findings first，并标明已验证与未验证范围。"
 

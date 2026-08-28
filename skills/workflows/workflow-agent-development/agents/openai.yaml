@@ -1,0 +1,7 @@
+interface:
+  display_name: "workflow-agent-development"
+  short_description: "Orchestrate end-to-end data-development work with dynamic plans and atomic skills."
+  default_prompt: "Use $workflow-agent-development to run an end-to-end data-development workflow. Start with G0/P0 checks, maintain requirement workspace state, dynamically plan G1-G5 or helper atomic skill nodes, and route blockers through grilling."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,7 +1,0 @@
-interface:
-  display_name: "G6 CR Ready / 用户发布 Check"
-  short_description: "核对 CR/MR、Work Item、CI、Schema、发布资源、发布包闭包、监控和回滚；默认停在用户 check，用户明确确认后才执行受控发布动作。"
-  default_prompt: "使用 g6-release-readiness 处理 workflow-development-agent 的 G6 用户 Check 阶段。先读取 state.json 中当前 G6 plan step，判断本次是 after_g3_scope_check、release_check 还是 post_release_check；release_check 需要确认 G3 开发实现和必要的 G4 发布前测试已通过或 WARN 可接受。读取需求 checklist、Tech Design 工作文档、code-diff.md、test-report.md 和已有的 G5 回溯审计结论或后续 G5 触发条件，核对 CR/MR 当前状态、source/target commit、Work Item、强制 CI、Schema 动作、Task/Table/Package 资源身份、发布包闭包、监控、回滚和残余风险。Search Ads / NCMD 默认核验 ad/nexde_dw（repo_id=932970，NexDE project_id=9，tenant=Bytedance，namespace=NCMD - Data Warehouse Global，Global project_id=1156，allowedReleaseBranches=main）；该项目默认只允许 main 发布，未合入开发分支不得直接当作生产发布分支，除非 NexDE 平台对当前 MR 明确返回可发布。先将结论写入 requirement/<需求名>/release-readiness.md，并找用户确认是否接受进入人工 CR / 发布；不要在用户确认前执行生产发布、merge、上线、生产回溯、破坏性 DDL、权限变更、MR merge、merge queue 或 pipeline run。只有用户在当前消息明确说出“确认发布 / 确认执行 pipeline / 确认 merge”，且重新核验线上 diff、CI、reviewer、发布对象、回滚和监控、NEXDE_TOKEN/发布凭证后，才允许执行已记录的受控 MR merge / merge queue / Codebase pipeline run / NexDE deploy。发布发生后由 workflow 再调度 G4 发布后测试和必要的 G5 回溯审计。"
-
-policy:
-  allow_implicit_invocation: true

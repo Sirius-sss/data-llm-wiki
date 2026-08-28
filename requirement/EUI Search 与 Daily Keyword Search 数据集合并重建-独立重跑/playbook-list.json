@@ -1,0 +1,87 @@
+{
+  "requirement_name": "EUI Search 与 Daily Keyword Search 数据集合并重建-独立重跑",
+  "mode": "initial_mode",
+  "business_direction": "search",
+  "generated_at": "2026-08-27",
+  "source_prd": {
+    "url": "https://bytedance.larkoffice.com/wiki/VHYXw5vjQiVl8ZkFUm3c0DXXnbe",
+    "title": "Search - EUI Search+Daily Keyword Search数据集新建",
+    "document_id": "VzPEdfg7Nogt1JxxYp2uC63msib",
+    "revision_id": 3332
+  },
+  "playbooks": [
+    {
+      "name": "fabric",
+      "path": "wiki/search/playbooks/fabric.md",
+      "classification": "relevant",
+      "reason": "目标交付是 Aeolus/DataHub dataset 能力，且推荐在现有 TTSA Daily Query Dataset 模型上增加或暴露字段。"
+    },
+    {
+      "name": "traffic-dataset-fabric-model",
+      "path": "wiki/search/playbooks/traffic-dataset-fabric-model.md",
+      "classification": "relevant",
+      "reason": "需求涉及 Search query / traffic 指标、存量 Search 数据集和新增指标的字段表达式、join 粒度与验数。"
+    },
+    {
+      "name": "decc",
+      "path": "wiki/search/playbooks/decc.md",
+      "classification": "needs_evidence",
+      "reason": "PRD 目标覆盖 row/eu/us，若表层新增字段或跨区同步 schema 变更，需要补 DECC/DES-HDFS 工单和 sourceRegionInfos 证据。"
+    },
+    {
+      "name": "shuttle",
+      "path": "wiki/search/playbooks/shuttle.md",
+      "classification": "needs_evidence",
+      "reason": "如最终走 Shuttle/routine dataset 替代方案，需核输出 schema、detection_uv 和多 region 状态；当前推荐不优先引入 Shuttle。"
+    },
+    {
+      "name": "sensor",
+      "path": "wiki/search/playbooks/sensor.md",
+      "classification": "needs_evidence",
+      "reason": "品牌/类目外部结果表在 wiki 中有 sensor 边界，若开发或回溯依赖这些表，需要区分 sensor 与真实 producer。"
+    },
+    {
+      "name": "etl",
+      "path": "wiki/search/playbooks/etl.md",
+      "classification": "not_relevant",
+      "reason": "本次候选来源主要是 Hive DWM/DWA/DIM 表和 Aeolus dataset，未发现必须新增 ad_core_etl/ad_stats_etl 字段注册。"
+    },
+    {
+      "name": "datapi",
+      "path": "wiki/search/playbooks/datapi.md",
+      "classification": "not_relevant",
+      "reason": "当前 PRD 目标不是 DataPi 字段开发或 DataService 口径注册；若后续要沉淀平台指标 ID 再补查。"
+    },
+    {
+      "name": "terminal",
+      "path": "wiki/search/playbooks/terminal.md",
+      "classification": "not_relevant",
+      "reason": "目标资产未命中 Terminal/AIME 管理表。"
+    },
+    {
+      "name": "traffic-transfer-truncation",
+      "path": "wiki/search/playbooks/traffic-transfer-truncation.md",
+      "classification": "needs_evidence",
+      "reason": "需求涉及 row/eu/us 与隐私阈值，后续验数若出现跨机房截断或 PV/UV diff，应使用该 playbook 排查。"
+    }
+  ],
+  "primary_evidence": [
+    "PRD outline and sections fetched via lark-cli docs +fetch on 2026-08-27",
+    "wiki/search/datasets/ttsa-daily-query-dataset-global-utc0.md",
+    "wiki/search/tables/dwa-search-traffic-query-daily-stats-global-di-utc0.md",
+    "wiki/search/tables/dwm-impr-mt-search-session-1d.md",
+    "wiki/search/tables/dwm-flow-mt-merge-search-core-doc-sum-1d.md",
+    "wiki/search/tables/dwd-search-query-brand-di.md",
+    "wiki/search/tables/dim-brand-bsh-query-brand-mapping-df-utc0.md",
+    "wiki/search/tables/ttsa-query-category-industry-cls-result.md",
+    "wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md",
+    "bytedcli hive ddl for ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0",
+    "bytedcli hive ddl for dw_ies_search.dwm_impr_mt_search_session_1d",
+    "bytedcli hive ddl for dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d",
+    "bytedcli hive ddl for ad_search.dwd_search_query_brand_di",
+    "bytedcli aeolus dataset-fields/model-info for TTSA Daily Query Dataset(Global,UTC0), dataset_id=1252739"
+  ],
+  "excluded_evidence": [
+    "requirement/EUI Search 与 Daily Keyword Search 数据集合并重建/"
+  ]
+}

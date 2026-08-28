@@ -22,17 +22,22 @@ REQUIRED_SECTIONS = [
     "3. Playbook Triage",
     "4. Implementation Gate Status",
     "5. Draft Notes",
-    "6. Review Checklist Result",
-    "7. Final Tech Design Link / Write Verification",
+    "Final Tech Design Link / Write Verification",
 ]
 
 REQUIRED_TOKENS = {
     "0. Project Skill Inventory": ["g2-tech-design"],
-    "1. P0 Boundary Status": ["action_mode", "business_scope", "source_set"],
+    "1. P0 Boundary Status": [
+        "action_mode",
+        "demand_analysis_approval",
+        "online_doc_target",
+        "write_permission",
+        "business_scope",
+        "source_set",
+    ],
     "2. Wiki Context Pack": ["source_set", "touched_assets", "candidate_wiki_pages"],
     "3. Playbook Triage": ["relevant", "not_relevant", "needs_evidence"],
     "4. Implementation Gate Status": ["development_carriers", "source_of_truth", "validation_plan"],
-    "6. Review Checklist Result": ["pass", "tbd"],
 }
 
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
@@ -86,12 +91,8 @@ def validate(path: Path, require_online_link: bool) -> tuple[list[str], list[str
         if missing:
             warnings.append(f"section ## {section} may be incomplete; missing tokens: {', '.join(missing)}")
 
-    review_body = lowered_sections.get("6. Review Checklist Result", "")
-    if review_body and not re.search(r"\b(pass|fail|tbd|blocked|待确认|通过|失败)\b", review_body, re.I):
-        errors.append("review section must include explicit pass/fail/tbd status")
-
     if require_online_link:
-        final_body = sections.get("7. Final Tech Design Link / Write Verification", "")
+        final_body = sections.get("Final Tech Design Link / Write Verification", "")
         if not re.search(r"https?://", final_body):
             errors.append("online write required but final link/verification section has no URL")
 

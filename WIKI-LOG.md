@@ -1,5 +1,125 @@
 # Change Log
 
+## 2026-08-27-162245-pv-detail-sync-decc
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwd-overseas-search-pv-detail-sync-decc-ingest-2026-08-27.md` | [dwd-overseas-search-pv-detail-sync-decc-ingest-2026-08-27.md](</raw/references/dwd-overseas-search-pv-detail-sync-decc-ingest-2026-08-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwd-overseas-search-pv-detail-daily-utc0.md` | [dwd-overseas-search-pv-detail-daily-utc0.md](</wiki/search/tables/dwd-overseas-search-pv-detail-daily-utc0.md>) | `新增 ad_dwd.dwd_overseas_search_pv_detail_daily_utc0 table 页，沉淀 Global / 三地域 metadata、主 producer、distcp / replica_sync 候选、DECC endpoint 查询和未核到该表 DECC dataId 的 caveat。` |
+
+### 本次修改的原因
+
+`用户明确要求把 dwd_overseas_search_pv_detail_daily_utc0 的 DECC 同步任务相关内容 ingest 到 wiki。该表属于 search 业务 PV / query traffic 链路，当前本地仅在 pipeline / 需求文档中被引用，没有独立 table 页承载表级同步和 DECC 结论；因此本次只新增 wiki/search/tables 下的表页，并用 Coral / Hive、Dorado、DECC endpoint / datas 查询结果作为 raw 证据。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点：Coral / Hive metadata 显示该表是 Global / 三地域表，且 Dorado 能搜到 distcp / replica_sync 候选；但主 producer 和同步候选均未返回 sourceRegionInfos，DECC endpoint 下也未匹配到该表 dataId。处理方式：表页写明 Global table / replica / distcp / replica_sync 已核，但不构造 DECC data 链接；字段新增是否需要 schema / replica / DECC DataVersion 更新保留为 owner / 平台待确认。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/tables/dwd-overseas-search-pv-detail-daily-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260827-162245-search wiki/search/tables/dwd-overseas-search-pv-detail-daily-utc0.md WIKI-LOG.md
+```
+
+## 2026-08-26-172847-dwi-query-stats
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `dwi-search-traffic-query-stats-di-utc0-ingest-2026-08-26.md` | [dwi-search-traffic-query-stats-di-utc0-ingest-2026-08-26.md](</raw/references/dwi-search-traffic-query-stats-di-utc0-ingest-2026-08-26.md>) |
+| `retention-180-dwi-doc-table-requirement-2026-07-27.md` | [retention-180-dwi-doc-table-requirement-2026-07-27.md](</raw/prds/retention-180-dwi-doc-table-requirement-2026-07-27.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwi-search-traffic-query-stats-di-utc0.md` | [dwi-search-traffic-query-stats-di-utc0.md](</wiki/search/tables/dwi-search-traffic-query-stats-di-utc0.md>) | `新增 ad_dwi.dwi_search_traffic_query_stats_di_utc0 partial 表页，记录用户确认存在、历史 180 留存需求引用、平台 metadata 待补证和 query 链路定位。` |
+| `pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md` | [pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md](</wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md>) | `在 TTSA Daily Query 生产血缘中补充 DWI query stats 承接层节点，并把 pipeline 状态从 verified 调整为 partial，以反映该节点平台链接和 producer SQL 待补。` |
+
+### 本次修改的原因
+
+`用户在 EUI Search 与 Daily Keyword Search 需求讨论中确认 ad_dwi.dwi_search_traffic_query_stats_di_utc0 存在，并要求在本地 wiki 中 ingest。该表属于 search 业务 query 链路，且与已有 TTSA Daily Query Dataset(Global,UTC0)、ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0、dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d 讨论链路相关，因此本次只落在 wiki/search/tables 和既有 query daily pipeline 页面。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点：SG Coral / Hive 精确检索未命中 ad_dwi.dwi_search_traffic_query_stats_di_utc0，但用户确认该表存在，且历史 180 留存 DWI doc 表需求原文已列出该表。处理方式：不把该表写成 metadata verified 资产，而是新增 partial 表页；pipeline 中只标注为 owner-confirmed / metadata TBD 的 DWI query 承接层，同时保留 ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0 当前 producer SQL 未直接读取该表的 caveat。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/dwi-search-traffic-query-stats-di-utc0-ingest-2026-08-26.md wiki/search/tables/dwi-search-traffic-query-stats-di-utc0.md wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260826-172847-search raw/references/dwi-search-traffic-query-stats-di-utc0-ingest-2026-08-26.md wiki/search/tables/dwi-search-traffic-query-stats-di-utc0.md wiki/search/pipelines/pipeline-dwa-search-traffic-query-daily-stats-global-di-utc0-to-ttsa-daily-query-dataset-global-utc0.md WIKI-LOG.md
+```
+
+## 2026-08-26-172821-search-playbook-index
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `wiki/search/playbooks/*.md` | [wiki/search/playbooks](</wiki/search/playbooks>) |
+| `playbook-template.md` | [playbook-template.md](</template/playbook-template.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `index.md` | [index.md](</wiki/search/playbooks/index.md>) | `新增 Search playbook 索引与注册页，按注册名、触发 / 适用场景、文件链接和描述汇总 datapi、decc、etl、fabric、sensor、shuttle、terminal、traffic-dataset-fabric-model、traffic-transfer-truncation。` |
+
+### 本次修改的原因
+
+`用户明确要求新 ingest 一个 index.md 到 playbook 中，并像 skill 一样对所有 playbook 进行索引和注册。本次唯一业务方向为 search，页面分类为 playbooks；索引内容来自现有 wiki/search/playbooks 下已沉淀的 playbook frontmatter 与正文适用场景，同时更新 template/playbook-template.md，要求后续新增、重命名、废弃或改变核心适用场景的 playbook 必须同步更新同目录 index.md。`
+
+### 本次修改的冲突点和解决方式
+
+`本次没有引入新的线上业务事实，只把既有 playbook 页面整理成注册索引，因此没有 raw 与生产事实冲突。处理方式是只使用现有 playbook 的 title、description、tags、owner/status 和正文触发场景做汇总，不改动各 playbook 原文结论；模板规则只新增 index 维护要求，避免后续新增 playbook 时遗漏注册。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/playbooks/index.md template/playbook-template.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260826-172821-search wiki/search/playbooks/index.md template/playbook-template.md WIKI-LOG.md
+```
+
+## 2026-08-25-144158-eui-search-query-upstream-tables
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `eui-search-query-upstream-tables-ingest-2026-08-25.md` | [eui-search-query-upstream-tables-ingest-2026-08-25.md](</raw/references/eui-search-query-upstream-tables-ingest-2026-08-25.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `dwm-impr-mt-search-session-1d.md` | [dwm-impr-mt-search-session-1d.md](</wiki/search/tables/dwm-impr-mt-search-session-1d.md>) | `新增 TikTok Search session 粒度 DWM 表页，沉淀 search_id 粒度、date 分区、核心字段、producer SQL 摘要和本需求跨机房使用 caveat。` |
+| `dwd-search-query-brand-di.md` | [dwd-search-query-brand-di.md](</wiki/search/tables/dwd-search-query-brand-di.md>) | `新增 Search Ads 查询词品牌识别 DWD 表页，沉淀 date/query/country 预期粒度、品牌字段、sensor 边界、低 PV query 左关联语义和无 zone 分区 caveat。` |
+
+### 本次修改的原因
+
+`用户明确要求 ingest EUI Search 与 Daily Keyword Search 合并重建需求涉及的 4 个上游表，并说明已有的不用 ingest。本次唯一业务方向为 search；其中 ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0 与 dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d 已有表页，因此只新增缺失的 dw_ies_search.dwm_impr_mt_search_session_1d 与 ad_search.dwd_search_query_brand_di 两张 table 页面。`
+
+### 本次修改的冲突点和解决方式
+
+`冲突点一：query daily 表是 p_date + zone 的 SG Global 聚合形态，但 session / brand 表当前取证形态均没有 zone 分区。解决方式是在新增表页中明确不能默认直接把 SG global query daily join 到 ROW-only 或无 zone 的上游表，生产方案需要区域本地聚合后再汇入 SG。冲突点二：brand 表未核到主 producer，仅返回 HPSensor，且业务反馈没有 pv<100 的 query。解决方式是将 brand 写为维度补充边界表，并明确 LEFT JOIN 不丢主表 query、INNER JOIN 或 WHERE 过滤品牌字段才会丢低覆盖 query。`
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin raw/references/eui-search-query-upstream-tables-ingest-2026-08-25.md wiki/search/tables/dwm-impr-mt-search-session-1d.md wiki/search/tables/dwd-search-query-brand-di.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260825-144145-search raw/references/eui-search-query-upstream-tables-ingest-2026-08-25.md wiki/search/tables/dwm-impr-mt-search-session-1d.md wiki/search/tables/dwd-search-query-brand-di.md WIKI-LOG.md
+```
+
 ## 2026-08-21-174137-search-dataset-sla-refresh
 
 ### 本次 ingest 的来源文件

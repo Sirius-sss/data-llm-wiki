@@ -1,4 +1,0 @@
-interface:
-  display_name: "workflow-dataset-to-fields-from-log"
-  short_description: "Import Aeolus field usage PV/UV logs and gate field ingest for the four Search traffic datasets."
-  default_prompt: "Use workflow-dataset-to-fields-from-log to import the Aeolus field usage PV/UV snapshot from the configured Lark sheet or downloaded export, filter it to the four Search traffic datasets, join it with existing field metadata, and produce a raw diff/classification report. Do not modify wiki pages or WIKI-LOG until I explicitly confirm ingest. Keep workflow-dataset-to-fields unchanged; use this workflow only for log-based field usage heat."

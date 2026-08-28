@@ -1,0 +1,106 @@
+-- ********************************************************************
+-- EUI Search / TTSA Daily Query metrics column additions.
+-- Execute DDL before deploying producer SQL changes.
+-- ********************************************************************
+
+ALTER TABLE ad_dwd.dwd_overseas_search_pv_detail_daily_utc0 ADD COLUMNS (
+  is_search_after_feed BIGINT COMMENT 'Whether the search session is after feed, from session summary',
+  is_realizable_search BIGINT COMMENT 'Whether the search session is realizable, from session summary',
+  is_search_person BIGINT COMMENT 'Whether the search session is person search, from session summary',
+  total_play_cnt BIGINT COMMENT 'Total video play count after search by search_id',
+  total_duration BIGINT COMMENT 'Total play duration after search by search_id',
+  distinct_video_played_cnt BIGINT COMMENT 'Distinct played video count after search by search_id',
+  enter_personal_detail_cnt BIGINT COMMENT 'Count entering personal detail page after search by search_id',
+  enter_music_detail_cnt BIGINT COMMENT 'Count entering music detail page after search by search_id',
+  enter_tag_detail_cnt BIGINT COMMENT 'Count entering tag detail page after search by search_id',
+  enter_product_detail_cnt BIGINT COMMENT 'Count entering product detail page after search by search_id'
+);
+
+ALTER TABLE ad_dwi.dwi_search_traffic_query_stats_di_utc0 ADD COLUMNS (
+  search_uv BIGINT COMMENT 'Distinct search devices by query daily grain',
+  after_feed_search_cnt BIGINT COMMENT 'Search count after feed by query daily grain',
+  recom_search_cnt BIGINT COMMENT 'Search count from recom_search source',
+  keyword_search_cnt BIGINT COMMENT 'Search count from default_search_keyword source',
+  comment_related_search_cnt BIGINT COMMENT 'Search count from comment_related_search source',
+  comment_highlighted_search_cnt BIGINT COMMENT 'Search count from comment_highlighted_words source',
+  feedbar_search_cnt BIGINT COMMENT 'Search count from related_search_anchor_v2 source',
+  rs_search_cnt BIGINT COMMENT 'Search count from related_search_keyword source',
+  cs_search_cnt BIGINT COMMENT 'Search count from click_recom source',
+  sug_search_cnt BIGINT COMMENT 'Search count from search_sug source',
+  normal_and_sug_search_cnt BIGINT COMMENT 'Search count from search_sug or normal_search source',
+  realizable_search_cnt BIGINT COMMENT 'Search count marked as realizable search',
+  search_content_search_cnt BIGINT COMMENT 'Search count where search target is content',
+  total_play_cnt BIGINT COMMENT 'Total video play count after search',
+  total_duration BIGINT COMMENT 'Total play duration after search',
+  distinct_video_played_cnt BIGINT COMMENT 'Distinct played video count after search',
+  enter_personal_detail_cnt BIGINT COMMENT 'Count entering personal detail page after search',
+  enter_music_detail_cnt BIGINT COMMENT 'Count entering music detail page after search',
+  enter_tag_detail_cnt BIGINT COMMENT 'Count entering tag detail page after search',
+  enter_product_detail_cnt BIGINT COMMENT 'Count entering product detail page after search'
+);
+
+ALTER TABLE ad_dwa.dwa_search_traffic_query_l200d_acc_di_utc0 ADD COLUMNS (
+  l200d_search_uv BIGINT COMMENT 'L200D accumulated search_uv',
+  l200d_after_feed_search_cnt BIGINT COMMENT 'L200D accumulated after_feed_search_cnt',
+  l200d_recom_search_cnt BIGINT COMMENT 'L200D accumulated recom_search_cnt',
+  l200d_keyword_search_cnt BIGINT COMMENT 'L200D accumulated keyword_search_cnt',
+  l200d_comment_related_search_cnt BIGINT COMMENT 'L200D accumulated comment_related_search_cnt',
+  l200d_comment_highlighted_search_cnt BIGINT COMMENT 'L200D accumulated comment_highlighted_search_cnt',
+  l200d_feedbar_search_cnt BIGINT COMMENT 'L200D accumulated feedbar_search_cnt',
+  l200d_rs_search_cnt BIGINT COMMENT 'L200D accumulated rs_search_cnt',
+  l200d_cs_search_cnt BIGINT COMMENT 'L200D accumulated cs_search_cnt',
+  l200d_sug_search_cnt BIGINT COMMENT 'L200D accumulated sug_search_cnt',
+  l200d_normal_and_sug_search_cnt BIGINT COMMENT 'L200D accumulated normal_and_sug_search_cnt',
+  l200d_realizable_search_cnt BIGINT COMMENT 'L200D accumulated realizable_search_cnt',
+  l200d_search_content_search_cnt BIGINT COMMENT 'L200D accumulated search_content_search_cnt',
+  l200d_total_play_cnt BIGINT COMMENT 'L200D accumulated total_play_cnt',
+  l200d_total_duration BIGINT COMMENT 'L200D accumulated total_duration',
+  l200d_distinct_video_played_cnt BIGINT COMMENT 'L200D accumulated distinct_video_played_cnt',
+  l200d_enter_personal_detail_cnt BIGINT COMMENT 'L200D accumulated enter_personal_detail_cnt',
+  l200d_enter_music_detail_cnt BIGINT COMMENT 'L200D accumulated enter_music_detail_cnt',
+  l200d_enter_tag_detail_cnt BIGINT COMMENT 'L200D accumulated enter_tag_detail_cnt',
+  l200d_enter_product_detail_cnt BIGINT COMMENT 'L200D accumulated enter_product_detail_cnt',
+  l199d_search_uv BIGINT COMMENT 'L199D accumulated search_uv',
+  l199d_after_feed_search_cnt BIGINT COMMENT 'L199D accumulated after_feed_search_cnt',
+  l199d_recom_search_cnt BIGINT COMMENT 'L199D accumulated recom_search_cnt',
+  l199d_keyword_search_cnt BIGINT COMMENT 'L199D accumulated keyword_search_cnt',
+  l199d_comment_related_search_cnt BIGINT COMMENT 'L199D accumulated comment_related_search_cnt',
+  l199d_comment_highlighted_search_cnt BIGINT COMMENT 'L199D accumulated comment_highlighted_search_cnt',
+  l199d_feedbar_search_cnt BIGINT COMMENT 'L199D accumulated feedbar_search_cnt',
+  l199d_rs_search_cnt BIGINT COMMENT 'L199D accumulated rs_search_cnt',
+  l199d_cs_search_cnt BIGINT COMMENT 'L199D accumulated cs_search_cnt',
+  l199d_sug_search_cnt BIGINT COMMENT 'L199D accumulated sug_search_cnt',
+  l199d_normal_and_sug_search_cnt BIGINT COMMENT 'L199D accumulated normal_and_sug_search_cnt',
+  l199d_realizable_search_cnt BIGINT COMMENT 'L199D accumulated realizable_search_cnt',
+  l199d_search_content_search_cnt BIGINT COMMENT 'L199D accumulated search_content_search_cnt',
+  l199d_total_play_cnt BIGINT COMMENT 'L199D accumulated total_play_cnt',
+  l199d_total_duration BIGINT COMMENT 'L199D accumulated total_duration',
+  l199d_distinct_video_played_cnt BIGINT COMMENT 'L199D accumulated distinct_video_played_cnt',
+  l199d_enter_personal_detail_cnt BIGINT COMMENT 'L199D accumulated enter_personal_detail_cnt',
+  l199d_enter_music_detail_cnt BIGINT COMMENT 'L199D accumulated enter_music_detail_cnt',
+  l199d_enter_tag_detail_cnt BIGINT COMMENT 'L199D accumulated enter_tag_detail_cnt',
+  l199d_enter_product_detail_cnt BIGINT COMMENT 'L199D accumulated enter_product_detail_cnt'
+);
+
+ALTER TABLE ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0 ADD COLUMNS (
+  search_uv BIGINT COMMENT 'Distinct search devices by query daily grain',
+  after_feed_search_cnt BIGINT COMMENT 'Search count after feed by query daily grain',
+  recom_search_cnt BIGINT COMMENT 'Search count from recom_search source',
+  keyword_search_cnt BIGINT COMMENT 'Search count from default_search_keyword source',
+  comment_related_search_cnt BIGINT COMMENT 'Search count from comment_related_search source',
+  comment_highlighted_search_cnt BIGINT COMMENT 'Search count from comment_highlighted_words source',
+  feedbar_search_cnt BIGINT COMMENT 'Search count from related_search_anchor_v2 source',
+  rs_search_cnt BIGINT COMMENT 'Search count from related_search_keyword source',
+  cs_search_cnt BIGINT COMMENT 'Search count from click_recom source',
+  sug_search_cnt BIGINT COMMENT 'Search count from search_sug source',
+  normal_and_sug_search_cnt BIGINT COMMENT 'Search count from search_sug or normal_search source',
+  realizable_search_cnt BIGINT COMMENT 'Search count marked as realizable search',
+  search_content_search_cnt BIGINT COMMENT 'Search count where search target is content',
+  total_play_cnt BIGINT COMMENT 'Total video play count after search',
+  total_duration BIGINT COMMENT 'Total play duration after search',
+  distinct_video_played_cnt BIGINT COMMENT 'Distinct played video count after search',
+  enter_personal_detail_cnt BIGINT COMMENT 'Count entering personal detail page after search',
+  enter_music_detail_cnt BIGINT COMMENT 'Count entering music detail page after search',
+  enter_tag_detail_cnt BIGINT COMMENT 'Count entering tag detail page after search',
+  enter_product_detail_cnt BIGINT COMMENT 'Count entering product detail page after search'
+);

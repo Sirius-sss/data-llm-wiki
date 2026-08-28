@@ -1,7 +1,7 @@
 interface:
-  display_name: "G5 Dorado 回溯审计"
-  short_description: "只读审计 Dorado/DataLeap 回溯条件、实例覆盖、上游依赖、跨机房顺序和分区可读性。"
-  default_prompt: "使用 g5-dorado-backfill-audit 处理 workflow-development-agent 的 G5 Dorado 回溯审计阶段，审计 Dorado/DataLeap 任务在指定业务日期范围内的回溯条件、实例覆盖、上游依赖、跨机房顺序和目标表分区可读性。只读核验证据，不创建回溯、不重跑、不终止、不置成功；任何线上写操作必须先完成最终回溯计划确认。"
+  display_name: "g5-dorado-backfill-audit"
+  short_description: "审计 Dorado/DataLeap 回溯条件、实例覆盖、上游依赖、跨机房顺序和分区可读性；用户确认后可用 native /task/lookBack 拉起带检查项的直接回溯。"
+  default_prompt: "使用 g5-dorado-backfill-audit 处理 workflow-agent-development 的 G5 Dorado 回溯审计阶段，审计 Dorado/DataLeap 任务在指定业务日期范围内的回溯条件、实例覆盖、上游依赖、跨机房顺序和目标表分区可读性。默认只读核验证据；用户确认最终回溯计划后，直接 Dorado 数据回溯使用 native /task/lookBack，并显式设置 checkTypes=[hive-table-partition,upstream-instance-status]、skipCheck=false。单任务非跨机房不传复查人；平台强制要求复查人时必须阻塞并让用户提供账号。不要用发布包链路或无法设置检查项的 CLI 封装代替直接回溯。"
 
 policy:
   allow_implicit_invocation: true

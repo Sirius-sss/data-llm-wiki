@@ -1,7 +1,7 @@
 interface:
-  display_name: "Pipeline 血缘图绘制"
-  short_description: "绘制数据生产血缘图：Mermaid flowchart TD、真实资产节点、实线 lineage、同步组和 wiki click 链接。"
-  default_prompt: "使用 pipeline-painting 绘制数据生产血缘图。只画真实资产和已核实 lineage，使用 Mermaid flowchart TD 和实线箭头；已有 wiki page 的节点添加 click 链接，外部平台链接放在图下说明。"
+  display_name: "pipeline-painting"
+  short_description: "绘制数据生产血缘图：Mermaid flowchart TD、真实资产节点、实线 lineage、单同步节点和 wiki click 链接。"
+  default_prompt: "使用 pipeline-painting 绘制数据生产血缘图。只画真实资产和已核实 lineage，机房同步只画一个写明 3机房 + 同步任务的承载节点；已有 wiki page 的节点添加 click 链接，外部平台链接放在图下说明。"
 
 policy:
   allow_implicit_invocation: true

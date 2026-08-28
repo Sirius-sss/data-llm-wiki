@@ -11,12 +11,14 @@ PRD: <prd_link>
 
 # BackGround
 
-<1-2 sentences: business / data background and current gap. Keep it brief.>
+<1-2 sentences: business / data background and current gap. Keep it brief. Do not describe the implementation chain here.>
 
 交付：
 
-- <deliverable 1: table / producer / dataset / dashboard / report, with concrete asset name>
-- <deliverable 2>
+<!-- BackGround delivery rule: write only the stable PRD/business deliverable. Say what the business user will be able to see or use after delivery, such as dataset/dashboard capability, key metrics, and key dimensions. Do not list implementation tables, producer tasks, SQL edits, DDL/schema work, sync tasks, rollout steps, or per-layer development assets here. Put those details in Data Models / Tables&Datasets / metric口径 / Test Case / Backfill. If the technical方案 changes but the PRD-facing deliverable is unchanged, keep this list unchanged except to remove accidental implementation detail. -->
+
+- <business deliverable 1: final dataset / dashboard / report capability and the key metrics users need to observe>
+- <business deliverable 2: key dimensions / filters / acceptance-visible behavior>
 
 # Research
 
@@ -33,10 +35,11 @@ PRD: <prd_link>
 <Feishu whiteboard lineage diagram generated through `pipeline-painting` / painting-blood. Draw the complete known chain from source facts / labels to producer, target table, dataset, and downstream dashboard/report.
 
 Lineage diagram hard rules:
-- Layout: keep the main development chain centered and top-to-bottom; place side inputs next to the node they feed; order nodes and edges by layer to minimize crossing lines. If the first render has obvious crossing lines, rearrange nodes / subgraphs or split the diagram before publishing. The final diagram must be easy to read, not just technically correct.
+- Layout: keep the main development chain centered and top-to-bottom; place side inputs next to the node they feed; order nodes and edges by layer to minimize crossing lines. If the first render has obvious crossing lines, rearrange nodes / edge order or split the diagram before publishing. The final diagram must be easy to read, not just technically correct.
 - Node text: every node label must end with SLA text. Existing assets use `（SLA:<T/T-1/T-N/未知>）`; new assets use `（预计SLA:<T/T-1/T-N/未知>）`. Do not omit SLA on any node.
 - SLA source: for existing assets, first read SLA from the asset's local wiki page properties / page content. If the wiki page is missing or has no SLA, check online operation / producer evidence such as Dorado/DataLeap latest output, schedule, partition freshness, or dataset refresh status, and infer the closest `T` / `T-1` / `T-N` form from latest output time vs current time. If still unresolved, write `未知`.
-- Node color: existing assets that require development modification, SQL/schema change, sync/schema approval, dataset configuration, or dashboard configuration use orange; newly created data assets use light blue even though they are part of development; other context/source assets use gray.
+- Node color: only newly created data assets use light blue; existing assets that require development modification, SQL/schema change, sync/schema approval, dataset configuration, or dashboard configuration use orange; other context/source assets use gray.
+- Sync node: cross-region / multi-DC sync is drawn as one sync carrier asset node, and the node label must say `3机房 + 同步任务`. Do not split the diagram by SG / US / EU, partition, or sync task, and do not use a sync subgraph.
 - Edge style: use only solid arrows (`-->`) for verified lineage. Do not use dashed / dotted edges such as `-.->`; uncertain or proposed relationships go in the text, not in the diagram.
 - Asset coverage: include the complete known development chain, but do not turn the diagram into a full wiki pipeline graph. Keep only assets needed to understand this Tech Design.
 - Wiki hygiene: if a new asset appears in the Tech Design and no corresponding wiki page exists, explicitly recommend adding / ingesting that asset into the wiki in the local working doc and final note. Do not silently invent a wiki link.>

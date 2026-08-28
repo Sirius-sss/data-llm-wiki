@@ -16,9 +16,16 @@ tables_datasets_v2.xml
 # <<< data-adk gitignore (managed) <<<
 log/
 .local-change.log
+.env.local
 skills/workflows/*
-!skills/workflows/workflow-development-agent/
-!skills/workflows/workflow-development-agent/**
+!skills/workflows/workflow-agent-development/
+!skills/workflows/workflow-agent-development/**
+!skills/workflows/workflow-wiki-dataset-to-fields/
+!skills/workflows/workflow-wiki-dataset-to-fields/**
+!skills/workflows/workflow-wiki-dataset-to-fields-from-log/
+!skills/workflows/workflow-wiki-dataset-to-fields-from-log/**
+!skills/workflows/workflow-wiki-table-to-fields/
+!skills/workflows/workflow-wiki-table-to-fields/**
 
 # Keep raw evidence local-only; track only empty folder placeholders.
 raw/**

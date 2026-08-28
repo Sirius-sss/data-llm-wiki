@@ -24,9 +24,37 @@ packageType: data-dev
 
 ## 依赖能力
 
-- Datapi workflow：提供上游通用维表候选和简化口径。
+- Datapi / DataPulse Dify app：提供上游通用维表候选和简化口径。
 - 本 Skill 自带脚本：解析 `dict / list / stringified list` 等返回结构。
 - 可选上下文：`baseline_bp`、`table_type`。
+
+## 运行配置
+
+默认 Dify endpoint：
+
+```text
+SOURCE_TABLE_WORKFLOW_BASE_URL=http://datapulse.tiktok-row.net/dify/v1
+```
+
+API key 不得写入 git。调用前使用本地环境变量或 ignored 的 `.env.local`：
+
+```bash
+export SOURCE_TABLE_WORKFLOW_API_KEY='<your_dify_app_key>'
+```
+
+脚本支持 `auto / workflow / chat / completion` 四种 Dify 模式。默认 `auto` 会先尝试 `/info`、`/parameters` 探测应用类型和输入变量；如果当前网络没有访问配置的 DataPulse Dify endpoint，脚本会明确报 `network ACL`，不能把它解释成“无候选”。
+
+环境变量优先使用 `SOURCE_TABLE_WORKFLOW_*`。历史兼容变量 `DATAPI_WORKFLOW_*`、`DATAPI_DIFY_*`、`DIFY_*` 仍可用，但新配置不要继续使用旧的 `datapulse-dify-inner.byteintl.net/v1`。
+
+如果已知 app 是 workflow 且输入变量不是 `query`，显式传：
+
+```bash
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
+  --query app_id \
+  --mode workflow \
+  --query-input-name '<input_variable>' \
+  --format json
+```
 
 ## 核心判定原则
 

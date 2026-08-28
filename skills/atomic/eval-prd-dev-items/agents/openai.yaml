@@ -1,0 +1,7 @@
+interface:
+  display_name: "eval-prd-dev-items"
+  short_description: "Append PRD development fields to a Lark 需求开发项 sheet."
+  default_prompt: "Use $eval-prd-dev-items to parse my PRD, draft field-level development rows for review, and append approved rows to the fixed Lark sheet."
+
+policy:
+  allow_implicit_invocation: true

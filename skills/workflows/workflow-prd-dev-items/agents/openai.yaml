@@ -1,7 +1,0 @@
-interface:
-  display_name: "workflow-prd-dev-items"
-  short_description: "Append PRD development fields to a Lark 需求开发项 sheet."
-  default_prompt: "Use $workflow-prd-dev-items to parse my PRD, grill for the target spreadsheet link if missing, and append field-level development rows using the target sheet's existing headers, style, and merged-cell format."
-
-policy:
-  allow_implicit_invocation: true

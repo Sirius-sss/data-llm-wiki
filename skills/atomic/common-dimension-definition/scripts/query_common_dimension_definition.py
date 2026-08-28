@@ -13,8 +13,10 @@ from typing import Any
 from urllib import error, request
 
 
-DEFAULT_BASE_URL = "http://datapulse-dify-inner.byteintl.net/v1"
-DEFAULT_USER = "codex_common_dimension_definition"
+DEFAULT_BASE_URL = "http://datapulse.tiktok-row.net/dify/v1"
+DEFAULT_USER = "common_dimension_source_table"
+DEFAULT_QUERY_INPUT = "query"
+APP_MODES = ("auto", "workflow", "chat", "completion")
 
 
 def load_local_env() -> None:
@@ -60,17 +62,68 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--base-url",
-        default=os.environ.get("DATAPI_WORKFLOW_BASE_URL", DEFAULT_BASE_URL),
-        help="Datapi workflow base URL.",
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_BASE_URL")
+        or os.environ.get("DATAPI_WORKFLOW_BASE_URL")
+        or os.environ.get("DATAPI_DEFINITION_WORKFLOW_BASE_URL")
+        or os.environ.get("DIFY_BASE_URL")
+        or DEFAULT_BASE_URL,
+        help="Datapi Dify API base URL.",
     )
     parser.add_argument(
         "--api-key",
-        default=os.environ.get("DATAPI_WORKFLOW_API_KEY") or os.environ.get("DATAPI_API_KEY"),
-        help="Datapi workflow API key.",
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_API_KEY")
+        or os.environ.get("DATAPI_WORKFLOW_API_KEY")
+        or os.environ.get("DATAPI_DEFINITION_WORKFLOW_API_KEY")
+        or os.environ.get("DATAPI_DIFY_API_KEY")
+        or os.environ.get("DIFY_API_KEY")
+        or os.environ.get("DATAPI_API_KEY"),
+        help="Datapi Dify app API key.",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=APP_MODES,
+        default=os.environ.get("DATAPI_DIFY_APP_MODE", "auto"),
+        help="Dify app API mode. auto probes /info when possible, then falls back to workflow.",
+    )
+    parser.add_argument(
+        "--query-input-name",
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_QUERY_INPUT")
+        or os.environ.get("DATAPI_WORKFLOW_QUERY_INPUT")
+        or os.environ.get("DATAPI_DEFINITION_WORKFLOW_QUERY_INPUT")
+        or os.environ.get("DATAPI_DIFY_QUERY_INPUT")
+        or "",
+        help="Workflow input variable name for the dimension query. Auto-probed when possible; defaults to query.",
+    )
+    parser.add_argument(
+        "--baseline-input-name",
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_BASELINE_INPUT")
+        or os.environ.get("DATAPI_WORKFLOW_BASELINE_INPUT")
+        or "baseline_bp",
+        help="Optional Dify input variable name for baseline_bp when --send-context-inputs is used.",
+    )
+    parser.add_argument(
+        "--table-type-input-name",
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_TABLE_TYPE_INPUT")
+        or os.environ.get("DATAPI_WORKFLOW_TABLE_TYPE_INPUT")
+        or "table_type",
+        help="Optional Dify input variable name for table_type when --send-context-inputs is used.",
+    )
+    parser.add_argument(
+        "--send-context-inputs",
+        action="store_true",
+        help="Send baseline_bp and table_type to Dify inputs in addition to using them for local filtering.",
+    )
+    parser.add_argument(
+        "--no-probe",
+        action="store_true",
+        help="Skip /info and /parameters probing and use explicit/default mode and input names.",
     )
     parser.add_argument(
         "--user",
-        default=os.environ.get("DATAPI_WORKFLOW_USER", DEFAULT_USER),
+        default=os.environ.get("SOURCE_TABLE_WORKFLOW_USER")
+        or os.environ.get("DATAPI_WORKFLOW_USER")
+        or os.environ.get("DATAPI_DEFINITION_WORKFLOW_USER")
+        or DEFAULT_USER,
         help="User identifier sent to the Datapi workflow.",
     )
     parser.add_argument(
@@ -92,22 +145,38 @@ def require_api_key(api_key: str | None) -> str:
     if api_key:
         return api_key
     raise SystemExit(
-        "Missing Datapi API key. Set DATAPI_WORKFLOW_API_KEY or pass --api-key explicitly."
+        "Missing Datapi Dify API key. Set SOURCE_TABLE_WORKFLOW_API_KEY, "
+        "DATAPI_WORKFLOW_API_KEY, DATAPI_DIFY_API_KEY, DIFY_API_KEY, or pass --api-key explicitly."
     )
 
 
-def post_workflow(base_url: str, api_key: str, query: str, user: str, timeout: int) -> dict[str, Any]:
-    url = base_url.rstrip("/") + "/workflows/run"
-    payload = {
-        "inputs": {"query": query},
-        "user": user,
-        "response_mode": "blocking",
-    }
-    body = json.dumps(payload).encode("utf-8")
+def explain_http_error(exc: error.HTTPError) -> str:
+    detail = exc.read().decode("utf-8", errors="replace")
+    if exc.code == 403 and ("网络权限受限" in detail or "rd-network" in detail):
+        return (
+            "Datapi Dify HTTP 403: current network segment cannot access the endpoint. "
+            "This is a network ACL issue, not a no-data result. Apply/enable access to "
+            "the configured DataPulse Dify endpoint, then retry."
+        )
+    if "<html" in detail.lower():
+        detail = detail[:1000]
+    return f"Datapi Dify HTTP {exc.code}: {detail}"
+
+
+def request_json(
+    base_url: str,
+    api_key: str,
+    path: str,
+    timeout: int,
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    url = base_url.rstrip("/") + path
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    method = "GET" if payload is None else "POST"
     req = request.Request(
         url,
-        data=body,
-        method="POST",
+        data=data,
+        method=method,
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
@@ -117,10 +186,175 @@ def post_workflow(base_url: str, api_key: str, query: str, user: str, timeout: i
         with request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise SystemExit(f"Datapi workflow HTTP {exc.code}: {detail}") from exc
+        raise SystemExit(explain_http_error(exc)) from exc
     except error.URLError as exc:
-        raise SystemExit(f"Datapi workflow request failed: {exc}") from exc
+        raise SystemExit(f"Datapi Dify request failed: {exc}") from exc
+
+
+def collect_variables(value: Any) -> list[str]:
+    variables: list[str] = []
+    if isinstance(value, dict):
+        variable = value.get("variable")
+        if isinstance(variable, str) and variable:
+            variables.append(variable)
+        for nested in value.values():
+            variables.extend(collect_variables(nested))
+    elif isinstance(value, list):
+        for item in value:
+            variables.extend(collect_variables(item))
+    return variables
+
+
+def probe_app(base_url: str, api_key: str, timeout: int) -> tuple[str | None, str | None]:
+    mode: str | None = None
+    query_input_name: str | None = None
+
+    try:
+        info = request_json(base_url, api_key, "/info", timeout)
+        raw_mode = str(info.get("mode") or info.get("app_mode") or "").strip().lower()
+        if raw_mode in {"workflow", "advanced-workflow"}:
+            mode = "workflow"
+        elif raw_mode in {"chat", "advanced-chat", "agent-chat"}:
+            mode = "chat"
+        elif raw_mode in {"completion", "text-generation"}:
+            mode = "completion"
+    except SystemExit as exc:
+        if "network segment cannot access" in str(exc):
+            raise
+    except Exception:
+        pass
+
+    try:
+        params = request_json(base_url, api_key, "/parameters", timeout)
+        variables = collect_variables(params)
+        preferred = (
+            "query",
+            "input",
+            "dimension",
+            "dimension_name",
+            "field",
+            "field_name",
+            "name",
+        )
+        for candidate in preferred:
+            if candidate in variables:
+                query_input_name = candidate
+                break
+        if not query_input_name and variables:
+            query_input_name = variables[0]
+    except SystemExit as exc:
+        if "network segment cannot access" in str(exc):
+            raise
+    except Exception:
+        pass
+
+    return mode, query_input_name
+
+
+def build_inputs(
+    query: str,
+    query_input_name: str,
+    baseline_bp: str,
+    table_type: str,
+    baseline_input_name: str,
+    table_type_input_name: str,
+    send_context_inputs: bool,
+) -> dict[str, Any]:
+    inputs: dict[str, Any] = {query_input_name: query}
+    if send_context_inputs and baseline_bp:
+        inputs[baseline_input_name] = baseline_bp
+    if send_context_inputs and table_type:
+        inputs[table_type_input_name] = table_type
+    return inputs
+
+
+def post_dify_app(
+    base_url: str,
+    api_key: str,
+    mode: str,
+    inputs: dict[str, Any],
+    query: str,
+    user: str,
+    timeout: int,
+) -> dict[str, Any]:
+    if mode == "workflow":
+        path = "/workflows/run"
+        payload = {
+            "inputs": inputs,
+            "user": user,
+            "response_mode": "blocking",
+        }
+    elif mode == "chat":
+        path = "/chat-messages"
+        payload = {
+            "inputs": inputs,
+            "query": query,
+            "user": user,
+            "response_mode": "blocking",
+        }
+    elif mode == "completion":
+        path = "/completion-messages"
+        payload = {
+            "inputs": inputs,
+            "user": user,
+            "response_mode": "blocking",
+        }
+    else:
+        raise ValueError(f"unsupported Dify mode: {mode}")
+
+    response = request_json(base_url, api_key, path, timeout, payload)
+    response["_dify_call"] = {"mode": mode, "path": path, "input_keys": sorted(inputs)}
+    return response
+
+
+def post_auto(
+    base_url: str,
+    api_key: str,
+    requested_mode: str,
+    query_input_name: str,
+    query: str,
+    baseline_bp: str,
+    table_type: str,
+    baseline_input_name: str,
+    table_type_input_name: str,
+    send_context_inputs: bool,
+    user: str,
+    timeout: int,
+    no_probe: bool,
+) -> dict[str, Any]:
+    probed_mode: str | None = None
+    probed_query_input: str | None = None
+    if not no_probe:
+        probed_mode, probed_query_input = probe_app(base_url, api_key, timeout)
+
+    mode = requested_mode
+    if mode == "auto":
+        mode = probed_mode or "workflow"
+    input_name = query_input_name or probed_query_input or DEFAULT_QUERY_INPUT
+    inputs = build_inputs(
+        query,
+        input_name,
+        baseline_bp,
+        table_type,
+        baseline_input_name,
+        table_type_input_name,
+        send_context_inputs,
+    )
+
+    if requested_mode != "auto":
+        return post_dify_app(base_url, api_key, mode, inputs, query, user, timeout)
+
+    modes = [mode] + [item for item in ("workflow", "chat", "completion") if item != mode]
+    errors: list[str] = []
+    for candidate_mode in modes:
+        try:
+            return post_dify_app(base_url, api_key, candidate_mode, inputs, query, user, timeout)
+        except SystemExit as exc:
+            message = str(exc)
+            if "network segment cannot access" in message:
+                raise
+            errors.append(f"{candidate_mode}: {message}")
+    raise SystemExit("Datapi Dify auto mode failed. Tried modes: " + " | ".join(errors))
 
 
 def try_parse_embedded_result(raw_result: Any) -> Any:
@@ -145,6 +379,12 @@ def try_parse_embedded_result(raw_result: Any) -> Any:
 
 def extract_candidates(parsed_result: Any) -> list[dict[str, Any]]:
     if isinstance(parsed_result, dict):
+        for key in ("candidates", "result", "data", "records", "items"):
+            nested = parsed_result.get(key)
+            if isinstance(nested, list):
+                nested_candidates = [item for item in nested if isinstance(item, dict)]
+                if nested_candidates:
+                    return nested_candidates
         return [parsed_result]
     if isinstance(parsed_result, list):
         return [item for item in parsed_result if isinstance(item, dict)]
@@ -249,6 +489,24 @@ def select_candidates(
     return ("ambiguous", None, recommended, reason, ranked)
 
 
+def extract_raw_result(response: dict[str, Any]) -> Any:
+    workflow_data = response.get("data") or {}
+    outputs = workflow_data.get("outputs") or {}
+    if isinstance(outputs, dict):
+        for key in ("result", "text", "answer", "output", "data"):
+            if key in outputs:
+                return outputs[key]
+        if len(outputs) == 1:
+            return next(iter(outputs.values()))
+        if outputs:
+            return outputs
+
+    for key in ("answer", "result", "text", "output", "data"):
+        if key in response and key != "data":
+            return response[key]
+    return None
+
+
 def normalize_result(
     query: str,
     response: dict[str, Any],
@@ -257,8 +515,7 @@ def normalize_result(
     top: int,
 ) -> dict[str, Any]:
     workflow_data = response.get("data") or {}
-    outputs = workflow_data.get("outputs") or {}
-    parsed_result = try_parse_embedded_result(outputs.get("result"))
+    parsed_result = try_parse_embedded_result(extract_raw_result(response))
     candidates = extract_candidates(parsed_result)
     result_kind = classify_result(parsed_result, candidates)
     selection_status, selected_candidate, recommended_candidate, selection_reason, ranked = select_candidates(
@@ -282,9 +539,14 @@ def normalize_result(
         "candidates": candidates,
         "source": {
             "base_url": response.get("base_url"),
+            "dify_mode": (response.get("_dify_call") or {}).get("mode"),
+            "dify_path": (response.get("_dify_call") or {}).get("path"),
+            "input_keys": (response.get("_dify_call") or {}).get("input_keys"),
             "task_id": response.get("task_id"),
             "workflow_run_id": workflow_data.get("workflow_run_id") or response.get("workflow_run_id"),
             "status": workflow_data.get("status"),
+            "conversation_id": response.get("conversation_id"),
+            "message_id": response.get("message_id"),
         },
         "raw_result": parsed_result,
     }
@@ -347,12 +609,20 @@ def main() -> int:
     load_local_env()
     args = parse_args()
     api_key = require_api_key(args.api_key)
-    response = post_workflow(
+    response = post_auto(
         args.base_url,
         api_key,
+        args.mode,
+        args.query_input_name,
         args.query,
+        args.baseline_bp,
+        args.table_type,
+        args.baseline_input_name,
+        args.table_type_input_name,
+        args.send_context_inputs,
         args.user,
         args.timeout,
+        args.no_probe,
     )
     response["base_url"] = args.base_url.rstrip("/")
     result = normalize_result(

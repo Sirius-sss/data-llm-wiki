@@ -1,0 +1,213 @@
+<title>Tech Design - intent 看板新增剔除 pseudo ads 外流 PVR 指标</title>
+
+<p>Author: <cite type="user" user-id="ou_5fd5176823da8e31ef63b16c7a38e5de"></cite></p>
+<p>Reviewer / Owner: <cite type="user" user-id="ou_5fd5176823da8e31ef63b16c7a38e5de"></cite></p>
+<p>Created Date: 2026-08-27</p>
+<p>Last Modified Date: 2026-08-27</p>
+<p>PRD: <a href="https://bytedance.larkoffice.com/wiki/MK1DwI5nbijolYkZ2hAc2vqXnkg">NCMD TTSA DataRequest PRD- intent看板新增剔除pseudo ads的外流pvr指标</a></p>
+
+<h1>BackGround</h1>
+<p>Search Intent Analysis 数据集已有外流分位次 PVR 指标，但缺少剔除 pseudo ads 后的外流 PVR 与 Top4 外流 PVR。该缺口会影响 Intent 看板和周报对外流分位次的判断。</p>
+<p>交付：</p>
+<ul>
+  <li>Intent 看板 / Search Intent Analysis 可查询 `PVR (Excluding Pseudo Ads) Outer Flow` 和 `Top4 Position PVR (Excluding Pseudo Ads) Outer Flow` 两个新增指标。</li>
+  <li>新增指标沿用现有维度，数据覆盖 SG / US-TTP / EU-TTP，历史口径回溯到 2025-01-01 起，对齐原数据集时间语义。</li>
+</ul>
+
+<h1>Research</h1>
+<table>
+  <thead>
+    <tr><th>飞书文档</th><th>简要说明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://bytedance.larkoffice.com/wiki/D5ygwlgWJihxUNkBQ7CcQTlZnzc">Tech Design - 流量数据改造方案</a></td>
+      <td>支撑 Search Intent Analysis 所属四个流量数据集的 Fabric 广告节点建模、纯广告 / 流量 / 混合派生指标分类、以及 Intent New 约 0.3% diff caveat。</td>
+    </tr>
+    <tr>
+      <td><a href="https://bytedance.larkoffice.com/wiki/C4s7wxXPVitdsmk7p87c8BPDnfb">流量数据集纯广告指标添加指南</a></td>
+      <td>支撑已改造流量数据集新增指标时，需先确认表达式依赖字段已在目标 dataset / Fabric model 中可见，再做字段表达式和新旧口径验数。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1>Data Models</h1>
+<h2>血缘图</h2>
+<whiteboard type="mermaid">flowchart TD
+    query["query intent BMQ / query info（SLA:未知）"]
+    adcore["ad core ETL / ad stats ODS（SLA:未知）"]
+    search["search impression ODS / session / doc summary（SLA:未知）"]
+    admetrics["ad_dwa.dwa_search_traffic_ad_metrics_di_utc0（SLA:未知）"]
+    usermetrics["ad_dwa.dwa_search_traffic_intent_user_metrics_di_utc0（SLA:未知）"]
+    dm["ad_dm.dm_search_traffic_intent_metrics_di_utc0（SLA:未知）\n修改：新增/暴露 outer 剔 pseudo 分子字段"]
+    fabricview["ad_dwa.dwa_search_traffic_ad_intent_stats_di_utc0_view（SLA:未知）"]
+    sync["SG / US-TTP / EU-TTP 3机房 + 同步任务（SLA:未知）"]
+    dataset["Search Intent Dataset New SG / Search Intent Analysis（SLA:T-2）\n修改：新增 2 个 PVR 指标"]
+    dashboard["Intent 看板 / 周报取数（SLA:未知）\n修改：暴露新增指标"]
+    legendNew["图例：新增数据资产（本需求暂无）"]
+    legendModified["图例：存量修改资产"]
+    legendContext["图例：上下文资产 / 只读依赖"]
+
+    query --&gt; admetrics
+    adcore --&gt; admetrics
+    search --&gt; usermetrics
+    admetrics --&gt; dm
+    usermetrics --&gt; dm
+    dm --&gt; sync
+    sync --&gt; dataset
+    admetrics --&gt; fabricview
+    fabricview --&gt; dataset
+    dataset --&gt; dashboard
+
+    classDef newAsset fill:#E8F3FF,stroke:#3370FF,color:#1F2329,stroke-width:1px;
+    classDef modified fill:#FFEAD5,stroke:#F59E0B,color:#1F2329,stroke-width:2px;
+    classDef context fill:#F2F3F5,stroke:#C9CDD4,color:#1F2329,stroke-width:1px;
+
+    class dm,dataset,dashboard,legendModified modified;
+    class query,adcore,search,admetrics,usermetrics,fabricview,sync,legendContext context;
+    class legendNew newAsset;</whiteboard>
+
+<h2>Tables&amp;Datasets</h2>
+
+<h3>ad_dm.dm_search_traffic_intent_metrics_di_utc0</h3>
+<table>
+  <thead>
+    <tr><th>Data Center</th><th>Timezone</th><th>Asset</th><th>开发平台</th><th>开发项目</th><th>开发说明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SG / US-TTP / EU-TTP</td>
+      <td>UTC0</td>
+      <td>ad_dm.dm_search_traffic_intent_metrics_di_utc0</td>
+      <td><a href="https://dataleap-oceanus.tiktok-row.net/dorado/development/node/5k9xqRXk?project=global_1156">Oceanus Global node</a></td>
+      <td>新增或暴露两个 BIGINT 分子字段：`outer_ad_show_valid_pv_without_pseudo_ads`、`g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads`。</td>
+      <td>PRD 需要 outer + excluding pseudo ads 口径。当前 Coral DDL 已有 `outer_show_valid_pv`、`g_pos_0_to_3_outer_ad_show_valid_pv`、`g_pos_0_outer_ad_show_valid_pv_without_pseudo_ads`、`g_pos_0_to_3_ad_show_valid_pv_without_pseudo_ads`，但未命中完整字段 `outer_ad_show_valid_pv_without_pseudo_ads` 与 `g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads`。开发时不得用非 outer、shop-only 或 Top6 字段替代。DECC / sourceRegionInfos 当前待 owner 回填，若新增物理字段需要同步到 TTP / EU，应在上线前补齐 schema / DataVersion / apply 证据。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Search Intent Dataset New SG / Search Intent Analysis</h3>
+<table>
+  <thead>
+    <tr><th>Data Center</th><th>Timezone</th><th>Asset</th><th>开发平台</th><th>开发项目</th><th>开发说明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SG</td>
+      <td>UTC0</td>
+      <td>Search Intent Dataset New SG / Search Intent Analysis</td>
+      <td><a href="https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1284482?appId=801258&amp;belong=1">Aeolus dataset 1284482</a></td>
+      <td>新增 `PVR (Excluding Pseudo Ads) Outer Flow` 与 `Top4 Position PVR (Excluding Pseudo Ads) Outer Flow` 两个 dataset 指标。</td>
+      <td>两个指标均为混合派生指标：分子来自补齐后的 outer 剔 pseudo 广告有效展示 PV，分母沿用现有 `Search PV`。表达式只能引用 dataset 已暴露字段；字段上线前需确认分子字段在 dataset field list 中可见，并按 dataset join key 验数。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Intent 看板</h3>
+<table>
+  <thead>
+    <tr><th>Data Center</th><th>Timezone</th><th>Asset</th><th>开发平台</th><th>开发项目</th><th>开发说明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SG / US-TTP / EU-TTP</td>
+      <td>UTC0</td>
+      <td>Intent 看板 / 周报取数入口</td>
+      <td>待确认，owner 回填看板配置链接</td>
+      <td>将两个新增指标暴露给看板查询和周报取数。</td>
+      <td>沿用现有维度，不新增维度。验收时需确认看板能按现有 `p_date`、Data Center、search_tab、country_code、app_code、intent label / category 等维度查询新指标。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>新增字段口径 / 指标口径</h2>
+<table>
+  <thead>
+    <tr><th>Type</th><th>Name</th><th>Description</th><th>Data Source</th><th>Calculation Logic</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>metric source field</td>
+      <td>outer_ad_show_valid_pv_without_pseudo_ads</td>
+      <td>外流广告有效展示 PV，剔除 pseudo ads。</td>
+      <td>ad_dm.dm_search_traffic_intent_metrics_di_utc0，需新增或暴露。</td>
+      <td>按 outer flow 边界过滤广告有效展示 PV，并剔除 pseudo ads；字段口径参考已有首位 outer 剔 pseudo 字段，但去掉首位限制。</td>
+    </tr>
+    <tr>
+      <td>metric source field</td>
+      <td>g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads</td>
+      <td>外流 Top4 广告有效展示 PV，剔除 pseudo ads。</td>
+      <td>ad_dm.dm_search_traffic_intent_metrics_di_utc0，需新增或暴露。</td>
+      <td>在 outer flow 边界内限制 `g_pos` 为 0 到 3，并剔除 pseudo ads。PRD 写法 `g_pos_0_3_outer_ad_show_valid_pv_without_pseudo_ads` 在实现时建议统一为既有命名风格 `g_pos_0_to_3_*`。</td>
+    </tr>
+    <tr>
+      <td>metric</td>
+      <td>PVR (Excluding Pseudo Ads) Outer Flow</td>
+      <td>剔除 pseudo ads 的外流 PVR。</td>
+      <td>Search Intent Dataset New SG。</td>
+      <td>`sum([outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])`。</td>
+    </tr>
+    <tr>
+      <td>metric</td>
+      <td>Top4 Position PVR (Excluding Pseudo Ads) Outer Flow</td>
+      <td>剔除 pseudo ads 的外流 Top4 PVR。</td>
+      <td>Search Intent Dataset New SG。</td>
+      <td>`sum([g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])`。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1>Test Case</h1>
+<ul>
+  <li>字段存在性：上线后确认 Hive DDL、Aeolus dataset fields 中均可见两个完整分子字段，且数据类型为整数型指标。</li>
+  <li>口径防误用：确认新增指标未引用 `g_pos_0_to_3_ad_show_valid_pv_without_pseudo_ads`、shop-only、Top6 或 without promote 字段。</li>
+  <li>指标公式：确认两个 dataset 指标表达式分别使用 `sum([outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])` 与 `sum([g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])`。</li>
+  <li>回卷验数：按 dataset 现有 join key 聚合，新增分子与相邻口径进行趋势 / diff 对比；Top4 outer 剔 pseudo 应不大于 Top4 outer 未剔 pseudo，首位 outer 剔 pseudo 应不大于 Top4 outer 剔 pseudo。</li>
+  <li>看板验收：Intent 看板可按现有维度查询两个新增指标，覆盖 SG / US-TTP / EU-TTP；垂搜或高维度结论需注明 Intent New 数据集截断 caveat。</li>
+</ul>
+<pre lang="sql" caption="字段与指标验数示例"><code>-- 1. 分子字段存在性和基础非负校验
+select
+  p_date,
+  zone,
+  sum(outer_ad_show_valid_pv_without_pseudo_ads) as outer_pv_ex_pseudo,
+  sum(g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads) as top4_outer_pv_ex_pseudo,
+  sum(g_pos_0_outer_ad_show_valid_pv_without_pseudo_ads) as first_outer_pv_ex_pseudo,
+  sum(g_pos_0_to_3_outer_ad_show_valid_pv) as top4_outer_pv,
+  sum(search_pv) as search_pv
+from ad_dm.dm_search_traffic_intent_metrics_di_utc0
+where p_date between '${start_date}' and '${end_date}'
+group by p_date, zone;
+
+-- 2. PVR 口径复算，用于和 Aeolus 指标查询结果对齐
+select
+  p_date,
+  zone,
+  sum(outer_ad_show_valid_pv_without_pseudo_ads) / sum(search_pv) as pvr_ex_pseudo_outer_flow,
+  sum(g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads) / sum(search_pv) as top4_pvr_ex_pseudo_outer_flow
+from ad_dm.dm_search_traffic_intent_metrics_di_utc0
+where p_date between '${start_date}' and '${end_date}'
+group by p_date, zone;</code></pre>
+
+<h1>Backfill</h1>
+<table>
+  <thead>
+    <tr><th>表名</th><th>运维链接（尽量提供）</th><th>需要回溯多久</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ad_dm.dm_search_traffic_intent_metrics_di_utc0</td>
+      <td><a href="https://dataleap-sg.tiktok-row.net/dorado/task?searchType=content&amp;keyword=304619354&amp;taskStatus=default&amp;scheduleType=default&amp;taskType=default&amp;taskAlarmRuleType=0&amp;onlyQuerySelf=false&amp;nodeType=task_flow&amp;taskTag=&amp;frequency=default&amp;env=prod&amp;project=sg_1156">Dorado 运维搜索：304619354</a></td>
+      <td>2025-01-01 至 上线日</td>
+    </tr>
+    <tr>
+      <td>Search Intent Dataset New SG / Search Intent Analysis</td>
+      <td><a href="https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1284482?appId=801258&amp;belong=1">Aeolus dataset 1284482</a></td>
+      <td>2025-01-01 至 上线日；对齐原数据集时间口径</td>
+    </tr>
+    <tr>
+      <td>Intent 看板</td>
+      <td>待确认，owner 回填看板发布 / 刷新入口</td>
+      <td>2025-01-01 至 上线日；按看板缓存和 dataset 刷新能力确认</td>
+    </tr>
+  </tbody>
+</table>

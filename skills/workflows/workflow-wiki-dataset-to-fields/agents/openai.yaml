@@ -1,0 +1,7 @@
+interface:
+  display_name: "workflow-wiki-dataset-to-fields"
+  short_description: "Export Aeolus dataset fields and heat for wiki preparation."
+  default_prompt: "Use $workflow-wiki-dataset-to-fields to export one Aeolus dataset's fields and heat to the confirmed Feishu or local target without ingesting until I confirm."
+
+policy:
+  allow_implicit_invocation: true

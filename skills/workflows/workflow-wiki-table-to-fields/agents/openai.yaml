@@ -1,0 +1,4 @@
+interface:
+  display_name: "workflow-wiki-table-to-fields"
+  short_description: "Export Coral/Hive table fields, comments, partition fields, and usage heat signals to a Feishu or raw field table."
+  default_prompt: "Use $workflow-wiki-table-to-fields to export one Coral/Hive table's fields and usage heat to the confirmed Feishu or local target without ingesting unless I explicitly request it."

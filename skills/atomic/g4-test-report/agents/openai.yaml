@@ -1,7 +1,7 @@
 interface:
-  display_name: "G4 测试报告"
-  short_description: "汇总发布前/发布后的数据验证、回归验证、风险和进入 G6/G5 的条件。"
-  default_prompt: "使用 g4-test-report 处理 workflow-development-agent 的 G4 测试阶段。先读取 state.json 中当前 G4 plan step，判断本次是开发前基线测试、发布前测试还是发布后测试；开发前基线测试允许 G3 尚未开始，发布前/发布后测试需确认 G3 已通过或有可接受 WARN。读取需求 checklist、Tech Design 工作文档、code-diff.md、开发证据、CI 输出和查询结果，汇总测试范围、样例业务日期、SQL/DDL parse、SELECT/GROUP BY、Union/列序、源字段区域可用性、粒度/Join 放大、NULL/枚举/边界、指标回归、性能或环境限制，并写入或更新 requirement/<需求名>/test-report.md。发布前测试通过或 WARN 被接受后才能进入 G6 用户发布 check；发布后测试应使用线上发布后的分区验证真实字段、指标、任务、看板或数据集表现。不要执行线上回溯、重跑、发布或置成功；涉及 Dorado 回溯计划、实例覆盖或跨机房顺序时交给 G5。"
+  display_name: "g4-test-report"
+  short_description: "汇总发布前/发布后的数据验证、回归验证、风险和进入 G3 merge check / G5 的条件。"
+  default_prompt: "使用 g4-test-report 处理 workflow-agent-development 的 G4 测试阶段。先读取 state.json 中当前 G4 plan step，判断本次是开发前基线测试、发布前测试还是发布后测试；开发前基线测试允许 G3 尚未开始，发布前/发布后测试需确认 G3 已通过或有可接受 WARN。读取需求 checklist、Tech Design 工作文档、code-diff.md、开发证据、CI 输出和查询结果，汇总测试范围、样例业务日期、SQL/DDL parse、SELECT/GROUP BY、Union/列序、源字段区域可用性、粒度/Join 放大、NULL/枚举/边界、指标回归、性能或环境限制，并写入或更新 requirement/<需求名>/test-report.md。如果测试需要新建测试表/影子表，不要通过风神或 CLI 执行 CREATE TABLE；按 skill 规则生成建表 SQL 文件、目标表名和风神 Query Editor 入口，返回 workflow_input_request 让用户粘贴运行，节点停在 NEEDS_HUMAN。用户确认建表后，再继续执行 schema smoke、字段覆盖、行数、join 放大、指标回归等非 DDL 测试；能通过风神自行执行的查询要自行执行，并返回 Query Editor taskUrl / dataQuery 链接。发布前测试通过或 WARN 被接受后才能回到 G3 做 merge 前用户 check；发布后测试应使用线上发布后的分区验证真实字段、指标、任务、看板或数据集表现。不要执行线上回溯、重跑、发布或置成功；涉及 Dorado 回溯计划、实例覆盖或跨机房顺序时交给 G5。"
 
 policy:
   allow_implicit_invocation: true

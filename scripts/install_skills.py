@@ -41,6 +41,17 @@ def install_skill(source: Path, target_root: Path, *, force: bool) -> None:
     print(f"installed {source.name} -> {destination}")
 
 
+def remove_stale_project_symlinks(target_root: Path, active_names: set[str]) -> None:
+    """Remove renamed/deleted symlinks that still point into this project."""
+    for destination in target_root.iterdir():
+        if not destination.is_symlink() or destination.name in active_names:
+            continue
+        resolved_target = destination.resolve(strict=False)
+        if resolved_target.is_relative_to(SKILL_ROOT):
+            destination.unlink()
+            print(f"removed stale project skill -> {destination}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Symlink data-llm-wiki skills into a local Codex skill directory.")
     parser.add_argument("--target", default=str(Path.home() / ".agents" / "skills"))
@@ -56,6 +67,7 @@ def main() -> int:
 
     target = Path(args.target).expanduser()
     target.mkdir(parents=True, exist_ok=True)
+    remove_stale_project_symlinks(target, {skill.name for skill in skills})
     for skill in skills:
         install_skill(skill, target, force=args.force)
     return 0

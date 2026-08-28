@@ -1,0 +1,48 @@
+dataset:
+  id: 1284482
+  app_id: 801258
+  region: sg
+  name: Search Intent Dataset New SG
+  display_name: Search Intent Analysis
+  source_table: ad_dm.dm_search_traffic_intent_metrics_di_utc0
+  mode: local_draft_only
+
+required_source_fields:
+  - name: outer_ad_show_valid_pv_without_pseudo_ads
+    data_type: BIGINT
+    role: metric_numerator
+    expression: sum([outer_ad_show_valid_pv_without_pseudo_ads])
+    status: pending_table_field_exposure
+  - name: g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
+    aliases:
+      - g_pos_0_3_outer_ad_show_valid_pv_without_pseudo_ads
+    data_type: BIGINT
+    role: metric_numerator
+    expression: sum([g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads])
+    status: pending_table_field_exposure
+
+metrics:
+  - name: PVR (Excluding Pseudo Ads) Outer Flow
+    type: ratio
+    numerator: outer_ad_show_valid_pv_without_pseudo_ads
+    denominator: Search PV
+    formula: sum([outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])
+    format: percent
+    null_handling: return_null_when_denominator_is_zero
+    owner: lizhuorui.7716
+    status: local_draft_pending_aeolus_write
+  - name: Top4 Position PVR (Excluding Pseudo Ads) Outer Flow
+    type: ratio
+    numerator: g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads
+    denominator: Search PV
+    formula: sum([g_pos_0_to_3_outer_ad_show_valid_pv_without_pseudo_ads]) / sum([Search PV])
+    format: percent
+    null_handling: return_null_when_denominator_is_zero
+    owner: lizhuorui.7716
+    status: local_draft_pending_aeolus_write
+
+dashboard_exposure:
+  target: Intent dashboard / DataHub Common Search Intent Analysis
+  action: expose_or_add_metric_cards_after_dataset_publish
+  status: pending_owner_platform_action
+

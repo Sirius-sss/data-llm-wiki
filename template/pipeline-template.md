@@ -13,7 +13,7 @@
 4. `verified` pipeline 不允许存在“底表生产上游以 table 页为准”“未逐表深挖上游”“仅沉淀 dataset model 层血缘”“仅追到 ODS / DWD / DIM，未追到日志表 / ETL 链路”等 caveat；历史 `partial` 页只能作为待补证草稿，不能作为完成状态交付。
 5. 文件名中的 `<血缘最上游>` 必须取已经核实到的日志表或 ETL 链路主链路上游，不得用 dataset backing table、DWD / ODS / DIM 表名冒充完整 pipeline 上游。
 6. HPSensor 只能证明分区到达，不能单独证明生产血缘；只有同时核到外部落地来源类型（如 BMQ/Kafka topic、HDFS shell add-partition、LarkSheet 同步、ODS DB/file/log source、跨区 DES-HDFS/replica 同步）时，才允许把该节点作为外部 ETL 边界写入。若只核到 HPSensor 且无法证明来源类型，必须在 ingest 前继续补证或明确向用户说明阻塞。
-7. 生成 `## 血缘图` 时必须引用 `skills/atomic/pipeline-painting/SKILL.md`；血缘图的取证、布局、Mermaid 格式、wiki click 链接、同步组表达和 QA 以该 skill 为准。
+7. 生成 `## 血缘图` 时必须引用 `skills/atomic/pipeline-painting/SKILL.md`；血缘图的取证、布局、Mermaid 格式、wiki click 链接、单同步承载节点表达和 QA 以该 skill 为准。
 8. 血缘图只允许表达真实资产之间已核实的 lineage；未确认关系不要画边，写入 SQL caveat 或正文说明。
 
 ## 落页判断
@@ -36,7 +36,7 @@ Pipeline page 只沉淀可复用的跨资产生产链路，不为每张表或每
 4. `相关页面`
 5. `证据`
 
-Pipeline page 沉淀从最上游日志表 / ETL 链路到最下游 dataset 的生产血缘和调度 / 基线，不重复 table 页面里已经有的同步任务明细、刷新入口或回填入口。血缘图必须自上而下，并强制上推到可核实的日志表 / ETL 链路；只放表、dataset、ETL 任务等真实资产，不把非持久化 CTE、聚合步骤、透传步骤、report portal、dashboard 页面画成独立节点。
+Pipeline page 沉淀从最上游日志表 / ETL 链路到最下游 dataset 的生产血缘和调度 / 基线，不重复 table 页面里已经有的同步任务明细、刷新入口或回填入口。血缘图必须自上而下，并强制上推到可核实的日志表 / ETL 链路；只放表、view、dataset、topic、HDFS landed path、LarkSheet 等真实数据资产，不把 ETL task、sync task、producer task、非持久化 CTE、聚合步骤、透传步骤、report portal、dashboard 页面画成独立节点。
 
 ## Frontmatter 规则
 
@@ -53,12 +53,12 @@ Pipeline page 沉淀从最上游日志表 / ETL 链路到最下游 dataset 的�
 2. 优先查已有 `wiki/<business>/pipelines/` 和相关 table / dataset / metric 页。
 3. 用 Coral / Hive 查表级 lineage、DDL、分区、producer task。
 4. 用 Dorado / Oceanus 查 task/node、草稿 SQL、上线版本、依赖、监控 / 基线和实例关系；不要默认执行刷新、回填或重跑。
-5. 机房同步只在血缘图中以同一个框 / subgraph 表达，并给框内真实表节点加链接；同步任务明细留在 table 页面，不在 pipeline 页单列 `同步链路`。具体画法按 `skills/atomic/pipeline-painting/SKILL.md`。
+5. 机房同步只在血缘图中画一个同步承载资产节点，节点文案写清 `3机房 + 同步任务`；不要按机房、分区或同步任务拆节点。同步任务明细留在 table 页面，不在 pipeline 页单列 `同步链路`。具体画法按 `skills/atomic/pipeline-painting/SKILL.md`。
 6. 写 table 链接前先扫描 `wiki/<business>/tables/`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
-7. 画血缘图时先调用 `pipeline-painting`：从最下游 dataset / table 逐层向上追，必须推到可核实的日志表 / ETL 链路；直接 SQL 读表、目标表、机房同步表、dataset、ETL 任务要分层表达。
+7. 画血缘图时先调用 `pipeline-painting`：从最下游 dataset / table 逐层向上追，必须推到可核实的日志表 / ETL 链路；直接 SQL 读表、目标表、机房同步承载资产和 dataset 要分层表达，ETL / sync / producer task 只作为证据和正文说明。
 8. 聚合、透传、join、filter、分区写入等逻辑不要单独画节点；直接写进承载该逻辑的表或 dataset 节点文本，并在 `SQL 血缘` 中展开说明。
 9. 血缘图节点如果已有 wiki page，必须用 Mermaid `click <node_id> "<wiki path>" "打开页面"` 链接到对应页面；无页面时不要假造链接。
-10. 有机房同步的一组表使用 Mermaid `subgraph` 放在同一个框内，并用 `classDef` / `class` 改变框内节点颜色；图下或 SQL 血缘里说明同步任务明细见 table 页面。
+10. 有机房同步时只画一个同步承载资产节点，不使用 Mermaid `subgraph`，不按 SG / US / EU 或分区拆节点；该节点按三色规则标成新增淡蓝、存量修改橙色或上下文灰色，图下或 SQL 血缘里说明同步任务明细见 table 页面。
 11. `调度与基线` 先尝试获取真实 baseline / relate 页面链接；拿不到时必须写简版基线表，按上游到下游层级列出任务 / 资产、频率、调度定时时间、理想产出时间、观察耗时和状态 caveat。
 
 ## 工具与命令
@@ -95,7 +95,7 @@ bytedcli --json dorado instance record {{task_id}} --project-id {{project_id}} -
 - 简版基线的“平均调度时间”只有在平台返回 `avgConsumeTime` 或同口径多日样本时才能写“平均”；否则写“观察耗时”，并标明样本日期和不代表长期均值。
 - Coral lineage 输出很大或包含大量无关 downstream 时，不要把完整 JSON 复制进 raw；先提取 input/output count、直接相关表、producer task 和关键 caveat，完整命令只作为可复跑记录。
 - 对于能拿到 Dorado producer SQL 的链路，优先从 SQL 的 `FROM/JOIN/INSERT` 和 CTE 关系沉淀 SQL 直接血缘，再用 Coral lineage / Aeolus model 补充消费层或平台层关系。
-- 血缘图必须按 `skills/atomic/pipeline-painting/SKILL.md` 生成：固定 Mermaid `flowchart TD`、真实资产节点、实线 `-->`、已有 wiki page 节点追加 `click`、外部平台链接放正文、同步组使用 `subgraph`。
+- 血缘图必须按 `skills/atomic/pipeline-painting/SKILL.md` 生成：固定 Mermaid `flowchart TD`、真实数据资产节点、实线 `-->`、已有 wiki page 节点追加 `click`、外部平台链接放正文、机房同步只画一个写明 `3机房 + 同步任务` 的同步承载资产节点。
 - 如果存在聚合、透传、join、filter、分区写入等逻辑，写在对应表 / dataset 节点的框内，或写到 `SQL 血缘` 的文字说明里。
 - `PAGE TEMPLATE` 中的 Mermaid 是合法示例图；创建真实页面时必须把示例节点、边和 click path 替换为真实资产和真实 wiki 链接，不能把 `source_table` / `target_table` / `downstream_dataset` 原样留在最终页。
 - 为保证 Obsidian / Mermaid 渲染稳定，默认不要写边标签；必须写边标签时只能使用简单英文单词或短语，不要在边标签里放 SQL 表达式、括号、加号、斜杠、`&` 或中文标点。复杂转换逻辑写到 `SQL 血缘` 的文字说明里。
@@ -123,43 +123,33 @@ tags:
 
 ```mermaid
 flowchart TD
-    classDef sync fill:#E7F6EA,stroke:#2E7D32,stroke-width:1.5px,color:#111
-    classDef dataset fill:#7E57C2,stroke:#4E2AA8,stroke-width:1.5px,color:#fff
-    classDef etl fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
+    classDef develop fill:#FFF4E5,stroke:#EF6C00,stroke-width:1.5px,color:#111
+    classDef newAsset fill:#E3F2FD,stroke:#1565C0,stroke-width:1.5px,color:#111
+    classDef context fill:#F5F5F5,stroke:#9E9E9E,stroke-width:1.2px,color:#111
 
-    log_table["log_db.log_table"]
-    etl_task["ETL task / stream pipeline"]
-    dwd_table["dwd_db.dwd_table\nfilter / normalize"]
+    log_table["log_db.log_table（SLA:T）"]
+    dwd_table["dwd_db.dwd_table（SLA:T-1）"]
+    synced_target["target_db.target_table 机房同步（3机房 + 同步任务，SLA:T-1）"]
+    downstream_dataset["（新）downstream dataset name（预计SLA:T-1）"]
 
-    subgraph synced_target["target_db.target_table 机房同步组"]
-        target_table["target_db.target_table\njoin filter aggregate if needed"]
-        us_table["US.target_db.target_table"]
-        eu_table["EU.target_db.target_table"]
-    end
+    log_table --> dwd_table
+    dwd_table --> synced_target
+    synced_target --> downstream_dataset
 
-    downstream_dataset["downstream dataset name"]
-
-    log_table --> etl_task
-    etl_task --> dwd_table
-    dwd_table --> target_table
-    us_table --> target_table
-    eu_table --> target_table
-    target_table --> downstream_dataset
-
-    class etl_task etl
-    class target_table,us_table,eu_table sync
-    class downstream_dataset dataset
+    class synced_target develop
+    class downstream_dataset newAsset
+    class log_table,dwd_table context
 
     click log_table "/wiki/{{business}}/tables/log-table.md" "打开日志表页面"
     click dwd_table "/wiki/{{business}}/tables/dwd-table.md" "打开 DWD 表页面"
-    click target_table "/wiki/{{business}}/tables/target-table.md" "打开 target 表页面"
+    click synced_target "/wiki/{{business}}/tables/target-table.md" "打开 target 表页面"
     click downstream_dataset "/wiki/{{business}}/datasets/downstream-dataset.md" "打开 dataset 页面"
 ```
 
 ## SQL 血缘
 
 - {{从上到下列出每个持久化节点：输入表 -> 关键转换 -> 输出表}}
-- SQL caveat：{{哪些只是调度上游 / transitive / 未核到；机房同步任务明细见 table 页面}}
+- SQL caveat：{{哪些只是调度上游 / transitive / 未核到；机房同步在图中只画一个承载节点，任务明细见 table 页面}}
 
 ## 调度与基线
 

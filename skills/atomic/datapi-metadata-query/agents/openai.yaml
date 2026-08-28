@@ -1,5 +1,5 @@
 interface:
-  display_name: "DataPi 元数据查询"
+  display_name: "datapi-metadata-query"
   short_description: "查询 DataPi 指标、维度、别名与 adlog 元数据"
   default_prompt: "使用 $datapi-metadata-query 查询指定项目ID的 DataPi 元数据或真实口径。"
 

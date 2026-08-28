@@ -1,0 +1,123 @@
+<title>Tech Design - EUI Search 指标补齐到 TTSA Daily Query Dataset</title>
+<p>Author: <cite type="user" user-id="ou_5fd5176823da8e31ef63b16c7a38e5de"></cite></p>
+<p>Reviewer / Owner: TBD</p>
+<p>Created Date: 2026-08-25</p>
+<p>Last Modified Date: 2026-08-27</p>
+<p>PRD: <a href="https://bytedance.larkoffice.com/wiki/VHYXw5vjQiVl8ZkFUm3c0DXXnbe">https://bytedance.larkoffice.com/wiki/VHYXw5vjQiVl8ZkFUm3c0DXXnbe</a></p>
+<h1>BackGround</h1>
+<p>EUI Search 看板和 Daily Keyword Search 需要恢复稳定、可维护的 query 日粒度数据供给，当前缺口集中在搜索入口、看后搜、可变现 / 搜内容、播放消费和详情页进入等指标。基于现有 Search Ads&amp;Organic Query / TTSA Daily Query Dataset 消费入口，本设计补齐 EUI 需要的指标暴露，并保持既有 query、国家、brand、category 等分析维度可用。</p>
+<p>交付：</p>
+<ul>
+  <li>在 Search Ads&amp;Organic Query / TTSA Daily Query Dataset 中补齐 EUI Search / Daily Keyword Search 所需指标。</li>
+  <li>保留现有 query、country、search tab、active search、app、brand、category 等维度分析能力。</li>
+  <li>敏感指标按 <code>search_uv &gt; 1000</code> 阈值遮蔽；底表不按 <code>search_uv &gt; 1000</code> 全行过滤；本轮不做历史回溯。</li>
+</ul>
+<h1>Research</h1>
+<table>
+  <thead><tr><th>飞书文档</th><th>简要说明</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://bytedance.larkoffice.com/wiki/Mk83wtAJKiaTZHkQVG2c2H8OnVb?sheet=wJgBzq">EUI 字段分析表</a></td><td>用于识别 PRD 维度覆盖情况和 EUI 缺失指标清单。</td></tr>
+    <tr><td><a href="https://bytedance.larkoffice.com/wiki/LyJRwBToXi3mBHk5ksxccgbenxg">EUI Search 方案白板</a></td><td>用于补充现有 query traffic 链路和不新建 enrichment 表的方案背景。</td></tr>
+  </tbody>
+</table>
+<h1>Data Models</h1>
+<h2>血缘图</h2>
+<whiteboard type="mermaid">flowchart TD
+    classDef modify fill:#FFF4E5,stroke:#EF6C00,stroke-width:1.5px,color:#111
+    classDef source fill:#F5F5F5,stroke:#9E9E9E,stroke-width:1.2px,color:#111
+
+    session["dw_ies_search.dwm_impr_mt_search_session_1d（SLA:未知）"]:::source
+    doc["dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d（SLA:未知）"]:::source
+    detail["ad_dwd.dwd_overseas_search_pv_detail_daily_utc0（SLA:未知）"]:::source
+    target["ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0（SLA:未知）"]:::modify
+    brand["ad_dim.dim_brand_bsh_query_brand_mapping_df_utc0（SLA:未知）"]:::source
+    category["brand_ads.ttsa_query_category_industry_cls_result（SLA:未知）"]:::source
+    dataset["TTSA Daily Query Dataset(Global,UTC0) / dataset 1252739（SLA:T-2）"]:::modify
+
+    session --&gt; target
+    doc --&gt; target
+    detail --&gt; target
+    target --&gt; dataset
+    brand --&gt; dataset
+    category --&gt; dataset</whiteboard>
+<p>说明：图中只有 <code>ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0</code> 和 <code>TTSA Daily Query Dataset(Global,UTC0)</code> 是本轮开发承载。session / doc / PV detail / brand / category 为来源或既有上下文资产；其中 <code>search_uv</code> 去重字段、DWI / l200d 中间层是否需要改动、DECC / sourceRegionInfos 入口需在 G3 按生产 SQL 和 owner 链接继续确认。</p>
+<h2>Tables&amp;Datasets</h2>
+<h3><code>ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0</code></h3>
+<table>
+  <thead><tr><th>Data Center</th><th>Timezone</th><th>Asset</th><th>开发平台</th><th>开发项目</th><th>开发说明</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>SG / Global table；分区 <code>zone=row/eu/us</code></td>
+      <td>UTC0</td>
+      <td><code>ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0</code></td>
+      <td><a href="https://dataleap-oceanus.tiktok-row.net/dorado/development/node/N08nd4zd9?project=global_1156">Dorado / Oceanus Global node N08nd4zd9</a>；regional task <code>304651960</code></td>
+      <td>存量 query daily 底表新增 / 重算 EUI 指标字段</td>
+      <td>沿用现有 <code>p_date + zone</code> 分区和 <code>query, search_tab, is_active_search, country_code, app_code</code> 粒度，不新建 Hive 表。新增指标从 session / doc / PV detail 侧先聚合到目标粒度后再进入主表，避免明细 join 放大；<code>search_cnt</code> 不新增物理字段，沿用 <code>search_pv</code>。底表不执行 <code>search_uv &gt; 1000</code> 全行过滤。DECC / 跨区 schema 入口当前未由证据确认，若 G3 需要新增物理字段或同步字段，需由 owner 按 sourceRegionInfos / 表结构变更工单补真实链接。</td>
+    </tr>
+  </tbody>
+</table>
+<h3><code>TTSA Daily Query Dataset(Global,UTC0)</code> / dataset <code>1252739</code></h3>
+<table>
+  <thead><tr><th>Data Center</th><th>Timezone</th><th>Asset</th><th>开发平台</th><th>开发项目</th><th>开发说明</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>SG</td>
+      <td>UTC0</td>
+      <td><code>TTSA Daily Query Dataset(Global,UTC0)</code> / DataHub <code>Search Ads&amp;Organic Query</code></td>
+      <td><a href="https://aeolus-sg.tiktok-row.net/pages/dataManage/detail/1252739?appId=801258&amp;belong=1">Aeolus dataset 1252739</a></td>
+      <td>存量 dataset 指标暴露与别名配置</td>
+      <td>在现有主事实节点和字段模型上暴露 EUI 指标，复用现有 <code>query</code>、<code>country_code</code>、<code>search_tab</code>、<code>is_active_search</code>、<code>app_code</code>、brand、category 维度；不新建 Dataset。<code>search_cnt</code> 作为 <code>sum(search_pv)</code> 的 EUI 别名 / 展示口径；<code>active_search_cnt</code> 可由现有 active search 维度和 <code>search_pv</code> 派生。敏感指标在 dataset / dashboard 暴露层按 <code>search_uv &gt; 1000</code> 遮蔽，不作为底表产出过滤条件。</td>
+    </tr>
+  </tbody>
+</table>
+<h2>新增字段口径 / 指标口径</h2>
+<table>
+  <thead><tr><th>Type</th><th>Name</th><th>Description</th><th>Data Source</th><th>Calculation Logic</th></tr></thead>
+  <tbody>
+    <tr><td>metric</td><td><code>search_uv</code></td><td>搜索 UV</td><td><code>dw_ies_search.dwm_impr_mt_search_session_1d</code> 或现有合规 UV 字段</td><td>按目标 query daily 粒度做用户 / 设备去重；优先参考 session 侧 <code>device_id</code>，若现有生产链路要求 <code>detection_uv</code> 或其他合规字段，以 owner 确认字段为准。</td></tr>
+    <tr><td>metric</td><td><code>search_cnt</code></td><td>搜索次数</td><td><code>ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0.search_pv</code></td><td>不新增底表字段；dataset 暴露为 <code>sum(search_pv)</code>。</td></tr>
+    <tr><td>metric</td><td><code>active_search_cnt</code></td><td>主动搜索次数</td><td>现有 query daily <code>search_pv</code> 与 <code>is_active_search</code></td><td>dataset 层按 <code>is_active_search</code> 过滤或条件聚合 <code>search_pv</code>。</td></tr>
+    <tr><td>metric</td><td><code>after_feed_search_cnt</code></td><td>看后搜搜索次数</td><td>session 侧 <code>is_search_after_feed</code></td><td>按目标 query daily 粒度聚合看后搜 session / 搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>recom_search_cnt</code></td><td>猜你想搜入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>keyword_search_cnt</code></td><td>默认词 / 关键词入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>comment_related_search_cnt</code></td><td>评论相关词入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>comment_highlighted_search_cnt</code></td><td>评论高亮词入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>feedbar_search_cnt</code></td><td>Feedbar 入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>rs_search_cnt</code></td><td>Related Search 入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>cs_search_cnt</code></td><td>Click Suggestion / CS 入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>sug_search_cnt</code></td><td>Sug 入口搜索次数</td><td>session 侧入口字段</td><td>按 owner 确认的入口枚举映射过滤后聚合搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>normal_and_sug_search_cnt</code></td><td>普通搜索 + Sug 搜索次数</td><td>session 侧入口字段</td><td>普通搜索与 Sug 入口合并聚合；枚举清单以 G3 生产字段映射确认。</td></tr>
+    <tr><td>metric</td><td><code>realizable_search_cnt</code></td><td>可变现搜索次数</td><td>session 侧 <code>is_realizable_search</code></td><td>按目标 query daily 粒度聚合可变现搜索事件数。</td></tr>
+    <tr><td>metric</td><td><code>search_content_search_cnt</code></td><td>搜内容搜索次数</td><td>session 侧 <code>is_search_person</code> 或等价搜索类型字段</td><td>按非搜人 / 搜内容边界聚合搜索事件数，具体枚举以 owner 确认为准。</td></tr>
+    <tr><td>metric</td><td><code>total_play_cnt</code></td><td>搜索后播放次数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d.video_play_cnt</code></td><td>doc / search_id 侧先聚合，再按 query daily 粒度求和。</td></tr>
+    <tr><td>metric</td><td><code>total_duration</code></td><td>搜索后播放时长</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d.play_time_total</code></td><td>doc / search_id 侧先聚合，再按 query daily 粒度求和。</td></tr>
+    <tr><td>metric</td><td><code>distinct_video_played_cnt</code></td><td>搜索后被播放去重视频数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d.doc_id</code></td><td>对发生播放的 <code>doc_id</code> 去重；去重层级以 G3 字段映射和数据量验证为准。</td></tr>
+    <tr><td>metric</td><td><code>enter_personal_detail_cnt</code></td><td>进入个人主页次数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d</code></td><td>按 detail 进入个人主页字段求和后汇总到 query daily 粒度。</td></tr>
+    <tr><td>metric</td><td><code>enter_music_detail_cnt</code></td><td>进入音乐详情页次数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d</code></td><td>按 detail 进入音乐详情页字段求和后汇总到 query daily 粒度。</td></tr>
+    <tr><td>metric</td><td><code>enter_tag_detail_cnt</code></td><td>进入 tag 详情页次数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d</code></td><td>按 detail 进入 tag 详情页字段求和后汇总到 query daily 粒度。</td></tr>
+    <tr><td>metric</td><td><code>enter_product_detail_cnt</code></td><td>进入商品详情页次数</td><td><code>dw_ies_search.dwm_flow_mt_merge_search_core_doc_sum_1d</code></td><td>按 detail 进入商品详情页字段求和后汇总到 query daily 粒度。</td></tr>
+  </tbody>
+</table>
+<p>敏感指标暴露规则：需要受阈值保护的指标在 dataset / dashboard 层使用 <code>CASE WHEN search_uv &gt; 1000 THEN metric ELSE NULL END</code> 或等价配置遮蔽；该规则不改变底表粒度，也不删除低 UV query 行。</p>
+<h1>Test Case</h1>
+<ul>
+  <li>Schema 检查：确认 query daily 表新增指标字段类型、注释、分区不影响既有字段；dataset 字段暴露后确认字段类型与聚合方式符合指标定义。</li>
+  <li>粒度唯一性检查：新增指标来源必须先聚合到 <code>p_date, zone, query, search_tab, is_active_search, country_code, app_code</code> 粒度，再与主表合并；合并前后行数应保持一致。</li>
+  <li>口径对数：对每个新增指标用来源表聚合结果与 query daily / dataset 查询结果对比，记录日期、zone、过滤条件和 diff；<code>search_cnt</code> 必须等于既有 <code>search_pv</code> 聚合口径。</li>
+  <li>阈值验证：选择 <code>search_uv &lt;= 1000</code> 和 <code>search_uv &gt; 1000</code> 样例，确认敏感指标只在暴露层遮蔽，底表仍保留行。</li>
+  <li>回归检查：上线前后对既有 <code>query</code>、<code>country_code</code>、<code>search_tab</code>、<code>is_active_search</code>、brand、category、<code>search_pv</code> 等字段做抽样和汇总回归，确认存量消费不变。</li>
+</ul>
+<pre lang="sql"><code>-- 粒度唯一性检查
+SELECT p_date, zone, query, search_tab, is_active_search, country_code, app_code, COUNT(*) AS row_cnt
+FROM ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0
+WHERE p_date = '${date}'
+GROUP BY p_date, zone, query, search_tab, is_active_search, country_code, app_code
+HAVING row_cnt &gt; 1;
+
+-- search_cnt 复用 search_pv，对比 dataset 口径时应一致
+SELECT p_date, zone, SUM(search_pv) AS search_cnt
+FROM ad_dwa.dwa_search_traffic_query_daily_stats_global_di_utc0
+WHERE p_date = '${date}'
+GROUP BY p_date, zone;</code></pre>
+<h1>Backfill</h1>
+<p>TBD</p>

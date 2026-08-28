@@ -148,6 +148,161 @@ SG / US / EU 本地任务完成
 目标表分区：待核验 / 已核验
 ```
 
+### 第七步：确认后拉起直接回溯
+
+用户明确要求拉起 Dorado 数据回溯，且最终计划已确认后，默认使用 native `/task/lookBack`。不要用发布包链路代替，不要用无法设置检查项的 CLI 封装代替。
+
+已验证结论：
+
+- `bytedcli dorado task rerun` 可以带 `--input-params`，但内部会固定 `checkTypes: []`，不能用于要求勾选“表分区检查 / 上游实例状态检查”的默认回溯。
+- `task commit` / `task commit-approval` 的 `triggerConfig.checkTypes` 属于发布链路，不作为只拉起数据回刷的默认入口。
+- 普通单任务回刷固定使用 native `/task/lookBack`，`triggerType=rerun`、`backfillScope=single_task_rerun`。
+
+提交 payload 必须包含：
+
+```json
+{
+  "backfillScope": "single_task_rerun",
+  "triggerType": "rerun",
+  "startBizDay": "<YYYY-MM-DD>",
+  "endBizDay": "<YYYY-MM-DD>",
+  "maxParallelism": 5,
+  "message": "数据回刷",
+  "skipCheck": false,
+  "checkTypes": ["hive-table-partition", "upstream-instance-status"],
+  "notAffectSysDownstreamSchedule": false,
+  "notAffectSysDownstreamData": false,
+  "enableInstanceStatusMonitor": true,
+  "rootTaskIds": ["<task_id>"],
+  "taskLevels": [{"taskId": "<task_id>", "level": 0}],
+  "triggerNodes": [{"taskId": "<task_id>", "projectId": "<project_id>", "taskTime": "<YYYY-MM-DD> 00:00:00.000"}]
+}
+```
+
+任务有自定义参数时，把已确认的参数放入 `inputParams`，例如：
+
+```json
+[{"name": "zone", "paramValue": "row", "type": "task_custom"}]
+```
+
+可复用 native 提交模板：
+
+```bash
+node - <<'NODE'
+const root = '/Users/bytedance/Library/Application Support/fnm/node-versions/v24.15.0/installation/lib/node_modules/@bytedance-dev/bytedcli/dist';
+const dorado = require(root + '/api/dorado');
+const http = require(root + '/utils/http');
+
+async function main() {
+  const region = '<region>';
+  const projectId = <project_id>;
+  const taskId = <task_id>;
+  const taskName = '<task_name>';
+  const bizDate = '<YYYY-MM-DD>';
+  const cluster = '<cluster>';
+  const queue = '<queue>';
+  const dc = '<dc>';
+  const inputParams = [
+    { name: 'zone', paramValue: '<zone>', type: 'task_custom' }
+  ];
+
+  const body = {
+    opId: taskId,
+    opName: taskName,
+    insOpType: null,
+    backfillCheckType: 'reviewPolicy',
+    backfillScope: 'single_task_rerun',
+    startBizDay: bizDate,
+    endBizDay: bizDate,
+    rerunPriority: 1,
+    maxParallelism: 5,
+    message: '数据回刷',
+    name: taskName,
+    reviewUserName: '',
+    rootTaskIds: [taskId],
+    skipCheck: false,
+    runtimeConfig: '{}',
+    taskLevels: [{ taskId, level: 0 }],
+    triggerNodes: [{ taskId, projectId, taskTime: `${bizDate} 00:00:00.000` }],
+    triggerType: 'rerun',
+    notAffectSysDownstreamSchedule: false,
+    notAffectSysDownstreamData: false,
+    checkTypes: ['hive-table-partition', 'upstream-instance-status'],
+    enableInstanceStatusMonitor: true,
+    specifyQueueForLookback: true,
+    lookBackQueueMode: 'multi_queues',
+    lookBackTimeDivisionQueues: [{
+      startTime: '00:00',
+      endTime: '23:59',
+      region,
+      dc,
+      clusterName: cluster,
+      queue
+    }],
+    cluster,
+    inputParams
+  };
+
+  const headers = await dorado.getHeaders(region);
+  const url = `${dorado.getDoradoApiBaseUrl(region)}/task/lookBack?projectId=${projectId}`;
+  const raw = await http.httpPostJson(url, body, headers);
+  const triggerId = dorado.handleDoradoResponse(raw, url);
+  console.log(JSON.stringify({ triggerId, body }, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error && error.stack ? error.stack : String(error));
+  process.exit(1);
+});
+NODE
+```
+
+如果提交只返回 `triggerId`，用下面的只读查询解析 `backfillId`：
+
+```bash
+node - <<'NODE'
+const root = '/Users/bytedance/Library/Application Support/fnm/node-versions/v24.15.0/installation/lib/node_modules/@bytedance-dev/bytedcli/dist';
+const dorado = require(root + '/api/dorado');
+const http = require(root + '/utils/http');
+
+async function main() {
+  const region = '<region>';
+  const projectId = <project_id>;
+  const triggerId = <trigger_id>;
+  const headers = await dorado.getHeaders(region);
+  const url = `${dorado.getDataleapOrigin(region)}/dorado-api/backfill/v1/backfills/instance-triggers/${triggerId}/related-backfill?projectId=${projectId}`;
+  const raw = await http.httpGet(url, headers);
+  console.log(JSON.stringify(dorado.handleDoradoResponse(raw, url), null, 2));
+}
+
+main().catch((error) => {
+  console.error(error && error.stack ? error.stack : String(error));
+  process.exit(1);
+});
+NODE
+```
+
+复查人规则：
+
+- 单任务、非跨机房：不要传 `reviewUserName` / `reviewUserNames`。
+- 跨机房、多任务或平台错误明确要求复查人：停止提交，向用户索要复查人账号。
+- 不得默认、猜测或沿用历史个人账号。
+
+提交后必须立即查询回溯详情和触发器：
+
+```bash
+bytedcli --json dorado backfill get \
+  --region <region> \
+  --project-id <project_id> \
+  --backfill-id <backfill_id>
+
+bytedcli --json dorado backfill triggers \
+  --region <region> \
+  --backfill-id <backfill_id>
+```
+
+最终回复第一行必须给第一个回溯详情链接，然后再列出 `backfillId`、`triggerId`、实例状态、`checkTypes`、`instanceChecks`、`skipCheck` 和复查人是否为空。
+
 ## 3. 结果汇总方式
 
 不要只输出“缺 N 天”。至少输出四类集合：

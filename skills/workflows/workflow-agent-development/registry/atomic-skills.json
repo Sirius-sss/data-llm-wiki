@@ -1,0 +1,65 @@
+{
+  "workflow": "workflow-agent-development",
+  "atomic_skills": [
+    {
+      "name": "g1-demand-analysis-and-clarification",
+      "stage": "G1",
+      "required": true,
+      "description": "Analyze the requirement and produce required confirmation items plus a grilling contract when needed."
+    },
+    {
+      "name": "grilling",
+      "stage": "conditional",
+      "required": false,
+      "description": "Ask the current checklist round for unresolved user-owned P0 / required-confirmation slots."
+    },
+    {
+      "name": "pipeline-painting",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-agent-development when a Tech Design needs a lineage diagram or diagram QA."
+    },
+    {
+      "name": "datapi-metadata-query",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-agent-development when a Tech Design needs DataPi field, metric, dimension, alias, or adlog evidence."
+    },
+    {
+      "name": "diff-show",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-agent-development when a user asks to compare versions or inspect a diff. It creates online base/review branches and a Draft MR in the search_nexde workspace (ad/search_nexde) for review only; it must not create local baseline commits, merge to main, or publish."
+    },
+    {
+      "name": "ncmd-dw-code-review",
+      "stage": "helper",
+      "required": false,
+      "description": "Optional helper scheduled by the workflow-agent-development when a Tech Design needs SQL, DDL, Dorado, backfill, or data-warehouse code review."
+    },
+    {
+      "name": "g2-tech-design",
+      "stage": "G2",
+      "required": true,
+      "description": "Write or update the online Tech Design after G1 is confirmed and all design P0 questions are resolved."
+    },
+    {
+      "name": "g3-simple-development",
+      "stage": "G3",
+      "required": true,
+      "description": "Implement or verify approved development changes after the workflow confirms the required G3 P0 development_delivery_mode: local_development or nexde_development. Local mode keeps development artifacts in the requirement workspace and uses diff-show for online review. NexDE mode uses the real NexDE/Codebase branch and MR flow, blocks before merge for user diff check, may merge only after explicit confirmation in the current turn, and returns human NexDE release-center handoff links/version. It produces code-diff.md and never clicks the final NexDE publish action."
+    },
+    {
+      "name": "g4-test-report",
+      "stage": "G4",
+      "required": true,
+      "description": "Summarize dynamic-plan test nodes including baseline-before-development, pre-release, and post-release validation; update test-report.md. Pre-release checks must complete before a G3 pre_merge_user_check or merge_execution phase when release/merge is planned."
+    },
+    {
+      "name": "g5-dorado-backfill-audit",
+      "stage": "G5",
+      "required": true,
+      "description": "Audit Dorado/DataLeap backfill readiness, instance coverage, upstream dependencies, cross-region order, and partition readability after release confirmation or when backfill/post-release verification is required."
+    }
+  ]
+}

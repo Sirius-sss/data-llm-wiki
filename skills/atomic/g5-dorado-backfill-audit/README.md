@@ -2,9 +2,9 @@
 
 ## 定位
 
-`g5-dorado-backfill-audit` 是一个只读审计 Skill，用于判断 Dorado/DataLeap 任务在指定业务日期范围内是否满足回溯条件。
+`g5-dorado-backfill-audit` 用于判断 Dorado/DataLeap 任务在指定业务日期范围内是否满足回溯条件，并在用户完成计划确认后按已验证方式拉起直接数据回溯。
 
-它解决的不是“怎么发起回溯”，而是先回答：
+它先回答：
 
 - 目标任务和上游任务是否允许回溯。
 - 指定业务日期是否有成功实例。
@@ -12,6 +12,16 @@
 - 三机房本地任务是否先于 cross-region 完成。
 - cross-region 和下游任务是否被某个上游日期阻断。
 - 实例成功和最终数据分区可读性是否一致。
+
+用户明确要求“拉起数据回溯 / 实例回溯”时，执行路径固定为 Dorado native `/task/lookBack`，并显式勾选：
+
+- `表分区检查`：`checkTypes` 包含 `hive-table-partition`
+- `上游实例状态检查`：`checkTypes` 包含 `upstream-instance-status`
+- `调度依赖检查`：`skipCheck=false`
+
+已验证：当前 `bytedcli dorado task rerun` 可传 `--input-params`，但会固定提交 `checkTypes: []`；后续普通单任务回刷不要重复查该实现，也不要用它替代 native `/task/lookBack`。
+
+单任务、非跨机房回溯不传复查人。若平台策略强制要求复查人，必须停止并让用户提供账号，不使用任何默认个人账号。
 
 ## 文件
 
@@ -88,11 +98,11 @@ bytedcli --json dorado instance record <task_id> \
 
 ## 边界
 
-这个 Skill 默认只读，不负责：
+这个 Skill 默认只读；只有用户确认最终回溯计划后，才允许执行线上写操作。它不负责：
 
-- 创建回溯任务。
 - 重跑、终止或置成功实例。
 - 修改任务配置或 SQL。
 - 自动申请项目、Dorado、Hive 或跨机房权限。
+- 用发布包链路代替直接数据回溯。
 
 实例根因分析可以在本 Skill 固定业务日期和实例 ID 后，交给通用 Dorado 运维 Skill 继续处理。

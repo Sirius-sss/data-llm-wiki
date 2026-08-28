@@ -1,0 +1,7 @@
+interface:
+  display_name: "eval-develop-recording"
+  short_description: "Record agent-development test cases and evaluation evidence."
+  default_prompt: "Use $eval-develop-recording to draft a measurable development test record from current evidence, then append it only after I confirm."
+
+policy:
+  allow_implicit_invocation: true

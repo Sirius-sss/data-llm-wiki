@@ -27,21 +27,32 @@
 最小查询：
 
 ```bash
-python3 skills/common-dimension-definition/scripts/query_common_dimension_definition.py \
+export SOURCE_TABLE_WORKFLOW_API_KEY='<your_dify_app_key>'
+
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
   --query object_type \
   --format json
 ```
 
-如果不想每次手传 `--api-key`，先在仓库根目录或当前 skill 目录放一个本地 `.env.local`。可直接从 [env.example](/Users/bytedance/Documents/ai_good_buddy/gezhipeng_skills/skills/common-dimension-definition/env.example) 复制。
+如果不想每次手传 `--api-key`，先在仓库根目录或当前 skill 目录放一个本地 `.env.local`。可直接从 [env.example](env.example) 复制。
 
 带业务方向筛选：
 
 ```bash
-python3 skills/common-dimension-definition/scripts/query_common_dimension_definition.py \
+python3 skills/atomic/common-dimension-definition/scripts/query_common_dimension_definition.py \
   --query app_id \
   --baseline-bp "Web Ads&Open Loop" \
   --format wiki
 ```
+
+DataPulse Dify app 默认走：
+
+```text
+SOURCE_TABLE_WORKFLOW_BASE_URL=http://datapulse.tiktok-row.net/dify/v1
+DATAPI_DIFY_APP_MODE=auto
+```
+
+`auto` 会探测 `/info` 和 `/parameters`，自动识别 workflow / chat / completion；如果网络 ACL 拦截，脚本会明确提示这是 endpoint/network 权限问题。
 
 ## 能力边界
 
