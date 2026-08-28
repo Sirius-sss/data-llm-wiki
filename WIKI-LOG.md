@@ -1,5 +1,34 @@
 # Change Log
 
+## 2026-08-28-143335-search-topic-index
+
+### 本次 ingest 的来源文件
+
+| 文件名 | 链接 |
+|---|---|
+| `search-topic-table-classification-rules-2026-08-28.md` | [search-topic-table-classification-rules-2026-08-28.md](</raw/references/search-topic-table-classification-rules-2026-08-28.md>) |
+
+### 本次修改 / 新增的 wiki 文件
+
+| 文件名 | 链接 | 具体修改内容 |
+|---|---|---|
+| `index.md` | [index.md](</wiki/search/topics/index.md>) | `新增 Search topic 分类规则索引页，集中维护投中、画像表、直投、Query、流量、投放、目标、Shop / 商品（闭环）的判定规则、主标签冲突处理、表资产打标和数据集打标方式。` |
+
+### 本次修改的原因
+
+用户明确要求只在当前 `wiki/search/topics/` 下写一个 `index.md`，由该文件包含全部 topic 分类规则，并让 table template 与 dataset template 在分类时读取这个 index。本次唯一业务方向为 `search`，因为用户提供的标签枚举和冲突处理规则均是 Search 业务资产分类规则；本次 wiki 触达面只保留 `wiki/search/topics/index.md` 和 `WIKI-LOG.md`。
+
+### 本次修改的冲突点和解决方式
+
+本次主要冲突是前一版曾把 Search topic 枚举拆成 8 个单 topic 页，但用户进一步明确希望规则集中维护在 `topics/index.md`。解决方式是删除拆页草稿，把所有标签判定、辅助标签 / 排除规则、主标签优先级、表资产打标和数据集打标统一合并到 `index.md`；通用模板只读取业务自己的 topic index，不再硬编码 Search 专属方向。
+
+### 本次检查记录（可选）
+
+```bash
+python3 scripts/ingest_check.py --begin wiki/search/topics/index.md WIKI-LOG.md
+python3 scripts/ingest_check.py --finish-version 20260828-143335-search wiki/search/topics/index.md WIKI-LOG.md
+```
+
 ## 2026-08-27-162245-pv-detail-sync-decc
 
 ### 本次 ingest 的来源文件

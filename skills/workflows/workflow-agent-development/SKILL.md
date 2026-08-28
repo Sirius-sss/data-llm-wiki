@@ -22,11 +22,11 @@ G0 是所有开发需求的入口。进入任何实质性分析、写文档、�
 | `prd_or_source` | PRD、用户原始描述、链接或可读材料 | 没有可执行需求输入时阻塞 |
 | `business_scope` | 唯一业务方向，例如 `search` | 业务方向会影响 wiki / playbook / 表资产选择且无法推断时阻塞 |
 | `desired_terminal_state` | 本轮目标到哪里：只做 G1、写 G2、开发到 G3、测试到 G4、发布交接 / 回溯到 G5 | 用户目标含糊且继续会多做或少做时阻塞 |
-| `subagent_dispatch_preference` | 新节点是否使用子 agent / 新 Codex 任务，或本轮是否统一使用 / 不使用 | 即将启动新逻辑节点且无可复用绑定时阻塞 |
-| `development_delivery_mode` | 如果进入 G3，选择 `local_development` 还是 `nexde_development` | 需求涉及开发、diff、MR、发布、NexDE、线上 Git 时阻塞 |
+| `per_step_subagent_dispatch` | 每个 gate / helper 节点启动前，是否拉起新的子 agent / 新 Codex 任务，或复用已有绑定 | 即将启动新逻辑节点且没有本节点可复用绑定，也没有用户对该节点的明确分发选择时阻塞 |
+| `development_delivery_mode` | 如果进入 G3，选择 `non_dexde_development` 还是 `nexde_development` | 需求涉及开发、diff、MR、发布、NexDE、线上 Git 时阻塞 |
 | `release_platform` | 是否存在受控发布平台；若无则写 `not_applicable` | 用户期待上线 / 发布但平台不明时阻塞 |
 | `online_git_or_nexde` | NexDE / Codebase 项目、仓库、默认分支、权限、reviewer、owner、risk、region / tenant / namespace / project mapping | 选择 `nexde_development` 但信息缺失或权限不足时阻塞 |
-| `online_tech_design_target` | 如果进入 G2，线上 Tech Design 文档链接或创建位置、写入授权、作者、reviewer / owner | G2 需要正式写线上文档但输入不全时阻塞 |
+| `online_tech_design_target` | 如果进入 G2，线上 Tech Design 文档链接或创建位置、写入授权、作者 | G2 需要正式写线上文档但输入不全时阻塞 |
 | `test_or_shadow_table` | 如果 G4 需要建影子 / 测试表，目标库、表名、DDL、风神入口和人工建表确认 | 测试依赖 DDL，但用户尚未手动建表时阻塞 |
 | `production_action_approval` | merge、发布、回溯、重跑、权限、生产 DDL/DML 等线上动作的当前轮明确授权 | 任何生产写动作前必阻塞，直到用户明确确认 |
 
@@ -125,6 +125,7 @@ workflow 必须先规划，再执行。规划不是固定模板，而是基于�
 - 一个 atomic skill 可以在计划中出现多次，用 `phase` 区分目的，例如 `baseline_before_dev`、`implementation`、`pre_release_tests`、`pre_merge_user_check`、`merge_execution`、`post_release_tests`。
 - 只做检查或阻断的 step 不推进大状态，`state_effect=null`；完成真实里程碑才写 `DEMAND_ANALYSIS_READY`、`TECH_DESIGN_READY`、`DEVELOPED`、`TESTED`、`CR_READY`、`BACKFILL_READY`。
 - 用户点名预跑某节点时，可以用 `--allow-waiting-prereqs` 按现有材料执行该节点，但不能把未确认的前置 gate / plan step 改成通过，不能推进 `current_state` 越过未闭合依赖。
+- 每个新计划节点都必须有独立的 dispatch 决策；不要把 G0 的一次性偏好自动套用到所有 gate。可以继承用户明确说“后续所有节点都用 / 都不用子 agent”的全局选择，但仍要在每个 step 的 `dispatch` 中落具体模式。
 
 常见计划形态：
 
@@ -133,7 +134,7 @@ workflow 必须先规划，再执行。规划不是固定模板，而是基于�
 - `G3/implementation -> G4/pre_release_tests -> G3/pre_merge_user_check -> G3/merge_execution`：开发、测试、merge 前用户 check、受控 merge。
 - `G4/post_release_tests -> G5/backfill_audit`：发布后验证和回溯审计。
 - `G1 -> helper/pipeline-painting -> G2`：需要血缘图证据时插入 helper。
-- `G3/local_development -> helper/diff-show -> G4/pre_release_tests`：本地开发但需要线上 diff 审查链接。
+- `G3/non_dexde_development -> helper/diff-show -> G4/pre_release_tests`：非 NexDE 开发但需要线上 diff 审查链接。
 
 ## Atomic Skill 调度
 
@@ -148,9 +149,33 @@ skills/atomic/*/SKILL.md
 - 根据用户目标和当前计划选择最合适的 atomic skill；只要计划认为需要，任何 atomic skill 都可以作为 step 或 helper 调用。
 - `g1-*`、`g2-*`、`g3-*`、`g4-*`、`g5-*` 默认映射到对应 Gx gate；没有 Gx 前缀的 skill 作为 helper，不直接推进大状态，除非计划明确写入 `state_effect`。
 - atomic skill 之间不要互相直接调用。若某个 atomic skill 需要另一个能力，返回 `helper_request` 给 workflow，由 workflow 统一规划和调度。
-- 子 agent / 新 Codex 任务只是一种执行方式，不改变调度职责。每个新逻辑节点启动前，如果没有可复用子 agent 绑定，必须先问用户是否唤起子 agent；用户选择后写入 `dispatch.mode`。
+- 子 agent / 新 Codex 任务只是一种执行方式，不改变调度职责。每个 gate / helper 节点启动前，如果没有该节点可复用子 agent 绑定，必须先问用户是否唤起子 agent；用户选择后写入 `dispatch.mode`。
 - 同一需求中同一 `stage+skill` 默认复用既有子 agent / thread；revision、scoped rerun、用户补充信息后继续在对应子 agent 中处理。只有旧绑定不可用或用户明确要求新开时才新建。
 - 子节点缺证据、缺权限或需要用户决策时，必须写 `handoff_artifact` 并返回 `NEEDS_MAIN`；主 workflow 合并 P0 后调用 `grilling`。
+
+### 每个 Gate / Step 的子 agent 询问
+
+workflow 必须把子 agent 选择作为逐节点决策，而不是一次性隐式策略。适用范围包括 G1、G2、G3、G4、G5 和所有 helper step。
+
+启动任一 `plan.steps[]` 前，按顺序检查：
+
+1. 如果该 step 已有可复用 `dispatch` 绑定，默认复用，并在本轮摘要中说明复用的 thread / mode。
+2. 如果用户在当前需求中明确声明“后续所有节点都拉子 agent”或“后续所有节点都不要子 agent”，可以沿用该全局选择，但仍必须把当前 step 的 `dispatch.mode` 写清楚。
+3. 如果没有可复用绑定，也没有全局选择，必须通过 P0 / `grilling` 问用户：当前这个 gate / helper 是否要拉起新的子 agent，还是由主线程直接执行。
+4. 用户选择新子 agent 时，调用 `node-dispatch --mode codex_thread` 并记录标题、thread 绑定和该节点输入。
+5. 用户选择主线程执行时，调用 `node-dispatch --mode main`，并记录不拉子 agent 的原因。
+6. 不允许在未记录 dispatch 决策的情况下启动新 gate / helper；也不允许因为上一个 gate 用了子 agent，就默认下一个 gate 也使用同一个选择。
+
+子 agent 询问项建议合并进已有 P0 round，避免每个问题单独打断：
+
+```text
+slot: per_step_subagent_dispatch
+status: missing
+source_or_reason: <即将启动的 plan step，例如 G1 initial_mode>
+exact_answer_needed: 当前节点是否拉起新的子 agent / 新 Codex 任务；如不拉，则由主线程执行
+blocking_reason: 执行方式影响上下文隔离、产物归属和后续复用绑定
+next_step_if_answered: 写入当前 step 的 dispatch.mode 后启动该节点
+```
 
 Helper request 格式：
 
@@ -180,9 +205,12 @@ requirement/<需求名>/demand-analysis-checklist.md
 要求：
 
 - 首次执行用 `initial_mode`；用户补充信息、反驳、不满意或要求调整方案时用 `revision_mode`。
-- 必须结合 PRD、wiki、raw、平台只读证据和相关业务 `playbooks/index.md` / `playbooks/` 复审方案。
-- 必须完成开发字段口径、来源可信度、现有数据链路、目标资产范围、新建 vs 复用、风险确认的判断。
-- 新建表 / 新建资产路线也必须走完 wiki/raw/platform/playbook 复审，最后产出 checklist。
+- 必须先从 PRD / 用户输入抽取并稳定最终业务目标包：指标、维度、字段、筛选、目标 / 候选资产、粒度和消费面；缺字段或资产时先补证，补不到就记录为 `待确认`，PRD 中的候选技术方案只作为线索，不作为默认开发路线。
+- 必须在 wiki 搜索和方案设计前，先对目标 / 候选资产读取必要 SQL / dataset model / DataPi 口径 / producer code 来补齐指标口径和字段来源；没有证据支撑的公式细节保留 `待确认`。
+- 目标包和代码口径明确后，再以血缘为入口：读相关 pipeline / lineage wiki，沿完整链路向上溯源到来源表、表达式、producer SQL / dataset model / DataPi 口径；wiki 缺失时记录缺口并按只读平台证据补查或返回 helper_request。
+- 必须完成 requested metric / dimension coverage 判断：现有链路是否覆盖、是否只需暴露 / 透传 / 加工、是否缺口径、是否缺来源、是否不适合复用。
+- 必须结合 PRD、wiki、raw、必要 SQL / model 证据、平台只读证据和相关业务 `playbooks/index.md` / `playbooks/` 复审方案。
+- 必须完成来源可信度、现有数据链路、目标资产范围、新建 vs 复用、风险确认的判断；新建表 / 新建资产 / 新数据源只能作为现有资产无法覆盖或复用不安全后的兜底路线。
 - 首次生成或每次 revision 后，都先记录 G1 `NEEDS_HUMAN`，等待用户明确确认整份方案；不能因“用户回答了某个问题”自动通过。
 - 只有用户明确说“方案可以 / checklist 没问题 / G1 通过 / 按此进入 G2”时，才能记录 G1 `PASS` 或 `WARN`，并必须写 `--decision` 和 `--decider`。
 
@@ -199,7 +227,7 @@ requirement/<需求名>/开发文档-<topic-slug>-codex.md
 要求：
 
 - G2 目标是线上 Tech Design 写入 / 更新；本地文档只是过程工作文档。
-- 进入 G2 前必须闭合：G1 用户确认、线上文档链接或创建位置、写入授权、作者、reviewer / owner、topic、业务范围、权威证据集合、wiki / playbook 上下文、血缘图要求。
+- 进入 G2 前必须闭合：G1 用户确认、线上文档链接或创建位置、写入授权、作者、topic、业务范围、权威证据集合、wiki / playbook 上下文、血缘图要求。
 - 如果需要血缘图、字段元数据、DataPi 证据或代码审查，由 workflow 插入对应 atomic helper。
 - 记录 G2 `PASS` / `WARN` 前必须通过 `tech_design_check.py --require-online-link` 和 workflow `validate`。
 
@@ -215,7 +243,7 @@ requirement/<需求名>/code-diff.md
 
 进入 G3 前必须闭合 `development_delivery_mode`：
 
-- `local_development`：开发产物放当前需求工作区，通过 `diff-show` 生成线上 diff 审查链接；不创建生产 MR，不发布。
+- `non_dexde_development`：开发产物放当前需求工作区，通过 `diff-show` 生成线上 diff 审查链接；不创建生产 MR，不发布。
 - `nexde_development`：通过 NexDE / Codebase GitOps 仓库开发，必须给出线上分支或 MR diff；merge 前必须停下让用户 check。
 
 要求：

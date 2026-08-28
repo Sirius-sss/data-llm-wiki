@@ -1,6 +1,6 @@
 # DECC-DDL Template
 
-Use this template when a Tech Design needs a copy-ready DDL payload for a DECC / schema field-change ticket. Keep one physical table or view per DDL block. Dataset-calculated metrics, ratios, display aliases, and dashboard-only fields must stay in the dataset/dashboard config section, not in Hive DDL.
+Use this template when a Tech Design needs a copy-ready DDL payload for a DECC / schema field-change ticket. Keep one physical table or view per DDL block. Dataset-calculated metrics, ratios, display aliases, and consumption-layer-only fields must stay in the dataset / DataPi / downstream-interface config section, not in Hive DDL.
 
 ## 工单基础信息
 
@@ -77,6 +77,6 @@ WHERE `<partition_field>` = '${date}';
 - One DDL block should cover exactly one physical table or view.
 - Keep field names aligned with the existing table naming style.
 - Include type and English `COMMENT` for every field.
-- Do not add dataset-calculated ratio metrics, aliases, or dashboard-only fields to Hive DDL.
+- Do not add dataset-calculated ratio metrics, aliases, or consumption-layer-only fields to Hive DDL.
 - For outbound / cross-region / replica chains, preserve existing DECC / sync links and state whether a separate schema ticket is still required.
 - If no DECC / sync link is found, write the checked evidence source and why it is `N/A` instead of leaving it blank.

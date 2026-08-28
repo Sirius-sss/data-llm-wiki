@@ -12,7 +12,7 @@ requirement_id: ""
 
 | 项目 / 仓库项 | 值 | 证据 |
 |---|---|---|
-| G3 开发实现方式 |  | `local_development` / `nexde_development`；进入 G3 前必须由用户或 workflow 证据明确 |
+| G3 开发实现方式 |  | `non_dexde_development` / `nexde_development`；进入 G3 前必须由用户或 workflow 证据明确 |
 | NexDE project id / name |  |  |
 | Codebase repo / repo id |  |  |
 | 默认分支 |  |  |
@@ -22,9 +22,9 @@ requirement_id: ""
 | MR / CR |  |  |
 | Source / target / base commit |  |  |
 | Pipeline 入口 |  |  |
-| 发布平台模式 |  | `local_development` / `nexde_development` / `codebase_only_pending_nexde_binding` / `not_applicable` |
-| 本地 / 平台证据链接 |  | `local_development` 路径填写本地产物路径、外部平台证据链接或人工操作入口 |
-| diff-show 状态 |  | `required_for_local_development` / `ready` / `pending_input` / `not_applicable_for_nexde_development` |
+| 发布平台模式 |  | `non_dexde_development` / `nexde_development` / `codebase_only_pending_nexde_binding` / `not_applicable` |
+| non-dexde / 平台证据链接 |  | `non_dexde_development` 路径填写开发产物路径、外部平台证据链接或人工操作入口 |
+| diff-show 状态 |  | `required_for_non_dexde_development` / `ready` / `pending_input` / `not_applicable_for_nexde_development` |
 
 ## 3. 变更文件
 
@@ -45,7 +45,7 @@ requirement_id: ""
 
 | 检查项 | 状态 | 证据 |
 |---|---|---|
-| local_development 已生成 diff-show 线上审查链接，或 nexde_development 已读取 MR diff | IN_PROGRESS | |
+| non_dexde_development 已生成 diff-show 线上审查链接，或 nexde_development 已读取 MR diff | IN_PROGRESS | |
 | nexde_development 已提供线上 MR diff / Codebase diff | IN_PROGRESS | |
 | 已处理 TooLarge / Truncated 文件 | IN_PROGRESS | |
 | 已核对 MR status / checks | IN_PROGRESS | |

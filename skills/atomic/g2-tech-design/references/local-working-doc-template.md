@@ -41,7 +41,6 @@ Local working doc rules:
 | business_scope | <resolved / conflict> | <source> | <closed / ask user> |
 | source_set | <resolved / conflict> | <source> | <closed / ask user> |
 | author | <resolved / missing> | <source> | <closed / ask user> |
-| reviewer_or_owner | <resolved / missing> | <source> | <closed / ask user> |
 | lineage_diagram_requirement | <required / omitted by user> | <source> | <closed / helper_request> |
 
 ## 2. Wiki Context Pack
@@ -58,7 +57,7 @@ Wiki Context Pack rules:
 | - | - |
 | business_scope | <selected business and excluded adjacent scope> |
 | source_set | <PRD/doc/wiki/raw/SQL/platform sources used as authority, with conflicts called out> |
-| touched_assets | <tables, views, sync targets, datasets, dashboards, reports, tickets> |
+| touched_assets | <tables, views, sync targets, datasets, DataPi assets, tickets> |
 | candidate_wiki_pages | See `Wiki Related Pages`; one row per wiki page. |
 | missing_evidence | <producer SQL, DDL, lineage, dataset model, DECC, sync, owner, backfill> |
 | assumptions | <inferred scope/facts, each with source> |

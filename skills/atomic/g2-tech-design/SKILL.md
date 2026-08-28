@@ -5,7 +5,7 @@ description: Draft, review, and write online KDB Tech Design documents for Searc
 
 # Tech Design
 
-G2 converts an approved demand-analysis checklist and supporting evidence into a reviewer-facing online Tech Design. The output must be concrete enough for later implementation: changed assets, source-of-truth, schema / dataset / sync impact, validation, rollout, and unresolved owner decisions must be visible without reconstructing the plan from chat history.
+G2 converts an approved demand-analysis checklist and supporting evidence into a reviewer-facing online Tech Design. The output must be concrete enough for later implementation: changed tables / views / datasets / sync targets, source-of-truth, schema / dataset / sync impact, validation, rollout, and unresolved decisions must be visible without reconstructing the plan from chat history.
 
 Use this atomic skill when the user needs an online KDB / Search Ads data-platform Tech Design for Hive tables, Aeolus/Fabric datasets, DataHub, Dorado/Oceanus, DataPi, DECC, lineage, metrics, dimensions, backfill, rollout, or validation.
 
@@ -57,7 +57,6 @@ Do not draft reviewer-facing Tech Design content until all G2 P0 slots below are
 | `business_scope` | Exactly one business boundary, usually a `wiki/<business>/` directory such as `search`. |
 | `source_set` | Authoritative PRD, target doc, local working doc, wiki/raw evidence, SQL, and platform links for this run. |
 | `author` | Real author identity to render or preserve in the online Tech Design. |
-| `reviewer_or_owner` | Reviewer / owner identity to render or preserve. |
 | `lineage_diagram_requirement` | Required by default; omit or change format only if the user explicitly says so. |
 
 Return unresolved P0 to the workflow like this:
@@ -153,13 +152,13 @@ Before presenting an implementation path as fact, resolve these slots from the a
 
 | Slot | Required decision/evidence |
 | - | - |
-| `touched_assets` | Tables, views, sync targets, datasets, dashboards, and tickets touched by this design. |
+| `touched_assets` | Tables, views, sync targets, datasets, DataPi assets, and tickets touched by this design. |
 | `development_carriers` | One concrete carrier per changed asset; do not collapse multiple assets into vague dataset work. |
 | `source_of_truth` | Source table / DataPi / dataset formula / PRD口径 for each field or metric. |
 | `physical_schema_change` | Hive/view schema changes, fields, types, comments, and partition impact. |
 | `decc_schema_ticket` | Existing sync / DECC links and whether a new schema / field-change ticket is required. |
 | `cross_region_sync` | SG / US / EU / TTP / replica / DES-HDFS / distcp / cross-region impact. |
-| `downstream_exposure` | Aeolus/Fabric/DataHub/dashboard exposure and compatibility. |
+| `downstream_exposure` | Aeolus/Fabric/DataHub/DataPi exposure and compatibility. |
 | `validation_plan` | Validation SQL / checks for every changed or consuming layer. |
 | `backfill_rollout` | Backfill scope, rollout order, rollback trigger, monitoring, and owner when historical data is in scope. |
 
@@ -168,8 +167,8 @@ Before presenting an implementation path as fact, resolve these slots from the a
 1. Read `references/simple-tech-design-template.md`; do not ask the user to choose a template.
 2. Draft or revise strictly in that template shape. Preserve section names, table shapes, author mention rules, lineage rules, `Tables&Datasets`, metric/source rules, test case, and backfill rules.
 3. Keep reviewer-facing content in the online Tech Design concise and implementation-ready. Keep SOP evidence in the local working doc.
-4. Keep `BackGround` and its `交付` list stable and business-facing. It should state the final PRD outcome users need to see, such as dataset / dashboard capabilities and key metric or dimension coverage. Do not put implementation assets, producer tasks, SQL steps, lineage choices, DDL details, sync plans, or per-table development tasks in `BackGround`; those belong in `Data Models`, `Tables&Datasets`, metric口径, Test Case, or Backfill. When the implementation plan changes but the PRD business outcome does not, do not rewrite the `BackGround` delivery list except to remove accidental implementation detail.
-5. Preserve existing online document content such as author, reviewer, DECC/outbound/sync/ticket links unless new evidence proves it wrong.
+4. Keep `BackGround` and its `交付` list stable and business-facing. The `交付` list is the G1 goal package translated into final deliverables: business goal, consumption form, final target asset or interface, requested metrics, requested dimensions, fields, filters, date range, expected grain, expected output, and known exclusions. Do not put implementation assets, producer tasks, SQL steps, lineage choices, DDL details, sync plans, per-table development tasks, or other intermediate changes in `BackGround`; those belong in `Data Models`, `Tables&Datasets`, metric口径, Test Case, or Backfill. When the implementation plan changes but the PRD-facing goal package does not, do not rewrite the `BackGround` delivery list except to remove accidental implementation detail.
+5. Preserve existing online document content such as author, DECC/outbound/sync/ticket links unless new evidence proves it wrong.
 6. If a new data asset appears and no local wiki page exists, recommend follow-up `ingest`; do not create wiki pages unless the user explicitly asks.
 7. Write or update the online Feishu/Lark Tech Design only after `write_permission` is closed.
 8. Record the final online link and write verification in the local working doc.
@@ -191,7 +190,7 @@ On success, return:
 - Online Feishu/Lark Tech Design link.
 - Local working doc path.
 - Validation command result.
-- Any remaining `WARN` / `TBD` items and their next owner/action.
+- Any remaining `WARN` / `TBD` items and their next action.
 
 ## Boundaries
 

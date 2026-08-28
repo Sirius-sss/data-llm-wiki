@@ -1,17 +1,17 @@
 ---
 name: g3-simple-development
-description: "G3 开发实现阶段 Skill：用于 workflow-agent-development 在 G2 Tech Design 通过后承接开发改动，支持 local_development 本地开发 + diff-show 审查，以及 nexde_development NexDE 平台开发 + MR diff / 受控 merge / 手动发布交接，并产出 code-diff.md。"
+description: "G3 开发实现阶段 Skill：用于 workflow-agent-development 在 G2 Tech Design 通过后承接开发改动，支持 non_dexde_development 非 NexDE 开发 + diff-show 审查，以及 nexde_development NexDE 平台开发 + MR diff / 受控 merge / 手动发布交接，并产出 code-diff.md。"
 packageType: data-dev
 ---
 
 # G3 Simple Development
 
-`g3-simple-development` 是 `workflow-agent-development` 的 G3 开发实现阶段 atomic skill。它负责把已经通过人工审计的 G1/G2 方案落到可审查的开发变更记录中，并确认实现没有偏离 Tech Design。进入 G3 前必须先确定本次开发实现模式：`local_development` 或 `nexde_development`。
+`g3-simple-development` 是 `workflow-agent-development` 的 G3 开发实现阶段 atomic skill。它负责把已经通过人工审计的 G1/G2 方案落到可审查的开发变更记录中，并确认实现没有偏离 Tech Design。进入 G3 前必须先确定本次开发实现模式：`non_dexde_development`（non-dexde / 非 NexDE 开发）或 `nexde_development`。
 
-- `local_development`：在当前工作区、本地候选 SQL/DDL/配置、或非 NexDE 平台开发入口中完成开发记录；需要用户审查差异时，必须通过 `diff-show` 生成线上 diff 链接，而不是创建生产 MR 或发布。
+- `non_dexde_development`：在当前工作区、本地候选 SQL/DDL/配置、或非 NexDE 平台开发入口中完成开发记录；需要用户审查差异时，必须通过 `diff-show` 生成线上 diff 链接，而不是创建生产 MR 或发布。
 - `nexde_development`：通过真实 NexDE 绑定的 Codebase GitOps 仓库开发；G3 负责分支、commit、MR、线上 MR diff、merge 前用户 check、受控 MR merge，以及 NexDE 手动发布输入交接。
 
-G3 可以协助用户整理、检查、修改本地候选代码或 SQL，并可在用户明确授权后创建分支、提交、推送或创建 MR。G3 默认不 merge、不触发生产发布 pipeline、不执行生产回溯、破坏性 DDL、权限变更或线上配置写入；MR merge 必须在 G3 的 `pre_merge_user_check` / `merge_execution` 阶段完成受控 gate：先返回 MR 链接、线上 diff 链接、CI / review / Work Item / schema / 回滚摘要让用户 check；只有用户在当前消息明确说出“确认 merge / 确认合并”后，才允许重新读取状态并执行 merge 或 merge queue。NexDE 平台上的“新发布 / publish 对比 / 最终发布”必须由用户手动执行，agent 只返回入口链接、版本号和操作提示。
+G3 可以协助用户整理、检查、修改 non-dexde 候选代码或 SQL，并可在用户明确授权后创建分支、提交、推送或创建 MR。G3 默认不 merge、不触发生产发布 pipeline、不执行生产回溯、破坏性 DDL、权限变更或线上配置写入；MR merge 必须在 G3 的 `pre_merge_user_check` / `merge_execution` 阶段完成受控 gate：先返回 MR 链接、线上 diff 链接、CI / review / Work Item / schema / 回滚摘要让用户 check；只有用户在当前消息明确说出“确认 merge / 确认合并”后，才允许重新读取状态并执行 merge 或 merge queue。NexDE 平台上的“新发布 / publish 对比 / 最终发布”必须由用户手动执行，agent 只返回入口链接、版本号和操作提示。
 
 ## G3 硬性最新代码基线
 
@@ -21,10 +21,10 @@ G3 的任何开发实现都必须先拉取线上最新代码 / 配置 / DDL / �
 - 对 Hive / Coral 表：必须用只读接口拉取最新 DDL / schema，并记录 db、table、region、读取时间和快照路径。
 - 对 Aeolus / DataHub / Dataset / Dashboard 配置：若本轮涉及配置开发，必须优先读取当前线上字段 / 指标 / 配置快照；确实无法读取时，在 `code-diff.md` 中标为 `WARN` 或 `NEEDS_HUMAN`，不能把缺失配置伪装成已实现。
 - 对 Codebase / NexDE 仓库：必须从目标默认分支或已指定分支 fetch 最新 revision 后再改；已有 MR 也要重新读取线上 files / diff / status / checks。
-- `local_development` 也必须执行该基线步骤：本地候选代码应由线上最新 baseline 派生，并把 before/after 快照作为 `diff-show` 输入。
+- `non_dexde_development` 也必须执行该基线步骤：候选代码应由线上最新 baseline 派生，并把 before/after 快照作为 `diff-show` 输入。
 - `code-diff.md` 必须记录每个开发对象的 latest-baseline 来源、拉取命令 / 读取方式、读取时间、快照路径、after 产物路径，以及是否存在无法线上验证的残余风险。
 
-如果用户选择 `nexde_development`，G3 不能只停留在本地代码和本地 diff：必须把变更落到可访问的线上 Codebase 分支或已有 MR，并记录线上 diff / MR 链接供用户 check。只有用户选择 `local_development` 时，才走本地开发 + `diff-show` 审查路径。
+如果用户选择 `nexde_development`，G3 不能只停留在 non-dexde 代码和 diff：必须把变更落到可访问的线上 Codebase 分支或已有 MR，并记录线上 diff / MR 链接供用户 check。只有用户选择 `non_dexde_development` 时，才走非 NexDE 开发 + `diff-show` 审查路径。
 
 ## G3 P0：开发实现方式
 
@@ -36,20 +36,20 @@ G3 has two execution modes. Use one skill and one `code-diff.md` contract; do no
 
 | Mode | Trigger | Development carrier | Diff / review | Publish boundary |
 |---|---|---|---|---|
-| `local_development` | 用户选择“本地开发”，或只需要本地 SQL/DDL/配置/平台外草稿开发。 | 当前项目工作区、需求目录中的代码/SQL/DDL/配置，或用户提供的本地/平台快照。 | 调用 `diff-show` 生成线上 diff 审查链接；不创建生产 MR。 | 不执行线上发布；只返回本地变更、diff-show 链接、测试输入和后续人工动作。 |
+| `non_dexde_development` | 用户选择“non-dexde / 非 NexDE 开发”，或只需要本地 SQL/DDL/配置/平台外草稿开发。 | 当前项目工作区、需求目录中的代码/SQL/DDL/配置，或用户提供的本地/平台快照。 | 调用 `diff-show` 生成线上 diff 审查链接；不创建生产 MR。 | 不执行线上发布；只返回 non-dexde 变更、diff-show 链接、测试输入和后续人工动作。 |
 | `nexde_development` | 用户选择“通过 NexDE 开发”，或需要真实 NexDE 绑定仓库、Codebase MR、merge 和 NexDE 发布交接。 | NexDE 绑定的 Codebase GitOps 仓库。 | 使用 Codebase MR files / diff / status / checks 作为线上审查链接。 | 只能在用户明确确认后受控 merge；NexDE 最终发布由用户手动执行。 |
 
 Mode selection rules:
 
-- 缺失或冲突时必须阻塞询问：`本次 G3 选择本地开发，还是需要通过 NexDE 开发？`
-- 用户回答“本地开发 / local / 不走 NexDE / 只看 diff / 先本地改”时，记录 `development_delivery_mode=local_development`。
+- 缺失或冲突时必须阻塞询问：`本次 G3 选择 non-dexde 开发，还是需要通过 NexDE 开发？`
+- 用户回答“non-dexde / 本地开发 / local / 不走 NexDE / 只看 diff / 先本地改”时，记录 `development_delivery_mode=non_dexde_development`。
 - 用户回答“NexDE / 线上 Git / Codebase MR / 需要合入后发布 / 走平台发布”时，记录 `development_delivery_mode=nexde_development`。
 - 如果用户同时提到两种方式，或资产既能本地处理又能通过 NexDE 开发，必须让用户选择一种作为本次 G3 主路径；另一种只能作为辅助证据或后续动作，不能混用导致发布边界不清。
 
 调用形态：
 
 - Workflow 调用：缺失或冲突时返回 `workflow_input_request` 给 `workflow-agent-development`，由 workflow 记录 G3 P0 并调用 `grilling` 统一询问用户。
-- 直接调用：缺失或冲突时在当前对话直接询问用户并停止，问题固定为：`本次 G3 选择本地开发，还是需要通过 NexDE 开发？`
+- 直接调用：缺失或冲突时在当前对话直接询问用户并停止，问题固定为：`本次 G3 选择 non-dexde 开发，还是需要通过 NexDE 开发？`
 
 Workflow 返回格式：
 
@@ -58,10 +58,10 @@ workflow_input_request:
   from: g3-simple-development
   needed_input: development_delivery_mode
   reason: G3 必须先确定开发实现方式，否则会选错开发入口、diff 载体和发布边界。
-  expected_artifact: 用户选择 local_development 或 nexde_development
+  expected_artifact: 用户选择 non_dexde_development 或 nexde_development
   question_payload:
     - slot: development_delivery_mode
-      question: 本次 G3 选择本地开发，还是需要通过 NexDE 开发？
+      question: 本次 G3 选择 non-dexde 开发，还是需要通过 NexDE 开发？
   blocks_development: true
 ```
 
@@ -91,10 +91,10 @@ G3 的职责是把上述边界变成可由用户 check 的合并前阻断项、�
 - `requirement/<需求名>/state.json` 中 G1、G2 已经为 `PASS` 或 `WARN`。
 - 已有 `demand-analysis-checklist.md`。
 - 已有 G2 Tech Design 工作文档，且其中记录了线上 Tech Design 链接、开发范围、目标资产、验证计划和人工 review 结论。
-- 如果存在候选代码、SQL、DDL、本地 / 平台配置快照、NexDE 项目路径、Codebase 仓库链接或 CR/MR 链接，必须作为证据读取。
+- 如果存在候选代码、SQL、DDL、non-dexde / 平台配置快照、NexDE 项目路径、Codebase 仓库链接或 CR/MR 链接，必须作为证据读取。
 - 本轮涉及的线上开发对象必须先完成 latest-baseline 读取；如果无法读取线上最新代码 / DDL / 配置，必须在开发前阻塞或把该对象标成 `WARN`，不得继续产出看似完整的实现。
 - 如果用户给的是 NexDE 项目链接或 Codebase 仓库链接，必须先解析项目、仓库、默认分支、当前用户权限、项目映射 region / tenant / namespace，再决定开发入口。
-- 必须有 `development_delivery_mode`：`local_development` 或 `nexde_development`。缺失或冲突时按调用形态阻塞：workflow 调用返回 `workflow_input_request`；直接调用则在当前对话询问用户并停止。
+- 必须有 `development_delivery_mode`：`non_dexde_development` 或 `nexde_development`。缺失或冲突时按调用形态阻塞：workflow 调用返回 `workflow_input_request`；直接调用则在当前对话询问用户并停止。
 
 ## 输出文件
 
@@ -109,15 +109,15 @@ requirement/<需求名>/code-diff.md
 - 输入范围：G1 checklist、G2 工作文档、线上 Tech Design、用户开发授权。
 - 本次生成的候选 SQL/DDL、diff、测试 SQL、审查备注、发布计划等开发过程产物；默认都放在当前 `requirement/<需求名>/` 目录内。只有用户当前消息明确要求 `import` 时，才把外部材料导入 `raw/`；没有 `ingest` 时不得写 `wiki/` 或 `WIKI-LOG.md`。
 - latest-baseline 证据：线上最新代码 / DDL / 配置的来源、读取时间、快照路径和 after 产物路径。
-- 本地开发产物、diff-show 输入，或 NexDE 仓库、分支、commit、CR/MR 草稿来源。
+- non-dexde 开发产物、diff-show 输入，或 NexDE 仓库、分支、commit、CR/MR 草稿来源。
 - `nexde_development` 模式需记录 NexDE 项目、Codebase 仓库、默认分支、目标开发分支、MR、CI / pipeline 入口和权限结论。
-- G3 开发实现方式：`local_development` 或 `nexde_development`，以及选择依据和用户确认来源。
+- G3 开发实现方式：`non_dexde_development` 或 `nexde_development`，以及选择依据和用户确认来源。
 - 变更文件列表和每个文件对应的 Tech Design 章节。
 - 每个资产的 SQL / DDL / Task / Schema / Sync 闭包。
 - 范围检查：是否只实现 G2 审过的内容，是否有新增未审查范围。
-- 线上 diff 检视：`local_development` 使用 diff-show 链接；`nexde_development` 使用 Codebase MR diff 读取到的文件级和片段级证据。
+- 线上 diff 检视：`non_dexde_development` 使用 diff-show 链接；`nexde_development` 使用 Codebase MR diff 读取到的文件级和片段级证据。
 - 发布交接：
-  - `local_development`：本地开发产物、diff-show 链接、测试输入、人工后续动作；不创建生产 MR，不发布。
+  - `non_dexde_development`：non-dexde 开发产物、diff-show 链接、测试输入、人工后续动作；不创建生产 MR，不发布。
   - `nexde_development`：G3 所需的 MR merge / merge queue 候选命令、前置条件、需要用户确认的合并动作；MR 合入后返回 NexDE release center、publish compare 页面和可复制版本号。
 - helper 审查：需要时请求 `ncmd-dw-code-review`，并把结果写回。
 - 阻塞项、非阻塞风险和下一步测试输入。
@@ -128,12 +128,12 @@ requirement/<需求名>/code-diff.md
 
 1. 读取 `state.json`，确认 G1/G2 已通过或 WARN 可接受；否则返回 `BLOCK` 或 `NEEDS_HUMAN`。
 2. 读取 G1 checklist、G2 工作文档和线上 Tech Design 链接，抽取开发范围和不可越界项。
-3. 确认 `development_delivery_mode`。若缺失或冲突，立即阻塞：workflow 调用返回 `workflow_input_request`；直接调用询问 `本次 G3 选择本地开发，还是需要通过 NexDE 开发？`
+3. 确认 `development_delivery_mode`。若缺失或冲突，立即阻塞：workflow 调用返回 `workflow_input_request`；直接调用询问 `本次 G3 选择 non-dexde 开发，还是需要通过 NexDE 开发？`
 4. 拉取线上最新 baseline：按目标资产读取最新 Dorado 任务代码、Hive/Coral DDL、Aeolus / Dashboard 配置或 Codebase 分支，并保存快照；无法读取的对象必须在 `code-diff.md` 标注阻塞或 WARN。
-5. 发现并读取候选开发证据：本地 diff、SQL、DDL、任务配置、本地 / 平台快照、NexDE 映射、Codebase 仓库、CR/MR 草稿。
+5. 发现并读取候选开发证据：non-dexde diff、SQL、DDL、任务配置、non-dexde / 平台快照、NexDE 映射、Codebase 仓库、CR/MR 草稿。
 6. 将每个变更映射到 G2 的资产块；无法映射的改动标为 `out_of_scope`，不得直接放行。
 7. 核对 SQL、DDL、Task、Schema、同步动作和发布资源是否互相一致。
-8. 若是 `local_development`，执行 “本地开发 + diff-show 审查流”，before 必须来自本轮最新 baseline，after 必须由该 baseline 派生。
+8. 若是 `non_dexde_development`，执行 “non-dexde 开发 + diff-show 审查流”，before 必须来自本轮最新 baseline，after 必须由该 baseline 派生。
 9. 若是 `nexde_development`，执行 “NexDE 平台开发流”，开发分支必须从最新远端目标分支创建或 rebase。
 10. 如需专门数仓规范审查，返回 helper request 给 `workflow-agent-development` 调度 `ncmd-dw-code-review`，不要在 atomic skill 内直接调用。
 11. 更新 `code-diff.md`，给出 G3 状态建议。
@@ -232,9 +232,9 @@ bytedcli codebase pipeline list -R <namespace>/<repo> --branch <default_branch>
 
 跨 region 时必须判断是否可 `coalesce`：如果 SQL 逻辑和 schema 完全一致，仅 region / zone 字面值不同，优先单一 coalesced task；如果上游、权限、队列或逻辑不同，才拆 region 文件，并写明原因。
 
-### 4. 本地 diff 与线上 MR diff
+### 4. non-dexde diff 与线上 MR diff
 
-本地开发时至少执行：
+non-dexde 开发时至少执行：
 
 ```bash
 git status --short
@@ -327,41 +327,41 @@ handoff_to_user_after_merge:
 
 不要把 diff-only 仓库或 Draft MR 当成生产发布动作。用于 diff 检视的 `search_nexde` 工作区（仓库 `ad/search_nexde`）只提供线上 diff 审查，不代表 NexDE 生产发布。
 
-## Local Development + diff-show 审查流
+## Non-dexde Development + diff-show 审查流
 
-当 `development_delivery_mode=local_development` 时，G3 不要求 NexDE GitOps 仓库作为主路径，也不创建生产 MR。G3 负责在当前需求工作区完成本地开发产物记录，并通过 `diff-show` 生成线上 diff 审查链接供用户点击检查。
+当 `development_delivery_mode=non_dexde_development` 时，G3 不要求 NexDE GitOps 仓库作为主路径，也不创建生产 MR。G3 负责在当前需求工作区完成 non-dexde 开发产物记录，并通过 `diff-show` 生成线上 diff 审查链接供用户点击检查。
 
-### 1. 识别本地开发对象
+### 1. 识别 non-dexde 开发对象
 
 必须从 G2 或平台只读证据中确认：
 
-- 本次要生成或修改的本地 SQL、DDL、配置、说明文档或平台快照。
+- 本次要生成或修改的 SQL、DDL、配置、说明文档或平台快照。
 - 对应的目标资产、owner、region、调度周期、输入输出表。
 - 开发前 baseline 内容必须来自本轮拉取的线上最新代码 / DDL / 配置快照；开发后候选内容必须由该 baseline 派生，二者必须能作为 `diff-show` 输入。
-- 如果用户提供外部平台链接，只作为本地模式的证据或后续人工操作入口记录；不把它当成 G3 的发布模式。
+- 如果用户提供外部平台链接，只作为 non-dexde 模式的证据或后续人工操作入口记录；不把它当成 G3 的发布模式。
 
 ### 2. 开发与展示
 
-如果用户授权本地开发，G3 可在当前需求工作区生成或修改候选 SQL / DDL / 配置 / 测试输入。所有新开发产物默认放在当前 `requirement/<需求名>/` 目录，只有用户明确要求 `import` 时才写入 `raw/`。
+如果用户授权 non-dexde 开发，G3 可在当前需求工作区生成或修改候选 SQL / DDL / 配置 / 测试输入。所有新开发产物默认放在当前 `requirement/<需求名>/` 目录，只有用户明确要求 `import` 时才写入 `raw/`。
 
 完成后必须返回：
 
-- 本地开发产物路径。
+- non-dexde 开发产物路径。
 - 变更摘要和影响资产。
 - `diff-show` 线上审查链接。
 - 后续如果要进入真实平台开发 / 发布，需要用户选择 `nexde_development` 或提供对应平台人工操作入口。
 
 ### 3. diff-show
 
-`local_development` 路径必须调用 `diff-show` 展示开发前后差异：
+`non_dexde_development` 路径必须调用 `diff-show` 展示开发前后差异：
 
 - Workflow 调用时：G3 返回 helper request 给 `workflow-agent-development` 调度 `diff-show`，用开发前快照和开发后快照生成线上 diff 链接。
 - 直接调用时：如果可直接使用 `diff-show`，生成线上审查链接；如果缺少开发前或开发后文本，先询问用户补齐对应输入。
-- `code-diff.md` 必须记录 `diff_show=required_for_local_development`、diff-show 输入来源、线上 diff 链接和用户 check 状态。
+- `code-diff.md` 必须记录 `diff_show=required_for_non_dexde_development`、diff-show 输入来源、线上 diff 链接和用户 check 状态。
 
 ### 4. 发布边界
 
-`local_development` 不执行生产发布、生产回溯、任务启停、权限变更、线上配置写入或真实 MR merge。它只交付本地开发产物、线上 diff-show 审查链接、测试输入和后续人工操作建议。如果用户后续要求通过 NexDE 发布，必须重新确认或切换到 `nexde_development`。
+`non_dexde_development` 不执行生产发布、生产回溯、任务启停、权限变更、线上配置写入或真实 MR merge。它只交付 non-dexde 开发产物、线上 diff-show 审查链接、测试输入和后续人工操作建议。如果用户后续要求通过 NexDE 发布，必须重新确认或切换到 `nexde_development`。
 
 ## 最小检查集
 
@@ -373,9 +373,9 @@ handoff_to_user_after_merge:
 | 字段闭包 | 字段名、类型、comment、列序、分区影响与 Tech Design 一致。 |
 | SQL 闭包 | SELECT、GROUP BY、Join、Filter、Union、NULL 策略与方案一致。 |
 | NexDE 闭包 | `nexde_development` 模式下，项目映射、仓库、region、tenant、namespace、branch、MR、pipeline 入口均有真实证据。 |
-| 线上 diff | `local_development` 已生成 diff-show 链接；`nexde_development` 已用 Codebase 重新读取 files / diff / status / checks，并处理截断 patch。 |
+| 线上 diff | `non_dexde_development` 已生成 diff-show 链接；`nexde_development` 已用 Codebase 重新读取 files / diff / status / checks，并处理截断 patch。 |
 | 发布输入 | G4 测试所需样例日期、测试 SQL、目标分区或 CI 检查入口明确。 |
-| 发布交接 | NexDE 路径已列出 G3 可执行的 MR merge / merge queue 候选命令、NexDE release / publish 入口和版本号状态；本地路径已列出本地产物、diff-show 链接和后续人工动作。 |
+| 发布交接 | NexDE 路径已列出 G3 可执行的 MR merge / merge queue 候选命令、NexDE release / publish 入口和版本号状态；non-dexde 路径已列出开发产物、diff-show 链接和后续人工动作。 |
 | 风险记录 | 未执行或无法本地证明的检查记录为 G4/G5 residual risk 或 G3 merge 前阻断项。 |
 
 ## 输出口径
@@ -389,7 +389,7 @@ handoff_to_user_after_merge:
 
 ## 边界
 
-- 默认不执行线上写操作；创建分支、提交、推送、创建 MR 或修改任何线上平台任务必须有用户当前明确授权，且不得混淆为 `local_development`。
+- 默认不执行线上写操作；创建分支、提交、推送、创建 MR 或修改任何线上平台任务必须有用户当前明确授权，且不得混淆为 `non_dexde_development`。
 - 不默认 merge、不点击 NexDE 最终发布、不创建回溯、不发布生产变更。MR merge 只能由 G3 在用户当前明确确认且重新核验通过后执行；NexDE 最终发布始终由用户在平台手动执行。
 - 需要代码审查时，返回 helper request 给 `workflow-agent-development` 调度 `ncmd-dw-code-review`。
-- 不把本地 diff 当作生产真相；涉及 NexDE 或其他外部平台映射时必须记录证据来源和查询时间。
+- 不把 non-dexde diff 当作生产真相；涉及 NexDE 或其他外部平台映射时必须记录证据来源和查询时间。

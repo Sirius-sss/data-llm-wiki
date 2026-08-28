@@ -1,11 +1,10 @@
 .DS_Store
-.codex/
-.data-adk/
-.ingest-versions/
-.obsidian/
 Users/
 research_table_v2.xml
 tables_datasets_v2.xml
+
+# Keep local/hidden working directories out of git.
+**/.*/
 # >>> data-adk gitignore (managed) >>>
 # 此区块由 data-adk 自动维护，请勿手动修改区块内行；
 # 如需放开某条 ignore，加在区块外用 ! 前缀（如 !.data-adk/log/keep.log）
@@ -14,9 +13,12 @@ tables_datasets_v2.xml
 .data-adk/.tmp-*
 .data-adk/telemetry/
 # <<< data-adk gitignore (managed) <<<
-log/
 .local-change.log
 .env.local
+
+# Local generated artifacts and requirement workspaces.
+log/
+requirement/
 skills/workflows/*
 !skills/workflows/workflow-agent-development/
 !skills/workflows/workflow-agent-development/**
@@ -27,14 +29,8 @@ skills/workflows/*
 !skills/workflows/workflow-wiki-table-to-fields/
 !skills/workflows/workflow-wiki-table-to-fields/**
 
-# Keep raw evidence local-only; track only empty folder placeholders.
+# Keep raw evidence local-only; track only directory placeholders.
 raw/**
 !raw/
-!raw/code/
-!raw/code/.gitkeep
-!raw/onepagers/
-!raw/onepagers/.gitkeep
-!raw/prds/
-!raw/prds/.gitkeep
-!raw/references/
-!raw/references/.gitkeep
+!raw/**/
+!raw/**/.gitkeep

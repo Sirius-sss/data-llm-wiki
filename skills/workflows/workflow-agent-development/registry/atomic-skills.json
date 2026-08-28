@@ -47,7 +47,7 @@
       "name": "g3-simple-development",
       "stage": "G3",
       "required": true,
-      "description": "Implement or verify approved development changes after the workflow confirms the required G3 P0 development_delivery_mode: local_development or nexde_development. Local mode keeps development artifacts in the requirement workspace and uses diff-show for online review. NexDE mode uses the real NexDE/Codebase branch and MR flow, blocks before merge for user diff check, may merge only after explicit confirmation in the current turn, and returns human NexDE release-center handoff links/version. It produces code-diff.md and never clicks the final NexDE publish action."
+      "description": "Implement or verify approved development changes after the workflow confirms the required G3 P0 development_delivery_mode: non_dexde_development or nexde_development. Non-dexde mode keeps development artifacts in the requirement workspace and uses diff-show for online review. NexDE mode uses the real NexDE/Codebase branch and MR flow, blocks before merge for user diff check, may merge only after explicit confirmation in the current turn, and returns human NexDE release-center handoff links/version. It produces code-diff.md and never clicks the final NexDE publish action."
     },
     {
       "name": "g4-test-report",

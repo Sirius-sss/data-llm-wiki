@@ -42,7 +42,7 @@ import 阶段禁止写 `wiki/`、禁止写 `WIKI-LOG.md`、禁止在业务方向
 
 ## 主流程（必须严格执行）
 
-1. 判定唯一业务方向 `<business>`；不能判断时先grilling用户，要求其必须澄清业务边界，一次 ingest 里只能修改一个业务方向wiki。
+1. 判定唯一业务方向 `<business>`；不能判断时先grilling用户，要求其必须澄清业务边界，一次 ingest 里只能修改一个业务方向wiki。若这是新的业务方向，且缺少 `wiki/<business>/topics/index.md`，必须抛出问题要求用户补充该业务方向的 topic 分类方式，不得替用户临时发明分类后继续 ingest。
 2. 确认已有最小必要证据来源 `raw/`并结合用户提供的上下文信息
 3. 选出最小必要触达页面集合：`wiki/<business>/...` 页面和 `WIKI-LOG.md`；写入前说明为什么写这些页、为什么落在该业务和分类。
 	1. 根据下面pipeline ingest 判断是否需要落pipeline页面

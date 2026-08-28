@@ -6,8 +6,46 @@
 
 - 最终页只保留 `PAGE TEMPLATE` 中的正文栏目；取证过程、命令、踩坑说明只进入 `raw/` 或规则，不写进 wiki 正文。
 - Frontmatter 已表达的信息不要在正文机械重复；正文只补充抬头没有的 local/global 关系、同步链路、lineage caveat、证据解释等。
+- `表描述` 固定写三段：业务用途、数据形态、数据范围。使用简洁的业务语言，不写主键、任务链接、SQL / 生产实现细节、分区机制或泛化的使用边界。
+- `数据形态` 只写 `明细数据`、`补全后的明细数据`、`预聚合数据` 或 `聚合数据`；必须依据当前 SQL 和必要的上游语义判断。当前表存在聚合时，不得标为明细数据。
 - `上下游（1级）` 必须区分 SQL 直接读表、scheduler direct upstream task、direct downstream；不要把 transitive source 写成一级上下游。
 - `证据` 只放 raw 链接和其支撑结论；证据强度默认 `raw/code` > 平台元数据 / 调查证据 > `raw/prds` > `raw/onepagers`。
+
+## 表描述取证与生成规则
+
+生成 `表描述` 前必须先完成最小取证；表名只能用于辅助归类，不能单独支撑业务结论。
+
+1. 优先获取该表的线上 producer SQL；没有 producer 时，再使用 DDL、Coral metadata 和已核实的直接上游。草稿 SQL 只能作为线索，不能覆盖线上版本。
+2. 从最终 `INSERT` / 输出字段、主要指标和维度提炼“业务用途”。只写该表服务的业务对象和主要分析或消费场景；无法从代码或元数据确认时，使用中性表述并标记 `待验证`。
+3. 判定“数据形态”时，先看当前表的最终输出 SQL，再按需向上追溯直接上游及上游的 producer SQL：
+   - 当前输出存在 `GROUP BY`、聚合函数或等价汇总逻辑时，写 `聚合数据`。
+   - 当前输出未汇总，但核心输入已经按分析维度汇总，且当前仅做关联、过滤或字段补充时，写 `预聚合数据`。
+   - 当前和必要上游均未发生汇总，且输出以业务事件、请求、对象或记录为单位时，写 `明细数据`；仅补充维表或标签后写 `补全后的明细数据`。
+   - 无法确认聚合链路时，不得猜测，写 `数据形态待验证`。
+4. 从最终 SQL 的核心事实源、关键 `JOIN` / `UNION` 分支和业务过滤条件提炼“数据范围”。合并同类来源为业务语言，例如广告侧、用户侧、电商侧、自然流量；只保留会影响使用边界的流量、场景、区域、时间或对象限制，不罗列技术映射表、字段名或分区实现。
+5. 完成后按下面的三段模板输出。每段只保留已取证的结论；取证不足时宁可缩短并标记 `待验证`，不要根据表名或经验补全。
+
+## 产出时效性判断规则
+
+表页的“产出时效性”描述数据对使用方稳定可用的时间，不等同于调度配置时间、单次实例完成时间或人工回填完成时间。
+
+1. 以业务日期 `T` 为基准。对每个业务日期，取该业务日期对应的**第一个成功产出实例**的完成时间；失败重试后的首次成功可计入，但手动回填、补数、重跑和异常修复实例不计入。
+2. 在最近 `7` 个正常业务日期（不足时取已核到的正常样本）上计算上述完成时间的平均值，并换算为相对业务日期的 `T+N HH:MM`。例如业务日期 `T` 的首个成功实例平均在次日 `14:00` 完成，写为 `T+1 14:00`。
+3. 业务日期、实例完成时间和时区必须使用任务实际机房 / 业务时区的统一口径；不要将 UTC 调度时间直接当成业务侧可用时间。
+4. 对 hourly / realtime 表，仍以业务日期内首个满足该表完整性定义的成功实例判断；如果没有稳定的按日可用时间，写 `realtime` 或 `未核到`，并说明原因。
+5. 页面只写结论、样本范围和必要 caveat；实例明细、排除的异常日期及计算过程保留在 `raw/` 证据中。无实例证据时写 `未核到`，不得根据 cron 或任务名推测。
+
+## Topic 分类规则
+
+Topic 分类是业务知识，不写死在通用模板里。每个业务方向独立在 `wiki/<business>/topics/index.md` 下维护自己的 topic 分类方式和打标规则，例如 Search 业务维护在 `wiki/search/topics/index.md`。
+
+- 写表页前必须先读取 `wiki/<business>/topics/index.md`；该文件不存在时，停止当前 ingest 并要求用户先补充该业务方向的 topic 分类方式。
+- 如果 `topics/index.md` 内有“打标规则”“表资产打标”“表打标规则”“资产分类规则”“Topic 分类规则”等章节，必须优先按这些规则给当前表打标；模板本身不提供任何业务枚举。
+- 每张表最多写 1 个主 topic；需要表达次级场景时，把已命中的辅助 topic 或稳定召回词写入 `tags`，不要把业务枚举硬编码进模板。
+- 打标依据必须来自线上 producer SQL、DDL、metadata、直接上游、字段语义、已有 topic 规则或 raw 证据；表名和任务名只能用于发现候选 topic，不能单独支撑分类。
+- 如果多个 topic 同时命中，按 `topics/index.md` 里声明的优先级、冲突处理或适用范围决定主 topic；index 没有声明时，选择最能解释当前表核心业务对象和主要消费场景的一个作为主 topic，其余写入 `tags` 或在正文说明。
+- 如果 `topics/index.md` 没有可匹配 topic、缺少可执行打标规则，或证据不足以判断，frontmatter `topic` 写 `未获取到`，正文写明需要先补该业务 topic 规则，不要临时发明分类。
+- 跨业务迁移本模板时，只需要新增 / ingest 对应业务的 `topics/index.md`；不要修改本模板来加入某个业务专属枚举。
 
 ## Frontmatter 规则
 
@@ -17,9 +55,8 @@
 - `region` 只写实际核到的机房 / CLI region key，多个用英文逗号分隔；不要照抄平台枚举。
 - `dorado_task_url` 遵循 Global first：优先 Oceanus Global URL；Global 确实找不到时按 `sg -> us-ttp -> eu-ttp2 -> 其他已核到机房` 写最可靠 local fallback；仍未获取到则写 `未获取到`。
 - 表相关开发链接都遵循 Global first。主生产表、同步表、传输表、DES-HDFS / DECC outbound、replica 任务只要能定位 Global node，最终页链接就写 Global URL；local task id / regional URL / Dorado Transfer Link 只放 raw 或 caveat 摘要。
-- `sla` 是表页硬要求，必须保留。常规生产表必须优先按 producer 最新成功实例与表最新可读分区判断，写成消费方可理解的时效，例如 `T-1`、`T-1 12:00 前`、`T+0 hourly`、`SG=T-1, US=T-2`、`最近成功实例距当前约 3h`。不能只根据表名后缀、schedule 配置、经验或下游 dataset SLA 推断。查不到 producer / 实例 / 分区、权限不足或接口不支持时写 `未获取到`，并在正文 SLA 说明写清原因；只有确认是静态维表、手工表、无独立调度 view 或该资产无 SLA 语义时才写 `不适用`，并说明依据。
-- `topic` 必须从当前业务已有 topic 页面中选择：先扫描 `wiki/<business>/topics/*.md`，取 topic 文件名 stem 或页面 frontmatter 中的稳定 topic slug；只允许写已存在的 topic 分类。没有匹配 topic、topic 目录为空或尚未完成 topic ingest 时写 `未获取到`，不要在模板或页面中临时发明 topic。
 - `tags` 只保留少量稳定召回词，例如 `table`、数据层、主题或角色；不要写 owner、日期、task id、region、字段全集或长句。
+- `topic` 写当前业务 `wiki/<business>/topics/index.md` 中定义的主 topic；辅助 topic 或稳定召回词写入 `tags`。没有可用业务 topic 规则时写 `未获取到`。
 - Terminal 平台表必须在 `tags` 中追加 `terminal`。判断方式：用 frontmatter `title` 或待写物理表的完整 `db.table` 精确匹配 `raw/references/terminal-tables-by-bp-2026-08-07.md` 的 `库.表名` 清单；命中即加，不命中不要猜测。
 
 ## Terminal 平台表规则
@@ -32,7 +69,7 @@
 
 ## 命名规则
 
-- 文件名优先使用物理表名的 kebab-case；有库名前缀时默认用 `table_name`，例如 `ad_dwa.dwa_search_traffic_adgap_di_utc0` -> `dwa-search-traffic-adgap-di-utc0.md`。
+- 文件名优先使用物理表名的 kebab-case；有库名前缀时默认用 `table_name`，例如 `dm_common.user_profile_daily` -> `user-profile-daily.md`。
 - 不要篡改、缩写、扩写或新增表名中没有的内容；只有同业务下不同库同名冲突时，才追加最小消歧信息，例如 `db_name`。
 
 ## 取证规则
@@ -43,11 +80,10 @@
 2. 先查已有 `wiki/<business>/tables/`；页面已存在时在原页更新，保留有效内容。
 3. 用 Coral / Hive / DataLeap Catalog 查 metadata、DDL、分区、owner、producer task、一级 lineage。
 4. 用 Dorado / Oceanus 查开发任务、Global node、regional local task ids、代码 / SQL、scheduler dependency、task outputs。
-5. 核 SLA：优先用 producer task 的最近成功实例、表最新可读分区、task outputs 分区配置共同判断。先查最近一段业务时间范围内的实例，找到最新成功实例，确认该实例对应的业务日期 / 小时和目标表分区已经落盘可读；再比较该业务时间与当前时间，写成 `T` / `T-1` / `T-N` 或 hourly 口径。多机房表按机房分别核，frontmatter 可写最保守 SLA，正文写分机房明细。没有 producer 的 view，应追到主 backing table / producer 后判断；追不到写 `未获取到`。不要只根据 schedule、表名后缀或下游 dataset SLA 猜测。
-6. 已有 local task id 时，先用 `oceanus node global-node-uid get --local-task-id ... --region <平台展示 region>` 反查 Global；`region` 用 `Singapore` 这类平台展示值，不要直接用 `sg`。短 region 返回空不能判定无 Global。
-7. local 反查为空时，继续用表名 / 任务名 `tree-node search`；拿到候选 Global 后，用 `node get` 和 `local-task-id get --global-node-uid ...` 核 node 信息和 local mapping。
-8. 多机房、副本、同步表或传输表必须补查同步链路；最终页写清已核到的同步方向、Global 任务链接、local mapping、目标表、DECC / 工单信息。没核到的字段写 `未核到`，不要省略。
-9. 只写有 `raw/` 或平台证据支撑的结论；证据不足写 `未核到 / 待验证`。
+5. 已有 local task id 时，先用 `oceanus node global-node-uid get --local-task-id ... --region <平台展示 region>` 反查 Global；`region` 用 `Singapore` 这类平台展示值，不要直接用 `sg`。短 region 返回空不能判定无 Global。
+6. local 反查为空时，继续用表名 / 任务名 `tree-node search`；拿到候选 Global 后，用 `node get` 和 `local-task-id get --global-node-uid ...` 核 node 信息和 local mapping。
+7. 多机房、副本、同步表或传输表必须补查同步链路；最终页写清已核到的同步方向、Global 任务链接、local mapping、目标表、DECC / 工单信息。没核到的字段写 `未核到`，不要省略。
+8. 只写有 `raw/` 或平台证据支撑的结论；证据不足写 `未核到 / 待验证`。
 
 ## 链接与 stub
 
@@ -64,7 +100,6 @@ type: table
 title: "{{db_name}}.{{table_name}}"
 created: "YYYY-MM-DD"
 description: "待补充：该表页由链接占位自动创建，尚未完成取证。"
-sla: "未获取到"
 status: "stub"
 tags:
   - table
@@ -127,12 +162,8 @@ bytedcli --json dorado task data-outputs --task-id {{local_task_id}} --region {{
 bytedcli --json dorado task upstream --task-id {{local_task_id}} --project-id {{local_project_id}} --depth 1 --region {{actual_region}}
 bytedcli --json dorado task downstream --task-id {{local_task_id}} --project-id {{local_project_id}} --depth 1 --region {{actual_region}}
 
-# Dorado 实例 / SLA：精确查业务日期实例，再结合目标表分区可读性判断 SLA
-bytedcli --json dorado instance record {{local_task_id}} --project-id {{local_project_id}} --schedule "{{YYYY-MM-DD}}+{{HH:mm}}:00" --region {{actual_region}}
-bytedcli --json dorado instance list --region {{actual_region}} --project-id {{local_project_id}} --task-id {{local_task_id}}
-
-# Hive 分区：用于确认最新成功实例是否已经产出可读分区；具体命令按 bytedance-hive skill / 当前 CLI 能力选择
-bytedcli --json hive detail {{db_name}} {{table_name}} --region {{actual_region}}
+# Dorado：产出时效性。拉取指定窗口内的实例，按 business date 的首个成功实例计算平均 endTime。
+bytedcli --json dorado instance list --region {{actual_region}} --project-id {{local_project_id}} --task-id {{local_task_id}} --start-task-time {{start_time_iso_with_timezone}} --end-task-time {{end_time_iso_with_timezone}} --page 1 --page-size 100
 ```
 
 ## CLI 调用规则
@@ -159,21 +190,30 @@ data_layer: "{{ODS / DWD / DWM / DWA / ADS / DIM / other；未获取到则写 �
 dorado_task_id: "{{global_node_uid_or_local_task_id_or_未获取到}}"
 dorado_project_id: "{{project_id_or_未获取到}}"
 dorado_task_url: "{{优先 Oceanus Global URL；没有 global 时写 fallback local URL；仍未获取到则写 未获取到}}"
-sla: "{{例如 T-1 / T-1 12:00 前 / T+0 hourly / SG=T-1, US=T-2 / 未获取到 / 不适用}}"
-topic: "{{topic_slug_from_wiki_business_topics_or_未获取到}}"
 status: "{{verified / partial / draft / deprecated}}"
 tags:
   - table
   - "{{terminal_if_table_in_terminal_platform_or_delete}}"
   - "{{data_layer_lower_or_delete}}"
   - "{{stable_topic_or_role_tag_or_delete}}"
+topic: "{{topic_slug_from_wiki_business_topics_or_未获取到}}"
 ---
 
 ## Table: `{{db_name}}.{{table_name}}`
 
 ## 表描述
 
-{{表描述正文}}
+`<库名.表名>` 服务于 `<业务域/业务对象>`，主要用于 `<核心分析或消费场景>`。
+
+**数据形态：** `<明细数据 / 补全后的明细数据 / 预聚合数据 / 聚合数据>`，按 `<核心分析维度>` 组织。
+
+**数据范围：** 包含 `<主要数据来源、业务侧或对象范围>`，限定为 `<流量/业务场景/时间范围/区域范围等关键范围>`。
+
+## Topic 分类
+
+- 主 topic：{{从 wiki/<business>/topics/index.md 中读取并命中的 topic；没有规则或证据不足写 未获取到}}
+- 辅助标签：{{命中的辅助 topic 或稳定召回词；最多 2 个；同步写入 frontmatter 的 tags；无则写无}}
+- 分类依据：{{基于 topics/index.md 规则、线上 producer SQL 的核心输出对象、主要指标、字段语义和过滤条件；简述 1-2 句}}
 
 ## 表粒度
 
@@ -193,12 +233,16 @@ tags:
 - 必带过滤：{{查询时必须带的分区 / 过滤条件}}
 - 分区 caveat：{{zone / region / timezone / dynamic partition 等容易误用处}}
 
+## 产出时效性
+
+- 产出时效：{{例如 T+1 14:00 / realtime / 未核到}}
+- 判定口径：{{最近 7 个正常业务日期中，每个业务日期第一个成功产出实例的平均完成时间；说明业务时区}}
+- 时效性 caveat：{{仅在存在稳定迟到、跨机房同步延迟、小时表完整性或样本不足时填写；无则写无}}
+
 ## 开发任务链接
 
 - 优先入口：{{Oceanus Global / legacy Dorado / Hive metadata / unknown}}
 - Regional local task ids：{{只在已核到时填写，例如 Singapore=304571239, US-TTP=102418830, EU-TTP2=100003842；未核到则写未核到}}
-- SLA：{{例如 T-1 / T-1 12:00 前 / T+0 hourly / SG=T-1, US=T-2；未获取到或不适用时写清原因}}
-- SLA 证据：{{最新成功实例业务时间、完成时间、目标分区、查询时间、失败 / pending caveat；未核到时写已尝试的证据来源}}
 - 任务 caveat：{{global/local id 是否容易混淆、是否未核到代码版本等}}
 
 ## 表机房同步信息

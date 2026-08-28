@@ -3,21 +3,23 @@
 本文件分两部分：
 
 - 本段 `AGENT-ONLY` 是编译规则，只给 agent / 人工编写页面时使用，禁止复制到最终 `wiki/<business>/datasets/*.md`。
-- 下方 `PAGE TEMPLATE` 才是最终 dataset wiki page 的结构。最终页面只保留数据集信息、核心粒度、模型关系、底表以及相关依赖项、业务场景以及举例、白皮书、相关看板链接、相关页面、证据，不写取证命令、编译前检查、Query Editor 坑位或过程说明。
+- 下方 `PAGE TEMPLATE` 才是最终 dataset wiki page 的结构。最终页面只保留数据集信息、产出时效性、核心粒度、模型关系、底表以及相关依赖项、业务场景以及举例、白皮书、相关看板链接、相关页面、证据，不写取证命令、编译前检查、Query Editor 坑位或过程说明。
 
 ## 页面成品边界
 
 最终 dataset page 只保留这些正文栏目：
 
 1. `数据集信息`
-2. `核心粒度`
-3. `模型关系`
-4. `底表以及相关依赖项`
-5. `业务场景以及举例`
-6. `白皮书`
-7. `相关看板链接`
-8. `相关页面`
-9. `证据`
+2. `Topic 分类`
+3. `产出时效性`
+4. `核心粒度`
+5. `模型关系`
+6. `底表以及相关依赖项`
+7. `业务场景以及举例`
+8. `白皮书`
+9. `相关看板链接`
+10. `相关页面`
+11. `证据`
 
 Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不替代表、指标、维度或链路的 canonical 结论。
 
@@ -30,25 +32,48 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 - `aeolus_dataset_id`、`aeolus_app_id`、`aeolus_region` 已核到就写；未核到时写 `未获取到`。
 - `aeolus_dataset_url` 必须是风神 / Aeolus 数据集自身链接，不能写 DataHub portal、dashboard、report、dataQuery 或看板链接；未核到数据集链接时写 `未获取到`，并在正文证据说明未核到。
 - `time_grain` 写 dataset 的实际时间粒度，例如 `daily / hourly / realtime / snapshot`。未核到时写 `未获取到`，不要猜。
-- `sla` 必须优先按最新成功同步实例相对当前时间计算：查询最近一段业务时间范围内的 Aeolus dataset sync instances，找到最新 `success` / `successful` / `finished` 实例，比较该实例业务时间或完成时间与当前时间，写成消费方可理解的时效，例如 `T-1`、`T-1 12:00 前`、`T+0 hourly`、`最近成功实例距当前约 3h`。查不到成功实例、权限不足或接口不支持时写 `未获取到`，并在正文 SLA 说明中写清原因。
-- `topic` 必须从当前业务已有 topic 页面中选择：先扫描 `wiki/<business>/topics/*.md`，取 topic 文件名 stem 或页面 frontmatter 中的稳定 topic slug；只允许写已存在的 topic 分类。没有匹配 topic、topic 目录为空或尚未完成 topic ingest 时写 `未获取到`，不要在模板或页面中临时发明 topic。
+- `sla` 表示 dataset 对使用方稳定可用的产出时效。优先按最近 `7` 个正常业务日期的首个成功同步实例计算，写成 `T+N HH:MM`、`T+0 hourly`、`realtime`、`未获取到` 等消费方可理解的结论。查不到成功实例、权限不足或接口不支持时写 `未获取到`，并在正文 `产出时效性` 写清原因。
+- `topic` 必须从当前业务的 `wiki/<business>/topics/index.md` 中选择；只允许写 index 中定义的 topic 分类，并按 index 中维护的业务规则打标。该文件不存在时，停止当前 ingest 并要求用户先补充该业务方向的 topic 分类方式；没有匹配 topic 或证据不足时写 `未获取到`，不要在模板或页面中临时发明 topic。
 - `tags` 保留少量稳定短词，不写字段全集、任务 id、日期或一次性需求名。
+
+## Topic 分类规则
+
+Dataset 的 topic 分类方式参考 table 资产：topic 分类是业务知识，不写死在 dataset 通用模板里。每个业务方向独立在 `wiki/<business>/topics/index.md` 下维护 topic 分类方式和打标规则。
+
+- 写 dataset 页前必须先读取 `wiki/<business>/topics/index.md`；该文件不存在时，停止当前 ingest 并要求用户先补充该业务方向的 topic 分类方式。
+- 如果 `topics/index.md` 内有“打标规则”“Dataset 打标规则”“数据集打标规则”“资产分类规则”“Topic 分类规则”等章节，必须优先按这些规则给当前 dataset 打标。
+- 如果 `topics/index.md` 只写了表打标规则，也可以参考其业务对象和边界给 dataset 打标，但必须结合 dataset model、source nodes、backing tables、字段语义、required filters、白皮书或典型看板使用方式判断，不能只照搬 backing table 的 topic。
+- 每个 dataset 最多写 1 个主 topic；需要表达次级场景时，把已命中的辅助 topic 或稳定召回词写入 `tags`，不要把业务枚举硬编码进模板。
+- 如果多个 topic 同时命中，按 `topics/index.md` 里声明的优先级、冲突处理或适用范围决定主 topic；index 没有声明时，选择最能解释当前 dataset 核心消费目标、模型输出对象和主要观察粒度的一个作为主 topic。
+- 如果 `topics/index.md` 没有可匹配 topic、缺少可执行打标规则，或证据不足以判断，frontmatter `topic` 写 `未获取到`，正文写明需要先补该业务 topic 规则，不要临时发明分类。
+- 跨业务迁移本模板时，只需要新增 / ingest 对应业务的 `topics/index.md`；不要修改本模板来加入某个业务专属枚举。
+
+## 产出时效性判断规则
+
+Dataset page 的 `sla` 和正文 `产出时效性` 描述数据集对消费方稳定可用的时间，不等同于同步配置时间、单次同步完成时间、底表产出时间或人工回填完成时间。
+
+1. 以 dataset 的业务日期 `T` 为基准。对每个业务日期，取该业务日期对应的**第一个成功同步实例**的完成时间；失败重试后的首次成功可计入，但手动回填、补数、重跑和异常修复实例不计入常规时效样本。
+2. 在最近 `7` 个正常业务日期（不足时取已核到的正常样本）上计算上述完成时间的平均值，并换算为相对业务日期的 `T+N HH:MM`。例如业务日期 `T` 的首个成功同步实例平均在次日 `12:00` 完成，写为 `T+1 12:00`。
+3. 同步实例的业务日期、完成时间和时区必须使用 Aeolus / DataHub 实际同步口径；不要把底表分区、底表调度时间或 dataset schedule 配置直接当成消费侧可用时间。
+4. 对 hourly / realtime dataset，仍以业务日期或小时内首个满足该 dataset 完整性定义的成功同步实例判断；如果没有稳定的按日 / 按小时可用时间，写 `realtime` 或 `未获取到`，并说明原因。
+5. 如果 dataset 依赖 Shuttle、跨机房合规取数、多源模型或下游缓存刷新，产出时效性必须同时说明 dataset sync、Shuttle / 跨机房同步和关键 backing table 中会影响消费可用性的最长延迟。
+6. 页面只写结论、样本范围和必要 caveat；实例明细、排除的异常日期及计算过程保留在 `raw/` 证据中。无同步实例证据时写 `未获取到`，不得根据 schedule、表名后缀或底表 SLA 推测。
 
 ## 核心粒度规则
 
 - `核心粒度` 只输出一个合法 JSON 代码块，不写 bullet、表格或额外解释。
 - JSON 顶层固定为对象，且只包含 `core_grains` 一个字段；`core_grains` 是数组。
-- 如果数据集只有一种主要观察粒度，`core_grains` 只写一个对象；如果同一个数据集明显有多种核心观察方式，例如同时支持 adgap 分桶和 start_position 分桶，按业务观察组合写多个对象。
+- 如果数据集只有一种主要观察粒度，`core_grains` 只写一个对象；如果同一个数据集明显有多种核心观察方式，例如同时支持渠道、品类或区域等多种业务观察组合，按业务观察组合写多个对象。
 - 每个对象必须包含：`name`、`grain_keys`、`primary_observation_axis`、`observed_metrics`、`reason`、`caveat`。
 - `grain_keys` 只列决定该观察组合统计边界的字段，不机械罗列全部可筛选字段；筛选 / 下钻字段只有会改变聚合边界时才放入。
-- `primary_observation_axis` 回答“主要 by 什么粒度观察”，例如 `adgap 分桶`、`start_position 分桶`、`country + product_type`。
+- `primary_observation_axis` 回答“主要 by 什么粒度观察”，例如 `country + category`、`channel + product_type`。
 - `observed_metrics` 只列该粒度下主要观察的指标，不写字段全集。
 - `reason` 用一句中文说明为什么这是核心粒度；`caveat` 写粒度风险、去重风险、join 放大风险或“不适合回答什么”，无明显风险写 `无`。
 - JSON 必须可被解析；字符串使用双引号，不写注释，不写尾逗号。
 
 ## 页面命名规则
 
-- 文件名优先使用 dataset 原始展示名的 kebab-case，例如 `TTSA Adgap&Start Position` -> `ttsa-adgap-start-position.md`。
+- 文件名优先使用 dataset 原始展示名的 kebab-case，例如 `User Profile Daily` -> `user-profile-daily.md`。
 - 不要篡改、缩写、扩写或新增 dataset 名称中没有的内容；不要追加 dataset id、app id、日期、业务词或一次性需求名。
 - 只有同业务下存在同名 dataset 冲突时，才允许追加最小冲突消解信息，例如 dataset id。
 
@@ -63,9 +88,10 @@ Dataset page 沉淀 Aeolus / DataHub / report / dashboard 消费层知识，不�
 7. 如果 PRD、开发文档或平台链接出现 Shuttle / shuttle template / shuttle task / TTP 合规取数 / 跨机房合规取数 / `userAggregatedData`，必须先查 `wiki/<business>/playbooks/*shuttle*.md`；需要核 Shuttle template、task、DECC schema、region infos、输出 schema 和目标 dataset 字段是否一致，不能只按普通 Aeolus dataset 字段开发处理。
 8. 需要核 backing table schema、producer SQL、lineage 或同步任务时，再用 Coral / Hive / Dorado。
 9. `核心粒度` 必须从 dataset model、字段角色、required filters、source SQL / backing table group by 和典型看板使用方式综合判断；重点回答“用户主要 by 什么粒度观察哪些指标”，不要把所有维度字段机械堆成核心粒度。
-10. `模型关系` 必须优先用 Mermaid 图表达 source nodes / backing tables / dataset model 的关系；图中边的 label 简写关联方式，详细 join type、join keys、过滤条件和主从关系写在图后的文字或表格里。
-11. 更新 SLA 时，优先用 `bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{最近可覆盖范围}}" --end-date "{{当前小时或日期}}"` 读取同步实例；只根据最新成功实例计算，不用 schedule 配置或表名后缀单独推断 SLA。
-12. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
+10. `Topic 分类` 必须按 `wiki/<business>/topics/index.md` 中已有规则判断；没有该 index 文件时先停下来问用户补充，不要临时发明分类。
+11. `模型关系` 必须优先用 Mermaid 图表达 source nodes / backing tables / dataset model 的关系；图中边的 label 简写关联方式，详细 join type、join keys、过滤条件和主从关系写在图后的文字或表格里。
+12. 更新产出时效性 / SLA 时，优先用 `bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{最近可覆盖范围}}" --end-date "{{当前小时或日期}}"` 读取同步实例；按最近 `7` 个正常业务日期的首个成功同步实例计算，不用 schedule 配置、表名后缀或底表 SLA 单独推断 dataset SLA。
+13. 写 table / metric / dimension / pipeline 链接前先扫描 `wiki/<business>/...`；目标表页不存在时，按 `table-template.md` 的 stub 规则先创建同目录 stub。
 
 ## 工具与命令
 
@@ -86,7 +112,7 @@ bytedcli --json aeolus list-authorized -r {{aeolus_region}} --type data_set --ke
 bytedcli --json aeolus dataset-fields -r {{aeolus_region}} {{aeolus_dataset_id}}
 bytedcli --json aeolus dataset-model-info -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}}
 
-# 核 SLA：只用最近成功同步实例相对当前时间计算，不用 schedule 或表名后缀猜测
+# 核产出时效性 / SLA：按最近正常业务日期的首个成功同步实例计算，不用 schedule 或表名后缀猜测
 bytedcli --json aeolus dataset-sync status -r {{aeolus_region}} --app-id {{aeolus_app_id}} --dataset-id {{aeolus_dataset_id}} --start-date "{{YYYY-MM-DD HH}}" --end-date "{{YYYY-MM-DD HH}}"
 
 # 如果是 Shuttle to dataset / 跨机房合规取数，先核 Shuttle 模板和任务状态
@@ -119,7 +145,7 @@ aeolus_app_id: "{{aeolus_app_id_or_未获取到}}"
 aeolus_dataset_id: "{{aeolus_dataset_id_or_未获取到}}"
 aeolus_dataset_url: "{{aeolus_dataset_url_or_未获取到}}"
 time_grain: "{{daily / hourly / realtime / snapshot / 未获取到}}"
-sla: "{{例如 T-1 12:00 前 / T+0 hourly / 未获取到}}"
+sla: "{{例如 T+1 12:00 / T+0 hourly / realtime / 未获取到}}"
 topic: "{{topic_slug_from_wiki_business_topics_or_未获取到}}"
 status: "{{verified / partial / draft / deprecated}}"
 tags:
@@ -137,7 +163,20 @@ tags:
 - 风神数据集链接：{{用 Markdown 链接格式写，例如 [{{dataset_title}}]({{aeolus_dataset_url}})；未获取到写 未获取到}}
 - 数据集状态 / 权限：{{authorized / need access / 未获取到；如需权限写清申请入口}}
 - 时间粒度：{{daily / hourly / realtime / snapshot / 未获取到}}
-- SLA：{{例如 T-1 12:00 前 / T+0 hourly / 未获取到}}
+- 产出时效：{{例如 T+1 12:00 / T+0 hourly / realtime / 未获取到}}
+
+## Topic 分类
+
+- 主 topic：{{从 wiki/<business>/topics/index.md 中读取并命中的 topic；没有规则或证据不足写 未获取到}}
+- 辅助标签：{{命中的辅助 topic 或稳定召回词；最多 2 个；同步写入 frontmatter 的 tags；无则写无}}
+- 分类依据：{{基于 topics/index.md 规则、dataset model、source nodes、backing tables、字段语义、required filters、白皮书或典型看板使用方式；简述 1-2 句}}
+
+## 产出时效性
+
+- 产出时效：{{例如 T+1 12:00 / T+0 hourly / realtime / 未获取到}}
+- 判定口径：{{最近 7 个正常业务日期中，每个业务日期第一个成功同步实例的平均完成时间；说明业务时区 / 同步口径}}
+- 样本范围：{{例如 2026-08-20 至 2026-08-27；无实例证据写未核到}}
+- 时效性 caveat：{{同步延迟、Shuttle / 跨机房延迟、多源模型、缓存刷新或样本不足；无则写无}}
 
 ## 核心粒度
 
@@ -145,16 +184,16 @@ tags:
 {
   "core_grains": [
     {
-      "name": "{{核心观察粒度名称，例如 adgap 分布观察粒度}}",
+      "name": "{{核心观察粒度名称，例如 国家品类日粒度}}",
       "grain_keys": [
-        "{{决定统计边界的字段 1，例如 p_date}}",
+        "{{决定统计边界的字段 1，例如 date}}",
         "{{决定统计边界的字段 2，例如 country_code}}",
-        "{{决定统计边界的字段 3，例如 adgap}}"
+        "{{决定统计边界的字段 3，例如 category}}"
       ],
-      "primary_observation_axis": "{{主要 by 什么粒度观察，例如按 adgap 分桶观察搜索广告流量表现}}",
+      "primary_observation_axis": "{{主要 by 什么粒度观察，例如按国家和品类观察业务表现}}",
       "observed_metrics": [
-        "{{该粒度下主要观察的指标 1，例如 search_pv}}",
-        "{{该粒度下主要观察的指标 2，例如 show_count}}"
+        "{{该粒度下主要观察的指标 1，例如 pv}}",
+        "{{该粒度下主要观察的指标 2，例如 revenue}}"
       ],
       "reason": "{{为什么这是核心粒度：结合 dataset 定位、required filters、model/source SQL group by 或典型看板使用方式说明}}",
       "caveat": "{{粒度风险、去重风险、join 放大风险或不适合回答的问题；无明显风险写 无}}"
